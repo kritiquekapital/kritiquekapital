@@ -87,6 +87,39 @@ function renderWritingBody(entry = {}) {
   `;
 }
 
+function renderWritingSources(sources) {
+  const list = Array.isArray(sources) ? sources.filter(s => s && s.text) : [];
+  if (!list.length) return "";
+
+  return `
+    <details class="writing-meta-sources">
+      <summary class="writing-meta-sources-toggle">
+        <span class="writing-meta-label">works cited</span>
+        <span class="writing-meta-sources-count">${list.length}</span>
+      </summary>
+      <ol class="writing-meta-sources-list">
+        ${list
+          .map(s => `
+            <li class="writing-meta-source">
+              <span class="writing-meta-source-text">${escapeHTML(s.text)}</span>
+              ${s.url
+                ? `<a class="writing-meta-source-link" href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(sourceHost(s.url))} ↗</a>`
+                : ""}
+            </li>`)
+          .join("")}
+      </ol>
+    </details>
+  `;
+}
+
+function sourceHost(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "link";
+  }
+}
+
 function renderWritingMeta(entry = {}) {
   const tags = Array.isArray(entry.tags) ? entry.tags : [];
 
@@ -129,6 +162,8 @@ function renderWritingMeta(entry = {}) {
                <p class="writing-meta-note-text">${escapeHTML(entry.note)}</p>
              </div>`
           : ""}
+
+        ${renderWritingSources(entry.sources)}
       </div>
     </aside>
   `;
