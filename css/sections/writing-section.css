@@ -226,8 +226,7 @@
     margin-left 0.28s ease;
 }
 
-.writing-subtab:hover .writing-subtab-title,
-.writing-subtab:focus-visible .writing-subtab-title,
+/* Active title expands in flow; hover titles float so the row never shifts */
 .writing-subtab.is-active .writing-subtab-title {
   max-width: 28rem;
 
@@ -236,14 +235,45 @@
   margin-left: 0.38rem;
 }
 
-.writing-subtabs:hover .writing-subtab.is-active:not(:hover) .writing-subtab-title {
-  transition-delay: 0.14s;
+.writing-subtab {
+  position: relative;
+}
 
-  max-width: 0;
+.writing-subtab:not(.is-active) .writing-subtab-title {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  z-index: 2;
 
-  opacity: 0;
-
+  max-width: none;
   margin-left: 0;
+  padding: 0.12rem 0.5rem;
+
+  border-radius: 6px;
+  background: rgba(8, 10, 15, 0.96);
+  color: rgba(245, 247, 251, 0.74);
+
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  transition: opacity 0.2s ease;
+}
+
+.writing-subtab:not(.is-active):hover .writing-subtab-title,
+.writing-subtab:not(.is-active):focus-visible .writing-subtab-title {
+  opacity: 1;
+}
+
+@media (hover: hover) and (min-width: 761px) {
+  .writing-subtabs {
+    overflow: visible;
+  }
+}
+
+@media (hover: none) {
+  .writing-subtab:not(.is-active) .writing-subtab-title {
+    display: none;
+  }
 }
 
 /* ── Stage ────────────────────────────────────────────────────────────────── */
