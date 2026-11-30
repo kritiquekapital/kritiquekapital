@@ -192,6 +192,44 @@ export const writingSection = {
           ]
         },
         {
+          label: "Architecture Journal",
+          type: "writing-series",
+          entries: [
+            {
+              id: "isbcc-site-visit",
+              label: "i.",
+              fullLabel: "islamic forms in boston brick",
+              type: "writing-presentation",
+              eyebrow: "architecture",
+              title: "Islamic Forms in Boston Brick",
+              dek: "A site visit to Roxbury's Islamic Society of Boston Cultural Center, where minaret, dome, and pointed arch are rebuilt in Boston brick.",
+              author: ".oCam",
+              form: "presentation",
+              subject: "Islamic Society of Boston Cultural Center (Steffian Bradley Associates, 2009)",
+              year: "2026",
+              tags: ["architecture", "islamic architecture", "boston", "roxbury", "site visit", "sketch"],
+              note: "Site Visit Journal #1 for ART 230, built from on-site photographs and labeled sketches.",
+              slides: [
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-01.png", alt: "Title — Islamic Society of Boston Cultural Center" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-02.png", alt: "Overview — Islamic Forms in Boston Brick, labeled front sketch" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-03.png", alt: "Locational Context — A Welcoming Corner" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-04.png", alt: "Scale & Structure — Stacked Brick Masses" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-05.png", alt: "Materials — A Dressed Front, a Plain Back" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-06.png", alt: "Arches & Light — Framed by the Arch" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-07.png", alt: "Arcade — Into the Arcade" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-08.png", alt: "Courtyard — The Courtyard and Iwan" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-09.png", alt: "Fenestration — The Arched Windows, labeled window sketch" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-10.png", alt: "Ornamentation & Landscape — The Fence and Garden" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-11.png", alt: "Minaret — The Main Attraction" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-12.png", alt: "Minaret — Shaft and Corbelled Bands" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-13.png", alt: "Ornamentation — The Lantern and Finial" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-14.png", alt: "Dome — The Hidden Dome" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-15.png", alt: "Dome Detail — Clerestory and Crescent" },
+              ]
+            },
+          ]
+        },
+        {
           type: "writing-presentation",
           eyebrow: "media criticism",
           title: "The Myth of the Hero",
