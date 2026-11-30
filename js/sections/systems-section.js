@@ -32,12 +32,23 @@ export const systemsSection = {
         },
         {
           id: "music-library-pipeline",
-          variant: "mini",
-          eyebrow: "tool / music",
+          variant: "featured",
+          eyebrow: "tool / music · python + powershell",
           title: "The ♪ Pipeline ♪",
-          hook: "PowerShell + Python tooling I built for large DJ library maintence and usage.",
-          expandBullets: [
-            "I'd recommend tagging in serato or a program like mp3tag and then running the export and sort programs in the pipeline.",
+          image: null,
+          hook: "PowerShell + Python tooling I built for large DJ library maintenance and usage. A one-stop shop: download new tracks from SoundCloud, YouTube, or Bandcamp, clean up the filenames, then tag and crate in Serato and the pipeline sorts every file on disk to match, builds a full metadata sheet, and keeps the library clean.",
+          writeupLink: {
+            label: "download v1.0.0",
+            href: "https://github.com/kritiquekapital/.oPipeline/releases/tag/v1.0.0"
+          },
+          stats: [
+            { value: "SC · YT · BC", label: "SoundCloud, YouTube + Bandcamp downloads" },
+            { value: "Serato",       label: "crates, colors + genres read straight from file tags" },
+            { value: "Excel",        label: "builds the full library sheet + merges Serato changes into your own master" },
+            { value: "SQLite",       label: "library database for instant search + stats" }
+          ],
+          takeaways: [
+            "I'd recommend tagging in Serato or a program like mp3tag and then running the export and sort programs in the pipeline.",
             "Both ytdl + scdl integration.",
             "One-click Refresh + Move: rescans Serato crates, syncs colors/genres via TagLib-Sharp, moves files to match.",
             "Undo last move reverses everything from the last apply, no manual cleanup.",
