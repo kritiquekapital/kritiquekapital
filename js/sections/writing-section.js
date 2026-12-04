@@ -233,7 +233,7 @@ export const writingSection = {
               fullLabel: "international brutal modernism",
               type: "writing-presentation",
               eyebrow: "architecture",
-              title: "International Brutal Modernism",
+              title: "Brutal in the Best Way",
               dek: "Le Corbusier's only North American building, where the ideas of International Modernism are cast in raw concrete and opened to anyone walking through.",
               author: ".oCam",
               form: "presentation",
