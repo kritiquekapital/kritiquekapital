@@ -87,45 +87,62 @@ function renderWritingBody(entry = {}) {
   `;
 }
 
-// Optional per-entry piece that sits beside the essay (song, film clip, etc.)
-// companion: { title, by, year, src, aspectRatio }
-function renderWritingCompanion(companion) {
-  if (!companion?.src) return "";
+// The piece that plays beside a writing entry (song, clip, etc.). On phones it is
+// the now-playing bar every entry has; without a companion the bar only expands.
+// companion: { title, by, year, src, aspectRatio, cue? }
+// cue: same fields plus `paragraph` – swaps in when the reader gets there
+function companionSrc(src = "") {
+  return `${src}${src.includes("?") ? "&" : "?"}playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
+}
 
-  // enablejsapi lets the mobile bar play/pause the video in place
-  const src    = `${companion.src}${companion.src.includes("?") ? "&" : "?"}playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
-  const credit = [companion.by, companion.year].filter(Boolean).join(", ");
+function companionCredit(media = {}) {
+  return [media.by, media.year].filter(Boolean).join(", ");
+}
+
+function companionLabel(media = {}) {
+  return [media.title, media.by].filter(Boolean).join(" – ");
+}
+
+function renderWritingCompanion(entry = {}) {
+  const media = entry.companion?.src ? entry.companion : null;
 
   return `
-    <div class="writing-companion">
+    <div class="writing-companion ${media ? "" : "is-bare"}">
       <div class="writing-companion-bar">
-        <button class="writing-companion-play" type="button" aria-label="play"></button>
-        <button class="writing-companion-expand" type="button" aria-expanded="false" aria-label="show video and essay details">
+        ${media
+          ? `<button class="writing-companion-play" type="button" aria-label="play"></button>`
+          : ""}
+        <button class="writing-companion-expand" type="button" aria-expanded="false" aria-label="show details">
           <span class="writing-companion-bar-text">
-            <span class="writing-companion-bar-title">${escapeHTML(companion.title ?? "")}</span>
-            <span class="writing-companion-bar-by">${escapeHTML(companion.by ?? "")}</span>
+            <span class="writing-companion-bar-title">${escapeHTML(media ? media.title ?? "" : entry.title ?? "")}</span>
+            <span class="writing-companion-bar-by">${escapeHTML(media ? media.by ?? "" : "details")}</span>
           </span>
           <span class="writing-companion-chevron" aria-hidden="true"></span>
         </button>
       </div>
-      <div
-        class="writing-companion-frame"
-        style="aspect-ratio: ${escapeHTML(companion.aspectRatio ?? "16 / 9")};"
-      >
-        <iframe
-          src="${escapeHTML(src)}"
-          title="${escapeHTML([companion.title, companion.by].filter(Boolean).join(" – "))}"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
-          loading="lazy"
-        ></iframe>
-      </div>
-      <div class="writing-companion-caption">
-        <p class="writing-meta-label">companion piece</p>
-        <p class="writing-companion-title">${escapeHTML(companion.title ?? "")}</p>
-        ${credit ? `<p class="writing-companion-credit">${escapeHTML(credit)}</p>` : ""}
-      </div>
+      ${media
+        ? `
+          <div
+            class="writing-companion-frame"
+            style="aspect-ratio: ${escapeHTML(media.aspectRatio ?? "16 / 9")};"
+          >
+            <iframe
+              src="${escapeHTML(companionSrc(media.src))}"
+              title="${escapeHTML(companionLabel(media))}"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+            <button class="writing-companion-sound" type="button">turn sound on</button>
+          </div>
+          <div class="writing-companion-caption">
+            <p class="writing-meta-label">companion piece</p>
+            <p class="writing-companion-title">${escapeHTML(media.title ?? "")}</p>
+            <p class="writing-companion-credit">${escapeHTML(companionCredit(media))}</p>
+          </div>
+        `
+        : ""}
     </div>
   `;
 }
@@ -186,7 +203,7 @@ function renderWritingMeta(entry = {}, seriesLabel = "") {
         ${showEyebrow(entry, seriesLabel)
           ? `<p class="writing-meta-eyebrow">${escapeHTML(entry.eyebrow)}</p>`
           : ""}
-        ${renderWritingCompanion(entry.companion)}
+        ${renderWritingCompanion(entry)}
 
         ${fields.length
           ? `<div class="writing-meta-fields">
@@ -299,12 +316,13 @@ function renderPresentationMeta(entry = {}, seriesLabel = "") {
         ${entry.dek
           ? `<p class="writing-pres-dek">${escapeHTML(entry.dek)}</p>`
           : ""}
+        ${renderWritingCompanion(entry)}
 
         ${fields.length
           ? `<div class="writing-meta-fields">
                ${fields
                  .map(f => `
-                   <div class="writing-meta-field">
+                   <div class="writing-meta-field" data-field="${escapeHTML(f.label)}">
                      <p class="writing-meta-label">${escapeHTML(f.label)}</p>
                      <p class="writing-meta-value">${escapeHTML(f.value)}</p>
                    </div>`)
@@ -379,6 +397,9 @@ function bindPresentationArrows(scope = document) {
       current = Math.max(0, Math.min(index, slideEls.length - 1));
       slideEls[current].classList.add("is-active");
       resumeVideo(slideEls[current]);
+      if (slideEls[current].classList.contains("writing-pres-slide--video")) {
+        stageEl.dispatchEvent(new CustomEvent("writing:video-slide")); // pauses the companion
+      }
       if (counter) counter.textContent = current + 1;
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === slideEls.length - 1;
@@ -400,34 +421,49 @@ function bindPresentationArrows(scope = document) {
   });
 }
 
-// Mobile only: the companion is a now-playing bar. Play/pause drives the YouTube
-// player in place; the arrow expands the video and the essay details.
-function bindCompanionBar(scope = document) {
+// Drives the YouTube player beside an entry: play/pause from the phone bar, expand
+// for details, and an optional cue that swaps the video at a given paragraph.
+function bindCompanion(scope = document, companionData = null) {
   const companion = scope.querySelector(".writing-companion");
-  const playBtn   = companion?.querySelector(".writing-companion-play");
   const expandBtn = companion?.querySelector(".writing-companion-expand");
-  const iframe    = companion?.querySelector("iframe");
-  if (!playBtn || !expandBtn || !iframe) return;
-
-  let playing = false;
-  let ready   = false;
-  let wanted  = false;
-  let timer   = 0;
-
-  const send = message => iframe.contentWindow?.postMessage(JSON.stringify(message), "*");
-  const command = func => send({ event: "command", func, args: [] });
-
-  const setPlaying = next => {
-    playing = next;
-    companion.classList.toggle("is-playing", next);
-    playBtn.setAttribute("aria-label", next ? "pause" : "play");
-    if (next) { wanted = false; clearTimeout(timer); }
-  };
+  if (!companion || !expandBtn) return;
 
   const setOpen = next => {
     companion.classList.toggle("is-open", next);
     expandBtn.setAttribute("aria-expanded", String(next));
     if (!next) companion.closest(".writing-meta-card")?.scrollTo(0, 0);
+  };
+
+  expandBtn.addEventListener("click", () => setOpen(!companion.classList.contains("is-open")));
+
+  const playBtn  = companion.querySelector(".writing-companion-play");
+  const soundBtn = companion.querySelector(".writing-companion-sound");
+  const frame    = companion.querySelector(".writing-companion-frame");
+  const iframe   = frame?.querySelector("iframe");
+  if (!playBtn || !iframe || !companionData) return;
+
+  let playing = false;
+  let ready   = false;
+  let wanted  = false;
+  let muted   = false; // only true when a cue started on its own, silently
+  let time    = 0;
+  let timer   = 0;
+  let queued  = null;
+
+  const send    = message => iframe.contentWindow?.postMessage(JSON.stringify(message), "*");
+  const command = (func, ...args) => send({ event: "command", func, args });
+  const whenReady = action => { if (ready) action(); else queued = action; };
+
+  const updateButton = () => {
+    companion.classList.toggle("is-playing", playing);
+    companion.classList.toggle("is-muted", muted);
+    playBtn.setAttribute("aria-label", muted ? "turn sound on" : playing ? "pause" : "play");
+  };
+
+  const setMuted = next => {
+    muted = next;
+    command(next ? "mute" : "unMute");
+    updateButton();
   };
 
   const onMessage = event => {
@@ -439,33 +475,108 @@ function bindCompanionBar(scope = document) {
 
     if (!ready) {
       ready = true;
-      if (wanted) command("playVideo");
+      queued?.();
+      queued = null;
     }
 
-    const state = data?.info?.playerState;
-    if (state === 1) setPlaying(true);
-    if (state === 0 || state === 2) setPlaying(false);
+    const info = data?.info;
+    if (!info || typeof info !== "object") return;
+
+    if (typeof info.currentTime === "number") time = info.currentTime;
+    if (info.playerState === 1) { playing = true; wanted = false; clearTimeout(timer); updateButton(); }
+    if ([0, 2, 5].includes(info.playerState)) { playing = false; updateButton(); }
   };
 
   window.addEventListener("message", onMessage);
   iframe.addEventListener("load", () => send({ event: "listening", id: "companion", channel: "widget" }));
 
+  const turnSoundOn = () => {
+    setMuted(false);
+    command("seekTo", 0, true); // from the top, so nothing is missed
+    command("playVideo");
+  };
+
   playBtn.addEventListener("click", () => {
     clearTimeout(timer);
 
+    if (muted) { turnSoundOn(); return; }
+
     if (playing || wanted) {
       wanted = false;
+      queued = null;
       command("pauseVideo");
       return;
     }
 
     wanted = true;
-    command("playVideo");
+    whenReady(() => command("playVideo"));
     // If the phone blocks remote play, open the video so it can be tapped directly
     timer = setTimeout(() => { wanted = false; if (iframe.isConnected && !playing) setOpen(true); }, 3000);
   });
 
-  expandBtn.addEventListener("click", () => setOpen(!companion.classList.contains("is-open")));
+  soundBtn?.addEventListener("click", turnSoundOn);
+
+  // A slide with its own video takes over
+  companion.closest(".writing-stage")?.addEventListener("writing:video-slide", () => {
+    if (playing) command("pauseVideo");
+  });
+
+  // ── Cue ──
+  const cue        = companionData.cue;
+  const scrollEl   = scope.querySelector(".writing-body-scroll");
+  const paragraphs = [...scope.querySelectorAll(".writing-paragraph")];
+  const target     = cue?.src ? paragraphs.at(cue.paragraph ?? -1) : null;
+  if (!target || !scrollEl) return;
+
+  const videoId = media => media.src.match(/embed\/([^?/]+)/)?.[1] ?? "";
+  const show = media => {
+    frame.style.aspectRatio = media.aspectRatio ?? "16 / 9";
+    iframe.title = companionLabel(media);
+    companion.querySelector(".writing-companion-bar-title").textContent = media.title ?? "";
+    companion.querySelector(".writing-companion-bar-by").textContent    = media.by ?? "";
+    companion.querySelector(".writing-companion-title").textContent     = media.title ?? "";
+    companion.querySelector(".writing-companion-credit").textContent    = companionCredit(media);
+  };
+
+  let onCue     = false;
+  let wasOn     = false; // was the song playing when the cue cut in?
+  let songTime  = 0;
+
+  const enterCue = () => {
+    onCue    = true;
+    wasOn    = playing || wanted;
+    songTime = time;
+    wanted   = false;
+    clearTimeout(timer);
+    show(cue);
+    companion.classList.add("is-cue");
+    // Music already on: the cue takes over with sound. Reading in silence: it
+    // plays muted, which is also all a browser allows without a tap.
+    whenReady(() => {
+      setMuted(!wasOn);
+      command("loadVideoById", videoId(cue), 0);
+    });
+  };
+
+  const leaveCue = () => {
+    onCue = false;
+    show(companionData);
+    companion.classList.remove("is-cue");
+    whenReady(() => {
+      setMuted(false);
+      command(wasOn ? "loadVideoById" : "cueVideoById", videoId(companionData), songTime);
+      if (!wasOn) { playing = false; updateButton(); }
+    });
+  };
+
+  scrollEl.addEventListener("scroll", () => {
+    const view  = scrollEl.getBoundingClientRect();
+    const depth = (target.getBoundingClientRect().top - view.top) / view.height;
+    const atEnd = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 4;
+
+    if (!onCue && (depth < 0.7 || (atEnd && depth < 1))) enterCue();
+    else if (onCue && depth > 0.95) leaveCue();
+  }, { passive: true });
 }
 
 function bindWritingTabs(scope = document) {
@@ -501,7 +612,7 @@ const renderEntry = (index, subIndex = 0) => {
   stageShell.innerHTML = renderWritingStage(activeEntry, parentEntry.label);
 
   bindPresentationArrows(stageShell);
-  bindCompanionBar(stageShell);
+  bindCompanion(stageShell, activeEntry.companion);
   attachTabListeners();
 
   const scrollEl = stageShell.querySelector(".writing-body-scroll");
