@@ -2,7 +2,7 @@ import { track, identifySession, bindScrollDepth, trackPageLoad } from "./analyt
 import { setActiveSection, activeSection as getActive } from "./state.js";
 import { escapeHTML }                    from "./utils.js";
 import { renderModule }                  from "./renderers/module.js";
-import { renderHeaderActions }           from "./renderers/text.js";
+import { renderHeaderActions, renderHomeButton } from "./renderers/text.js";
 import { buildResumePanel }              from "./renderers/resume.js";
 import {
   clearRegistries,
@@ -24,7 +24,6 @@ import { writingSection }   from "./sections/writing-section.js";
 const root        = document.documentElement;
 const radial      = document.getElementById("radial");
 const centerHub   = document.getElementById("centerHub");
-const homeButton  = document.getElementById("homeButton");
 const spaceView   = document.querySelector(".space-view");
 const spaceCamera = document.querySelector(".space-camera");
 
@@ -77,10 +76,18 @@ function applyCombinedCamera() {
   root.style.setProperty("--camera-y", `${baseCamera.y + panOffset.y}px`);
 }
 
+// Nudge from screen center to the center of the area between the notch / island
+// and the home indicator. 0 on screens that have neither.
+function getSafeOffset() {
+  const styles = getComputedStyle(root);
+  const read   = name => parseFloat(styles.getPropertyValue(name)) || 0;
+  return (read("--safe-top") - read("--safe-bottom")) / 2;
+}
+
 function setBaseCamera(slot) {
   if (!slot) {
     baseCamera.x = 0;
-    baseCamera.y = 0;
+    baseCamera.y = getSafeOffset();
     applyCombinedCamera();
     return;
   }
@@ -89,25 +96,16 @@ function setBaseCamera(slot) {
   if (!panel) return;
 
   const panelRect = panel.getBoundingClientRect();
-  const viewRect  = spaceView.getBoundingClientRect();
 
-  // The fixed footer overlaps the bottom of .space-view. Centering panels on
-  // the geometric viewport center (viewRect.height / 2) leaves them visually
-  // low because the footer eats space at the bottom — bias the target up by
-  // half the footer height so panels sit centered in the area above it.
-  const footer = document.querySelector(".site-footer");
-  const footerHeight = footer ? footer.getBoundingClientRect().height : 0;
+  // Panel center relative to the camera's own center. Both move together, so
+  // this stays correct even if the camera is mid-animation (e.g. a phone
+  // rotating, or Safari's toolbar collapsing while a section is open).
+  const cameraRect = spaceCamera.getBoundingClientRect();
+  const panelX = (panelRect.left + panelRect.width  / 2) - (cameraRect.left + cameraRect.width  / 2);
+  const panelY = (panelRect.top  + panelRect.height / 2) - (cameraRect.top  + cameraRect.height / 2);
 
-  // center of panel relative to viewport
-  const panelCenterX = panelRect.left + panelRect.width / 2;
-  const panelCenterY = panelRect.top  + panelRect.height / 2;
-
-  const viewCenterX = viewRect.left + viewRect.width / 2;
-  const viewCenterY = viewRect.top  + (viewRect.height - footerHeight) / 2;
-
-  // how far off center → invert for camera
-  baseCamera.x += (viewCenterX - panelCenterX);
-  baseCamera.y += (viewCenterY - panelCenterY);
+  baseCamera.x = -panelX - panOffset.x;
+  baseCamera.y = -panelY - panOffset.y + getSafeOffset();
   applyCombinedCamera();
 }
 
@@ -170,7 +168,7 @@ function isInteractiveTarget(target) {
   if (!(target instanceof Element)) return false;
   return Boolean(
     target.closest([
-      ".slice-group", "#centerHub", "#homeButton",
+      ".slice-group", "#centerHub", ".panel-home",
       "a", "button", "input", "textarea", "select", "option", "label",
       "video", "audio", "summary", "[role='button']",
       ".slideshow-arrow", ".slideshow-series-tab",
@@ -319,7 +317,42 @@ function clearSelectedState() {
 
 // ── Section open / close ──────────────────────────────────────────────────────
 
-function openSection(section, clickedSlice) {
+// The phone / browser back button closes an open section instead of leaving the
+// site. No URL is set, so addresses and analytics page views stay the same.
+let ignoreNextPop = false;
+
+function rememberOpen(section) {
+  const entry = { section };
+  if (history.state?.section) history.replaceState(entry, "");
+  else history.pushState(entry, "");
+}
+
+function forgetOpen() {
+  if (!history.state?.section || ignoreNextPop) return;
+  ignoreNextPop = true;
+  setTimeout(() => { ignoreNextPop = false; }, 600);
+  history.back();
+}
+
+function bindHistory() {
+  // A reload starts on the wheel, so drop any leftover entry from before it
+  if (history.state?.section) history.replaceState(null, "");
+
+  window.addEventListener("popstate", event => {
+    if (ignoreNextPop) {
+      ignoreNextPop = false;
+      if (getActive) rememberOpen(getActive); // reopened before back() landed
+      return;
+    }
+
+    const section = event.state?.section;
+    const slice   = section ? getSlice(section) : null;
+    if (slice) openSection(section, slice, false);
+    else if (getActive) resetView(false);
+  });
+}
+
+function openSection(section, clickedSlice, remember = true) {
   if (!section || !clickedSlice) return;
   const slot = clickedSlice.dataset.slot;
   if (!slot) return;
@@ -337,9 +370,10 @@ function openSection(section, clickedSlice) {
   track("slice_click",   { section });
   track("section_open",  { section });
   sectionOpenTime = Date.now();
+  if (remember) rememberOpen(section);
 }
 
-function resetView() {
+function resetView(forget = true) {
   const current = getActive;
   if (current) {
     const seconds = sectionOpenTime ? Math.round((Date.now() - sectionOpenTime) / 1000) : null;
@@ -349,6 +383,7 @@ function resetView() {
   }
 
   setActiveSection(null);
+  if (current && forget) forgetOpen();
   clearSelectedState();
   radial.classList.remove("is-active");
   setPanTransitionEnabled(true);
@@ -387,19 +422,20 @@ function buildPanel(section, data) {
       if (section === "resume") {
         buildResumePanel(panel, data, section);
         bindHeaderActionTracking(panel, section);
-        bindScrollDepth(panel, "resume_scroll_depth", { section: "resume" });
+        bindScrollDepth(panel.querySelector(".panel-content"), "resume_scroll_depth", { section: "resume" });
         return;
       }
     return;
   }
 
   panel.innerHTML = `
-    <header class="panel-header ${data.headerActions?.length ? "has-actions" : ""}">
+    <header class="panel-header">
       <div class="panel-header-main">
         <h2 class="panel-title" id="panel-title-${section}">${escapeHTML(data.title)}</h2>
         <p class="panel-kicker">${escapeHTML(data.kicker)}</p>
       </div>
       ${renderHeaderActions(data.headerActions ?? [])}
+      ${renderHomeButton()}
     </header>
     <div class="panel-content">
       ${data.modules
@@ -473,7 +509,17 @@ function bindEvents() {
   });
 
   centerHub?.addEventListener("click", () => { if (!shouldSuppressClick()) resetView(); });
-  homeButton?.addEventListener("click", () => { if (!shouldSuppressClick()) resetView(); });
+  document.addEventListener("click", event => {
+    if (event.target instanceof Element && event.target.closest(".panel-home")) resetView();
+  });
+
+  bindHistory();
+
+  // Keep the open section centered if its content changes height (tabs, images)
+  const panelObserver = new ResizeObserver(() => {
+    if (getActive) setBaseCamera(getSlice(getActive)?.dataset.slot ?? null);
+  });
+  panels.forEach(panel => panelObserver.observe(panel));
 
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") resetView();
