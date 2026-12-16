@@ -117,3 +117,8 @@ export function renderTwoUpModule(module) {
     </section>
   `;
 }
+
+// Mini version of the wheel's center; sits in every section header
+export function renderHomeButton() {
+  return `<button class="panel-home" type="button" aria-label="Back to the wheel" title="back to the wheel"></button>`;
+}
