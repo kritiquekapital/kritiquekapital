@@ -18,7 +18,7 @@ body.is-mobile-device {
 .is-mobile-device .panel-action-link,
 .is-mobile-device .slideshow-arrow,
 .is-mobile-device .slideshow-series-tab,
-.is-mobile-device .home-button,
+.is-mobile-device .panel-home,
 .is-mobile-device .center,
 .is-mobile-device .slice-group {
   touch-action: manipulation;
@@ -35,5 +35,94 @@ body.is-mobile-device {
 
   .space-view {
     height: 100dvh;
+  }
+}
+
+/* ── Phone fit ────────────────────────────────────────────────────────────────
+   The frame itself (safe areas, pinned header) lives in radial.css. This trims
+   it down for portrait phones and phones held sideways.                       */
+
+@media (max-width: 760px), (max-height: 500px) and (pointer: coarse) {
+  :root {
+    --panel-space: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 16px);
+  }
+
+  .center-core {
+    transform: translateY(-175%);
+  }
+
+  .section-panel.section-panel {
+    max-width: calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 16px);
+  }
+
+  .section-panel.section-panel > .panel-header {
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-panel .panel-title {
+    font-size: 1.4rem;
+    line-height: 1.1;
+  }
+
+  .section-panel .panel-kicker {
+    display: none;
+  }
+
+  .section-panel .panel-header .panel-action-link {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .section-panel .panel-header .panel-action-text {
+    display: none;
+  }
+
+  .panel-home {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Short square-screen phones (iPhone SE / 8): the essay gets the room, the
+   details strip stays small until works cited is opened */
+@media (max-width: 760px) and (max-height: 620px) {
+  .writing-meta-card:not(:has(.writing-companion)):not(:has(.writing-meta-sources[open])):not(.writing-pres-meta) {
+    max-height: 72px;
+  }
+}
+
+/* Sideways */
+@media (min-width: 761px) and (max-height: 500px) and (pointer: coarse) {
+  :root {
+    --wheel-size: min(78vw, calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px));
+  }
+
+  .slice-label {
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+  }
+
+  .center-core {
+    font-size: 1.05rem;
+    transform: translateY(-170%);
+  }
+
+  /* Essay and details side by side instead of stacked */
+  .writing-stage {
+    grid-template-columns: minmax(0, 1fr) 230px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .writing-stage .writing-meta-card {
+    max-height: none;
+  }
+
+  .writing-meta-fields,
+  .writing-companion {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
