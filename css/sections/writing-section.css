@@ -479,6 +479,52 @@
   color: rgba(245, 247, 251, 0.66);
   font-style: italic;
 }
+
+/* Companion piece: embed beside the essay */
+.writing-companion-bar {
+  display: none;
+}
+
+.writing-companion {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.writing-companion-frame {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(143, 214, 255, 0.12);
+  background: #000;
+}
+
+.writing-companion-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.writing-companion-caption {
+  display: grid;
+  gap: 0.18rem;
+  align-content: center;
+  min-width: 0;
+}
+
+.writing-companion-title,
+.writing-companion-credit {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.42;
+  color: rgba(245, 247, 251, 0.82);
+}
+
+.writing-companion-credit {
+  font-size: 0.8rem;
+  color: rgba(245, 247, 251, 0.58);
+}
+
 .writing-meta-sources {
   border-top: 1px solid rgba(143, 214, 255, 0.08);
   padding-top: 0.9rem;
@@ -609,6 +655,11 @@
     padding: 1.1rem 1.2rem 1.2rem;
     gap: 0.75rem;
   }
+
+  .writing-companion {
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 0.9rem;
+  }
 }
 
 @media (max-width: 760px) {
@@ -651,6 +702,182 @@
 
   .writing-meta-card {
     max-height: min(220px, 30vh);
+  }
+
+  /* Companion: now-playing bar, expands to video + essay details */
+  .writing-meta-card:has(.writing-companion) {
+    max-height: min(270px, 40vh);
+  }
+
+  .writing-meta-card:has(.writing-companion):has(.writing-meta-sources[open]) {
+    max-height: min(340px, 46vh);
+  }
+
+  .writing-meta-card:has(.writing-companion) .writing-meta-inner {
+    position: relative;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.6rem 1rem;
+    padding: 0 0.9rem 1rem;
+  }
+
+  .writing-meta-card:has(.writing-companion) .writing-meta-inner > * {
+    grid-column: 1 / -1;
+  }
+
+  /* Expanded: video on the left, short details filling the space beside it */
+  .writing-companion.is-open ~ .writing-meta-fields {
+    display: contents;
+  }
+
+  .writing-companion.is-open ~ .writing-meta-fields .writing-meta-field {
+    grid-column: 1 / -1;
+  }
+
+  .writing-companion.is-open ~ .writing-meta-fields [data-field="author"],
+  .writing-companion.is-open ~ .writing-meta-fields [data-field="form"],
+  .writing-companion.is-open ~ .writing-meta-fields [data-field="year"] {
+    grid-column: 2;
+    align-content: center;
+  }
+
+  .writing-companion.is-open ~ .writing-meta-fields [data-field="author"] { grid-row: 2; }
+  .writing-companion.is-open ~ .writing-meta-fields [data-field="form"]   { grid-row: 3; }
+  .writing-companion.is-open ~ .writing-meta-fields [data-field="year"]   { grid-row: 4; }
+
+  .writing-meta-card:has(.writing-companion:not(.is-open)) .writing-meta-inner {
+    padding-bottom: 0;
+  }
+
+  .writing-meta-card:has(.writing-companion) .writing-meta-eyebrow,
+  .writing-companion-caption,
+  .writing-companion:not(.is-open) ~ * {
+    display: none;
+  }
+
+  .writing-companion {
+    display: contents;
+  }
+
+  .writing-companion-bar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    height: 48px;
+    margin: 0 -0.9rem;
+    padding: 0 0.4rem;
+    background: rgb(18, 22, 30);
+  }
+
+  .writing-companion-play,
+  .writing-companion-expand {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #f5fbff;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .writing-companion-play {
+    flex: 0 0 44px;
+    justify-content: center;
+  }
+
+  .writing-companion-play::before {
+    content: "";
+    width: 14px;
+    height: 16px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .writing-companion.is-playing .writing-companion-play::before {
+    clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .writing-companion-expand {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0.6rem;
+    padding-left: 60px;
+    text-align: left;
+  }
+
+  .writing-companion.is-open .writing-companion-expand {
+    padding-left: 0.3rem;
+  }
+
+  .writing-companion-bar-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: grid;
+    line-height: 1.25;
+  }
+
+  .writing-companion-bar-title,
+  .writing-companion-bar-by {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .writing-companion-bar-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .writing-companion-bar-by {
+    font-size: 0.72rem;
+    color: rgba(245, 247, 251, 0.58);
+  }
+
+  .writing-companion-chevron {
+    flex: 0 0 44px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .writing-companion-chevron::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border: solid rgba(143, 214, 255, 0.92);
+    border-width: 2px 0 0 2px;
+    transform: translateY(2px) rotate(45deg);
+  }
+
+  .writing-companion.is-open .writing-companion-chevron::before {
+    transform: translateY(-2px) rotate(225deg);
+  }
+
+  .writing-companion-frame {
+    grid-column: 1;
+    grid-row: 2 / span 3;
+    align-self: start;
+    width: 200px;
+  }
+
+  /* Closed: the live video shrinks to "album art" inside the bar */
+  .writing-companion:not(.is-open) .writing-companion-frame {
+    grid-area: auto;
+    position: absolute;
+    top: 6px;
+    left: calc(0.4rem + 46px);
+    z-index: 3;
+    width: 240px;
+    border: 0;
+    border-radius: 20px;
+    transform: scale(0.2);
+    transform-origin: 0 0;
+    pointer-events: none;
   }
 }
 
