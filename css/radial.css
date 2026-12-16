@@ -1,849 +1,110 @@
-@import url("./sections/resume-section.css");
-
-:root {
-  --bg: #0c0d11;
-  --bg-soft: #14161d;
-  --surface: #11141b;
-  --surface-soft: rgba(255,255,255,0.04);
-  --text: #f5f7fb;
-  --text-dim: rgba(245,247,251,0.68);
-  --border: rgba(255,255,255,0.12);
-  --border-soft: rgba(255,255,255,0.07);
-  --blue: #8fd6ff;
-  --blue-strong: rgba(143,214,255,0.82);
-  --blue-soft: rgba(143,214,255,0.16);
-  --shadow: 0 18px 48px rgba(0,0,0,0.34);
-  --ease: 420ms cubic-bezier(0.22, 1, 0.36, 1);
-  --wheel-size: min(66vw, 660px);
-  --center-size: 49%;
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --panel-space: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 32px);
-  --camera-x: 0px;
-  --camera-y: 0px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  min-height: 100%;
-  background: linear-gradient(180deg, #0b0c10 0%, #12151d 100%);
-  color: var(--text);
-  font-family: "Archivo", sans-serif;
-  overflow: hidden;
-}
-
-body {
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button {
-  font: inherit;
-}
-
-.site-shell {
-  flex: 1;
-  min-height: 0;
-  padding-bottom: 0;
-}
-
-.space-view {
-  position: relative;
-  width: 100%;
-  height: 100dvh;
-  overflow: hidden;
-  isolation: isolate;
-  cursor: grab;
-  touch-action: none;
-}
-
-.space-view.is-dragging {
-  cursor: grabbing;
-}
-
-.space-camera {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 2200px;
-  height: 1800px;
-  transform: translate(calc(-50% + var(--camera-x)), calc(-50% + var(--camera-y)));
-  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.radial {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--wheel-size);
-  aspect-ratio: 1 / 1;
-  transform: translate(-50%, -50%);
-  isolation: isolate;
-  z-index: 5;
-}
-
-.radial-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  overflow: visible;
-}
-
-.radial-ring-base {
-  fill: rgba(255,255,255,0.016);
-  stroke: rgba(255,255,255,0.08);
-  stroke-width: 0.6;
-  vector-effect: non-scaling-stroke;
-}
-
-.radial-ring-cutout {
-  fill: rgba(10, 12, 17, 0.98);
-  stroke: rgba(255,255,255,0.035);
-  stroke-width: 0.4;
-  vector-effect: non-scaling-stroke;
-}
-
-.slice-group {
-  cursor: pointer;
-  pointer-events: auto;
-  touch-action: manipulation;
-  transition:
-    transform var(--ease),
-    opacity var(--ease),
-    filter var(--ease);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.slice-path {
-  fill: rgba(255,255,255,0.06);
-  stroke: rgba(255,255,255,0.1);
-  stroke-width: 0.5;
-  vector-effect: non-scaling-stroke;
-  transition:
-    fill var(--ease),
-    stroke var(--ease),
-    filter var(--ease);
-}
-
-.slice-group,
-.slice-group .slice-path {
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.slice-group:focus,
-.slice-group:focus-visible,
-.slice-group:active,
-svg g:focus,
-svg g:focus-visible {
-  outline: none !important;
-}
-
-.slice-group:hover .slice-path,
-.slice-group:focus-visible .slice-path {
-  fill: rgba(143,214,255,0.14);
-  stroke: rgba(143,214,255,0.65);
-  filter: drop-shadow(0 0 12px rgba(143,214,255,0.22));
-}
-
-.slice-group:focus-visible {
-  outline: none;
-}
-
-.slice-systems,
-.slice-creative,
-.slice-resume,
-.slice-writing,
-.slice-film,
-.slice-about {
-  transform: translate(0, 0);
-}
-
-.radial.is-active .slice-group {
-  opacity: 0.12;
-  filter: saturate(0.78);
-}
-
-.radial.is-active .slice-group.is-selected {
-  opacity: 1;
-}
-
-.radial.is-active .slice-group.is-selected .slice-path {
-  fill: rgba(143,214,255,0.18);
-  stroke: rgba(143,214,255,0.82);
-  filter:
-    drop-shadow(0 0 16px rgba(143,214,255,0.26))
-    drop-shadow(0 0 28px rgba(143,214,255,0.12));
-}
-
-.radial.is-active .slice-systems.is-selected { transform: translate(0px, -8px); }
-.radial.is-active .slice-creative.is-selected { transform: translate(6px, -4px); }
-.radial.is-active .slice-resume.is-selected { transform: translate(6px, 4px); }
-.radial.is-active .slice-writing.is-selected { transform: translate(0px, 8px); }
-.radial.is-active .slice-film.is-selected { transform: translate(-6px, 4px); }
-.radial.is-active .slice-about.is-selected { transform: translate(-6px, -4px); }
-
-.slice-labels {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-}
-
-.slice-label {
-  position: absolute;
-  font-size: clamp(0.82rem, 1.02vw, 0.98rem);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: lowercase;
-  color: var(--text);
-  text-shadow: 0 1px 8px rgba(0,0,0,0.22);
-  white-space: nowrap;
-  opacity: 1;
-  transition:
-    transform var(--ease),
-    opacity var(--ease),
-    color var(--ease),
-    text-shadow var(--ease);
-}
-
-.slice-label[data-slot="1"] {
-  top: 18%;
-  left: 69%;
-  transform: translate(-50%, -50%);
-}
-
-.slice-label[data-slot="2"] {
-  top: 50%;
-  left: 87%;
-  transform: translate(-50%, -50%);
-}
-
-.slice-label[data-slot="3"] {
-  top: 82%;
-  left: 69%;
-  transform: translate(-50%, -50%);
-}
-
-.slice-label[data-slot="4"] {
-  top: 82%;
-  left: 31%;
-  transform: translate(-50%, -50%);
-}
-
-.slice-label[data-slot="5"] {
-  top: 50%;
-  left: 13%;
-  transform: translate(-50%, -50%);
-}
-
-.slice-label[data-slot="6"] {
-  top: 18%;
-  left: 31%;
-  transform: translate(-50%, -50%);
-}
-
-.radial.is-active .slice-label {
-  opacity: 0.12;
-}
-
-.radial.is-active .slice-label.is-selected {
-  opacity: 1;
-  color: #e8f8ff;
-  text-shadow:
-    0 0 10px rgba(143,214,255,0.28),
-    0 1px 8px rgba(0,0,0,0.28);
-}
-
-.center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: var(--center-size);
-  aspect-ratio: 1 / 1;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 50%;
-  overflow: hidden;
-  background: #000;
-  color: var(--text);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  cursor: pointer;
-  touch-action: manipulation;
-  box-shadow:
-    inset 0 10px 18px rgba(0,0,0,0.18),
-    inset 0 -4px 8px rgba(255,255,255,0.015);
-}
-
-.center::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("/assets/images/ui/me.jpg") center/cover no-repeat;
-  z-index: 0;
-}
-
-.center::after {
-  display: none;
-}
-
-.center:hover,
-.center:focus-visible {
-  border-color: rgba(255,255,255,0.12);
-  outline: none;
-}
-
-.center-core {
-  position: relative;
-  z-index: 2;
-  display: block;
-  font-family: "Archivo", sans-serif;
-  font-size: clamp(1.4rem, 3vw, 2.2rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.32);
-  transform: translateY(-235%);
-}
-
-.center-greetings {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.center-greeting {
-  position: absolute;
-  top: 85%;
-  left: 50%;
-  font-size: clamp(0.78rem, 1vw, 0.95rem);
-  color: rgba(245,247,251,0.9);
-  letter-spacing: 0.08em;
-  text-transform: lowercase;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.28);
-
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.88);
-  animation: centerGreetingCycle 14s ease-in-out infinite;
-  animation-delay: var(--greeting-delay);
-}
-
-@keyframes centerGreetingCycle {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.88);
-  }
-  10% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  28% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.03);
-  }
-  42% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.08);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.08);
-  }
-}
-
-.center-sub {
-  display: block;
-  margin-top: 0.35rem;
-  font-size: clamp(0.72rem, 1vw, 0.86rem);
-  color: rgba(245,247,251,0.82);
-  letter-spacing: 0.08em;
-  text-transform: lowercase;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.28);
-  transform: translateY(550%);
-}
-
-.section-panel {
-  position: absolute;
-  z-index: 8;
-  width: min(720px, 48vw);
-  min-height: 420px;
-  padding: 1.45rem;
-  border-radius: 28px;
-  border: 1px solid rgba(255,255,255,0.08);
-  background: rgba(8, 10, 15, 0.996);
-  box-shadow:
-    0 24px 58px rgba(0,0,0,0.5),
-    0 0 0 1px rgba(255,255,255,0.02) inset;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  touch-action: auto;
-  transition:
-    opacity var(--ease),
-    transform var(--ease),
-    visibility 0s linear 420ms;
-}
-
-.section-panel.is-active {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transition:
-    opacity var(--ease),
-    transform var(--ease),
-    visibility 0s linear 0s;
-}
-
-.section-panel[data-slot="1"] {
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -118%) scale(0.98);
-}
-
-.section-panel[data-slot="2"] {
-  left: 50%;
-  top: 50%;
-  transform: translate(34%, -92%) scale(0.98);
-}
-
-.section-panel[data-slot="3"] {
-  left: 50%;
-  top: 50%;
-  transform: translate(34%, 8%) scale(0.98);
-}
-
-.section-panel[data-slot="4"] {
-  left: 50%;
-  top: 50%;
-  transform: translate(-126%, -10%) scale(0.98);
-}
-
-.section-panel[data-slot="5"] {
-  left: 50%;
-  top: 50%;
-  transform: translate(-134%, 8%) scale(0.98);
-}
-
-.section-panel[data-slot="6"] {
-  left: 50%;
-  top: 50%;
-  transform: translate(-134%, -92%) scale(0.98);
-}
-
-.section-panel[data-slot="2"] {
-  transform: translate(28%, -84%) scale(0.98);
-}
-.section-panel[data-slot="2"].is-active {
-  transform: translate(28%, -84%) scale(1);
-}
-
-.section-panel[data-slot="3"] {
-  transform: translate(28%, 2%) scale(0.98);
-}
-.section-panel[data-slot="3"].is-active {
-  transform: translate(28%, 2%) scale(1);
-}
-
-.section-panel[data-slot="5"] {
-  transform: translate(-126%, -10%) scale(0.98);
-}
-
-.section-panel[data-slot="5"].is-active {
-  transform: translate(-126%, -10%) scale(1);
-}
-
-.panel-header {
-  margin-bottom: 0.9rem;
-}
-
-.panel-header.has-actions {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1rem;
-  align-items: start;
-}
-
-.panel-header-main {
-  min-width: 0;
-}
-
-.panel-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding-top: 0.15rem;
-}
-
-.panel-action-link {
-  width: 2.45rem;
-  height: 2.45rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  border: 1px solid rgba(143,214,255,0.18);
-  background: rgba(255,255,255,0.035);
-  color: #eaf7ff;
-  text-decoration: none;
-  transition:
-    transform var(--ease),
-    background var(--ease),
-    border-color var(--ease);
-}
-
-.panel-action-link:hover,
-.panel-action-link:focus-visible {
-  transform: translateY(-2px);
-  background: rgba(143,214,255,0.08);
-  border-color: rgba(143,214,255,0.36);
-  outline: none;
-}
-
-.panel-action-icon {
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: lowercase;
-}
-
-.panel-title {
-  margin: 0;
-  font-size: clamp(1.55rem, 2.4vw, 2.25rem);
-  letter-spacing: 0.03em;
-  text-transform: lowercase;
-}
-
-.panel-kicker {
-  margin: 0.38rem 0 0;
-  color: var(--text-dim);
-  font-size: 0.94rem;
-  line-height: 1.46;
-}
-
-.panel-content {
-  display: grid;
-  gap: 0.9rem;
-}
-
-.module {
-  border: 1px solid var(--border-soft);
-  background: var(--surface-soft);
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.module-inner {
-  padding: 1rem 1.05rem;
-}
-
-.module-title {
-  margin: 0 0 0.55rem;
-  font-size: 0.96rem;
-  text-transform: lowercase;
-  letter-spacing: 0.04em;
-}
-
-.module-subtitle {
-  margin: 0 0 0.45rem;
-  font-size: 0.84rem;
-  text-transform: lowercase;
-  letter-spacing: 0.07em;
-  color: #eaf7ff;
-}
-
-.module-subsection {
-  margin-top: 0.95rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid rgba(255,255,255,0.06);
-}
-
-.module-copy {
-  margin: 0;
-  color: var(--text-dim);
-  font-size: 0.94rem;
-  line-height: 1.65;
-}
-
-.module-grid-2,
-.module-paired-stacks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
-}
-
-.stack-module-list {
-  display: grid;
-  gap: 0.85rem;
-  padding: 0 1rem 1rem;
-}
-
-.stack-card {
-  border: 1px solid rgba(143,214,255,0.08);
-  border-radius: 16px;
-  background: rgba(255,255,255,0.025);
-}
-
-.stack-card-inner {
-  padding: 0.95rem 1rem;
-}
-
-.stack-card-title {
-  margin: 0 0 0.5rem;
-  font-size: 0.88rem;
-  text-transform: lowercase;
-  letter-spacing: 0.07em;
-  color: #eaf7ff;
-}
-
-.embed-shell {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 0 0 20px 20px;
-  background:
-    radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.016) 55%, rgba(0,0,0,0.18) 100%),
-    rgba(6, 8, 12, 0.96);
-  border-top: 1px solid rgba(143,214,255,0.08);
-}
-
-.embed-shell iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 420px;
-  border: 0;
-  background: #090b10;
-}
-
-.module > .embed-shell:first-child {
-  border-radius: 20px;
-  border-top: 0;
-}
-
-.module-copy + .module-copy {
-  margin-top: 1rem;
-}
-
-.media-placeholder,
-.embed-placeholder,
-.slideshow-placeholder {
-  min-height: 220px;
-  display: grid;
-  place-items: center;
-  color: rgba(245,247,251,0.46);
-  font-size: 0.92rem;
-  letter-spacing: 0.05em;
-  text-transform: lowercase;
-  background: rgba(255,255,255,0.03);
-}
-
-/* ── Section frame ────────────────────────────────────────────────────────────
-   Every section: header stays put, content scrolls under it, and the whole thing
-   fits between the notch / island and the bottom of the screen. The frame itself
-   is invisible and square; only the cards inside are rounded, so corners never
-   shave off a title. (Doubled class so section files can't override it.)      */
-
-.section-panel.section-panel {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  max-height: var(--panel-space);
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  overflow: visible;
-}
-
-.section-panel.section-panel > .panel-header {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 0 0 0.9rem;
-  padding: 0;
-}
-
-.section-panel.section-panel > .panel-header .panel-header-main {
-  flex: 1 1 auto;
-}
-
-.section-panel.section-panel > .panel-header .panel-header-actions {
-  flex: 0 0 auto;
-  flex-wrap: nowrap;
-  margin: 0;
-  padding: 0;
-}
-
-.section-panel.section-panel > .panel-content {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(143,214,255,0.28) rgba(255,255,255,0.04);
-}
-
-/* Writing and systems fill the frame exactly; their inner areas do the scrolling */
-.section-panel.panel-writing,
-.section-panel.panel-systems {
-  height: min(var(--panel-space), 980px);
-}
-
-.section-panel.panel-writing > .panel-content,
-.section-panel.panel-systems > .panel-content {
-  grid-template-rows: minmax(0, 1fr);
-  overflow: hidden;
-}
-
-.section-panel.panel-writing .writing-feature-module,
-.section-panel.panel-writing .writing-pres-module,
-.section-panel.panel-systems .systems-project-grid-module {
-  height: 100%;
-  max-height: none;
-}
-
-.section-panel.panel-systems .systems-project-grid-module {
-  background: rgb(14, 18, 26);
-}
-
-/* With a section open, the wheel steps back so it never competes with a header */
-.radial .center {
-  transition: opacity var(--ease), border-color var(--ease);
-}
-
-.radial.is-active .center {
-  opacity: 0.1;
-}
-
-@media (max-width: 1100px) {
-  .radial {
-    transition: opacity var(--ease);
-  }
-
-  .radial.is-active {
-    opacity: 0.3;
-  }
-}
-
-.section-panel.panel-resume .resume-card-main {
-  padding-top: 1rem;
-}
-
-.panel-home {
-  appearance: none;
-  flex: 0 0 auto;
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  border: 2px solid rgba(143,214,255,0.5);
-  border-radius: 50%;
-  background: #000 url("/assets/images/ui/me.jpg") center/cover no-repeat;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: border-color var(--ease), box-shadow var(--ease);
-}
-
-.panel-home:hover,
-.panel-home:focus-visible {
-  border-color: var(--blue);
-  box-shadow: 0 0 14px rgba(143,214,255,0.3);
-  outline: none;
-}
-
-.site-mark {
-  position: fixed;
-  right: calc(0.9rem + env(safe-area-inset-right, 0px));
-  bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
-  z-index: 40;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--text);
-  opacity: 0.32;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
-  transition: opacity var(--ease);
-}
-
-body:has(.section-panel.is-active) .site-mark {
-  opacity: 0;
-}
-
-@media (max-width: 1100px) {
-  :root {
-    --wheel-size: min(78vw, 620px);
-  }
-
-  .space-camera {
-    width: 1800px;
-    height: 1500px;
-  }
-
-  .section-panel {
-    width: min(560px, 56vw);
-  }
-
-  .module-grid-2,
-  .module-paired-stacks {
-    grid-template-columns: 1fr;
-  }
-
-  .panel-header.has-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .panel-header-actions {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .section-panel[data-slot="4"] {
-    transform: translate(-98%, -2%) scale(0.98);
-  }
-
-  .section-panel[data-slot="4"].is-active {
-    transform: translate(-98%, -2%) scale(1);
-  }
-}
-
-@media (max-width: 760px) {
-  .slice-label {
-    font-size: 0.74rem;
-    letter-spacing: 0.06em;
-  }
-
-  .section-panel[data-slot="4"] {
-    transform: translate(-72%, 4%) scale(0.98);
-  }
-
-  .section-panel[data-slot="4"].is-active {
-    transform: translate(-72%, 4%) scale(1);
-  }
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>.oCam</title>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96x96.png">
+  <link rel="icon" href="/assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/icons/site.webmanifest">
+  <link rel="mask-icon" href="/assets/icons/safari-pinned-tab.svg" color="#5bbad5">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script
+    defer
+    src="https://cloud.umami.is/script.js"
+    data-website-id="0744fc35-c1fb-4515-9fa3-0c503c77a110"
+    data-domains="kritiquekapital.com,www.kritiquekapital.com,kritiquekapital.github.io"
+    data-exclude-hash="true"
+    data-do-not-track="true"
+    data-performance="true"
+  ></script>
+
+  <meta name="msapplication-TileColor" content="#0c0d11">
+  <meta name="theme-color" content="#0c0d11">
+
+  <link rel="stylesheet" href="css/radial.css">
+  <link rel="stylesheet" href="css/sections/resume-section.css">
+  <link rel="stylesheet" href="css/sections/writing-section.css">
+  <link rel="stylesheet" href="css/sections/systems-section.css">
+  <link rel="stylesheet" href="css/sections/creative-section.css">
+  <link rel="stylesheet" href="css/sections/film-section.css">
+  <link rel="stylesheet" href="css/sections/music-section.css">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+  <main class="site-shell">
+    <section class="space-view" id="spaceView" aria-label="Portfolio navigation space">
+      <div class="space-camera" id="spaceCamera">
+        <section class="section-panel" data-slot="1" data-section="systems"   aria-labelledby="panel-title-systems"></section>
+        <section class="section-panel" data-slot="2" data-section="creative"  aria-labelledby="panel-title-creative"></section>
+        <section class="section-panel" data-slot="3" data-section="music"     aria-labelledby="panel-title-music"></section>
+        <section class="section-panel" data-slot="4" data-section="resume"    aria-labelledby="panel-title-resume"></section>
+        <section class="section-panel" data-slot="5" data-section="film"      aria-labelledby="panel-title-film"></section>
+        <section class="section-panel" data-slot="6" data-section="writing"   aria-labelledby="panel-title-writing"></section>
+
+        <div id="radial" class="radial" aria-label="Portfolio wheel">
+          <svg
+            class="radial-svg"
+            viewBox="0 0 100 100"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle class="radial-ring-base"   cx="50" cy="50" r="49"></circle>
+            <circle class="radial-ring-cutout" cx="50" cy="50" r="25.5"></circle>
+
+            <g class="slice-group slice-systems" data-slot="1" data-section="systems" tabindex="0" role="button" aria-label="Open systems section">
+              <path class="slice-path" d="M 50.000 24.500 L 50.000 0.000 A 50.000 50.000 0 0 1 93.301 25.000 L 71.218 37.750 A 24.500 24.500 0 0 0 50.000 24.500 Z"></path>
+            </g>
+            <g class="slice-group slice-creative" data-slot="2" data-section="creative" tabindex="0" role="button" aria-label="Open creative section">
+              <path class="slice-path" d="M 71.218 37.750 L 93.301 25.000 A 50.000 50.000 0 0 1 93.301 75.000 L 71.218 62.250 A 24.500 24.500 0 0 0 71.218 37.750 Z"></path>
+            </g>
+            <g class="slice-group slice-resume" data-slot="3" data-section="music" tabindex="0" role="button" aria-label="Open music section">
+              <path class="slice-path" d="M 71.218 62.250 L 93.301 75.000 A 50.000 50.000 0 0 1 50.000 100.000 L 50.000 75.500 A 24.500 24.500 0 0 0 71.218 62.250 Z"></path>
+            </g>
+            <g class="slice-group slice-writing" data-slot="4" data-section="resume" tabindex="0" role="button" aria-label="Open resume section">
+              <path class="slice-path" d="M 50.000 75.500 L 50.000 100.000 A 50.000 50.000 0 0 1 6.699 75.000 L 28.782 62.250 A 24.500 24.500 0 0 0 50.000 75.500 Z"></path>
+            </g>
+            <g class="slice-group slice-film" data-slot="5" data-section="film" tabindex="0" role="button" aria-label="Open film section">
+              <path class="slice-path" d="M 28.782 62.250 L 6.699 75.000 A 50.000 50.000 0 0 1 6.699 25.000 L 28.782 37.750 A 24.500 24.500 0 0 0 28.782 62.250 Z"></path>
+            </g>
+            <g class="slice-group slice-about" data-slot="6" data-section="writing" tabindex="0" role="button" aria-label="Open writing section">
+              <path class="slice-path" d="M 28.782 37.750 L 6.699 25.000 A 50.000 50.000 0 0 1 50.000 0.000 L 50.000 24.500 A 24.500 24.500 0 0 0 28.782 37.750 Z"></path>
+            </g>
+          </svg>
+
+          <div class="slice-labels" aria-hidden="true">
+            <span class="slice-label" data-slot="1" data-section="systems">systems</span>
+            <span class="slice-label" data-slot="2" data-section="creative">creative</span>
+            <span class="slice-label" data-slot="3" data-section="music">music</span>
+            <span class="slice-label" data-slot="4" data-section="resume">resume</span>
+            <span class="slice-label" data-slot="5" data-section="film">film</span>
+            <span class="slice-label" data-slot="6" data-section="writing">writing</span>
+          </div>
+
+          <button class="center" id="centerHub" aria-label="Return to home view">
+            <span class="center-core">.oCam</span>
+            <span class="center-greetings" aria-hidden="true">
+              <span class="center-greeting" style="--greeting-delay: 0s;">hello!</span>
+              <span class="center-greeting" style="--greeting-delay: 3.5s;">привет!</span>
+              <span class="center-greeting" style="--greeting-delay: 7s;">olá!</span>
+              <span class="center-greeting" style="--greeting-delay: 10.5s;">hola!</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <span class="site-mark" aria-hidden="true">© .oCam Studios</span>
+
+  <script type="module" src="js/analytics.js"></script>
+  <script type="module" src="js/radial.js"></script>
+</body>
+</html>
