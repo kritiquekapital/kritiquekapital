@@ -1,5 +1,5 @@
 import { escapeHTML }        from "../utils.js";
-import { renderHeaderActions } from "./text.js";
+import { renderHeaderActions, renderHomeButton } from "./text.js";
 
 // ── Sub-renderers ─────────────────────────────────────────────────────────────
 
@@ -123,18 +123,20 @@ export function buildResumePanel(panel, data, section) {
   ] = data.modules;
 
   panel.innerHTML = `
+    <header class="panel-header">
+      <div class="panel-header-main">
+        <h2 class="panel-title" id="panel-title-${section}">${escapeHTML(data.title)}</h2>
+        <p class="panel-kicker">${escapeHTML(data.kicker)}</p>
+      </div>
+      ${renderHeaderActions(data.headerActions ?? [])}
+      ${renderHomeButton()}
+    </header>
+    <div class="panel-content">
     <div class="resume-layout">
       ${renderResumeWorkCard(workModule)}
 
       <div class="resume-center-stack">
         <section class="resume-card resume-card-main">
-          <header class="panel-header ${data.headerActions?.length ? "has-actions" : ""}">
-            <div class="panel-header-main">
-              <h2 class="panel-title" id="panel-title-${section}">${escapeHTML(data.title)}</h2>
-              <p class="panel-kicker">${escapeHTML(data.kicker)}</p>
-            </div>
-            ${renderHeaderActions(data.headerActions ?? [])}
-          </header>
           ${renderResumeIntroModule(introModule)}
         </section>
 
@@ -148,6 +150,7 @@ export function buildResumePanel(panel, data, section) {
         ${renderResumeListCard(certsAwardsModule, "resume-card-certs-awards")}
         ${renderResumeListCard(interestsModule,   "resume-card-interest")}
       </div>
+    </div>
     </div>
   `;
 }
