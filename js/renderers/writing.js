@@ -64,6 +64,24 @@ function renderWritingSubTabs(entry = {}, activeSubIndex = 0) {
 }
 // ── Text entry ────────────────────────────────────────────────────────────────
 
+// body items: a string is a paragraph; an object is a quote set apart; a list is one
+// paragraph broken up by quotes or line breaks (it still counts as one for cues).
+// quote: { quote, by?, lead?, plain? } – quote can be a list of lines;
+// lead = large opening quote, plain = quieter, for long extracts
+function renderWritingBlock(part) {
+  if (typeof part === "string") return `<p class="writing-paragraph">${escapeHTML(part)}</p>`;
+
+  const kind = part.lead ? " is-lead" : part.plain ? " is-plain" : "";
+  return `
+    <figure class="writing-quote${kind}">
+      <blockquote class="writing-quote-text">
+        ${[part.quote].flat().map(line => `<p>${escapeHTML(line)}</p>`).join("")}
+      </blockquote>
+      ${part.by ? `<figcaption class="writing-quote-by">${escapeHTML(part.by)}</figcaption>` : ""}
+    </figure>
+  `;
+}
+
 function renderWritingBody(entry = {}) {
   const paragraphs = Array.isArray(entry.body) ? entry.body : [];
 
@@ -79,7 +97,7 @@ function renderWritingBody(entry = {}) {
         <div class="writing-body-rule"></div>
         <div class="writing-body-text">
           ${paragraphs
-            .map(p => `<p class="writing-paragraph">${escapeHTML(p)}</p>`)
+            .map(item => `<div class="writing-block">${[item].flat().map(renderWritingBlock).join("")}</div>`)
             .join("")}
         </div>
       </div>
@@ -90,7 +108,8 @@ function renderWritingBody(entry = {}) {
 // The piece that plays beside a writing entry (song, clip, etc.). On phones it is
 // the now-playing bar every entry has; without a companion the bar only expands.
 // companion: { title, by, year, src, aspectRatio, cue? }
-// cue: same fields plus `paragraph` – swaps in when the reader gets there
+// cue: same fields plus `paragraph` – swaps in when the reader gets there. Use a
+// list for several, in reading order; { paragraph, opener: true } brings the first song back
 function companionSrc(src = "") {
   return `${src}${src.includes("?") ? "&" : "?"}playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
 }
@@ -422,7 +441,7 @@ function bindPresentationArrows(scope = document) {
 }
 
 // Drives the YouTube player beside an entry: play/pause from the phone bar, expand
-// for details, and an optional cue that swaps the video at a given paragraph.
+// for details, and optional cues that swap the video at given paragraphs.
 function bindCompanion(scope = document, companionData = null) {
   const companion = scope.querySelector(".writing-companion");
   const expandBtn = companion?.querySelector(".writing-companion-expand");
@@ -446,8 +465,10 @@ function bindCompanion(scope = document, companionData = null) {
   let ready   = false;
   let wanted  = false;
   let muted   = false; // only true when a cue started on its own, silently
+  let settled = false; // the player has confirmed our last mute/unmute
   let time    = 0;
   let timer   = 0;
+  let ended   = false; // the song ran out on its own, so the reader is still listening
   let queued  = null;
 
   const send    = message => iframe.contentWindow?.postMessage(JSON.stringify(message), "*");
@@ -461,7 +482,8 @@ function bindCompanion(scope = document, companionData = null) {
   };
 
   const setMuted = next => {
-    muted = next;
+    muted   = next;
+    settled = false;
     command(next ? "mute" : "unMute");
     updateButton();
   };
@@ -483,8 +505,15 @@ function bindCompanion(scope = document, companionData = null) {
     if (!info || typeof info !== "object") return;
 
     if (typeof info.currentTime === "number") time = info.currentTime;
-    if (info.playerState === 1) { playing = true; wanted = false; clearTimeout(timer); updateButton(); }
-    if ([0, 2, 5].includes(info.playerState)) { playing = false; updateButton(); }
+    // Follow YouTube's own mute button too, so the next song matches it
+    if (info.muted === muted) settled = true;
+    else if (settled && typeof info.muted === "boolean") { muted = info.muted; updateButton(); }
+    if (info.playerState === 1) { playing = true; wanted = false; ended = false; clearTimeout(timer); updateButton(); }
+    if ([0, 2, 5].includes(info.playerState)) {
+      if (info.playerState === 0) ended = true;
+      playing = false;
+      updateButton();
+    }
   };
 
   window.addEventListener("message", onMessage);
@@ -521,12 +550,17 @@ function bindCompanion(scope = document, companionData = null) {
     if (playing) command("pauseVideo");
   });
 
-  // ── Cue ──
-  const cue        = companionData.cue;
+  // ── Cues ──
   const scrollEl   = scope.querySelector(".writing-body-scroll");
-  const paragraphs = [...scope.querySelectorAll(".writing-paragraph")];
-  const target     = cue?.src ? paragraphs.at(cue.paragraph ?? -1) : null;
-  if (!target || !scrollEl) return;
+  const paragraphs = [...scope.querySelectorAll(".writing-block")];
+  // steps[0] is the opening song; each later step starts at its own paragraph
+  const steps = [{ media: companionData }];
+  [companionData.cue ?? []].flat().forEach(cue => {
+    const media  = cue.opener ? companionData : cue;
+    const target = paragraphs.at(cue.paragraph ?? -1);
+    if (media.src && target) steps.push({ media, target });
+  });
+  if (steps.length < 2 || !scrollEl) return;
 
   const videoId = media => media.src.match(/embed\/([^?/]+)/)?.[1] ?? "";
   const show = media => {
@@ -538,44 +572,45 @@ function bindCompanion(scope = document, companionData = null) {
     companion.querySelector(".writing-companion-credit").textContent    = companionCredit(media);
   };
 
-  let onCue     = false;
-  let wasOn     = false; // was the song playing when the cue cut in?
-  let songTime  = 0;
+  let step    = 0;
+  const times = new Map(); // where each song was left
 
-  const enterCue = () => {
-    onCue    = true;
-    wasOn    = playing || wanted;
-    songTime = time;
-    wanted   = false;
+  const goTo = next => {
+    const listening = (playing || wanted || ended) && !muted;
+    const { media } = steps[next];
+    times.set(steps[step].media, ended ? 0 : time);
+
+    // The opening song, and anything scrolled back to, picks up where it left off
+    const resumes = media === companionData || next < step;
+    const start   = resumes ? times.get(media) ?? 0 : 0;
+
+    step   = next;
+    time   = start;
+    ended  = false;
+    wanted = listening;
     clearTimeout(timer);
-    show(cue);
-    companion.classList.add("is-cue");
-    // Music already on: the cue takes over with sound. Reading in silence: it
-    // plays muted, which is also all a browser allows without a tap.
-    whenReady(() => {
-      setMuted(!wasOn);
-      command("loadVideoById", videoId(cue), 0);
-    });
-  };
+    show(media);
+    companion.classList.toggle("is-cue", next > 0);
 
-  const leaveCue = () => {
-    onCue = false;
-    show(companionData);
-    companion.classList.remove("is-cue");
+    // Music already on: the next song takes over with sound. Reading in silence:
+    // cues play muted, which is also all a browser allows without a tap.
     whenReady(() => {
-      setMuted(false);
-      command(wasOn ? "loadVideoById" : "cueVideoById", videoId(companionData), songTime);
-      if (!wasOn) { playing = false; updateButton(); }
+      const silentCue = !listening && next > 0;
+      setMuted(silentCue);
+      command(listening || silentCue ? "loadVideoById" : "cueVideoById", videoId(media), start);
+      if (!listening && !silentCue) { playing = false; updateButton(); }
     });
   };
 
   scrollEl.addEventListener("scroll", () => {
     const view  = scrollEl.getBoundingClientRect();
-    const depth = (target.getBoundingClientRect().top - view.top) / view.height;
+    const depth = index => (steps[index].target.getBoundingClientRect().top - view.top) / view.height;
     const atEnd = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 4;
 
-    if (!onCue && (depth < 0.7 || (atEnd && depth < 1))) enterCue();
-    else if (onCue && depth > 0.95) leaveCue();
+    let next = step;
+    while (next + 1 < steps.length && (depth(next + 1) < 0.7 || (atEnd && depth(next + 1) < 1))) next++;
+    if (next === step) while (next > 0 && depth(next) > 0.95) next--;
+    if (next !== step) goTo(next);
   }, { passive: true });
 }
 
