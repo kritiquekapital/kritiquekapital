@@ -87,6 +87,49 @@ function renderWritingBody(entry = {}) {
   `;
 }
 
+// Optional per-entry piece that sits beside the essay (song, film clip, etc.)
+// companion: { title, by, year, src, aspectRatio }
+function renderWritingCompanion(companion) {
+  if (!companion?.src) return "";
+
+  // enablejsapi lets the mobile bar play/pause the video in place
+  const src    = `${companion.src}${companion.src.includes("?") ? "&" : "?"}playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
+  const credit = [companion.by, companion.year].filter(Boolean).join(", ");
+
+  return `
+    <div class="writing-companion">
+      <div class="writing-companion-bar">
+        <button class="writing-companion-play" type="button" aria-label="play"></button>
+        <button class="writing-companion-expand" type="button" aria-expanded="false" aria-label="show video and essay details">
+          <span class="writing-companion-bar-text">
+            <span class="writing-companion-bar-title">${escapeHTML(companion.title ?? "")}</span>
+            <span class="writing-companion-bar-by">${escapeHTML(companion.by ?? "")}</span>
+          </span>
+          <span class="writing-companion-chevron" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div
+        class="writing-companion-frame"
+        style="aspect-ratio: ${escapeHTML(companion.aspectRatio ?? "16 / 9")};"
+      >
+        <iframe
+          src="${escapeHTML(src)}"
+          title="${escapeHTML([companion.title, companion.by].filter(Boolean).join(" – "))}"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+      <div class="writing-companion-caption">
+        <p class="writing-meta-label">companion piece</p>
+        <p class="writing-companion-title">${escapeHTML(companion.title ?? "")}</p>
+        ${credit ? `<p class="writing-companion-credit">${escapeHTML(credit)}</p>` : ""}
+      </div>
+    </div>
+  `;
+}
+
 function renderWritingSources(sources) {
   const list = Array.isArray(sources) ? sources.filter(s => s && s.text) : [];
   if (!list.length) return "";
@@ -120,7 +163,13 @@ function sourceHost(url) {
   }
 }
 
-function renderWritingMeta(entry = {}) {
+// The eyebrow only earns its place when it isn't repeating the active tab
+function showEyebrow(entry, seriesLabel = "") {
+  const clean = text => String(text ?? "").trim().toLowerCase();
+  return Boolean(entry.eyebrow) && clean(entry.eyebrow) !== clean(seriesLabel);
+}
+
+function renderWritingMeta(entry = {}, seriesLabel = "") {
   const tags = Array.isArray(entry.tags) ? entry.tags : [];
 
   const fields = [
@@ -134,16 +183,16 @@ function renderWritingMeta(entry = {}) {
   return `
     <aside class="writing-meta-card">
       <div class="writing-meta-inner">
-        ${entry.eyebrow
+        ${showEyebrow(entry, seriesLabel)
           ? `<p class="writing-meta-eyebrow">${escapeHTML(entry.eyebrow)}</p>`
           : ""}
-        <h3 class="writing-meta-title">${escapeHTML(entry.title ?? "")}</h3>
+        ${renderWritingCompanion(entry.companion)}
 
         ${fields.length
           ? `<div class="writing-meta-fields">
                ${fields
                  .map(f => `
-                   <div class="writing-meta-field">
+                   <div class="writing-meta-field" data-field="${escapeHTML(f.label)}">
                      <p class="writing-meta-label">${escapeHTML(f.label)}</p>
                      <p class="writing-meta-value">${escapeHTML(f.value)}</p>
                    </div>`)
@@ -230,7 +279,7 @@ function renderPresentationBody(entry = {}) {
   `;
 }
 
-function renderPresentationMeta(entry = {}) {
+function renderPresentationMeta(entry = {}, seriesLabel = "") {
   const tags = Array.isArray(entry.tags) ? entry.tags : [];
 
   const fields = [
@@ -243,7 +292,7 @@ function renderPresentationMeta(entry = {}) {
   return `
     <aside class="writing-meta-card writing-pres-meta">
       <div class="writing-meta-inner">
-        ${entry.eyebrow
+        ${showEyebrow(entry, seriesLabel)
           ? `<p class="writing-meta-eyebrow">${escapeHTML(entry.eyebrow)}</p>`
           : ""}
         <h3 class="writing-meta-title">${escapeHTML(entry.title ?? "")}</h3>
@@ -281,12 +330,12 @@ function renderPresentationMeta(entry = {}) {
 
 // ── Stage (branches on entry type) ───────────────────────────────────────────
 
-function renderWritingStage(entry = {}) {
+function renderWritingStage(entry = {}, seriesLabel = "") {
   if (entry.type === "writing-presentation") {
     return `
       <div class="writing-stage writing-stage--presentation">
         ${renderPresentationBody(entry)}
-        ${renderPresentationMeta(entry)}
+        ${renderPresentationMeta(entry, seriesLabel)}
       </div>
     `;
   }
@@ -294,7 +343,7 @@ function renderWritingStage(entry = {}) {
   return `
     <div class="writing-stage">
       ${renderWritingBody(entry)}
-      ${renderWritingMeta(entry)}
+      ${renderWritingMeta(entry, seriesLabel)}
     </div>
   `;
 }
@@ -351,6 +400,74 @@ function bindPresentationArrows(scope = document) {
   });
 }
 
+// Mobile only: the companion is a now-playing bar. Play/pause drives the YouTube
+// player in place; the arrow expands the video and the essay details.
+function bindCompanionBar(scope = document) {
+  const companion = scope.querySelector(".writing-companion");
+  const playBtn   = companion?.querySelector(".writing-companion-play");
+  const expandBtn = companion?.querySelector(".writing-companion-expand");
+  const iframe    = companion?.querySelector("iframe");
+  if (!playBtn || !expandBtn || !iframe) return;
+
+  let playing = false;
+  let ready   = false;
+  let wanted  = false;
+  let timer   = 0;
+
+  const send = message => iframe.contentWindow?.postMessage(JSON.stringify(message), "*");
+  const command = func => send({ event: "command", func, args: [] });
+
+  const setPlaying = next => {
+    playing = next;
+    companion.classList.toggle("is-playing", next);
+    playBtn.setAttribute("aria-label", next ? "pause" : "play");
+    if (next) { wanted = false; clearTimeout(timer); }
+  };
+
+  const setOpen = next => {
+    companion.classList.toggle("is-open", next);
+    expandBtn.setAttribute("aria-expanded", String(next));
+    if (!next) companion.closest(".writing-meta-card")?.scrollTo(0, 0);
+  };
+
+  const onMessage = event => {
+    if (!iframe.isConnected) { window.removeEventListener("message", onMessage); return; }
+    if (event.source !== iframe.contentWindow) return;
+
+    let data;
+    try { data = JSON.parse(event.data); } catch { return; }
+
+    if (!ready) {
+      ready = true;
+      if (wanted) command("playVideo");
+    }
+
+    const state = data?.info?.playerState;
+    if (state === 1) setPlaying(true);
+    if (state === 0 || state === 2) setPlaying(false);
+  };
+
+  window.addEventListener("message", onMessage);
+  iframe.addEventListener("load", () => send({ event: "listening", id: "companion", channel: "widget" }));
+
+  playBtn.addEventListener("click", () => {
+    clearTimeout(timer);
+
+    if (playing || wanted) {
+      wanted = false;
+      command("pauseVideo");
+      return;
+    }
+
+    wanted = true;
+    command("playVideo");
+    // If the phone blocks remote play, open the video so it can be tapped directly
+    timer = setTimeout(() => { wanted = false; if (iframe.isConnected && !playing) setOpen(true); }, 3000);
+  });
+
+  expandBtn.addEventListener("click", () => setOpen(!companion.classList.contains("is-open")));
+}
+
 function bindWritingTabs(scope = document) {
   scope.querySelectorAll(".writing-feature-module").forEach(moduleEl => {
     if (moduleEl.dataset.writingTabsBound === "true") return;
@@ -381,9 +498,10 @@ const renderEntry = (index, subIndex = 0) => {
       : ""}
   `;
 
-  stageShell.innerHTML = renderWritingStage(activeEntry);
+  stageShell.innerHTML = renderWritingStage(activeEntry, parentEntry.label);
 
   bindPresentationArrows(stageShell);
+  bindCompanionBar(stageShell);
   attachTabListeners();
 
   const scrollEl = stageShell.querySelector(".writing-body-scroll");
