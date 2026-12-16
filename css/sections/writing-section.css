@@ -491,7 +491,51 @@
   min-width: 0;
 }
 
+.writing-companion-bar,
+.writing-companion.is-bare {
+  display: none;
+}
+
+.writing-companion-sound {
+  display: none;
+}
+
+.writing-companion.is-muted .writing-companion-sound {
+  appearance: none;
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  display: block;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(143, 214, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(8, 10, 15, 0.86);
+  color: #f5fbff;
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.writing-companion.is-cue .writing-companion-frame,
+.writing-companion.is-cue .writing-companion-bar {
+  animation: companionCue 1.4s ease-out;
+}
+
+@keyframes companionCue {
+  0% { box-shadow: 0 0 0 2px rgba(143, 214, 255, 0.95), 0 0 26px rgba(143, 214, 255, 0.5); }
+  100% { box-shadow: 0 0 0 2px rgba(143, 214, 255, 0), 0 0 26px rgba(143, 214, 255, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .writing-companion.is-cue .writing-companion-frame,
+  .writing-companion.is-cue .writing-companion-bar {
+    animation: none;
+  }
+}
+
 .writing-companion-frame {
+  position: relative;
   overflow: hidden;
   border-radius: 12px;
   border: 1px solid rgba(143, 214, 255, 0.12);
@@ -678,6 +722,27 @@
     scroll-padding-inline: 0.95rem;
   }
 
+  /* Long titles shorten instead of pushing the layout sideways */
+  .writing-feature-module {
+    overflow: clip;
+  }
+
+  .writing-subtabs {
+    width: auto;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .writing-subtab.is-active {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .writing-subtab.is-active .writing-subtab-title {
+    min-width: 0;
+    text-overflow: ellipsis;
+  }
+
   .writing-tab {
     font-size: 0.76rem;
     padding: 0.5rem 0.6rem;
@@ -749,12 +814,16 @@
   }
 
   .writing-meta-card:has(.writing-companion) .writing-meta-eyebrow,
+  .writing-meta-card:has(.writing-companion:not(.is-open)) .writing-meta-title,
+  .writing-meta-card:has(.writing-companion:not(.is-open)) .writing-pres-dek,
+  .writing-companion:not(.is-open) .writing-companion-sound,
   .writing-companion-caption,
   .writing-companion:not(.is-open) ~ * {
     display: none;
   }
 
-  .writing-companion {
+  .writing-companion,
+  .writing-companion.is-bare {
     display: contents;
   }
 
@@ -803,6 +872,15 @@
     clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
   }
 
+  /* Playing silently: a speaker with a slash, tap for sound */
+  .writing-companion.is-muted .writing-companion-play::before {
+    width: 22px;
+    height: 22px;
+    clip-path: none;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9z'/%3E%3Cpath d='M15.5 9l6 6m0-6l-6 6' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9z'/%3E%3Cpath d='M15.5 9l6 6m0-6l-6 6' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
   .writing-companion-expand {
     flex: 1 1 auto;
     min-width: 0;
@@ -813,6 +891,10 @@
 
   .writing-companion.is-open .writing-companion-expand {
     padding-left: 0.3rem;
+  }
+
+  .writing-companion.is-bare .writing-companion-expand {
+    padding-left: 0.6rem;
   }
 
   .writing-companion-bar-text {
@@ -873,6 +955,7 @@
     left: calc(0.4rem + 46px);
     z-index: 3;
     width: 240px;
+    aspect-ratio: 4 / 3 !important;
     border: 0;
     border-radius: 20px;
     transform: scale(0.2);
