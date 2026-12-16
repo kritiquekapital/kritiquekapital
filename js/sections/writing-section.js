@@ -22,11 +22,11 @@ export const writingSection = {
               year: "2026",
               tags: ["globalization",  "labor",  "artificial intelligence",  "migration",  "samir amin",  "political economy"],
               companion: {
-                title: "The Robots",
-                by: "Kraftwerk",
-                year: "1978",
-                src: "https://www.youtube.com/embed/vpTRDY5XkrY",
-                aspectRatio: "4 / 3"
+                title: "Ha-He",
+                by: "Just a Band",
+                year: "2010",
+                src: "https://www.youtube.com/embed/_mG1vIeETHc",
+                aspectRatio: "16 / 9"
               },
               note: "Part I of a series on globalization and labor, tracing how postwar capital took the whole person, neoliberal capital rented the worker, and the digital economy rents only the work.",
               sources: [
@@ -58,10 +58,10 @@ export const writingSection = {
               year: "2026",
               tags: ["globalization",  "labor",  "displacement",  "social murder",  "mike davis",  "political economy"],
               companion: {
-                title: "We Shall Not Be Moved",
-                by: "Mavis Staples",
-                year: "2007",
-                src: "https://www.youtube.com/embed/pkmmuF_NCxM",
+                title: "Intro to Shamstep",
+                by: "47SOUL",
+                year: "2015",
+                src: "https://www.youtube.com/embed/jgEiIXay4rY",
                 aspectRatio: "16 / 9"
               },
               note: "Part II of a series on globalization and labor, on the names that make violence look like choice: accident, law, and zoning.",
@@ -175,11 +175,20 @@ export const writingSection = {
           year: "2025",
           tags: ["history", "russian empire", "russian revolution", "bolsheviks", "serfdom", "close reading"],
           companion: {
-            title: "Дубинушка (Dubinushka)",
-            by: "Feodor Chaliapin",
-            year: "1925",
-            src: "https://www.youtube.com/embed/7eoZ5rsinfw",
-            aspectRatio: "16 / 9"
+            title: "Приди, весна (Come, Spring)",
+            by: "Kola Beldy",
+            year: "1986",
+            src: "https://www.youtube.com/embed/xsmdcFBcXZU",
+            aspectRatio: "4 / 3",
+            // swaps in when the reader reaches this paragraph (0 = the first, -1 = the last)
+            cue: {
+              paragraph: 5,
+              title: "Вы жертвою пали (You Fell Victim)",
+              by: "revolutionary funeral march",
+              year: "1878",
+              src: "https://www.youtube.com/embed/Pr7XU_x1Vy8",
+              aspectRatio: "4 / 3"
+            }
           },
           note: "A historical analysis tracing the long arc from tsarist serfdom and partial reform to revolution, civil war, and early Soviet consolidation.",
           sources: [
@@ -214,7 +223,16 @@ export const writingSection = {
             by: "Dmitri Shostakovich",
             year: "1953",
             src: "https://www.youtube.com/embed/NxfDSBusHvM",
-            aspectRatio: "16 / 9"
+            aspectRatio: "16 / 9",
+            // swaps in when the reader reaches this paragraph (0 = the first, -1 = the last)
+            cue: {
+              paragraph: -1,
+              title: "Одинокая гармонь (Lonely Accordion)",
+              by: "Sergei Lemeshev",
+              year: "1946",
+              src: "https://www.youtube.com/embed/Y2BCJ6FeXak",
+              aspectRatio: "4 / 3"
+            }
           },
           note: "Part II of a series on the Russian revolutionary tradition, tracing how Stalinist modernization turned socialist rhetoric into coercion, famine, and erasure.",
           sources: [
@@ -248,8 +266,17 @@ export const writingSection = {
               title: "Плачу на техно",
               by: "CREAM SODA & Хлеб",
               year: "2020",
-              src: "https://www.youtube.com/embed/V5r3oFlTo0w",
-              aspectRatio: "16 / 9"
+              src: "https://www.youtube.com/embed/L1Snj1Pt-Hs",
+              aspectRatio: "16 / 9",
+              // swaps in when the reader reaches this paragraph (0 = the first, -1 = the last)
+              cue: {
+                paragraph: -1,
+                title: "Zodiac",
+                by: "Зодиак",
+                year: "1980",
+                src: "https://www.youtube.com/embed/3YESmVdyomw",
+                aspectRatio: "16 / 9"
+              }
             },
             note: "Part III of a series on Soviet political development, tracing the movement from post-Stalin reform rhetoric to bureaucratic stagnation and ideological decay.",
             sources: [
@@ -460,7 +487,7 @@ export const writingSection = {
           title: "Paradise Lost",
           by: "Upheaval",
           year: "1970s",
-          src: "https://www.youtube.com/embed/5ruxOvrXOmo",
+          src: "https://www.youtube.com/embed/E0SPR3fzknM",
           aspectRatio: "4 / 3"
         },
         note: "On Jim’s critique of Solomon, the politics of dialect, and the exposure of authority as something protected rather than earned.",
