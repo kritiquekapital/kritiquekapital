@@ -66,16 +66,31 @@ function renderWritingSubTabs(entry = {}, activeSubIndex = 0) {
 
 // body items: a string is a paragraph; an object is a quote set apart; a list is one
 // paragraph broken up by quotes or line breaks (it still counts as one for cues).
-// quote: { quote, by?, lead?, plain? } – quote can be a list of lines;
-// lead = large opening quote, plain = quieter, for long extracts
+// quote: { quote, by?, lead?, plain? } – quote can be a list of lines, and a line
+// can be { speaker, text }; lead = large opening quote, plain = quieter, for long extracts
+// [[double brackets]] in a paragraph mark a short quote that stays in the sentence
+function renderWritingText(text) {
+  return escapeHTML(text).replace(/\[\[(.+?)\]\]/g, '<q class="writing-voice">$1</q>');
+}
+
+function renderQuoteLine(line) {
+  if (typeof line === "string") return `<p>${escapeHTML(line)}</p>`;
+  return `
+    <p class="writing-quote-turn">
+      <span class="writing-quote-speaker">${escapeHTML(line.speaker)}</span>
+      <span>${escapeHTML(line.text)}</span>
+    </p>
+  `;
+}
+
 function renderWritingBlock(part) {
-  if (typeof part === "string") return `<p class="writing-paragraph">${escapeHTML(part)}</p>`;
+  if (typeof part === "string") return `<p class="writing-paragraph">${renderWritingText(part)}</p>`;
 
   const kind = part.lead ? " is-lead" : part.plain ? " is-plain" : "";
   return `
     <figure class="writing-quote${kind}">
       <blockquote class="writing-quote-text">
-        ${[part.quote].flat().map(line => `<p>${escapeHTML(line)}</p>`).join("")}
+        ${[part.quote].flat().map(renderQuoteLine).join("")}
       </blockquote>
       ${part.by ? `<figcaption class="writing-quote-by">${escapeHTML(part.by)}</figcaption>` : ""}
     </figure>
@@ -107,7 +122,7 @@ function renderWritingBody(entry = {}) {
 
 // The piece that plays beside a writing entry (song, clip, etc.). On phones it is
 // the now-playing bar every entry has; without a companion the bar only expands.
-// companion: { title, by, year, src, aspectRatio, cue? }
+// companion: { title, by, year, why?, src, aspectRatio, cue? } – why = a line or two on the choice
 // cue: same fields plus `paragraph` – swaps in when the reader gets there. Use a
 // list for several, in reading order; { paragraph, opener: true } brings the first song back
 function companionSrc(src = "") {
@@ -160,6 +175,7 @@ function renderWritingCompanion(entry = {}) {
             <p class="writing-companion-title">${escapeHTML(media.title ?? "")}</p>
             <p class="writing-companion-credit">${escapeHTML(companionCredit(media))}</p>
           </div>
+          <p class="writing-companion-why">${escapeHTML(media.why ?? "")}</p>
         `
         : ""}
     </div>
@@ -570,6 +586,7 @@ function bindCompanion(scope = document, companionData = null) {
     companion.querySelector(".writing-companion-bar-by").textContent    = media.by ?? "";
     companion.querySelector(".writing-companion-title").textContent     = media.title ?? "";
     companion.querySelector(".writing-companion-credit").textContent    = companionCredit(media);
+    companion.querySelector(".writing-companion-why").textContent       = media.why ?? "";
   };
 
   let step    = 0;
@@ -629,6 +646,9 @@ function bindWritingTabs(scope = document) {
     const stageShell = moduleEl.querySelector(".writing-stage-shell");
     if (!tabsShell || !stageShell) return;
 
+    const kickerEl      = moduleEl.closest(".section-panel")?.querySelector(".panel-kicker");
+    const defaultKicker = kickerEl?.textContent ?? "";
+
 const renderEntry = (index, subIndex = 0) => {
   const parentEntry = entries[index];
   if (!parentEntry) return;
@@ -636,6 +656,9 @@ const renderEntry = (index, subIndex = 0) => {
   const activeEntry = parentEntry.entries
     ? parentEntry.entries[subIndex]
     : parentEntry;
+
+  // The line beside the section title says what the open tab is for
+  if (kickerEl) kickerEl.textContent = parentEntry.aim ?? defaultKicker;
 
   tabsShell.innerHTML = `
     ${renderWritingTabs(entries, index)}
