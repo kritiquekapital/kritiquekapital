@@ -118,8 +118,8 @@
   color: rgba(245, 247, 251, 0.54);
   padding: 0.55rem 0.7rem;
   font: inherit;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
+  font-size: var(--type-small);
+  letter-spacing: 0.02em;
   text-transform: lowercase;
   cursor: pointer;
   transition:
@@ -177,9 +177,9 @@
   color: rgba(245, 247, 251, 0.38);
 
   font: inherit;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--type-small);
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
 
   cursor: pointer;
 
@@ -325,7 +325,7 @@
 
 .writing-body-title {
   margin: 0 0 0.7rem;
-  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-size: var(--type-title);
   line-height: 1.1;
   letter-spacing: 0.02em;
   color: #f5fbff;
@@ -334,7 +334,7 @@
 
 .writing-body-dek {
   margin: 0 0 1.2rem;
-  font-size: 1.02rem;
+  font-size: var(--type-body);
   line-height: 1.56;
   color: rgba(245, 247, 251, 0.64);
   font-style: italic;
@@ -362,10 +362,24 @@
 
 .writing-paragraph {
   margin: 0;
-  font-size: 1.06rem;
+  font-size: var(--type-body);
   line-height: 1.75;
   color: rgba(245, 247, 251, 0.87);
   text-wrap: pretty;
+}
+
+/* A short quote inside a sentence: same spot, someone else's voice */
+.writing-voice {
+  quotes: none;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: 1.04em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.writing-voice::before,
+.writing-voice::after {
+  content: none;
 }
 
 /* ── Quotes set apart ─────────────────────────────────────────────────────── */
@@ -381,7 +395,7 @@
   gap: 0.7rem;
   margin: 0;
   font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
-  font-size: 1.32rem;
+  font-size: var(--type-mid);
   line-height: 1.5;
   color: #f5fbff;
   text-wrap: pretty;
@@ -391,9 +405,22 @@
   margin: 0;
 }
 
+.writing-quote-turn {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.writing-quote-speaker {
+  font-family: "Archivo", sans-serif;
+  font-size: var(--type-small);
+  font-weight: 600;
+  color: rgba(143, 214, 255, 0.85);
+}
+
 .writing-quote-by {
   margin-top: 0.7rem;
-  font-size: 0.86rem;
+  font-size: var(--type-small);
   line-height: 1.45;
   color: rgba(143, 214, 255, 0.85);
 }
@@ -405,7 +432,7 @@
 }
 
 .writing-quote.is-lead .writing-quote-text {
-  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+  font-size: var(--type-title);
   line-height: 1.34;
   text-wrap: balance;
 }
@@ -415,7 +442,7 @@
 }
 
 .writing-quote.is-plain .writing-quote-text {
-  font-size: 1.06rem;
+  font-size: var(--type-body);
   line-height: 1.7;
   color: rgba(245, 247, 251, 0.87);
 }
@@ -455,15 +482,15 @@
 
 .writing-meta-eyebrow {
   margin: 0;
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--type-small);
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
   color: rgba(143, 214, 255, 0.78);
 }
 
 .writing-meta-title {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: var(--type-body);
   line-height: 1.28;
   letter-spacing: 0.01em;
   color: #f5fbff;
@@ -491,15 +518,15 @@
 
 .writing-meta-label {
   margin: 0;
-  font-size: 0.65rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: var(--type-small);
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
   color: rgba(143, 214, 255, 0.72);
 }
 
 .writing-meta-value {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--type-small);
   line-height: 1.42;
   color: rgba(245, 247, 251, 0.82);
   overflow-wrap: anywhere;
@@ -520,8 +547,8 @@
   border: 1px solid rgba(143, 214, 255, 0.14);
   background: rgba(143, 214, 255, 0.05);
   color: rgba(245, 247, 251, 0.7);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: var(--type-small);
+  letter-spacing: 0.02em;
   text-transform: lowercase;
 }
 
@@ -534,7 +561,7 @@
 
 .writing-meta-note-text {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: var(--type-small);
   line-height: 1.6;
   color: rgba(245, 247, 251, 0.66);
   font-style: italic;
@@ -572,7 +599,7 @@
   background: rgba(8, 10, 15, 0.86);
   color: #f5fbff;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: var(--type-small);
   letter-spacing: 0.04em;
   cursor: pointer;
 }
@@ -619,13 +646,13 @@
 .writing-companion-title,
 .writing-companion-credit {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--type-small);
   line-height: 1.42;
   color: rgba(245, 247, 251, 0.82);
 }
 
 .writing-companion-credit {
-  font-size: 0.8rem;
+  font-size: var(--type-small);
   color: rgba(245, 247, 251, 0.58);
 }
 
@@ -650,7 +677,7 @@
 .writing-meta-sources-toggle::after {
   content: "+";
   margin-left: auto;
-  font-size: 0.95rem;
+  font-size: var(--type-small);
   line-height: 1;
   color: rgba(143, 214, 255, 0.72);
   transition: transform 0.2s ease;
@@ -664,7 +691,7 @@
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
   border: 1px solid rgba(143, 214, 255, 0.14);
-  font-size: 0.65rem;
+  font-size: var(--type-small);
   color: rgba(245, 247, 251, 0.6);
 }
 
@@ -684,7 +711,7 @@
 }
 
 .writing-meta-source-text {
-  font-size: 0.76rem;
+  font-size: var(--type-small);
   line-height: 1.5;
   color: rgba(245, 247, 251, 0.66);
   overflow-wrap: anywhere;
@@ -692,7 +719,7 @@
 
 .writing-meta-source-link {
   justify-self: start;
-  font-size: 0.68rem;
+  font-size: var(--type-small);
   letter-spacing: 0.04em;
   color: rgba(143, 214, 255, 0.8);
   text-decoration: none;
@@ -804,7 +831,7 @@
   }
 
   .writing-tab {
-    font-size: 0.76rem;
+    font-size: var(--type-small);
     padding: 0.5rem 0.6rem;
   }
 
@@ -813,12 +840,12 @@
   }
 
   .writing-body-title {
-    font-size: 1.3rem;
+    font-size: var(--type-title);
   }
 
   .writing-paragraph,
   .writing-quote.is-plain .writing-quote-text {
-    font-size: 1rem;
+    font-size: var(--type-body);
     line-height: 1.68;
   }
 
@@ -827,11 +854,16 @@
   }
 
   .writing-quote-text {
-    font-size: 1.18rem;
+    font-size: var(--type-mid);
+  }
+
+  .writing-quote-turn {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
   }
 
   .writing-quote.is-lead .writing-quote-text {
-    font-size: 1.5rem;
+    font-size: var(--type-title);
   }
 
   .writing-meta-fields {
@@ -985,12 +1017,12 @@
   }
 
   .writing-companion-bar-title {
-    font-size: 0.82rem;
+    font-size: var(--type-small);
     font-weight: 600;
   }
 
   .writing-companion-bar-by {
-    font-size: 0.72rem;
+    font-size: var(--type-small);
     color: rgba(245, 247, 251, 0.58);
   }
 
@@ -1161,8 +1193,8 @@
   backdrop-filter: blur(6px);
   border: 1px solid rgba(143, 214, 255, 0.14);
   color: rgba(245, 247, 251, 0.82);
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
+  font-size: var(--type-small);
+  letter-spacing: 0.02em;
 }
 
 /* ── Meta sidebar ─────────────────────────────────────────────────────────── */
@@ -1181,7 +1213,7 @@
 
 .writing-pres-dek {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: var(--type-small);
   line-height: 1.56;
   color: rgba(245, 247, 251, 0.58);
   font-style: italic;
@@ -1216,5 +1248,207 @@
 
   .writing-pres-meta {
     max-height: min(220px, 30vh);
+  }
+}
+
+/* ========================= */
+/* Type scale and two tones  */
+/* ========================= */
+/* Four sizes, nothing in between: title, mid, body, small.                   */
+
+.panel-writing {
+  --type-title: 2.2rem;
+  --type-mid: 1.3rem;
+  --type-body: 1.12rem;
+  --type-small: 0.84rem;
+  --tone-panel: rgb(14, 18, 26);
+  --line: rgba(143, 214, 255, 0.12);
+}
+
+/* Desktop: the card is sized to its text, so a line stays readable and nothing
+   is left empty beside it */
+@media (min-width: 1001px) {
+  .section-panel.section-panel.panel-writing {
+    width: min(1240px, 93vw);
+  }
+
+  .panel-writing .writing-stage,
+  .panel-writing .writing-pres-stage {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+
+.panel-writing .panel-header-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.panel-writing .panel-title {
+  font-size: var(--type-title);
+  line-height: 1.1;
+}
+
+/* What the open tab is for: two faint lines beside the section title */
+.panel-writing .panel-kicker {
+  flex: 0 1 auto;
+  display: block;
+  max-width: 34ch;
+  margin: 0;
+  font-size: var(--type-small);
+  line-height: 1.35;
+  color: rgba(245, 247, 251, 0.52);
+  text-wrap: balance;
+}
+
+/* Why this piece plays beside the essay */
+.writing-companion-why {
+  margin: 0;
+  font-size: var(--type-small);
+  line-height: 1.5;
+  color: rgba(245, 247, 251, 0.66);
+  text-wrap: pretty;
+}
+
+.writing-companion-why:empty {
+  display: none;
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .writing-companion-why {
+    grid-column: 1 / -1;
+  }
+}
+
+.panel-writing .writing-tabs-shell {
+  padding: 1.1rem 0 0.9rem;
+}
+
+.panel-writing .writing-tabs {
+  gap: 1.5rem;
+  padding: 0 2.4rem;
+  scroll-padding-inline: 2.4rem;
+}
+
+.panel-writing .writing-tab {
+  margin: 0;
+  padding: 0.2rem 0 0.4rem;
+}
+
+.panel-writing .writing-tab.is-active {
+  font-weight: 600;
+}
+
+.panel-writing .writing-subtabs {
+  padding: 0.6rem 2.1rem 0;
+}
+
+.panel-writing .writing-body-scroll {
+  padding: 2rem 2.4rem 2.4rem;
+}
+
+.panel-writing .writing-body-title {
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.panel-writing .writing-body-dek {
+  line-height: 1.45;
+  margin-bottom: 1.8rem;
+}
+
+.panel-writing .writing-body-rule {
+  display: none;
+}
+
+/* Phones: the same panel and colors as the card, but running off both sides of
+   the screen instead of sitting in a box.                                     */
+@media (max-width: 760px) {
+  .panel-writing {
+    --type-title: 1.75rem;
+    --type-mid: 1.2rem;
+    --type-body: 1rem;
+    --type-small: 0.8rem;
+  }
+
+  .section-panel.section-panel.panel-writing > .panel-header {
+    margin-bottom: 0.8rem;
+    padding-inline: 8px;
+  }
+
+  .section-panel.panel-writing .panel-title {
+    font-size: var(--type-title);
+  }
+
+  .section-panel.panel-writing .panel-kicker {
+    display: block;
+    line-height: 1.3;
+  }
+
+  .section-panel.section-panel.panel-writing > .panel-content,
+  .panel-writing .writing-feature-module {
+    overflow: visible;
+  }
+
+  .panel-writing .writing-feature-module {
+    border: 0;
+    border-radius: 0;
+    background: var(--tone-panel);
+    box-shadow: 0 0 0 100vmax var(--tone-panel);
+    clip-path: inset(0 -100vmax);
+  }
+
+  .panel-writing .writing-pres-module {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .panel-writing .writing-tabs-shell {
+    margin-inline: -12px;
+    padding: 0.9rem 12px 0.85rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .panel-writing .writing-tabs {
+    gap: 1.25rem;
+    margin-right: -12px;
+    padding: 0 2rem 0 8px;
+    scroll-padding-inline: 8px;
+  }
+
+  .panel-writing .writing-subtabs {
+    padding: 0.55rem 8px 0 calc(8px - 0.3rem);
+  }
+
+  .panel-writing .writing-body-card {
+    border: 0;
+  }
+
+  .panel-writing .writing-body-scroll {
+    padding: 1.6rem 8px 2rem;
+    scrollbar-width: none;
+  }
+
+  .panel-writing .writing-body-dek {
+    margin-bottom: 1.5rem;
+  }
+
+  .writing-companion:not(.is-open) .writing-companion-why {
+    display: none;
+  }
+
+  .writing-companion-why {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+
+  .panel-writing .writing-meta-card {
+    overflow-x: clip;
+    margin-inline: -12px;
+    padding-inline: 12px;
+    background: rgb(18, 22, 30);
   }
 }
