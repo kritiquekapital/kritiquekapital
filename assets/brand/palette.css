@@ -1,0 +1,17 @@
+/* Kritique Kapital palette: four seasons around the original ice blue.
+   All four share the ice blue's lightness and softness (OKLCH L 0.84, C 0.09). */
+:root {
+  --kk-ground: #0c0d11;
+  --kk-text: #f5f7fb;
+
+  --kk-winter: #8fd6ff;   /* original ice blue, main color */
+  --kk-spring: #8edfc0;   /* mint, the green slid toward the blue */
+  --kk-summer: #efc488;   /* sun */
+  --kk-autumn: #ffb89d;   /* rust */
+
+  /* Deeper versions for light backgrounds (pass 4.5:1 on #f5f7fb) */
+  --kk-winter-deep: #1f6a94;
+  --kk-spring-deep: #23735a;
+  --kk-summer-deep: #805b23;
+  --kk-autumn-deep: #8d513a;
+}
