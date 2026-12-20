@@ -31,8 +31,7 @@ html,
 body {
   margin: 0;
   min-height: 100%;
-  /* The solid color matters: Safari paints the areas around the island and its
-     own toolbar with it, and falls back to white if only a gradient is set */
+  /* The solid color */
   background: #0c0d11 linear-gradient(180deg, #0b0c10 0%, #12151d 100%);
   color: var(--text);
   font-family: "Archivo", sans-serif;
@@ -662,11 +661,7 @@ svg g:focus-visible {
   background: rgba(255,255,255,0.03);
 }
 
-/* ── Section frame ────────────────────────────────────────────────────────────
-   Every section: header stays put, content scrolls under it, and the whole thing
-   fits between the notch / island and the bottom of the screen. The frame itself
-   is invisible and square; only the cards inside are rounded, so corners never
-   shave off a title. (Doubled class so section files can't override it.)      */
+/* ── Section frame ──────────────────────────────────────────────────────────── */
 
 .section-panel.section-panel {
   display: flex;
@@ -862,3 +857,22 @@ body:has(.section-panel.is-active) .site-mark {
     transform: translate(-72%, 4%) scale(1);
   }
 }
+
+/* Kritique Kapital corner logo */
+.brand-mark {
+  position: fixed;
+  left: calc(0.9rem + env(safe-area-inset-left, 0px));
+  top: calc(0.8rem + env(safe-area-inset-top, 0px));
+  z-index: 40;
+  display: block;
+  line-height: 0;
+  border-radius: 6px;
+  outline-offset: 4px;
+}
+.brand-mark .bm-svg { height: 36px; width: auto; display: block; }
+.brand-mark .bm-cur { animation: bm-blink 1.06s steps(1) infinite; }
+@keyframes bm-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .brand-mark .bm-cur { animation: none; } }
+@media (max-width: 600px) { .brand-mark .bm-svg { height: 28px; } }
+
+body:has(.section-panel.is-active) .brand-mark { opacity: 0; pointer-events: none; }
