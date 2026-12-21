@@ -14,12 +14,12 @@ export const systemsSection = {
         {
           key: "o-series",
           series: true,
-          label: ".o series",
+          label: ".o Series",
           note: "a running series of things I built for myself and kept using."
         },
         {
           key: "studies",
-          label: "case studies",
+          label: "Case Studies",
           note: "questions I chased with data until they had an answer."
         }
       ],
@@ -112,8 +112,7 @@ END AS tier`,
           id: "what-to-eat-app",
           group: "o-series",
           variant: "featured",
-          eyebrow: "1-hour vibe code · html / css / js",
-          cardEyebrow: "class assignment · html / css / js",
+          eyebrow: "class assignment · 1-hour vibe code",
           title: ".oCamEats",
           tagline: "What Do You Want To Eat?",
           glyph: "🎰",
