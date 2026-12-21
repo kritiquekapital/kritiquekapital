@@ -211,14 +211,19 @@ svg g:focus-visible {
   pointer-events: none;
 }
 
+/* each label: its number in the season color, the name large under it */
 .slice-label {
   position: absolute;
-  font-size: clamp(0.82rem, 1.02vw, 0.98rem);
+  display: grid;
+  justify-items: center;
+  gap: 0.18em;
+  font-size: clamp(0.98rem, 1.32vw, 1.28rem);
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.03em;
+  line-height: 1;
   text-transform: lowercase;
-  color: var(--text);
-  text-shadow: 0 1px 8px rgba(0,0,0,0.22);
+  color: #f5f7fb;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.35);
   white-space: nowrap;
   opacity: 1;
   transition:
@@ -226,6 +231,27 @@ svg g:focus-visible {
     opacity var(--ease),
     color var(--ease),
     text-shadow var(--ease);
+}
+
+.slice-label::before {
+  content: "0" attr(data-slot);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.56em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(var(--accent-rgb), 0.9);
+  transition: color var(--ease), text-shadow var(--ease);
+}
+
+.slice-label.is-hovered {
+  color: rgb(var(--accent-rgb));
+  text-shadow:
+    0 0 16px rgba(var(--accent-rgb), 0.35),
+    0 1px 10px rgba(0,0,0,0.35);
+}
+
+.slice-label.is-hovered::before {
+  color: #ffffff;
 }
 
 .slice-label[data-slot="1"] {
@@ -329,41 +355,79 @@ svg g:focus-visible {
 
 .center-greeting {
   position: absolute;
-  top: 85%;
+  top: 83%;
   left: 50%;
-  font-size: clamp(0.78rem, 1vw, 0.95rem);
-  color: rgba(245,247,251,0.9);
-  letter-spacing: 0.08em;
+  padding: 0.28em 0.8em 0.32em;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.55);
+  background: rgba(8, 10, 15, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+  font-size: clamp(0.95rem, 1.35vw, 1.3rem);
+  font-weight: 700;
+  color: rgba(245,247,251,0.95);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
   text-transform: lowercase;
   text-shadow: 0 2px 8px rgba(0,0,0,0.28);
 
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.88);
-  animation: centerGreetingCycle 14s ease-in-out infinite;
-  animation-delay: var(--greeting-delay);
+  transition: opacity 360ms ease, transform 360ms ease, color 360ms ease;
 }
 
-@keyframes centerGreetingCycle {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.88);
-  }
-  10% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  28% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.03);
-  }
-  42% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.08);
-  }
+/* one hello at a time; a tap on the photo moves to the next (js/radial.js) */
+.center-greeting.is-shown {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  color: #ffffff;
+  text-shadow:
+    0 0 12px rgba(var(--accent-rgb), 0.55),
+    0 2px 8px rgba(0,0,0,0.4);
+}
+
+.center {
+  transition: box-shadow 420ms ease, border-color 420ms ease;
+}
+
+.center:hover {
+  box-shadow:
+    inset 0 10px 18px rgba(0,0,0,0.18),
+    0 0 0 2px rgba(var(--accent-rgb), 0.35),
+    0 0 24px rgba(var(--accent-rgb), 0.25);
+}
+
+/* a hello that flies out from behind the photo, under the slices, and fades */
+.greeting-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  pointer-events: none;
+  font-size: clamp(1.2rem, 2.2vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: rgb(var(--accent-rgb));
+  text-shadow: 0 0 18px rgba(var(--accent-rgb), 0.55);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  animation: greeting-burst 1.9s cubic-bezier(0.16, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes greeting-burst {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  14%  { opacity: 1; }
+  70%  { opacity: 0.55; }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.08);
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.7) rotate(var(--tilt));
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .center-greeting { transition: none; }
+  .greeting-burst { display: none; }
 }
 
 .center-sub {
@@ -915,4 +979,6 @@ body:has(.section-panel.is-active) .brand-mark { opacity: 0; pointer-events: non
 }
 .season-picker button:focus-visible { outline: 2px solid var(--text); outline-offset: 0; }
 body:has(.section-panel.is-active) .season-picker { opacity: 0; pointer-events: none; }
-@media (max-width: 600px) { .season-picker { opacity: 0.6; } }
+/* on phones the photo in the center changes the season, so the dots step aside */
+@media (max-width: 760px) { .season-picker { display: none; } }
+.is-mobile-device .season-picker { display: none; }
