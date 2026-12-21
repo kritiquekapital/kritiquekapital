@@ -435,7 +435,7 @@ export const writingSection = {
           ]
         },
         {
-          label: "Architecture Journal",
+          label: "Architecture Journals",
           aim: "stand inside it, then ask why it was built",
           type: "writing-series",
           entries: [
@@ -482,7 +482,7 @@ export const writingSection = {
             {
               id: "carpenter-center-site-visit",
               label: "ii.",
-              fullLabel: "international brutal modernism",
+              fullLabel: "brutal in the best way",
               type: "writing-presentation",
               eyebrow: "architecture",
               title: "Brutal in the Best Way",
