@@ -18,6 +18,7 @@ import { musicSection }     from "./sections/music-section.js";
 import { resumeSection }    from "./sections/resume-section.js";
 import { filmSection }      from "./sections/film-section.js";
 import { writingSection }   from "./sections/writing-section.js";
+import { initSlicePreviews } from "./slice-previews.js";
 
 // ── DOM refs ──────────────────────────────────────────────────────────────────
 
@@ -591,5 +592,6 @@ initSlideshows();
 updateSlideDescriptionModules();
 bindHoverEvents();
 bindEvents();
+initSlicePreviews();
 centerRadialView();
 setTimeout(() => burstGreeting(centerHub?.querySelector(".center-greeting.is-shown")?.textContent ?? ""), 700);

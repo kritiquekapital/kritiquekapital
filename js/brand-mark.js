@@ -62,10 +62,27 @@ function go(expand) {
   if (reduce.matches) { str = expand ? NAME : ""; active = expand; draw(); return; }
   active = true; queue = plan(str, expand); draw(); run();
 }
-el.addEventListener("mouseenter", () => go(true));
-el.addEventListener("mouseleave", () => go(false));
-el.addEventListener("focus", () => go(true));
-el.addEventListener("blur", () => go(false));
-// On phones: the first tap types the name, the second tap goes home.
-el.addEventListener("click", (e) => { if (noHover.matches && str !== NAME) { e.preventDefault(); go(true); } });
+// Mouse and keyboard: type out on hover or focus, fold back when it leaves.
+// (Phones fire these after a tap too, and never send the "leave", so they're skipped there.)
+el.addEventListener("mouseenter", () => { if (!noHover.matches) go(true); });
+el.addEventListener("mouseleave", () => { if (!noHover.matches) go(false); });
+el.addEventListener("focus", () => { if (!noHover.matches) go(true); });
+el.addEventListener("blur", () => { if (!noHover.matches) go(false); });
+
+// Phones: the first tap types the name, a second tap goes home. If there's no
+// second tap, it folds back up on its own, or as soon as you touch anywhere else.
+const HOLD_MS = 2600;
+let foldTimer = null;
+function fold() { clearTimeout(foldTimer); foldTimer = null; el.blur(); go(false); }
+el.addEventListener("click", (e) => {
+  if (!noHover.matches) return;
+  if (str === NAME && expanded) { clearTimeout(foldTimer); return; } // second tap: go home
+  e.preventDefault();
+  go(true);
+  clearTimeout(foldTimer);
+  foldTimer = setTimeout(fold, HOLD_MS + NAME.length * TYPE_MS);
+});
+document.addEventListener("touchstart", (e) => {
+  if (expanded && noHover.matches && !el.contains(e.target)) fold();
+}, { passive: true });
 })();
