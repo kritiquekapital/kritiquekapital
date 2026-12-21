@@ -16,6 +16,15 @@ const NS = "http://www.w3.org/2000/svg";
 const R2 = "pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev";
 const SPEED = 1.6;                 // drift, in wheel units (1/100 of the wheel) per second
 const CHAR_W = 0.58;               // rough width of one character, as a share of font size
+const MAX_PICS = 12;               // pictures per collage; more only adds weight, not variety you can see
+
+// Small copies for the previews: every r2 picture can have a webp twin under thumbs/,
+// e.g. creative/a/b.png -> thumbs/creative/a/b.webp (make them with make-thumbs.py).
+// Where a twin is missing, the full picture is used instead.
+function thumbOf(src) {
+  if (!src.includes(R2)) return src;                      // repo stills are already small
+  return src.replace(`${R2}/`, `${R2}/thumbs/`).replace(/\.(png|jpe?g|webp)$/i, ".webp");
+}
 
 function svgEl(tag, attrs = {}, parent = null) {
   const node = document.createElementNS(NS, tag);
@@ -79,7 +88,7 @@ function shuffle(list) {
 }
 
 function imageCells(section, rowH) {
-  const pics = shuffle(images(section));
+  const pics = shuffle(images(section)).slice(0, MAX_PICS);
   // varied tile widths so it reads as a collage; every image fills its tile edge to edge
   const widths = [rowH * 1.5, rowH * 1.1, rowH * 1.8, rowH * 0.9, rowH * 1.35];
   return { rowH: [rowH], cells: pics.map((src, i) => ({ kind: "img", src, w: widths[i % widths.length] })) };
@@ -246,13 +255,46 @@ function buildPreview(group, section) {
   }
   svgEl("rect", { x: box.x - 1, y: box.y - 1, width: box.width + 2, height: box.height + 2, class: "sp-shade" }, wrap);
 
-  // pictures load the first time someone hovers the slice, not with the page
+  // Pictures: the small copies load quietly once the page is idle, so a hover is instant.
+  // A picture with no small copy waits for the first hover, then loads at full size.
+  const tiles = new Map();                                  // src -> its <image> tiles
+  wrap.querySelectorAll("image[data-src]").forEach(img => {
+    const src = img.getAttribute("data-src");
+    if (!tiles.has(src)) tiles.set(src, []);
+    tiles.get(src).push(img);
+  });
+  const show = (src, url) => tiles.get(src)?.forEach(img => {
+    img.setAttribute("href", url);
+    img.removeAttribute("data-src");
+  });
+  const fullSize = [];
+  tiles.forEach((_, src) => {
+    const thumb = thumbOf(src);
+    if (thumb === src) { fullSize.push(src); return; }
+    whenIdle(() => fetchPicture(thumb).then(() => show(src, thumb), () => fullSize.push(src)));
+  });
   group.addEventListener("mouseenter", () => {
-    wrap.querySelectorAll("image[data-src]").forEach(img => {
-      img.setAttribute("href", img.getAttribute("data-src"));
-      img.removeAttribute("data-src");
-    });
-  }, { once: true });
+    fullSize.splice(0).forEach(src => fetchPicture(src).then(() => show(src, src), () => {}));
+  });
+}
+
+const pictures = new Map();                                  // url -> promise, so each loads once
+function fetchPicture(url) {
+  if (!pictures.has(url)) {
+    pictures.set(url, new Promise((resolve, reject) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(resolve);
+      img.onerror = reject;
+      img.src = url;
+    }));
+  }
+  return pictures.get(url);
+}
+
+function whenIdle(fn) {
+  if ("requestIdleCallback" in window) requestIdleCallback(fn, { timeout: 4000 });
+  else setTimeout(fn, 1500);
 }
 
 export function initSlicePreviews() {
