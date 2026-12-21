@@ -54,5 +54,7 @@ export const filmInfo = {
   "touki-bouki-1973": { tmdb: 77771, director: ["Djibril Diop Mambéty"], country: ["Senegal"] },
   "memories-of-underdevelopment-1968": { tmdb: 47576, director: ["Tomás Gutiérrez Alea"], country: ["Cuba"] },
   "sans-soleil-1983": { tmdb: 1563, director: ["Chris Marker"], country: ["France"] },
-  "a-separation-2011": { tmdb: 60243, director: ["Asghar Farhadi"], country: ["Iran", "France"] }
+  "a-separation-2011": { tmdb: 60243, director: ["Asghar Farhadi"], country: ["Iran", "France"] },
+  // added by hand; no TMDB number yet, so no Letterboxd link until make-posters fills it in
+  "you-can-see-everything-2026": { director: ["Nathan Fielder", "Lance Oppenheim"], country: ["United States"] }
 };
