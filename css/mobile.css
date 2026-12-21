@@ -47,9 +47,6 @@ body.is-mobile-device {
     --panel-space: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 16px);
   }
 
-  .center-core {
-    transform: translateY(-175%);
-  }
 
   .section-panel.section-panel {
     max-width: calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 16px);
@@ -106,10 +103,6 @@ body.is-mobile-device {
     letter-spacing: 0.06em;
   }
 
-  .center-core {
-    font-size: 1.05rem;
-    transform: translateY(-170%);
-  }
 
   /* Essay and details side by side instead of stacked */
   .writing-stage {

@@ -9,9 +9,11 @@
   --text-dim: rgba(245,247,251,0.68);
   --border: rgba(255,255,255,0.12);
   --border-soft: rgba(255,255,255,0.07);
-  --blue: #8fd6ff;
-  --blue-strong: rgba(143,214,255,0.82);
-  --blue-soft: rgba(143,214,255,0.16);
+  /* accent color: set per season by js/season.js (winter ice blue is the default) */
+  --accent-rgb: 143, 214, 255;
+  --blue: rgb(var(--accent-rgb));
+  --blue-strong: rgba(var(--accent-rgb), 0.82);
+  --blue-soft: rgba(var(--accent-rgb), 0.16);
   --shadow: 0 18px 48px rgba(0,0,0,0.34);
   --ease: 420ms cubic-bezier(0.22, 1, 0.36, 1);
   --wheel-size: min(66vw, 660px);
@@ -160,9 +162,9 @@ svg g:focus-visible {
 
 .slice-group:hover .slice-path,
 .slice-group:focus-visible .slice-path {
-  fill: rgba(143,214,255,0.14);
-  stroke: rgba(143,214,255,0.65);
-  filter: drop-shadow(0 0 12px rgba(143,214,255,0.22));
+  fill: rgba(var(--accent-rgb), 0.14);
+  stroke: rgba(var(--accent-rgb), 0.65);
+  filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), 0.22));
 }
 
 .slice-group:focus-visible {
@@ -188,11 +190,11 @@ svg g:focus-visible {
 }
 
 .radial.is-active .slice-group.is-selected .slice-path {
-  fill: rgba(143,214,255,0.18);
-  stroke: rgba(143,214,255,0.82);
+  fill: rgba(var(--accent-rgb), 0.18);
+  stroke: rgba(var(--accent-rgb), 0.82);
   filter:
-    drop-shadow(0 0 16px rgba(143,214,255,0.26))
-    drop-shadow(0 0 28px rgba(143,214,255,0.12));
+    drop-shadow(0 0 16px rgba(var(--accent-rgb), 0.26))
+    drop-shadow(0 0 28px rgba(var(--accent-rgb), 0.12));
 }
 
 .radial.is-active .slice-systems.is-selected { transform: translate(0px, -8px); }
@@ -270,7 +272,7 @@ svg g:focus-visible {
   opacity: 1;
   color: #e8f8ff;
   text-shadow:
-    0 0 10px rgba(143,214,255,0.28),
+    0 0 10px rgba(var(--accent-rgb), 0.28),
     0 1px 8px rgba(0,0,0,0.28);
 }
 
@@ -317,17 +319,6 @@ svg g:focus-visible {
   outline: none;
 }
 
-.center-core {
-  position: relative;
-  z-index: 2;
-  display: block;
-  font-family: "Archivo", sans-serif;
-  font-size: clamp(1.4rem, 3vw, 2.2rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.32);
-  transform: translateY(-235%);
-}
 
 .center-greetings {
   position: absolute;
@@ -505,7 +496,7 @@ svg g:focus-visible {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid rgba(143,214,255,0.18);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: rgba(255,255,255,0.035);
   color: #eaf7ff;
   text-decoration: none;
@@ -518,8 +509,8 @@ svg g:focus-visible {
 .panel-action-link:hover,
 .panel-action-link:focus-visible {
   transform: translateY(-2px);
-  background: rgba(143,214,255,0.08);
-  border-color: rgba(143,214,255,0.36);
+  background: rgba(var(--accent-rgb), 0.08);
+  border-color: rgba(var(--accent-rgb), 0.36);
   outline: none;
 }
 
@@ -602,7 +593,7 @@ svg g:focus-visible {
 }
 
 .stack-card {
-  border: 1px solid rgba(143,214,255,0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
   border-radius: 16px;
   background: rgba(255,255,255,0.025);
 }
@@ -627,7 +618,7 @@ svg g:focus-visible {
   background:
     radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.016) 55%, rgba(0,0,0,0.18) 100%),
     rgba(6, 8, 12, 0.96);
-  border-top: 1px solid rgba(143,214,255,0.08);
+  border-top: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .embed-shell iframe {
@@ -703,7 +694,7 @@ svg g:focus-visible {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(143,214,255,0.28) rgba(255,255,255,0.04);
+  scrollbar-color: rgba(var(--accent-rgb), 0.28) rgba(255,255,255,0.04);
 }
 
 /* Writing and systems fill the frame exactly; their inner areas do the scrolling */
@@ -771,7 +762,7 @@ svg g:focus-visible {
   width: 46px;
   height: 46px;
   padding: 0;
-  border: 2px solid rgba(143,214,255,0.5);
+  border: 2px solid rgba(var(--accent-rgb), 0.5);
   border-radius: 50%;
   background: #000 url("/assets/images/ui/me.jpg") center/cover no-repeat;
   cursor: pointer;
@@ -782,7 +773,7 @@ svg g:focus-visible {
 .panel-home:hover,
 .panel-home:focus-visible {
   border-color: var(--blue);
-  box-shadow: 0 0 14px rgba(143,214,255,0.3);
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.3);
   outline: none;
 }
 
@@ -876,3 +867,52 @@ body:has(.section-panel.is-active) .site-mark {
 @media (max-width: 600px) { .brand-mark .bm-svg { height: 28px; } }
 
 body:has(.section-panel.is-active) .brand-mark { opacity: 0; pointer-events: none; }
+
+/* Corner logo follows the season color */
+.brand-mark .bm-br { stroke: var(--blue); }
+.brand-mark .bm-acc,
+.brand-mark .bm-cur { fill: var(--blue); }
+
+/* Season picker, bottom-left, quiet until hovered */
+.season-picker {
+  position: fixed;
+  left: calc(0.7rem + env(safe-area-inset-left, 0px));
+  bottom: calc(0.35rem + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  opacity: 0.45;
+  transition: opacity 200ms ease;
+}
+.season-picker:hover,
+.season-picker:focus-within { opacity: 1; }
+.season-picker button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.season-picker button span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 0 0 transparent;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+.season-picker button[data-season="auto"] span {
+  background: conic-gradient(#8fd6ff 0 25%, #8edfc0 0 50%, #efc488 0 75%, #ffb89d 0);
+}
+.season-picker button[aria-pressed="true"] span {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px rgba(245,247,251,0.75);
+  transform: scale(1.1);
+}
+.season-picker button:focus-visible { outline: 2px solid var(--text); outline-offset: 0; }
+body:has(.section-panel.is-active) .season-picker { opacity: 0; pointer-events: none; }
+@media (max-width: 600px) { .season-picker { opacity: 0.6; } }
