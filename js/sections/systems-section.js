@@ -14,13 +14,13 @@ export const systemsSection = {
         {
           key: "o-series",
           series: true,
-          label: ".o Series",
+          label: ".oSeries",
           note: "a running series of things I built for myself and kept using."
         },
         {
           key: "studies",
           label: "Case Studies",
-          note: "questions I chased with data until they had an answer."
+          note: "deep dives into one question each, from raw data to a clear answer."
         }
       ],
 
