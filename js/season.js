@@ -1,5 +1,7 @@
 // Season colors for kritiquekapital.
 // "auto" follows the time of year; a visitor can also pick one, and the choice is remembered.
+// Tapping the photo in the center (js/radial.js) steps to the next season for this visit only,
+// so the site always opens on the current season unless someone picked one in the picker.
 (() => {
   const SEASONS = {
     winter: { rgb: "143, 214, 255", hex: "#8fd6ff" },
@@ -32,17 +34,30 @@
     });
   }
 
-  apply(saved()); // runs in <head>, so the page paints in the right color
+  const ORDER = ["winter", "spring", "summer", "autumn"];
+  let current = saved();
+
+  // step to the next season for this visit (not remembered)
+  function cycle() {
+    const now = current === "auto" ? byDate() : current;
+    current = ORDER[(ORDER.indexOf(now) + 1) % ORDER.length];
+    apply(current);
+    return current;
+  }
+  window.kkSeason = { cycle };
+
+  apply(current); // runs in <head>, so the page paints in the right color
 
   document.addEventListener("DOMContentLoaded", () => {
-    apply(saved());
+    apply(current);
     const picker = document.getElementById("seasonPicker");
     if (!picker) return;
     picker.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-season]");
       if (!b) return;
       try { localStorage.setItem(KEY, b.dataset.season); } catch {}
-      apply(b.dataset.season);
+      current = b.dataset.season;
+      apply(current);
     });
   });
 })();
