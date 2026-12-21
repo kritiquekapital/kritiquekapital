@@ -1,7 +1,8 @@
 // Slice previews: on desktop, hovering a slice fills its background with a collage
 // made from what's inside that section. Rows of tiles sit edge to edge with no gaps
 // and drift slowly sideways, alternating direction, all clipped to the slice's shape.
-// Phones never see these (no hover), and music is left plain on purpose.
+// Phones have no hover, so there the slices light up one at a time on their own.
+// Music is left plain on purpose.
 //
 // Content comes from the section files themselves, so the previews stay in step
 // with the site. To change what shows, edit the lists marked "pick" below.
@@ -216,12 +217,12 @@ function drawCell(g, cell, x, y, w, h, n) {
   }
 }
 
-function buildPreview(group, section) {
+function buildPreview(group, section, touch) {
   const path = group.querySelector(".slice-path");
   const builder = BUILDERS[section];
-  if (!path || !builder) return;
+  if (!path || !builder) return null;
   const { rowH, cells } = builder();
-  if (!cells.length) return;
+  if (!cells.length) return null;
 
   const box = path.getBBox();
   const id = `slice-clip-${section}`;
@@ -256,7 +257,9 @@ function buildPreview(group, section) {
   svgEl("rect", { x: box.x - 1, y: box.y - 1, width: box.width + 2, height: box.height + 2, class: "sp-shade" }, wrap);
 
   // Pictures: the small copies load quietly once the page is idle, so a hover is instant.
-  // A picture with no small copy waits for the first hover, then loads at full size.
+  // A picture with no small copy waits for the first hover and loads at full size; the
+  // collage then holds still, since moving full-size pictures redraws them every frame.
+  // Phones only ever use the small copies.
   const tiles = new Map();                                  // src -> its <image> tiles
   wrap.querySelectorAll("image[data-src]").forEach(img => {
     const src = img.getAttribute("data-src");
@@ -267,15 +270,36 @@ function buildPreview(group, section) {
     img.setAttribute("href", url);
     img.removeAttribute("data-src");
   });
+
+  if (!tiles.size) { wrap.dataset.ready = "true"; return wrap; }
+
   const fullSize = [];
+  let settled = 0, small = 0;
+  const done = () => {
+    settled++;
+    // ready to show on phones once most pictures have a small copy in place
+    if (settled === tiles.size && small >= tiles.size * 0.6) wrap.dataset.ready = "true";
+  };
   tiles.forEach((_, src) => {
     const thumb = thumbOf(src);
-    if (thumb === src) { fullSize.push(src); return; }
-    whenIdle(() => fetchPicture(thumb).then(() => show(src, thumb), () => fullSize.push(src)));
+    if (thumb === src) {                                    // repo stills: already small
+      whenIdle(() => fetchPicture(src).then(() => { show(src, src); small++; done(); }, done));
+      return;
+    }
+    whenIdle(() => fetchPicture(thumb).then(
+      () => { show(src, thumb); small++; done(); },
+      () => { fullSize.push(src); done(); }
+    ));
   });
-  group.addEventListener("mouseenter", () => {
-    fullSize.splice(0).forEach(src => fetchPicture(src).then(() => show(src, src), () => {}));
-  });
+
+  if (!touch) {
+    group.addEventListener("mouseenter", () => {
+      if (!fullSize.length) return;
+      wrap.classList.add("sp-still");
+      fullSize.splice(0).forEach(src => fetchPicture(src).then(() => show(src, src), () => {}));
+    });
+  }
+  return wrap;
 }
 
 const pictures = new Map();                                  // url -> promise, so each loads once
@@ -297,9 +321,37 @@ function whenIdle(fn) {
   else setTimeout(fn, 1500);
 }
 
+// Phones: every few seconds the next slice shows its collage, going round the wheel.
+// It rests while a section is open, while the tab is hidden, and for reduced motion.
+function startSpotlight(groups) {
+  if (!groups.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const radial = document.querySelector(".radial");
+  const labelOf = g => document.querySelector(`.slice-label[data-section="${g.dataset.section}"]`);
+  let turn = 0, current = null;
+
+  const step = () => {
+    if (current) {
+      current.classList.remove("is-peek");
+      labelOf(current)?.classList.remove("is-peek");
+      current = null;
+    }
+    if (document.hidden || radial?.classList.contains("is-active")) return;
+    const ready = groups.filter(g => g.querySelector(".slice-preview")?.dataset.ready === "true");
+    if (!ready.length) return;
+    current = ready[turn++ % ready.length];
+    current.classList.add("is-peek");
+    labelOf(current)?.classList.add("is-peek");
+  };
+
+  setTimeout(() => { step(); setInterval(step, 3600); }, 2400);
+}
+
 export function initSlicePreviews() {
-  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const touch = !matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const built = [];
   document.querySelectorAll(".radial-svg .slice-group[data-section]").forEach(group => {
-    try { buildPreview(group, group.dataset.section); } catch { /* a preview is decoration; never break the wheel */ }
+    try { if (buildPreview(group, group.dataset.section, touch)) built.push(group); }
+    catch { /* a preview is decoration; never break the wheel */ }
   });
+  if (touch) startSpotlight(built);
 }
