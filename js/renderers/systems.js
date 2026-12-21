@@ -33,7 +33,6 @@ function renderSystemsThumb(entry, seriesPos = null) {
   if (art) {
     return `<div class="systems-card-thumb systems-card-thumb--art" aria-hidden="true">
          ${art}
-         ${renderSeriesNo(seriesPos)}
        </div>`;
   }
   if (entry.image) {
@@ -66,8 +65,11 @@ function renderSystemsCard(entry, index, seriesPos = null) {
     >
       <div class="systems-card-content">
         <div class="systems-card-text">
-          ${entry.eyebrow
-            ? `<p class="systems-card-eyebrow">${escapeHTML(entry.eyebrow)}</p>`
+          ${entry.cardEyebrow ?? entry.eyebrow
+            ? `<div class="systems-card-eyebrow-row">
+                 <p class="systems-card-eyebrow">${escapeHTML(entry.cardEyebrow ?? entry.eyebrow)}</p>
+                 ${entry.thumbArt ? renderSeriesNo(seriesPos) : ""}
+               </div>`
             : ""}
           <h3 class="systems-card-title">${renderTitle(entry.title ?? "")}</h3>
           ${entry.tagline
