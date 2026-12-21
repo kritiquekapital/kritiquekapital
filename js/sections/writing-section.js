@@ -635,7 +635,7 @@ export const writingSection = {
           author: ".oCam",
           form: "essay",
           subject: "Ingmar Bergman’s Persona (1966), read through self-concept, self-presentation, and attribution",
-          year: "2026",
+          year: "2025",
           tags: ["psychology", "film", "ingmar bergman", "persona", "attribution", "goffman"],
           companion: {
             title: "I’ll Be Your Mirror",
