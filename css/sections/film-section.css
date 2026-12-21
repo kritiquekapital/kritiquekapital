@@ -1758,3 +1758,37 @@ video.slideshow-media {
 
   .reel-card-title { font-size: 0.88rem; }
 }
+
+/* a link out to a longer essay in writing */
+.reel-essay {
+  appearance: none;
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  margin: 0.4rem 0 1.2rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 14px;
+  background: rgba(var(--accent-rgb), 0.07);
+  color: #f5f7fb;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.reel-essay:hover { background: rgba(var(--accent-rgb), 0.14); border-color: rgba(var(--accent-rgb), 0.6); }
+
+.reel-essay:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.8); outline-offset: 2px; }
+
+.reel-essay-kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--accent-rgb));
+}
+
+.reel-essay-title { font-size: 1.05rem; font-weight: 600; }
+
+.reel-essay-title::after { content: "  →"; color: rgb(var(--accent-rgb)); }
+
