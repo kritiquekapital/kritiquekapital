@@ -6,7 +6,8 @@ export const systemsSection = {
       type: "systems-project-grid",
 
       // thumbArt picks a built-in animated picture for a card (js/renderers/systems-thumbs.js):
-      // "waveform", "heatmap", "reels" or "parlay". glyph is the fallback if it's missing.
+      // "waveform", "heatmap", "reels", "parlay" or "events". glyph is the fallback if it's missing.
+      // cardEyebrow, if set, replaces eyebrow on the card only (the detail view keeps eyebrow).
       // Cards are shown in these groups, in this order. A group with series: true
       // gets the .o look: numbered cards, and previous / next inside a project.
       groups: [
@@ -31,7 +32,7 @@ export const systemsSection = {
           variant: "featured",
           eyebrow: "tool / music · python + powershell",
           title: ".oPipeline",
-          tagline: "The ♪ Pipeline ♪",
+          tagline: "The DJ Library That Sorts Itself",
           glyph: "♪",
           thumbArt: "waveform",
           status: { label: "v1.0.0", tone: "live" },
@@ -65,13 +66,13 @@ export const systemsSection = {
           variant: "featured",
           eyebrow: "data / finance · duckdb sql + js",
           title: ".oRotation",
-          tagline: "What's In Rotation?",
+          tagline: "What If Your Playlist Had a Market Cap?",
           glyph: "↗",
           thumbArt: "heatmap",
           status: { label: "live", tone: "live" },
           image: null,
-          cardHook: "Every artist I listen to is a ticker. Plays are volume, minutes listened set the price, and genres trade as index funds, on a page laid out like a trading platform.",
-          hook: "My Spotify listening history as a stock market. Every artist is a ticker, every play is volume, and a 7-day moving average of minutes listened is the price. Genres trade as index funds, the whole library is the total market, and the page is laid out like a trading platform. It ties my finance and supply chain studies to something I do every day.",
+          cardHook: "Spotify listening history, run like a stock exchange. Every artist is a ticker, plays are volume, minutes set the price, and genres trade as index funds.",
+          hook: "Spotify listening history as a stock market. Every artist is a ticker, every play is volume, and a 7-day moving average of minutes listened is the price. Genres trade as index funds, everything together is the total market, and the page is laid out like a trading platform. Load your own Spotify export, or explore the sample market. It ties my finance and supply chain studies to something everyone does every day.",
           writeupLink: {
             label: "open .oRotation",
             href: "https://rotation.ideo.cam/"
@@ -104,7 +105,7 @@ END AS tier`,
             "Alpha is an artist's 30-day return minus its genre index's.",
             "A news feed writes dated headlines from the data: listings, delistings, fiery runs, all-time highs and record months.",
             "The board works like a trading platform: drag, resize, pop out and maximize modules, and every module follows the ticker you open.",
-            "Until my own Spotify history is loaded, it runs on a sample market of made-up listening across 128 artists. You can also load your own export, and it stays in your browser."
+            "The sample market is 187 widely streamed artists across 21 genres and 34 countries, with real release days and made-up listening. Your own export stays in your browser."
           ]
         },
         {
@@ -112,6 +113,7 @@ END AS tier`,
           group: "o-series",
           variant: "featured",
           eyebrow: "1-hour vibe code · html / css / js",
+          cardEyebrow: "class assignment · html / css / js",
           title: ".oCamEats",
           tagline: "What Do You Want To Eat?",
           glyph: "🎰",
@@ -142,9 +144,10 @@ END AS tier`,
           ]
         },
 
+        // ── case studies ──────────────────────────────────────────────────────
         {
           id: "chandler-simpson-parlay",
-          group: "o-series",
+          group: "studies",
           variant: "featured",
           eyebrow: "baseball analytics · sql / python · statcast",
           title: ".oSimpson.sql",
@@ -184,14 +187,13 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
             "What didn't hold up: a carryover effect on the next hitter, and bunts setting up his swings. Both washed out with a bigger sample."
           ]
         },
-
-        // ── case studies ──────────────────────────────────────────────────────
         {
           id: "ideocam-pipeline",
           group: "studies",
           variant: "featured",
           eyebrow: "self-built · sql / data analytics",
           title: "ideo.cam Analytics SQL",
+          thumbArt: "events",
           image: null,
           hook: "ideo.cam is a site I designed, coded, and host myself–so when I wanted to understand how people actually interact with it, I built a SQL analytics stack too.",
             writeupLink: {
