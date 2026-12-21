@@ -2,6 +2,20 @@ import { escapeHTML } from "../utils.js";
 import { track }      from "../analytics.js";
 // Circular with module.js, like film-browser.js: only called at render time.
 import { renderModule } from "./module.js";
+import { filmInfo }     from "../data/film-info.js";
+
+// TMDB details per film (director, country, TMDB number), keyed by slug
+const infoOf = slug => (slug && filmInfo[slug]) || null;
+const letterboxdOf = slug => (infoOf(slug)?.tmdb ? `https://letterboxd.com/tmdb/${infoOf(slug).tmdb}/` : null);
+const creditOf = slug => {
+  const info = infoOf(slug);
+  if (!info) return "";
+  return [(info.director ?? []).slice(0, 2).join(" & "), (info.country ?? []).slice(0, 2).join(", ")]
+    .filter(Boolean).join(" · ");
+};
+
+// which slug each written piece belongs to, filled in as the module renders
+let slugOfPiece = new Map();
 
 // ── Film reel ─────────────────────────────────────────────────────────────────
 // One film per screen: the still, who made it and when, then the writing.
@@ -13,14 +27,15 @@ function metaLine(piece) {
   return [piece.director, piece.country, piece.year].filter(Boolean).map(v => escapeHTML(v)).join(" · ");
 }
 
-function renderFigure(piece, key) {
+function renderFigure(piece, poster) {
   const shots = piece.still ? [piece.still, ...(piece.more ?? [])] : [];
 
   if (!shots.length) {
     // No still for this one: a silent-film style title card instead
     return `
       <figure class="reel-figure reel-figure--card" aria-hidden="true">
-        <div class="reel-intertitle">
+        <div class="reel-intertitle${poster ? " has-poster" : ""}">
+          ${poster ? `<img class="reel-intertitle-poster" src="${escapeHTML(poster)}" alt="" loading="lazy" decoding="async" data-reel-poster>` : ""}
           <span class="reel-intertitle-rule"></span>
           <span class="reel-intertitle-title">${escapeHTML(piece.title)}</span>
           <span class="reel-intertitle-meta">${metaLine(piece)}</span>
@@ -57,6 +72,7 @@ function renderSection(part) {
 
 function renderPiece(piece, group, number) {
   const key = `${group.id}-${piece.id}`;
+  const lb = letterboxdOf(slugOfPiece.get(piece.id));
   const body = piece.body ?? [];
   const [lead, ...rest] = body;
   const words = body.flatMap(part => part.text ?? []).join(" ").split(/\s+/).filter(Boolean).length;
@@ -64,11 +80,12 @@ function renderPiece(piece, group, number) {
 
   return `
     <article class="reel-piece" id="reel-${escapeHTML(key)}" data-reel-piece="${escapeHTML(piece.id)}" data-year="${escapeHTML(piece.year ?? "")}">
-      ${renderFigure(piece, key)}
+      ${renderFigure(piece, group.posters && !piece.noPoster && slugOfPiece.get(piece.id) ? `${group.posters}/${slugOfPiece.get(piece.id)}.jpg` : null)}
       <div class="reel-text">
         <p class="reel-meta">
           <span class="reel-count">${String(number).padStart(2, "0")}</span>
           <span>${metaLine(piece)}</span>
+          ${lb ? `<a class="reel-lb" href="${escapeHTML(lb)}" target="_blank" rel="noopener">Letterboxd<span aria-hidden="true"> ↗</span></a>` : ""}
         </p>
         ${piece.movement ? `<p class="reel-movement">${escapeHTML(piece.movement)}${piece.line ? `<span class="reel-line">${escapeHTML(piece.line)}</span>` : ""}</p>` : ""}
         <h3 class="reel-title">${escapeHTML(piece.title)}</h3>
@@ -115,18 +132,35 @@ function renderTimeline(group) {
 
 const GOTO_LABEL = { "three-nations": "read it in three nations", "projects": "open the project" };
 
-function renderCard(entry, number) {
+function renderCard(entry, number, posters) {
   const goto = entry.see
     ? `<button type="button" class="reel-card-go" data-reel-goto="${escapeHTML(entry.see.group)}" data-reel-goto-piece="${escapeHTML(entry.see.piece ?? "")}">${escapeHTML(GOTO_LABEL[entry.see.group] ?? "read it")}</button>`
     : "";
+  const lb = letterboxdOf(entry.slug);
+  const credit = creditOf(entry.slug);
+  const title = lb
+    ? `<a class="reel-card-title" href="${escapeHTML(lb)}" target="_blank" rel="noopener">${escapeHTML(entry.title)}<span class="reel-card-out" aria-hidden="true">↗</span></a>`
+    : `<span class="reel-card-title">${escapeHTML(entry.title)}</span>`;
+  const poster = posters && entry.slug
+    ? `<div class="reel-card-poster">
+         <img src="${escapeHTML(`${posters}/${entry.slug}.jpg`)}" alt="" loading="lazy" decoding="async" data-reel-poster>
+         <span class="reel-card-poster-blank" aria-hidden="true">${escapeHTML(entry.title)}</span>
+       </div>`
+    : "";
   return `
-    <li class="reel-card${entry.see ? " has-writing" : ""}">
-      <span class="reel-card-num">${String(number).padStart(2, "0")}</span>
-      <span class="reel-card-title">${escapeHTML(entry.title)}</span>
-      <span class="reel-card-year">${escapeHTML(entry.year)}</span>
-      <span class="reel-card-label">${escapeHTML(entry.label ?? "")}</span>
-      ${entry.line ? `<span class="reel-card-line">${escapeHTML(entry.line)}</span>` : ""}
-      ${goto}
+    <li class="reel-card${entry.see ? " has-writing" : ""}${poster ? " has-poster" : ""}">
+      ${poster}
+      <div class="reel-card-body">
+        <p class="reel-card-top">
+          <span class="reel-card-num">${String(number).padStart(2, "0")}</span>
+          <span class="reel-card-year">${escapeHTML(entry.year)}</span>
+        </p>
+        ${title}
+        ${credit ? `<span class="reel-card-credit">${escapeHTML(credit)}</span>` : ""}
+        <span class="reel-card-label">${escapeHTML(entry.label ?? "")}</span>
+        ${entry.line ? `<span class="reel-card-line">${escapeHTML(entry.line)}</span>` : ""}
+        ${goto}
+      </div>
     </li>`;
 }
 
@@ -143,7 +177,7 @@ function renderList(group) {
   group.list.forEach((entry, i) => {
     const piece = entry.piece ? byId.get(entry.piece) : null;
     if (piece) { flush(); out.push(renderPiece(piece, group, i + 1)); }
-    else shelf.push(renderCard(entry, i + 1));
+    else shelf.push(renderCard(entry, i + 1, group.posters));
   });
   flush();
   return out.join("");
@@ -167,6 +201,11 @@ function renderGroup(group, groupIndex) {
 
 export function renderFilmReelModule(module) {
   const groups = module.groups ?? [];
+  slugOfPiece = new Map();
+  groups.forEach(group => (group.list ?? []).forEach(entry => {
+    if (entry.piece) slugOfPiece.set(entry.piece, entry.slug);
+    if (entry.see?.piece) slugOfPiece.set(entry.see.piece, entry.slug);
+  }));
   return `
     <section class="module film-reel" data-film-reel>
       <div class="reel-nav">
@@ -312,6 +351,15 @@ export function initFilmReels() {
       }
     }
   });
+
+  // a poster that isn't on r2 yet: show the title card underneath instead
+  document.addEventListener("error", event => {
+    const img = event.target;
+    if (img instanceof HTMLImageElement && img.hasAttribute("data-reel-poster")) {
+      img.closest(".reel-card-poster")?.classList.add("is-missing");
+      img.closest(".reel-intertitle")?.classList.remove("has-poster");
+    }
+  }, true);
 
   document.addEventListener("scroll", event => {
     const scroller = event.target instanceof Element ? event.target : null;

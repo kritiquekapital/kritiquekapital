@@ -1506,6 +1506,19 @@ video.slideshow-media {
   background: rgba(var(--accent-rgb), 0.55);
 }
 
+/* a written film with no still shows its poster on the title card, when there is one */
+.reel-intertitle-poster {
+  display: none;
+  height: clamp(96px, 15vw, 230px);
+  width: auto;
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.reel-intertitle.has-poster .reel-intertitle-poster { display: block; }
+
+.reel-intertitle.has-poster .reel-intertitle-rule:first-of-type { display: none; }
+
 /* the writing */
 .reel-text {
   max-width: 64ch;
@@ -1661,7 +1674,7 @@ video.slideshow-media {
   margin: 0;
   padding: 1.6rem 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 0.6rem;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
@@ -1670,17 +1683,73 @@ video.slideshow-media {
 
 .reel-card {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: baseline;
-  column-gap: 0.5rem;
-  row-gap: 0.2rem;
-  padding: 0.75rem 0.85rem 0.8rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.7rem;
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.025);
+  transition: border-color 160ms ease, background 160ms ease;
 }
 
+.reel-card.has-poster { grid-template-columns: 64px minmax(0, 1fr); }
+
+.reel-card:hover { border-color: rgba(var(--accent-rgb), 0.28); background: rgba(255, 255, 255, 0.04); }
+
 .reel-card.has-writing { border-color: rgba(var(--accent-rgb), 0.3); }
+
+/* posters keep the 2:3 shape; until one is on r2, the title sits in its place */
+.reel-card-poster {
+  position: relative;
+  align-self: start;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #07080b;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.reel-card-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reel-card-poster-blank {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0.35rem;
+  text-align: center;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 0.66rem;
+  line-height: 1.2;
+  color: rgba(241, 236, 225, 0.75);
+  opacity: 0;
+}
+
+.reel-card-poster.is-missing img { display: none; }
+
+.reel-card-poster.is-missing .reel-card-poster-blank { opacity: 1; }
+
+.reel-card-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.reel-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+}
 
 .reel-card-num {
   font-size: 0.72rem;
@@ -1689,40 +1758,56 @@ video.slideshow-media {
   color: rgb(var(--accent-rgb));
 }
 
-.reel-card-title {
-  font-weight: 600;
-  font-size: 0.95rem;
-  line-height: 1.25;
-  color: #f5f7fb;
-}
-
 .reel-card-year {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-variant-numeric: tabular-nums;
   color: rgba(245, 247, 251, 0.5);
 }
 
-.reel-card-label,
-.reel-card-line,
-.reel-card-go { grid-column: 1 / -1; }
+.reel-card-title {
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.22;
+  color: #f5f7fb;
+  text-decoration: none;
+}
+
+a.reel-card-title:hover { color: rgb(var(--accent-rgb)); }
+
+a.reel-card-title:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.8); outline-offset: 2px; border-radius: 3px; }
+
+.reel-card-out {
+  margin-left: 0.3rem;
+  font-size: 0.75em;
+  color: rgba(var(--accent-rgb), 0.85);
+}
+
+.reel-card-credit {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: rgba(245, 247, 251, 0.6);
+}
 
 .reel-card-label {
-  font-size: 0.68rem;
+  margin-top: 0.2rem;
+  font-size: 0.66rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  line-height: 1.35;
   color: rgba(var(--accent-rgb), 0.8);
 }
 
 .reel-card-line {
   font-size: 0.86rem;
   font-style: italic;
-  color: rgba(245, 247, 251, 0.7);
+  line-height: 1.35;
+  color: rgba(245, 247, 251, 0.74);
 }
 
 .reel-card-go {
   appearance: none;
-  justify-self: start;
-  margin-top: 0.35rem;
+  align-self: flex-start;
+  margin-top: auto;
   padding: 0.3rem 0.7rem;
   border: 1px solid rgba(var(--accent-rgb), 0.35);
   border-radius: 999px;
@@ -1737,6 +1822,16 @@ video.slideshow-media {
 
 .reel-card-go:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.8); outline-offset: 2px; }
 
+/* a full film's link out to Letterboxd, beside its director and year */
+.reel-lb {
+  margin-left: auto;
+  font-size: 0.76rem;
+  color: rgba(var(--accent-rgb), 0.9);
+  text-decoration: none;
+}
+
+.reel-lb:hover { text-decoration: underline; }
+
 /* the two older projects, shown as they were */
 .reel-legacy { margin-top: 1rem; }
 
@@ -1749,12 +1844,14 @@ video.slideshow-media {
   .reel-line { display: block; margin: 0.25rem 0 0; padding: 0; border: 0; }
 
   .reel-shelf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
     padding: 1.2rem 0;
   }
 
-  .reel-card { padding: 0.65rem 0.7rem; }
+  .reel-card { padding: 0.6rem; gap: 0.6rem; }
+
+  .reel-card.has-poster { grid-template-columns: 52px minmax(0, 1fr); }
 
   .reel-card-title { font-size: 0.88rem; }
 }

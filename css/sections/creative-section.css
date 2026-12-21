@@ -584,3 +584,46 @@
     white-space: normal;
   }
 }
+
+/* full-screen view and zoom (the viewer itself is js/viewer.js) */
+.slideshow-stage img.slideshow-media { cursor: zoom-in; }
+
+.slideshow-zoom {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 999px;
+  background: rgba(8, 10, 15, 0.72);
+  color: #f5f7fb;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.slideshow-zoom svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.slideshow-stage:hover .slideshow-zoom,
+.slideshow-zoom:focus-visible { opacity: 1; }
+
+.slideshow-zoom:hover { background: rgba(var(--accent-rgb), 0.22); transform: scale(1.05); }
+
+.slideshow-zoom:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.8); outline-offset: 2px; }
+
+@media (hover: none) {
+  .slideshow-zoom { opacity: 0.9; }
+}

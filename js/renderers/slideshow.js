@@ -649,7 +649,68 @@ export function initSlideshows(scope = document) {
       }
     });
 
+    // full-screen view with zoom: the ⤢ button, or a click on the picture itself
+    const stageEl = moduleEl.querySelector(".slideshow-stage");
+    if (stageEl && !stageEl.querySelector(".slideshow-zoom")) {
+      stageEl.insertAdjacentHTML("beforeend", `
+        <button class="slideshow-zoom" type="button" aria-label="View full screen and zoom">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>`);
+    }
+    moduleEl.addEventListener("click", event => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      if (target.closest(".slideshow-zoom") || target.matches("img.slideshow-media")) {
+        event.preventDefault();
+        openSlideshowTheatre(moduleEl);
+      }
+    });
+
     moduleEl.dataset.slideshowBound = "true";
+  });
+}
+
+// Opens the shared viewer (js/viewer.js) on this series, starting at the slide on screen.
+// Paging in the viewer moves the slideshow too, so closing leaves you on that piece.
+// The viewer loads only when asked for, so the slideshow works even without it.
+async function openSlideshowTheatre(moduleEl) {
+  const state  = getSlideshowState(moduleEl.dataset.slideshowKey);
+  const series = state ? getSeriesForState(state) : null;
+  const pics   = (series?.slides ?? [])
+    .map((slide, index) => ({ slide, index }))
+    .filter(({ slide }) => slide.mediaType !== "video" && slide.src);
+  if (!pics.length) return;
+
+  let viewer;
+  try { viewer = await import("../viewer.js"); } catch { return; }
+
+  const shown = moduleEl.querySelector("img.slideshow-media");
+  const ratio = shown?.naturalWidth && shown?.naturalHeight ? shown.naturalWidth / shown.naturalHeight : 1.3;
+  const start = Math.max(0, pics.findIndex(({ index }) => index === state.activeSlideIndex));
+
+  viewer.openGallery(
+    pics.map(({ slide }) => ({
+      src: slide.src,
+      alt: slide.alt ?? slide.pieceTitle ?? "",
+      caption: `<strong>${escapeHTML(slide.pieceTitle ?? "")}</strong> ${escapeHTML(
+        [slide.medium, slide.size, slide.year].filter(Boolean).join(" · ")
+      )}`
+    })),
+    start,
+    {
+      label: `${series.label ?? "works"} viewer`,
+      ratio,
+      onChange: at => {
+        state.activeSlideIndex = pics[at].index;
+        updateSlideshowUI(moduleEl);
+      }
+    }
+  );
+
+  track("slideshow_theatre_open", {
+    section: activeSection ?? "unknown",
+    series:  series.label ?? state.activeSeriesIndex,
+    slideIndex: state.activeSlideIndex
   });
 }
 
