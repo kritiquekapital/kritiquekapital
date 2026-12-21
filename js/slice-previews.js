@@ -21,10 +21,11 @@ const MAX_PICS = 12;               // pictures per collage; more only adds weigh
 
 // Small copies for the previews: every r2 picture can have a webp twin under thumbs/,
 // e.g. creative/a/b.png -> thumbs/creative/a/b.webp (make them with make-thumbs.py).
-// Where a twin is missing, the full picture is used instead.
+// A "?v=2" on the end only refreshes the full picture, so the twin ignores it.
+// Where a twin is missing, that tile borrows another picture's twin instead.
 function thumbOf(src) {
   if (!src.includes(R2)) return src;                      // repo stills are already small
-  return src.replace(`${R2}/`, `${R2}/thumbs/`).replace(/\.(png|jpe?g|webp)$/i, ".webp");
+  return src.replace(`${R2}/`, `${R2}/thumbs/`).replace(/\.(png|jpe?g|webp)(\?.*)?$/i, ".webp");
 }
 
 function svgEl(tag, attrs = {}, parent = null) {
@@ -45,7 +46,7 @@ function strings(obj, out = []) {
 function images(section) {
   // pictures hosted on r2, plus stills kept in the repo (film's world cinema)
   return [...new Set(strings(section).filter(s =>
-    (s.includes(R2) || s.startsWith("assets/images/")) && /\.(jpe?g|png|webp)$/i.test(s)))];
+    (s.includes(R2) || s.startsWith("assets/images/")) && /\.(jpe?g|png|webp)(\?.*)?$/i.test(s)))];
 }
 
 function textWidth(text, size, pad = 1.4) {
@@ -257,9 +258,10 @@ function buildPreview(group, section, touch) {
   svgEl("rect", { x: box.x - 1, y: box.y - 1, width: box.width + 2, height: box.height + 2, class: "sp-shade" }, wrap);
 
   // Pictures: the small copies load quietly once the page is idle, so a hover is instant.
-  // A picture with no small copy waits for the first hover and loads at full size; the
-  // collage then holds still, since moving full-size pictures redraws them every frame.
-  // Phones only ever use the small copies.
+  // A picture with no small copy yet is left out: its tiles borrow small copies of the
+  // others, so the collage keeps moving. Only when no small copies exist at all does it
+  // fall back to full-size pictures, and then it holds still, since moving full-size
+  // pictures redraws them every frame. Phones only ever use the small copies.
   const tiles = new Map();                                  // src -> its <image> tiles
   wrap.querySelectorAll("image[data-src]").forEach(img => {
     const src = img.getAttribute("data-src");
@@ -273,28 +275,34 @@ function buildPreview(group, section, touch) {
 
   if (!tiles.size) { wrap.dataset.ready = "true"; return wrap; }
 
-  const fullSize = [];
+  const fullSize = [], smallUrls = [];
   let settled = 0, small = 0;
   const done = () => {
     settled++;
-    // ready to show on phones once most pictures have a small copy in place
-    if (settled === tiles.size && small >= tiles.size * 0.6) wrap.dataset.ready = "true";
+    if (settled < tiles.size) return;
+    if (fullSize.length && smallUrls.length) {
+      // the browser console lists what still needs a small copy (add them to make-thumbs)
+      console.info(`[previews] ${section}: no small copy yet for`, fullSize.map(thumbOf));
+      fullSize.splice(0).forEach((src, i) => show(src, smallUrls[i % smallUrls.length]));
+    }
+    // ready to show on phones once a few small copies are in place (the rest borrow them)
+    if (small >= Math.min(4, tiles.size)) wrap.dataset.ready = "true";
   };
   tiles.forEach((_, src) => {
     const thumb = thumbOf(src);
     if (thumb === src) {                                    // repo stills: already small
-      whenIdle(() => fetchPicture(src).then(() => { show(src, src); small++; done(); }, done));
+      whenIdle(() => fetchPicture(src).then(() => { show(src, src); smallUrls.push(src); small++; done(); }, done));
       return;
     }
     whenIdle(() => fetchPicture(thumb).then(
-      () => { show(src, thumb); small++; done(); },
+      () => { show(src, thumb); smallUrls.push(thumb); small++; done(); },
       () => { fullSize.push(src); done(); }
     ));
   });
 
   if (!touch) {
     group.addEventListener("mouseenter", () => {
-      if (!fullSize.length) return;
+      if (!fullSize.length || settled < tiles.size || smallUrls.length) return;
       wrap.classList.add("sp-still");
       fullSize.splice(0).forEach(src => fetchPicture(src).then(() => show(src, src), () => {}));
     });

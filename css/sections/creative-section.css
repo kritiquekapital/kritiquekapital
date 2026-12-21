@@ -510,11 +510,34 @@
 }
 
 @media (max-width: 760px) {
+  /* one row of pills that slides sideways, the way writing's tabs do */
   .slideshow-series-switch {
     overflow-x: auto;
+    overflow-y: hidden;
     flex-wrap: nowrap;
-    padding-bottom: 0.2rem;
-    scrollbar-width: thin;
+    gap: 0.4rem;
+    padding: 0.1rem 1.2rem 0.2rem 0;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
+  }
+
+  .slideshow-series-switch::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slideshow-series-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 0.42rem 0.75rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+  }
+
+  .slideshow-series-tab:hover,
+  .slideshow-series-tab:focus-visible {
+    transform: none;
   }
 
   .slideshow-frame {

@@ -635,6 +635,7 @@ export function initSlideshows(scope = document) {
         event.preventDefault();
         event.stopPropagation();
         switchSlideshowSeries(moduleEl, Number(tab.dataset.seriesIndex));
+        bringTabIntoView(tab);
       });
     });
 
@@ -751,4 +752,13 @@ export function initPosterStudies(scope = document) {
 
     moduleEl.dataset.posterStudyBound = "true";
   });
+}
+
+// On a phone the series pills sit in one sideways row; slide the picked one into view.
+function bringTabIntoView(tab) {
+  const row = tab.parentElement;
+  if (!row || row.scrollWidth <= row.clientWidth + 1) return;
+  const r = row.getBoundingClientRect(), t = tab.getBoundingClientRect();
+  const left = row.scrollLeft + (t.left - r.left) - (r.width - t.width) / 2;
+  row.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
 }

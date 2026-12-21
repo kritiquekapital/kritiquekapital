@@ -3,8 +3,8 @@ export const resumeSection = {
   kicker: "operations, analysis, creative systems, and execution under pressure",
   headerActions: [
     { label: "linkedin", icon: "in", href: "https://www.linkedin.com/in/camerongreenleaf/" },
-    { label: "camerong1226@gmail.com", icon: "@", href: "mailto:camerong1226@gmail.com" },
-    { label: "kritiquekapital@outlook.com", icon: "@", href: "mailto:kritiquekapital@outlook.com" },
+    { label: "camerong1226@gmail.com", icon: "g@", href: "mailto:camerong1226@gmail.com" },
+    { label: "kritiquekapital@outlook.com", icon: "kk@", href: "mailto:kritiquekapital@outlook.com" },
     { label: "download pdf", icon: "pdf", href: "https://drive.google.com/uc?export=download&id=1P3R3PsoJaZbWFqbkCe9XaqXcbJffhZbL" }
   ],
   modules: [
