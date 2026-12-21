@@ -1610,5 +1610,50 @@
 /* names that appear once a chart is zoomed in */
 .panel-systems .systems-chart .sc-name--soft { fill: #c9cfdb; font-size: 14px; font-weight: 500; }
 
-/* chart zoom buttons sit above the bottom-right axis labels */
-.panel-systems .systems-chart .kk-zoom-buttons { bottom: 14%; right: 10px; flex-direction: column; }
+/* zoom buttons on the left of the bar under the slide, outside the picture */
+.panel-systems .systems-deck-tools { grid-column: 1; justify-self: start; min-height: 30px; display: flex; align-items: center; }
+.panel-systems .systems-deck-tools .kk-zoom-buttons { position: static; gap: 4px; }
+.panel-systems .systems-deck-tools .kk-zoom-buttons button {
+  width: 30px; height: 30px; border-radius: 999px; font-size: 0.95rem;
+  background: transparent; border-color: rgba(var(--accent-rgb), 0.18); color: rgba(234, 247, 255, 0.72);
+}
+.panel-systems .systems-deck-tools .kk-zoom-buttons button:hover,
+.panel-systems .systems-deck-tools .kk-zoom-buttons button:focus-visible { color: #fff; border-color: rgba(var(--accent-rgb), 0.45); }
+
+/* arrows: faint edge strips, like the creative slideshow */
+.panel-systems .systems-deck-arrow {
+  top: 0;
+  bottom: 0;
+  height: auto;
+  width: 4rem;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(245, 251, 255, 0.78);
+  font-size: 2rem;
+  opacity: 1;
+}
+.panel-systems .systems-deck-arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+.panel-systems .systems-deck-arrow--prev { left: 0; }
+.panel-systems .systems-deck-arrow--next { right: 0; }
+.panel-systems .systems-deck-arrow--prev::before { background: linear-gradient(90deg, rgba(8,10,15,0.54) 0%, rgba(8,10,15,0.18) 55%, rgba(8,10,15,0) 100%); }
+.panel-systems .systems-deck-arrow--next::before { background: linear-gradient(270deg, rgba(8,10,15,0.54) 0%, rgba(8,10,15,0.18) 55%, rgba(8,10,15,0) 100%); }
+.panel-systems .systems-deck-arrow:hover,
+.panel-systems .systems-deck-arrow:focus-visible { background: transparent; color: #f5fbff; outline: none; }
+.panel-systems .systems-deck-arrow:hover::before,
+.panel-systems .systems-deck-arrow:focus-visible::before { opacity: 1; }
+/* on the live charts the strips are short and narrow, so the chart's own buttons and dots stay reachable */
+.panel-systems .systems-deck.is-chart-slide .systems-deck-arrow { top: 34%; bottom: 34%; width: 2.6rem; }
+@media (max-width: 640px) {
+  .panel-systems .systems-deck-arrow { width: 3rem; }
+  .panel-systems .systems-deck-arrow--prev { left: 0; }
+  .panel-systems .systems-deck-arrow--next { right: 0; }
+}

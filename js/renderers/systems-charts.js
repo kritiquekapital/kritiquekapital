@@ -1,10 +1,10 @@
 // Interactive charts for project slides. A slide with `interactive: "<kind>"` keeps its
 // picture as a fallback; once the deck is bound, mountChart swaps in a live SVG.
-// Hover (or tap) a dot for its details. Zoom with the + / − buttons, a pinch, a
-// double-click, or Ctrl/⌘ + scroll (plain scroll in theatre mode); drag to move around.
+// Hover (or tap) a dot for its details. Zoom with the + / − buttons under the slide, a
+// pinch, a double-click, or Ctrl/⌘ + scroll (plain scroll in theatre mode); drag to move.
 // Zooming redraws the chart, so dots stay the same size and crowded spots spread out.
 import { parlayData } from "../data/simpson-parlay.js";
-import { bindZoomGestures, addZoomButtons, wasDrag } from "../viewer.js";
+import { bindZoomGestures, wasDrag } from "../viewer.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const VW = 1000, VH = 625;
@@ -102,10 +102,13 @@ function bindZoom(parts, api) {
     zoomAt: (px, py, f) => api.zoomAt(px * k(), py * k(), f),
     pan: (dx, dy) => api.pan(dx * k(), dy * k()),
     reset: api.reset,
-    isZoomed: api.isZoomed
+    isZoomed: api.isZoomed,
+    el: parts.wrap
   };
   bindZoomGestures(parts.wrap, z);
-  addZoomButtons(parts.wrap, z);
+  // the slideshow puts the + / − / reset buttons outside the chart and drives them
+  // through this (see bindDeck in systems.js)
+  parts.wrap.closest("[data-chart]").kkZoom = z;
 }
 
 // ── parlay leaders: sprint speed vs grounder gap ─────────────────────────────

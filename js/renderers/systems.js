@@ -216,6 +216,7 @@ function renderDeckView(view, vi) {
         </div>
       </div>
       <div class="systems-deck-bar">
+        <div class="systems-deck-tools"></div>
         <div class="systems-deck-dots">
           ${slides.map((s, i) => `<button class="systems-deck-dot${i === 0 ? " is-active" : ""}" type="button"
               data-deck-goto="${i}" aria-label="slide ${i + 1}${s.kicker ? `: ${escapeHTML(s.kicker)}` : ""}"></button>`).join("")}
@@ -331,10 +332,21 @@ function renderViewPanels(entry) {
 }
 
 function bindDeck(deckEl, entryId, scope = deckEl) {
+  // one set of zoom buttons under the slide, outside the picture; it drives whatever
+  // on the current slide can zoom (a live chart, or a picture in theatre mode)
+  let zoomBar = null;
+  const activeMedia = () => deckEl.querySelector(".systems-deck-slide.is-active .systems-deck-media");
+  const zoomFor = () => activeMedia()?.kkZoom ?? null;
+  const ensureZoomBar = async () => {
+    if (zoomBar) { zoomBar.update(); return; }
+    const { addZoomButtons } = await import("../viewer.js");
+    if (zoomBar) { zoomBar.update(); return; }
+    zoomBar = addZoomButtons(deckEl.querySelector(".systems-deck-tools"), zoomFor);
+  };
   const chartHosts = deckEl.querySelectorAll("[data-chart]");
   if (chartHosts.length) {
     import("./systems-charts.js")
-      .then(m => chartHosts.forEach(h => m.mountChart(h)))
+      .then(m => { chartHosts.forEach(h => m.mountChart(h)); return ensureZoomBar(); })
       .catch(() => {});   // the pictures stay if the charts can't load
   }
   scope.classList.remove("is-past-first-slide");   // a reopened page starts on slide 1
@@ -349,6 +361,8 @@ function bindDeck(deckEl, entryId, scope = deckEl) {
     dots.forEach((d, i) => d.classList.toggle("is-active", i === at));
     captions.forEach((c, i) => { c.classList.toggle("is-active", i === at); c.hidden = i !== at; });
     if (theatre) { theatre.ctrl.setCaption(captions[at]?.innerHTML ?? ""); theatre.zooms.forEach(z => z.reset()); }
+    deckEl.classList.toggle("is-chart-slide", !!slides[at]?.querySelector("[data-chart]"));
+    zoomBar?.update();
     scope.classList.toggle("is-past-first-slide", at > 0);   // wide screens hide the intro to give the words room
     track("systems_deck_slide", { project: entryId, slide: at + 1, via });
   };
@@ -387,6 +401,8 @@ function bindDeck(deckEl, entryId, scope = deckEl) {
       caption: captions[at]?.innerHTML ?? "",
       onClose: () => {
         zooms.forEach(z => z.destroy());
+        deckEl.querySelectorAll(".systems-deck-media:not(.systems-deck-media--chart)").forEach(m => { delete m.kkZoom; });
+        zoomBar?.update();
         theatre = null;
         setExpand(false);
         deckEl.classList.remove("is-in-theatre");
@@ -394,8 +410,15 @@ function bindDeck(deckEl, entryId, scope = deckEl) {
       }
     });
     deckEl.querySelectorAll(".systems-deck-media:not(.systems-deck-media--chart):not(.systems-deck-media--statement)")
-      .forEach(m => { const img = m.querySelector("img"); if (img) zooms.push(enableImageZoom(m, img)); });
+      .forEach(m => {
+        const img = m.querySelector("img");
+        if (!img) return;
+        const z = enableImageZoom(m, img);
+        m.kkZoom = z;
+        zooms.push(z);
+      });
     theatre = { ctrl, zooms };
+    await ensureZoomBar();
     setExpand(true);
     deckEl.classList.add("is-in-theatre");
     deckEl.focus({ preventScroll: true });
