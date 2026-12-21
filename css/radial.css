@@ -929,6 +929,7 @@ body:has(.section-panel.is-active) .site-mark {
 }
 
 .sp-row {
+  will-change: transform;           /* each row moves as one layer, so big pictures aren't redrawn every frame */
   animation-duration: var(--dur);
   animation-timing-function: linear;
   animation-iteration-count: infinite;
