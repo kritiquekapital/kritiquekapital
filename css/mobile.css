@@ -119,3 +119,33 @@ body.is-mobile-device {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ── Stays upright ────────────────────────────────────────────────────────────
+   The site is built for a phone held upright. Turned sideways, a phone gets a
+   short note to turn back, unless the full-screen viewer (.kk-theatre) is open,
+   which does use the wide screen. Tablets and computers are never affected.   */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  body:not(:has(.kk-theatre))::after {
+    content: "turn your phone upright";
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: grid;
+    place-items: end center;
+    padding-bottom: calc(50dvh - 4.2rem);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%238fd6ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='22' y='8' width='20' height='36' rx='4'/%3E%3Cpath d='M30 39h4'/%3E%3Cpath d='M12 34a20 20 0 0 0 16 20'/%3E%3Cpath d='M24 50l4 4-4 4'/%3E%3C/svg%3E")
+        center calc(50% - 1.6rem) / 4.2rem no-repeat,
+      #0c0d11;
+    color: #f5f7fb;
+    font-family: "Archivo", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+  }
+
+  body:not(:has(.kk-theatre)) {
+    overflow: hidden;
+  }
+}
