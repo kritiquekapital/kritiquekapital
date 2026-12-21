@@ -1078,7 +1078,7 @@ body:has(.section-panel.is-active) .brand-mark { opacity: 0; pointer-events: non
   transition: box-shadow 160ms ease, transform 160ms ease;
 }
 .season-picker button[data-season="auto"] span {
-  background: conic-gradient(#8fd6ff 0 25%, #8edfc0 0 50%, #efc488 0 75%, #ffb89d 0);
+  background: conic-gradient(#8fd6ff 0 25%, #8edfc0 0 50%, #fcb3cf 0 75%, #efc488 0);
 }
 .season-picker button[aria-pressed="true"] span {
   box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px rgba(245,247,251,0.75);

@@ -6,8 +6,8 @@
   const SEASONS = {
     winter: { rgb: "143, 214, 255", hex: "#8fd6ff" },
     spring: { rgb: "142, 223, 192", hex: "#8edfc0" },
-    summer: { rgb: "239, 196, 136", hex: "#efc488" },
-    autumn: { rgb: "255, 184, 157", hex: "#ffb89d" },
+    summer: { rgb: "252, 179, 207", hex: "#fcb3cf" },
+    autumn: { rgb: "239, 196, 136", hex: "#efc488" },
   };
   const KEY = "kkSeason";
 
