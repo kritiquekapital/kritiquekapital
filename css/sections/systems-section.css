@@ -1558,33 +1558,49 @@
 }
 
 /* ── Theatre button and zoom inside slides (js/viewer.js does the rest) ───── */
-.panel-systems .systems-deck-expand {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 4;
-  width: 36px;
-  height: 36px;
+/* dots in the middle, the full-screen button at the right, under the slide */
+.panel-systems .systems-deck-bar {
   display: grid;
-  place-items: center;
-  pointer-events: auto;
-  border-radius: 10px;
-  border: 1px solid rgba(var(--accent-rgb), 0.25);
-  background: rgba(12, 13, 17, 0.78);
-  color: #f5f7fb;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+.panel-systems .systems-deck-bar .systems-deck-dots { grid-column: 2; margin-top: 0; }
+.panel-systems .systems-deck-expand {
+  grid-column: 3;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  appearance: none;
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  background: transparent;
+  color: rgba(234, 247, 255, 0.72);
+  font: inherit;
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  padding: 0.3rem 0.7rem;
+  min-height: 30px;
+  border-radius: 999px;
   cursor: pointer;
-  opacity: 0.85;
-  transition: opacity 0.18s ease, background 0.18s ease;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
 .panel-systems .systems-deck-expand:hover,
-.panel-systems .systems-deck-expand:focus-visible { opacity: 1; background: rgba(var(--accent-rgb), 0.22); }
+.panel-systems .systems-deck-expand:focus-visible { color: #ffffff; border-color: rgba(var(--accent-rgb), 0.45); }
 .panel-systems .systems-deck-expand svg {
-  width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+  width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
 }
-.panel-systems .systems-deck.is-in-theatre .systems-deck-expand svg path { d: path("M8 3v5H3M12 3v5h5M8 17v-5H3M12 17v-5h5"); }
+.panel-systems .systems-deck-image { cursor: zoom-in; }
+.panel-systems .systems-deck.is-in-theatre .systems-deck-image { cursor: default; }
+.panel-systems .systems-deck.is-in-theatre .kk-zoom-box.is-zoomed .systems-deck-image { cursor: grab; }
+
+@media (max-width: 640px) {
+  .panel-systems .systems-deck-expand span { display: none; }
+}
 
 .panel-systems .systems-deck.is-in-theatre .systems-deck-stage { border-color: rgba(var(--accent-rgb), 0.16); }
-.panel-systems .systems-deck.is-in-theatre .systems-deck-dots { margin-top: 0.8rem; }
+.panel-systems .systems-deck.is-in-theatre .systems-deck-bar { margin-top: 0.8rem; }
 
 /* the slide's words in the theatre's side panel */
 .panel-systems.systems-theatre .kk-theatre-caption .systems-deck-kicker { margin-bottom: 0.45rem; }

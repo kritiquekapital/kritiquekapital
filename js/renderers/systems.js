@@ -215,9 +215,15 @@ function renderDeckView(view, vi) {
           <button class="systems-deck-arrow systems-deck-arrow--next" type="button" aria-label="next slide">›</button>
         </div>
       </div>
-      <div class="systems-deck-dots">
-        ${slides.map((s, i) => `<button class="systems-deck-dot${i === 0 ? " is-active" : ""}" type="button"
-            data-deck-goto="${i}" aria-label="slide ${i + 1}${s.kicker ? `: ${escapeHTML(s.kicker)}` : ""}"></button>`).join("")}
+      <div class="systems-deck-bar">
+        <div class="systems-deck-dots">
+          ${slides.map((s, i) => `<button class="systems-deck-dot${i === 0 ? " is-active" : ""}" type="button"
+              data-deck-goto="${i}" aria-label="slide ${i + 1}${s.kicker ? `: ${escapeHTML(s.kicker)}` : ""}"></button>`).join("")}
+        </div>
+        <button class="systems-deck-expand" type="button" aria-label="open full screen">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/></svg>
+          <span>full screen</span>
+        </button>
       </div>
     </div>
   `;
@@ -342,6 +348,7 @@ function bindDeck(deckEl, entryId, scope = deckEl) {
     slides.forEach((s, i) => { s.classList.toggle("is-active", i === at); s.hidden = i !== at; });
     dots.forEach((d, i) => d.classList.toggle("is-active", i === at));
     captions.forEach((c, i) => { c.classList.toggle("is-active", i === at); c.hidden = i !== at; });
+    if (theatre) { theatre.ctrl.setCaption(captions[at]?.innerHTML ?? ""); theatre.zooms.forEach(z => z.reset()); }
     scope.classList.toggle("is-past-first-slide", at > 0);   // wide screens hide the intro to give the words room
     track("systems_deck_slide", { project: entryId, slide: at + 1, via });
   };
@@ -355,8 +362,51 @@ function bindDeck(deckEl, entryId, scope = deckEl) {
   });
   let x0 = null;
   deckEl.addEventListener("touchstart", e => {
-    x0 = e.target.closest(".systems-chart-controls, .systems-chart-find") ? null : e.touches[0].clientX;
+    const busy = e.touches.length > 1 ||
+      e.target.closest(".systems-chart-controls, .systems-chart-find, .kk-zoom-buttons, .is-zoomed");
+    x0 = busy ? null : e.touches[0].clientX;
   }, { passive: true });
+
+  // theatre mode: the whole deck moves onto a dimmed, centered stage (js/viewer.js),
+  // with the slide's words beside it; pictures can be zoomed there
+  let theatre = null;
+  const expand = deckEl.querySelector(".systems-deck-expand");
+  const setExpand = open => {
+    if (!expand) return;
+    expand.setAttribute("aria-label", open ? "close full screen" : "open full screen");
+    expand.querySelector("span").textContent = open ? "close" : "full screen";
+  };
+  const toggleTheatre = async () => {
+    if (theatre) { theatre.ctrl.close(); return; }
+    const { openTheatre, enableImageZoom } = await import("../viewer.js");
+    const zooms = [];
+    const ctrl = openTheatre(deckEl, {
+      label: "slide viewer",
+      scopeClass: "panel-systems systems-theatre",
+      ratio: 1.6,
+      caption: captions[at]?.innerHTML ?? "",
+      onClose: () => {
+        zooms.forEach(z => z.destroy());
+        theatre = null;
+        setExpand(false);
+        deckEl.classList.remove("is-in-theatre");
+        track("systems_theatre_close", { project: entryId, slide: at + 1 });
+      }
+    });
+    deckEl.querySelectorAll(".systems-deck-media:not(.systems-deck-media--chart):not(.systems-deck-media--statement)")
+      .forEach(m => { const img = m.querySelector("img"); if (img) zooms.push(enableImageZoom(m, img)); });
+    theatre = { ctrl, zooms };
+    setExpand(true);
+    deckEl.classList.add("is-in-theatre");
+    deckEl.focus({ preventScroll: true });
+    track("systems_theatre_open", { project: entryId, slide: at + 1 });
+  };
+  expand?.addEventListener("click", toggleTheatre);
+  // a click on a picture slide opens it full screen too (charts keep their clicks)
+  deckEl.querySelector(".systems-deck-stage")?.addEventListener("click", e => {
+    if (theatre || !e.target.closest(".systems-deck-image")) return;
+    toggleTheatre();
+  });
   deckEl.addEventListener("touchend", e => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0;
