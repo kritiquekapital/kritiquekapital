@@ -30,7 +30,7 @@
 .panel-resume .resume-card {
   min-width: 0;
   background: rgba(14, 18, 26, 0.97);
-  border: 1px solid rgba(143,214,255,0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: 20px;
   box-shadow:
     0 12px 28px rgba(0,0,0,0.2),
@@ -79,7 +79,7 @@
   gap: 0.55rem;
   padding: 0 0.75rem;
   border-radius: 999px;
-  border: 1px solid rgba(143,214,255,0.18);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: rgba(255,255,255,0.035);
   color: #eaf7ff;
   text-decoration: none;
@@ -101,8 +101,8 @@
 .panel-resume .panel-action-link:hover,
 .panel-resume .panel-action-link:focus-visible {
   transform: translateY(-2px);
-  background: rgba(143,214,255,0.08);
-  border-color: rgba(143,214,255,0.36);
+  background: rgba(var(--accent-rgb), 0.08);
+  border-color: rgba(var(--accent-rgb), 0.36);
   outline: none;
   box-shadow: 0 8px 18px rgba(0,0,0,0.18);
 }
@@ -157,7 +157,7 @@
 
 .panel-resume .panel-action-text::selection,
 .panel-resume .panel-action-link[href^="mailto:"]::selection {
-  background: rgba(143,214,255,0.28);
+  background: rgba(var(--accent-rgb), 0.28);
   color: #ffffff;
 }
 
@@ -208,7 +208,7 @@
 .panel-resume .paired-stack-card,
 .panel-resume .resume-pill-item {
   background: rgba(255,255,255,0.025);
-  border: 1px solid rgba(143,214,255,0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
   border-radius: 16px;
 }
 
@@ -270,7 +270,7 @@
 }
 
 .panel-resume .resume-bullet-list li::marker {
-  color: rgba(143,214,255,0.72);
+  color: rgba(var(--accent-rgb), 0.72);
 }
 
 .panel-resume .resume-pill-list {
@@ -306,7 +306,7 @@
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-width: thin;
-    scrollbar-color: rgba(143,214,255,0.28) rgba(255,255,255,0.04);
+    scrollbar-color: rgba(var(--accent-rgb), 0.28) rgba(255,255,255,0.04);
   }
 
   .panel-resume::-webkit-scrollbar {
@@ -319,7 +319,7 @@
   }
 
   .panel-resume::-webkit-scrollbar-thumb {
-    background: rgba(143,214,255,0.24);
+    background: rgba(var(--accent-rgb), 0.24);
     border-radius: 999px;
   }
 

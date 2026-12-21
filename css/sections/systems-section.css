@@ -17,7 +17,7 @@
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
-  scrollbar-color: rgba(143, 214, 255, 0.22) rgba(255, 255, 255, 0.03);
+  scrollbar-color: rgba(var(--accent-rgb),  0.22) rgba(255, 255, 255, 0.03);
 }
 
 .panel-systems .systems-grid-shell.is-hidden,
@@ -39,7 +39,7 @@
 
 .panel-systems .systems-card {
   background: rgba(14, 18, 26, 0.97);
-  border: 1px solid rgba(143, 214, 255, 0.12);
+  border: 1px solid rgba(var(--accent-rgb),  0.12);
   border-radius: 22px;
   box-shadow:
     0 12px 28px rgba(0, 0, 0, 0.2),
@@ -51,7 +51,7 @@
 
 .panel-systems .systems-card:hover,
 .panel-systems .systems-card:focus-visible {
-  border-color: rgba(143, 214, 255, 0.34);
+  border-color: rgba(var(--accent-rgb),  0.34);
   transform: translateY(-2px);
 }
 
@@ -76,7 +76,7 @@
   border-radius: 14px;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(143, 214, 255, 0.08);
+  border: 1px solid rgba(var(--accent-rgb),  0.08);
 }
 
 .panel-systems .systems-card-thumb img {
@@ -88,7 +88,7 @@
 
 .panel-systems .systems-card-thumb--placeholder {
   background:
-    radial-gradient(circle at center, rgba(143, 214, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 60%, rgba(0, 0, 0, 0.1) 100%),
+    radial-gradient(circle at center, rgba(var(--accent-rgb),  0.06) 0%, rgba(255, 255, 255, 0.015) 60%, rgba(0, 0, 0, 0.1) 100%),
     rgba(255, 255, 255, 0.02);
 }
 
@@ -97,7 +97,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(143, 214, 255, 0.82);
+  color: rgba(var(--accent-rgb),  0.82);
 }
 
 .panel-systems .systems-card-title {
@@ -118,7 +118,7 @@
   margin-top: 0.2rem;
   font-size: 0.78rem;
   letter-spacing: 0.05em;
-  color: rgba(143, 214, 255, 0.82);
+  color: rgba(var(--accent-rgb),  0.82);
 }
 
 /* ── Mini card expand ─────────────────────────────────────────────────────── */
@@ -127,12 +127,12 @@
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.32s ease;
-  border-top: 1px solid rgba(143, 214, 255, 0);
+  border-top: 1px solid rgba(var(--accent-rgb),  0);
 }
 
 .panel-systems .systems-card.is-expanded .systems-card-expand {
   max-height: 320px;
-  border-top-color: rgba(143, 214, 255, 0.08);
+  border-top-color: rgba(var(--accent-rgb),  0.08);
 }
 
 .panel-systems .systems-card-expand-list {
@@ -148,7 +148,7 @@
 
 .panel-systems .systems-card-expand-list li::before {
   content: "— ";
-  color: rgba(143, 214, 255, 0.6);
+  color: rgba(var(--accent-rgb),  0.6);
 }
 
 /* ── Detail stage ─────────────────────────────────────────────────────────── */
@@ -161,7 +161,7 @@
   appearance: none;
   border: 0;
   background: transparent;
-  color: rgba(143, 214, 255, 0.82);
+  color: rgba(var(--accent-rgb),  0.82);
   font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
@@ -174,7 +174,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(143, 214, 255, 0.82);
+  color: rgba(var(--accent-rgb),  0.82);
 }
 
 .panel-systems .systems-detail-title {
@@ -189,7 +189,7 @@
   margin: 0 0 1rem;
   padding: 0.1rem 0.4rem;
   border-radius: 6px;
-  background: rgba(143, 214, 255, 0.1);
+  background: rgba(var(--accent-rgb),  0.1);
   color: rgba(234, 247, 255, 0.9);
   font-size: 0.82rem;
   text-decoration: none;
@@ -198,7 +198,7 @@
 
 .panel-systems .systems-detail-inline-link:hover,
 .panel-systems .systems-detail-inline-link:focus-visible {
-  background: rgba(143, 214, 255, 0.2);
+  background: rgba(var(--accent-rgb),  0.2);
   color: #ffffff;
 }
 
@@ -218,7 +218,7 @@
 }
 
 .panel-systems .systems-detail-stat {
-  border: 1px solid rgba(143, 214, 255, 0.08);
+  border: 1px solid rgba(var(--accent-rgb),  0.08);
   border-radius: 14px;
   padding: 0.8rem 0.9rem;
   background: rgba(255, 255, 255, 0.025);
@@ -243,7 +243,7 @@
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: lowercase;
-  color: rgba(143, 214, 255, 0.82);
+  color: rgba(var(--accent-rgb),  0.82);
 }
 
 /* code callout — separate spot from stats, monospace, self-contained */
@@ -255,7 +255,7 @@
   margin: 0 0 0.6rem;
   padding: 0.9rem 1rem;
   border-radius: 14px;
-  border: 1px solid rgba(143, 214, 255, 0.14);
+  border: 1px solid rgba(var(--accent-rgb),  0.14);
   background: #080a0f;
   overflow-x: auto;
   font-family: "SFMono-Regular", Consolas, monospace;

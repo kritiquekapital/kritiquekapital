@@ -68,7 +68,7 @@
 
 .writing-feature-module {
   background: rgba(14, 18, 26, 0.97);
-  border: 1px solid rgba(143, 214, 255, 0.12);
+  border: 1px solid rgba(var(--accent-rgb),  0.12);
   border-radius: 22px;
   box-shadow:
     0 12px 28px rgba(0, 0, 0, 0.2),
@@ -85,7 +85,7 @@
 .writing-tabs-shell {
   min-width: 0;
   padding: 1rem 0 0;
-  border-bottom: 1px solid rgba(143, 214, 255, 0.08);
+  border-bottom: 1px solid rgba(var(--accent-rgb),  0.08);
   overflow: visible;
 }
 
@@ -138,7 +138,7 @@
 
 .writing-tab.is-active {
   color: #f5fbff;
-  border-bottom-color: rgba(143, 214, 255, 0.72);
+  border-bottom-color: rgba(var(--accent-rgb),  0.72);
 }
 
 .writing-subtabs {
@@ -200,7 +200,7 @@
 }
 
 .writing-subtab.is-active {
-  color: rgba(143, 214, 255, 0.92);
+  color: rgba(var(--accent-rgb),  0.92);
 }
 
 .writing-subtab-roman {
@@ -297,7 +297,7 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  border-right: 1px solid rgba(143, 214, 255, 0.07);
+  border-right: 1px solid rgba(var(--accent-rgb),  0.07);
 }
 
 .writing-body-scroll {
@@ -307,7 +307,7 @@
   /* keeps lines near 75 characters, centred when there is room to spare */
   padding: 2rem max(2.6rem, calc((100% - 43rem) / 2)) 2.4rem;
   scrollbar-width: thin;
-  scrollbar-color: rgba(143, 214, 255, 0.22) rgba(255, 255, 255, 0.03);
+  scrollbar-color: rgba(var(--accent-rgb),  0.22) rgba(255, 255, 255, 0.03);
 }
 
 .writing-body-scroll::-webkit-scrollbar {
@@ -319,7 +319,7 @@
 }
 
 .writing-body-scroll::-webkit-scrollbar-thumb {
-  background: rgba(143, 214, 255, 0.2);
+  background: rgba(var(--accent-rgb),  0.2);
   border-radius: 999px;
 }
 
@@ -343,7 +343,7 @@
 .writing-body-rule {
   width: 2.4rem;
   height: 2px;
-  background: rgba(143, 214, 255, 0.38);
+  background: rgba(var(--accent-rgb),  0.38);
   margin: 0 0 1.8rem;
   border-radius: 999px;
 }
@@ -387,7 +387,7 @@
 .writing-quote {
   margin: 0.9rem 0;
   padding: 0.15rem 0 0.15rem 1.5rem;
-  border-left: 3px solid rgba(143, 214, 255, 0.7);
+  border-left: 3px solid rgba(var(--accent-rgb),  0.7);
 }
 
 .writing-quote-text {
@@ -415,14 +415,14 @@
   font-family: "Archivo", sans-serif;
   font-size: var(--type-small);
   font-weight: 600;
-  color: rgba(143, 214, 255, 0.85);
+  color: rgba(var(--accent-rgb),  0.85);
 }
 
 .writing-quote-by {
   margin-top: 0.7rem;
   font-size: var(--type-small);
   line-height: 1.45;
-  color: rgba(143, 214, 255, 0.85);
+  color: rgba(var(--accent-rgb),  0.85);
 }
 
 .writing-quote.is-lead {
@@ -438,7 +438,7 @@
 }
 
 .writing-quote.is-plain {
-  border-left: 1px solid rgba(143, 214, 255, 0.32);
+  border-left: 1px solid rgba(var(--accent-rgb),  0.32);
 }
 
 .writing-quote.is-plain .writing-quote-text {
@@ -455,7 +455,7 @@
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
-  scrollbar-color: rgba(143, 214, 255, 0.18) rgba(255, 255, 255, 0.02);
+  scrollbar-color: rgba(var(--accent-rgb),  0.18) rgba(255, 255, 255, 0.02);
   background: rgba(255, 255, 255, 0.018);
 }
 
@@ -468,7 +468,7 @@
 }
 
 .writing-meta-card::-webkit-scrollbar-thumb {
-  background: rgba(143, 214, 255, 0.16);
+  background: rgba(var(--accent-rgb),  0.16);
   border-radius: 999px;
 }
 
@@ -485,7 +485,7 @@
   font-size: var(--type-small);
   letter-spacing: 0.02em;
   text-transform: lowercase;
-  color: rgba(143, 214, 255, 0.78);
+  color: rgba(var(--accent-rgb),  0.78);
 }
 
 .writing-meta-title {
@@ -521,7 +521,7 @@
   font-size: var(--type-small);
   letter-spacing: 0.02em;
   text-transform: lowercase;
-  color: rgba(143, 214, 255, 0.72);
+  color: rgba(var(--accent-rgb),  0.72);
 }
 
 .writing-meta-value {
@@ -544,8 +544,8 @@
   align-items: center;
   padding: 0.3rem 0.62rem;
   border-radius: 999px;
-  border: 1px solid rgba(143, 214, 255, 0.14);
-  background: rgba(143, 214, 255, 0.05);
+  border: 1px solid rgba(var(--accent-rgb),  0.14);
+  background: rgba(var(--accent-rgb),  0.05);
   color: rgba(245, 247, 251, 0.7);
   font-size: var(--type-small);
   letter-spacing: 0.02em;
@@ -555,7 +555,7 @@
 .writing-meta-note {
   padding: 0.85rem 0.9rem;
   border-radius: 14px;
-  border: 1px solid rgba(143, 214, 255, 0.08);
+  border: 1px solid rgba(var(--accent-rgb),  0.08);
   background: rgba(255, 255, 255, 0.025);
 }
 
@@ -594,7 +594,7 @@
   top: 0.5rem;
   display: block;
   padding: 0.35rem 0.7rem;
-  border: 1px solid rgba(143, 214, 255, 0.5);
+  border: 1px solid rgba(var(--accent-rgb),  0.5);
   border-radius: 999px;
   background: rgba(8, 10, 15, 0.86);
   color: #f5fbff;
@@ -610,8 +610,8 @@
 }
 
 @keyframes companionCue {
-  0% { box-shadow: 0 0 0 2px rgba(143, 214, 255, 0.95), 0 0 26px rgba(143, 214, 255, 0.5); }
-  100% { box-shadow: 0 0 0 2px rgba(143, 214, 255, 0), 0 0 26px rgba(143, 214, 255, 0); }
+  0% { box-shadow: 0 0 0 2px rgba(var(--accent-rgb),  0.95), 0 0 26px rgba(var(--accent-rgb),  0.5); }
+  100% { box-shadow: 0 0 0 2px rgba(var(--accent-rgb),  0), 0 0 26px rgba(var(--accent-rgb),  0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -625,7 +625,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 12px;
-  border: 1px solid rgba(143, 214, 255, 0.12);
+  border: 1px solid rgba(var(--accent-rgb),  0.12);
   background: #000;
 }
 
@@ -657,7 +657,7 @@
 }
 
 .writing-meta-sources {
-  border-top: 1px solid rgba(143, 214, 255, 0.08);
+  border-top: 1px solid rgba(var(--accent-rgb),  0.08);
   padding-top: 0.9rem;
 }
 
@@ -679,7 +679,7 @@
   margin-left: auto;
   font-size: var(--type-small);
   line-height: 1;
-  color: rgba(143, 214, 255, 0.72);
+  color: rgba(var(--accent-rgb),  0.72);
   transition: transform 0.2s ease;
 }
 
@@ -690,7 +690,7 @@
 .writing-meta-sources-count {
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
-  border: 1px solid rgba(143, 214, 255, 0.14);
+  border: 1px solid rgba(var(--accent-rgb),  0.14);
   font-size: var(--type-small);
   color: rgba(245, 247, 251, 0.6);
 }
@@ -707,7 +707,7 @@
   display: grid;
   gap: 0.25rem;
   padding-left: 0.75rem;
-  border-left: 1px solid rgba(143, 214, 255, 0.14);
+  border-left: 1px solid rgba(var(--accent-rgb),  0.14);
 }
 
 .writing-meta-source-text {
@@ -721,13 +721,13 @@
   justify-self: start;
   font-size: var(--type-small);
   letter-spacing: 0.04em;
-  color: rgba(143, 214, 255, 0.8);
+  color: rgba(var(--accent-rgb),  0.8);
   text-decoration: none;
 }
 
 .writing-meta-source-link:hover,
 .writing-meta-source-link:focus-visible {
-  color: rgba(143, 214, 255, 1);
+  color: rgba(var(--accent-rgb),  1);
   text-decoration: underline;
 }
 
@@ -765,7 +765,7 @@
 
   .writing-body-card {
     border-right: 0;
-    border-bottom: 1px solid rgba(143, 214, 255, 0.07);
+    border-bottom: 1px solid rgba(var(--accent-rgb),  0.07);
   }
 
   .writing-meta-card {
@@ -1036,7 +1036,7 @@
     content: "";
     width: 9px;
     height: 9px;
-    border: solid rgba(143, 214, 255, 0.92);
+    border: solid rgba(var(--accent-rgb),  0.92);
     border-width: 2px 0 0 2px;
     transform: translateY(2px) rotate(45deg);
   }
@@ -1075,7 +1075,7 @@
 
 .writing-pres-module {
   background: rgba(14, 18, 26, 0.97);
-  border: 1px solid rgba(143, 214, 255, 0.12);
+  border: 1px solid rgba(var(--accent-rgb),  0.12);
   border-radius: 22px;
   box-shadow:
     0 12px 28px rgba(0, 0, 0, 0.2),
@@ -1100,7 +1100,7 @@
   min-height: 0;
   overflow: hidden;
   background: #080a0f;
-  border-right: 1px solid rgba(143, 214, 255, 0.07);
+  border-right: 1px solid rgba(var(--accent-rgb),  0.07);
 }
 
 .writing-pres-track {
@@ -1191,7 +1191,7 @@
   border-radius: 999px;
   background: rgba(8, 10, 15, 0.56);
   backdrop-filter: blur(6px);
-  border: 1px solid rgba(143, 214, 255, 0.14);
+  border: 1px solid rgba(var(--accent-rgb),  0.14);
   color: rgba(245, 247, 251, 0.82);
   font-size: var(--type-small);
   letter-spacing: 0.02em;
@@ -1203,13 +1203,13 @@
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
-  scrollbar-color: rgba(143, 214, 255, 0.18) rgba(255, 255, 255, 0.02);
+  scrollbar-color: rgba(var(--accent-rgb),  0.18) rgba(255, 255, 255, 0.02);
   background: rgba(255, 255, 255, 0.018);
 }
 
 .writing-pres-meta::-webkit-scrollbar { width: 6px; }
 .writing-pres-meta::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); }
-.writing-pres-meta::-webkit-scrollbar-thumb { background: rgba(143, 214, 255, 0.16); border-radius: 999px; }
+.writing-pres-meta::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb),  0.16); border-radius: 999px; }
 
 .writing-pres-dek {
   margin: 0;
@@ -1233,7 +1233,7 @@
 
   .writing-pres-viewer {
     border-right: 0;
-    border-bottom: 1px solid rgba(143, 214, 255, 0.07);
+    border-bottom: 1px solid rgba(var(--accent-rgb),  0.07);
   }
 
   .writing-pres-meta {
@@ -1262,7 +1262,7 @@
   --type-body: 1.12rem;
   --type-small: 0.84rem;
   --tone-panel: rgb(14, 18, 26);
-  --line: rgba(143, 214, 255, 0.12);
+  --line: rgba(var(--accent-rgb),  0.12);
 }
 
 /* Desktop: the card is sized to its text, so a line stays readable and nothing
