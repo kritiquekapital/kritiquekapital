@@ -11,6 +11,7 @@ import {
 } from "./film.js";
 // Circular with film-browser.js — safe: calls happen at runtime, not at evaluation.
 import { renderFilmCollectionBrowserModule } from "./film-browser.js";
+import { renderFilmReelModule } from "./film-reel.js";
 import { renderMusicFeatureModule } from "./music.js";
 import { renderWritingFeatureModule } from "./writing.js";
 import { renderSystemsProjectGridModule } from "./systems.js";
@@ -51,6 +52,9 @@ export function renderModule(module, section, moduleIndex, keyPrefixOverride = "
 
     case "film-triptych":
       return renderFilmTriptychModule(module);
+
+    case "film-reel":
+      return renderFilmReelModule(module);
 
     case "film-collection-browser":
       return renderFilmCollectionBrowserModule(module, section, moduleIndex);
