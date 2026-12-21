@@ -213,13 +213,33 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
                   ]
                 },
                 {
-                  kicker: "the volume",
+                  kicker: "where it pays",
+                  src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/03_spray.png",
+                  alt: "Fan chart of every bases-empty grounder by direction and exit velocity, with 55 likely outs he beat out highlighted across the whole infield.",
+                  title: "55 likely outs he beat out anyway.",
+                  text: [
+                    "Each dot is one of his bases-empty grounders, placed by direction and by how hard it left the bat. The highlighted ones are balls the league turns into outs at least 70% of the time, and he was safe on 55 of them.",
+                    "They come from both sides of the infield and from soft rollers to hard shots. That's the parlay: the defense gets the ball where it wants it and still has to win the throw and the catch against his legs."
+                  ]
+                },
+                {
+                  kicker: "speed and the parlay",
                   src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/04_speed_vs_parlay.png",
-                  alt: "Scatter of sprint speed against grounder gap; Simpson's dot is the largest, 27.4 outs beaten.",
-                  title: "Not the fastest, not the top rate. The most outs beaten.",
+                  alt: "Scatter of sprint speed against grounder gap for the fastest hitters; Simpson's dot is the largest and sits near the top.",
+                  title: "Speed predicts the edge. He doubles it.",
+                  text: [
+                    "Across the league, sprint speed predicts how often a hitter beats out grounders (r = .40), so the fastest runners mostly sit highest on this chart.",
+                    "His two-season gap, +.084, is about double the rest of the top 5% of sprinters (+.041). He isn't the fastest player on the chart, so speed alone doesn't explain him."
+                  ]
+                },
+                {
+                  kicker: "the leaderboard",
+                  src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/05_leaderboard.png",
+                  alt: "Bar chart of expected outs beaten on bases-empty grounders, 2025-26: Simpson first at 27.4, Chourio 21.6, Witt Jr. 20.2.",
+                  title: "Nobody beat out more expected outs.",
                   text: [
                     "He beat 27.4 expected outs on bases-empty grounders over 2025-26, the most in baseball. Jackson Chourio was next at 21.6 and Bobby Witt Jr. at 20.2.",
-                    "Faster runners exist, and a few hitters post a higher rate on fewer chances. His rate still ranks 5th of 239, and on sure outs he's first among hitters with 40 or more. Nobody else puts this many grounders in play and wins this often."
+                    "His rate ranks 5th of 239, and on sure outs he's first among hitters with 40 or more. A few hitters post a higher rate on fewer chances. Nobody else puts this many grounders in play and wins this often."
                   ]
                 },
                 {
