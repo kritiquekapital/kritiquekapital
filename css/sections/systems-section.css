@@ -591,13 +591,16 @@
   background: #0a0c11;
 }
 
-.panel-systems .systems-card-thumb--art .systems-card-series-no {
-  z-index: 2;
-  left: 0.45rem;
-  bottom: 0.45rem;
-  padding: 0.1rem 0.35rem;
-  border-radius: 6px;
-  background: rgba(10, 12, 17, 0.78);
+.panel-systems .systems-card-eyebrow-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.panel-systems .systems-card-eyebrow-row .systems-card-series-no {
+  position: static;
+  flex: none;
 }
 
 .panel-systems .thumb-art {
@@ -648,11 +651,12 @@
 /* .oRotation: a heatmap that keeps trading */
 .panel-systems .thumb-heat {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
-  grid-auto-rows: 34px;
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+  grid-auto-rows: 44px;
   grid-auto-flow: dense;
   gap: 2px;
   padding: 2px;
+  background: #07090d;
 }
 
 .panel-systems .thumb-heat-tile--big {
@@ -660,18 +664,22 @@
   grid-row: span 2;
 }
 
+.panel-systems .thumb-heat-tile--wide {
+  grid-column: span 2;
+}
+
 .panel-systems .thumb-heat-tile {
-  --up1: #2f9e6b;
-  --up2: #22704d;
-  --dn1: #b04a4a;
-  --dn2: #7d3535;
+  --up1: #2c9a67;
+  --up2: #1f6b49;
+  --dn1: #b44b4b;
+  --dn2: #7a3333;
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: 1px;
-  border-radius: 3px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
+  gap: 2px;
+  border-radius: 4px;
+  color: #ffffff;
+  background: var(--c1);
   overflow: hidden;
   animation: thumb-heat-trade 5.4s ease-in-out infinite;
 }
@@ -682,55 +690,110 @@
 .panel-systems .is-dn-dn { --c1: var(--dn1); --c2: var(--dn2); }
 
 .panel-systems .thumb-heat-sym {
-  font-size: 9px;
-  letter-spacing: 0.02em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
 }
 
 .panel-systems .thumb-heat-tile--big .thumb-heat-sym {
-  font-size: 13px;
+  font-size: 20px;
+}
+
+.panel-systems .thumb-heat-tile--wide .thumb-heat-sym {
+  font-size: 14px;
+}
+
+.panel-systems .thumb-heat-genre {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
 }
 
 .panel-systems .thumb-heat-chg {
   animation-delay: inherit;
-  position: relative;
-  height: 10px;
+  display: grid;
   width: 100%;
-  font-size: 8px;
-  font-weight: 500;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.1;
 }
 
 .panel-systems .thumb-heat-tile--big .thumb-heat-chg {
-  height: 12px;
-  font-size: 10px;
+  font-size: 13px;
 }
 
+/* the two values share one cell and take turns */
 .panel-systems .thumb-heat-chg em {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   text-align: center;
   font-style: normal;
-  opacity: 0.9;
   animation: thumb-heat-a 5.4s ease-in-out infinite;
   animation-delay: inherit;
 }
 
 .panel-systems .thumb-heat-chg em + em {
+  opacity: 0;
   animation-name: thumb-heat-b;
 }
 
+/* a quick switch, so a tile never sits in a muddy in-between color */
 @keyframes thumb-heat-trade {
-  0%, 42%   { background: var(--c1); }
-  58%, 100% { background: var(--c2); }
+  0%, 47%   { background: var(--c1); }
+  50%, 97%  { background: var(--c2); }
+  100%      { background: var(--c1); }
 }
 
 @keyframes thumb-heat-a {
-  0%, 42%   { opacity: 0.9; }
-  50%, 100% { opacity: 0; }
+  0%, 47%   { opacity: 1; }
+  50%, 97%  { opacity: 0; }
+  100%      { opacity: 1; }
 }
 
 @keyframes thumb-heat-b {
-  0%, 50%   { opacity: 0; }
-  58%, 100% { opacity: 0.9; }
+  0%, 47%   { opacity: 0; }
+  50%, 97%  { opacity: 1; }
+  100%      { opacity: 0; }
+}
+
+/* ideo.cam: the event log scrolling past */
+.panel-systems .thumb-log {
+  background: #07090d;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.75;
+  color: rgba(245, 247, 251, 0.82);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.panel-systems .thumb-log-rows {
+  display: grid;
+  padding: 0.4rem 0.6rem;
+  animation: thumb-log-scroll 14s linear infinite;
+}
+
+.panel-systems .thumb-log-rows span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel-systems .thumb-log-rows i {
+  font-style: normal;
+  color: rgba(245, 247, 251, 0.4);
+}
+
+.panel-systems .thumb-log-rows em {
+  font-style: normal;
+  color: rgba(var(--accent-rgb), 0.9);
+}
+
+/* 24 rows, half of them repeats, so it loops without a jump */
+@keyframes thumb-log-scroll {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
 }
 
 /* .oCamEats: reels that fill the box */
@@ -764,8 +827,8 @@
   animation: thumb-reel-spin 4.2s cubic-bezier(0.25, 0.1, 0.15, 1) infinite;
 }
 
-.panel-systems .thumb-reel:nth-child(2) .thumb-reel-strip { animation-delay: 0.25s; }
-.panel-systems .thumb-reel:nth-child(3) .thumb-reel-strip { animation-delay: 0.5s; }
+.panel-systems .thumb-reel:nth-child(2) .thumb-reel-strip { animation-delay: -3.95s; }
+.panel-systems .thumb-reel:nth-child(3) .thumb-reel-strip { animation-delay: -3.7s; }
 
 /* the strip is 24 rows (960px) and moves 8 rows per spin */
 @keyframes thumb-reel-spin {
@@ -871,6 +934,104 @@
   .panel-systems .systems-status--live::before { animation: none; }
   .panel-systems .systems-card--series::before,
   .panel-systems .systems-card-glyph { transition: none; }
+}
+
+/* ── Desktop: fill the panel ────────────────────────────────────────────────
+   The series sits as three tall poster cards with big pictures on top; the
+   case studies share the row below, picture beside the text. Both stretch
+   to fill the panel's height instead of leaving empty space under them. */
+
+@media (min-width: 1001px) {
+  .panel-systems .systems-grid-shell:not(.is-hidden) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .panel-systems .systems-group + .systems-group {
+    margin-top: 0;
+  }
+
+  .panel-systems .systems-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel-systems .systems-group--series {
+    flex: 1.55 1 auto;
+  }
+
+  .panel-systems .systems-group:not(.systems-group--series) {
+    flex: 1 1 auto;
+  }
+
+  .panel-systems .systems-group > .systems-grid {
+    flex: 1 1 auto;
+    grid-auto-rows: 1fr;
+  }
+
+  .panel-systems .systems-grid--series {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .panel-systems .systems-group:not(.systems-group--series) > .systems-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel-systems .systems-group .systems-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel-systems .systems-group .systems-card-content {
+    flex: 1 1 auto;
+  }
+
+  /* series: picture on top, as big as the card allows */
+  .panel-systems .systems-card--series .systems-card-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(130px, 1fr) auto;
+    gap: 1rem;
+  }
+
+  .panel-systems .systems-card--series .systems-card-thumb {
+    order: -1;
+    width: 100%;
+    height: 100%;
+    min-height: 130px;
+  }
+
+  /* case studies: picture beside the text */
+  .panel-systems .systems-group:not(.systems-group--series) .systems-card-content {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 42%);
+  }
+
+  .panel-systems .systems-group:not(.systems-group--series) .systems-card-thumb {
+    width: 100%;
+    min-height: 150px;
+  }
+
+  .panel-systems .thumb-reel-strip {
+    grid-auto-rows: 52px;
+    font-size: 32px;
+    top: calc(50% - 546px);
+  }
+
+  @keyframes thumb-reel-spin {
+    0%        { transform: translateY(0); }
+    60%, 100% { transform: translateY(-416px); }
+  }
+
+  .panel-systems .thumb-slip {
+    inset: 12px;
+    font-size: 12px;
+    padding: 0.8rem 1rem;
+  }
+
+  .panel-systems .thumb-slip-head { font-size: 10px; }
+  .panel-systems .thumb-slip-result strong { font-size: 16px; }
+  .panel-systems .thumb-slip-result span { font-size: 11px; }
+  .panel-systems .thumb-log { font-size: 11.5px; }
 }
 
 /* ── Responsive ───────────────────────────────────────────────────────────── */
