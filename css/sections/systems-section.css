@@ -1359,3 +1359,77 @@
   /* Keep the dots from jumping between slides with short and long captions */
   .panel-systems .systems-deck-info { min-height: 12.5rem; align-content: start; }
 }
+
+/* ── Desktop: intro beside the hook, chart beside its words ─────────────────
+   Sized from the panel height so a whole slide fits without scrolling. */
+@media (min-width: 1100px) {
+  .panel-systems .systems-detail-body:has(> .systems-view-tabs) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    /* the last row soaks up a tall hook so the title lines stay together */
+    grid-template-rows: repeat(5, auto) 1fr;
+    column-gap: 2.6rem;
+    align-items: start;
+  }
+
+  .panel-systems .systems-detail-body:has(> .systems-view-tabs) > * {
+    grid-column: 1;
+  }
+
+  .panel-systems .systems-detail-body:has(> .systems-view-tabs) > .systems-detail-hook {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    align-self: start;
+    margin: 0;
+    max-width: 72ch;
+  }
+
+  .panel-systems .systems-detail-body:has(> .systems-view-tabs) > .systems-view-tabs,
+  .panel-systems .systems-detail-body:has(> .systems-view-tabs) > .systems-view {
+    grid-column: 1 / -1;
+  }
+
+  .panel-systems .systems-detail-body:has(> .systems-view-tabs) > .systems-view-tabs {
+    margin-top: 1.2rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .panel-systems .systems-deck {
+    /* chart height: what's left of the panel after the intro, tabs and dots */
+    --deck-h: clamp(300px, calc(min(100vh - 132px, 860px) - 390px), 520px);
+    max-width: calc(var(--deck-h) * 1.6 + 470px);
+  }
+
+  .panel-systems .systems-deck-slide {
+    display: grid;
+    grid-template-columns: calc(var(--deck-h) * 1.6) minmax(300px, 1fr);
+  }
+
+  .panel-systems .systems-deck-media {
+    aspect-ratio: auto;
+    height: var(--deck-h);
+  }
+
+  .panel-systems .systems-deck-info {
+    contain: size;           /* the chart sets the slide's height, not the text */
+    min-height: 0;
+    overflow-y: auto;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.2rem 1.3rem;
+    border-top: 0;
+    border-left: 1px solid rgba(var(--accent-rgb), 0.08);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--accent-rgb), 0.22) transparent;
+  }
+
+  .panel-systems .systems-deck-title { font-size: 1.08rem; line-height: 1.3; }
+  .panel-systems .systems-deck-text { font-size: 0.88rem; line-height: 1.6; }
+
+  .panel-systems .systems-deck-arrows {
+    inset: 0 auto 0 0;
+    width: calc(var(--deck-h) * 1.6);
+    aspect-ratio: auto;
+  }
+}
