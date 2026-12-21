@@ -174,32 +174,42 @@ function renderSeriesNav(nav, entries) {
 // takeaways), "text" (headed paragraphs with optional pictures) and "method"
 // (bullets, the entry's code snippet and its links).
 
-function renderDeckSlide(slide, i, total) {
-  const counter = `${String(i + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+function renderDeckFigure(slide, i) {
   const media = slide.statement
     ? `<div class="systems-deck-statement"><p>${escapeHTML(slide.statement)}</p></div>`
     : `<img class="systems-deck-image" src="${escapeHTML(slide.src ?? "")}" alt="${escapeHTML(slide.alt ?? "")}"
             loading="${i === 0 ? "eager" : "lazy"}" decoding="async">`;
+  const chart = slide.interactive ? ` data-chart="${escapeHTML(slide.interactive)}"` : "";
   return `
     <figure class="systems-deck-slide${i === 0 ? " is-active" : ""}" data-deck-slide="${i}"
-            aria-roledescription="slide" aria-label="${counter}"${i === 0 ? "" : " hidden"}>
-      <div class="systems-deck-media${slide.statement ? " systems-deck-media--statement" : ""}">${media}</div>
-      <figcaption class="systems-deck-info">
-        <p class="systems-deck-kicker"><span>${escapeHTML(slide.kicker ?? "")}</span><span class="systems-deck-count">${counter}</span></p>
-        ${slide.title ? `<p class="systems-deck-title">${escapeHTML(slide.title)}</p>` : ""}
-        ${(Array.isArray(slide.text) ? slide.text : slide.text ? [slide.text] : [])
-          .map(t => `<p class="systems-deck-text">${escapeHTML(t)}</p>`).join("")}
-      </figcaption>
+            aria-roledescription="slide"${i === 0 ? "" : " hidden"}>
+      <div class="systems-deck-media${slide.statement ? " systems-deck-media--statement" : ""}${slide.interactive ? " systems-deck-media--chart" : ""}"${chart}>${media}</div>
     </figure>
   `;
 }
 
-function renderDeckView(view) {
+// The words for each slide live apart from the picture, so a wide screen can show
+// them beside the intro and a phone can show them under the picture.
+function renderDeckCaption(slide, i, total) {
+  const counter = `${String(i + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+  const paras = Array.isArray(slide.text) ? slide.text : slide.text ? [slide.text] : [];
+  return `
+    <div class="systems-deck-caption${i === 0 ? " is-active" : ""}" data-deck-caption="${i}"${i === 0 ? "" : " hidden"}
+         aria-live="polite">
+      <p class="systems-deck-kicker"><span>${escapeHTML(slide.kicker ?? "")}</span><span class="systems-deck-count">${counter}</span></p>
+      ${slide.title ? `<p class="systems-deck-title">${escapeHTML(slide.title)}</p>` : ""}
+      ${paras.map(t => `<p class="systems-deck-text">${escapeHTML(t)}</p>`).join("")}
+    </div>
+  `;
+}
+
+function renderDeckView(view, vi) {
   const slides = Array.isArray(view.slides) ? view.slides : [];
   return `
-    <div class="systems-deck" tabindex="0" aria-roledescription="carousel" aria-label="${escapeHTML(view.label ?? "slides")}">
+    <div class="systems-deck" tabindex="0" data-deck="${vi}" aria-roledescription="carousel"
+         aria-label="${escapeHTML(view.label ?? "slides")}">
       <div class="systems-deck-stage">
-        ${slides.map((s, i) => renderDeckSlide(s, i, slides.length)).join("")}
+        ${slides.map((s, i) => renderDeckFigure(s, i)).join("")}
         <div class="systems-deck-arrows">
           <button class="systems-deck-arrow systems-deck-arrow--prev" type="button" aria-label="previous slide">‹</button>
           <button class="systems-deck-arrow systems-deck-arrow--next" type="button" aria-label="next slide">›</button>
@@ -273,35 +283,57 @@ function renderMethodView(entry, view) {
   `;
 }
 
-function renderView(entry, view) {
+function renderView(entry, view, vi = 0) {
   switch (view.type) {
-    case "deck":     return renderDeckView(view);
+    case "deck":     return renderDeckView(view, vi);
     case "overview": return renderOverviewView(entry, view);
     case "method":   return renderMethodView(entry, view);
     default:         return renderTextView(view);
   }
 }
 
-function renderViews(entry) {
-  const views = entry.views;
+function renderViewTabs(entry) {
   const id = escapeHTML(entry.id ?? "project");
   return `
     <div class="systems-view-tabs" role="tablist" aria-label="${escapeHTML(entry.title ?? "project")} sections">
-      ${views.map((v, i) => `
+      ${entry.views.map((v, i) => `
         <button class="systems-view-tab${i === 0 ? " is-active" : ""}" type="button" role="tab"
                 id="${id}-tab-${i}" aria-controls="${id}-view-${i}" aria-selected="${i === 0}"
                 tabindex="${i === 0 ? 0 : -1}" data-view-index="${i}">${escapeHTML(v.label ?? `part ${i + 1}`)}</button>`).join("")}
     </div>
-    ${views.map((v, i) => `
-      <div class="systems-view${i === 0 ? " is-active" : ""}" role="tabpanel" id="${id}-view-${i}"
-           aria-labelledby="${id}-tab-${i}"${i === 0 ? "" : " hidden"}>
-        ${renderView(entry, v)}
-      </div>`).join("")}
   `;
 }
 
-function bindDeck(deckEl, entryId) {
+function renderViewNotes(entry) {
+  return entry.views.map((v, i) => {
+    if (v.type !== "deck") return "";
+    const slides = Array.isArray(v.slides) ? v.slides : [];
+    return `
+      <div class="systems-view-notes${i === 0 ? " is-active" : ""}" data-view-notes="${i}" data-deck-notes="${i}"${i === 0 ? "" : " hidden"}>
+        ${slides.map((s, k) => renderDeckCaption(s, k, slides.length)).join("")}
+      </div>`;
+  }).join("");
+}
+
+function renderViewPanels(entry) {
+  const id = escapeHTML(entry.id ?? "project");
+  return entry.views.map((v, i) => `
+      <div class="systems-view systems-view--${escapeHTML(v.type ?? "text")}${i === 0 ? " is-active" : ""}" role="tabpanel"
+           id="${id}-view-${i}" aria-labelledby="${id}-tab-${i}"${i === 0 ? "" : " hidden"}>
+        ${renderView(entry, v, i)}
+      </div>`).join("");
+}
+
+function bindDeck(deckEl, entryId, scope = deckEl) {
+  const chartHosts = deckEl.querySelectorAll("[data-chart]");
+  if (chartHosts.length) {
+    import("./systems-charts.js")
+      .then(m => chartHosts.forEach(h => m.mountChart(h)))
+      .catch(() => {});   // the pictures stay if the charts can't load
+  }
+  scope.classList.remove("is-past-first-slide");   // a reopened page starts on slide 1
   const slides = [...deckEl.querySelectorAll(".systems-deck-slide")];
+  const captions = [...scope.querySelectorAll(`[data-deck-notes="${deckEl.dataset.deck}"] [data-deck-caption]`)];
   const dots = [...deckEl.querySelectorAll(".systems-deck-dot")];
   if (!slides.length) return;
   let at = 0;
@@ -309,17 +341,22 @@ function bindDeck(deckEl, entryId) {
     at = (n + slides.length) % slides.length;
     slides.forEach((s, i) => { s.classList.toggle("is-active", i === at); s.hidden = i !== at; });
     dots.forEach((d, i) => d.classList.toggle("is-active", i === at));
+    captions.forEach((c, i) => { c.classList.toggle("is-active", i === at); c.hidden = i !== at; });
+    scope.classList.toggle("is-past-first-slide", at > 0);   // wide screens hide the intro to give the words room
     track("systems_deck_slide", { project: entryId, slide: at + 1, via });
   };
   deckEl.querySelector(".systems-deck-arrow--prev")?.addEventListener("click", () => go(at - 1, "arrow"));
   deckEl.querySelector(".systems-deck-arrow--next")?.addEventListener("click", () => go(at + 1, "arrow"));
   dots.forEach((d, i) => d.addEventListener("click", () => go(i, "dot")));
   deckEl.addEventListener("keydown", e => {
+    if (e.target.closest("input, select, textarea")) return;
     if (e.key === "ArrowLeft")  { e.preventDefault(); go(at - 1, "key"); }
     if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1, "key"); }
   });
   let x0 = null;
-  deckEl.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  deckEl.addEventListener("touchstart", e => {
+    x0 = e.target.closest(".systems-chart-controls, .systems-chart-find") ? null : e.touches[0].clientX;
+  }, { passive: true });
   deckEl.addEventListener("touchend", e => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0;
@@ -341,6 +378,12 @@ function bindViews(detailEl, entry) {
       if (on && focus) t.focus();
     });
     panels.forEach((p, k) => { p.classList.toggle("is-active", k === i); p.hidden = k !== i; });
+    detailEl.classList.toggle("is-on-deck", entry.views?.[i]?.type === "deck");
+    detailEl.querySelectorAll("[data-view-notes]").forEach(n => {
+      const on = Number(n.dataset.viewNotes) === i;
+      n.classList.toggle("is-active", on);
+      n.hidden = !on;
+    });
     track("systems_view_open", { project: entry.id, view: entry.views?.[i]?.id ?? i });
   };
   tabs.forEach((t, i) => {
@@ -352,13 +395,15 @@ function bindViews(detailEl, entry) {
       }
     });
   });
-  detailEl.querySelectorAll(".systems-deck").forEach(d => bindDeck(d, entry.id));
+  detailEl.classList.toggle("is-on-deck", entry.views?.[0]?.type === "deck");
+  detailEl.querySelectorAll(".systems-deck").forEach(d => bindDeck(d, entry.id, detailEl));
 }
 
 function renderSystemsDetail(entry, entries = [], nav = null) {
   const stats = Array.isArray(entry.stats) ? entry.stats : [];
   const takeaways = Array.isArray(entry.takeaways) ? entry.takeaways : [];
   const links = Array.isArray(entry.links) ? entry.links : [];
+  const split = Array.isArray(entry.views) && entry.views.length > 0;
 
   return `
     <div class="systems-detail${nav ? " systems-detail--series" : ""}">
@@ -366,7 +411,8 @@ function renderSystemsDetail(entry, entries = [], nav = null) {
         <span>‹</span> systems
       </button>
 
-      <div class="systems-detail-body">
+      <div class="systems-detail-body${split ? " systems-detail-body--split" : ""}">
+        ${split ? `<div class="systems-split-side">` : ""}
         ${nav
           ? `<p class="systems-detail-series">${renderTitle(".o")}<span> series · ${String(nav.n).padStart(2, "0")} of ${String(nav.of).padStart(2, "0")}</span></p>`
           : ""}
@@ -388,7 +434,13 @@ function renderSystemsDetail(entry, entries = [], nav = null) {
 
         <p class="systems-detail-hook">${escapeHTML(entry.hook ?? "")}</p>
 
-        ${Array.isArray(entry.views) && entry.views.length ? renderViews(entry) : `
+        ${split ? `
+          ${renderViewTabs(entry)}
+          ${renderViewNotes(entry)}
+        </div>
+        <div class="systems-split-main">
+          ${renderViewPanels(entry)}
+        </div>` : `
         ${stats.length
           ? `
             <div class="systems-detail-stats">
