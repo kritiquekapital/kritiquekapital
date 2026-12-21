@@ -10,7 +10,9 @@ const letterboxdOf = slug => (infoOf(slug)?.tmdb ? `https://letterboxd.com/tmdb/
 const creditOf = slug => {
   const info = infoOf(slug);
   if (!info) return "";
-  return [(info.director ?? []).slice(0, 2).join(" & "), (info.country ?? []).slice(0, 2).join(", ")]
+  const names = (info.director ?? []).slice(0, 4);
+  const who = names.length > 1 ? `${names.slice(0, -1).join(", ")} & ${names.at(-1)}` : (names[0] ?? "");
+  return [who, (info.country ?? []).slice(0, 2).join(", ")]
     .filter(Boolean).join(" · ");
 };
 
