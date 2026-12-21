@@ -1351,85 +1351,208 @@
   .panel-systems .systems-deck-dot::before { transition: none; }
 }
 
-/* Longer slide captions and text after the findings list */
-.panel-systems .systems-deck-text + .systems-deck-text { margin-top: 0.25rem; }
+/* Text after the findings list */
 .panel-systems .systems-view-after { margin-top: 1.75rem; }
 
-@media (min-width: 760px) {
-  /* Keep the dots from jumping between slides with short and long captions */
-  .panel-systems .systems-deck-info { min-height: 12.5rem; align-content: start; }
+/* ── Split project page: words on the left, slides and tabs' content on the right ──
+   On a phone it stacks: intro, tabs, picture, then that slide's words. */
+.panel-systems .systems-detail-body--split {
+  display: flex;
+  flex-direction: column;
 }
 
-/* ── Desktop: intro beside the hook, chart beside its words ─────────────────
-   Sized from the panel height so a whole slide fits without scrolling. */
-@media (min-width: 1100px) {
-  .panel-systems .systems-detail-body:has(> .systems-view-tabs) {
+.panel-systems .systems-split-side { display: contents; }
+.panel-systems .systems-split-side > * { order: 1; }
+.panel-systems .systems-split-side > .systems-view-tabs { order: 2; }
+.panel-systems .systems-split-main { order: 3; min-width: 0; }
+.panel-systems .systems-split-side > .systems-view-notes { order: 4; margin-top: 1rem; }
+.panel-systems .systems-detail-body--split > .systems-series-nav { order: 5; }
+
+.panel-systems .systems-view-notes[hidden],
+.panel-systems .systems-deck-caption[hidden] { display: none; }
+
+.panel-systems .systems-deck-caption {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.panel-systems .systems-deck-caption .systems-deck-title {
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+
+.panel-systems .systems-deck-caption .systems-deck-text {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  max-width: 62ch;
+}
+
+.panel-systems .systems-deck-caption .systems-deck-text + .systems-deck-text { margin-top: 0.2rem; }
+
+@media (min-width: 1000px) {
+  .panel-systems .systems-detail-body--split {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    /* the last row soaks up a tall hook so the title lines stay together */
-    grid-template-rows: repeat(5, auto) 1fr;
+    grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.2fr);
     column-gap: 2.6rem;
     align-items: start;
   }
 
-  .panel-systems .systems-detail-body:has(> .systems-view-tabs) > * {
-    grid-column: 1;
+  .panel-systems .systems-split-side {
+    display: block;
+    position: sticky;
+    top: 0;
   }
 
-  .panel-systems .systems-detail-body:has(> .systems-view-tabs) > .systems-detail-hook {
-    grid-column: 2;
-    grid-row: 1 / span 6;
-    align-self: start;
-    margin: 0;
-    max-width: 72ch;
+  .panel-systems .systems-split-side .systems-detail-hook { margin-bottom: 1.2rem; }
+
+  /* past the first slide, the intro steps aside so the slide's words get the room */
+  .panel-systems .is-on-deck.is-past-first-slide .systems-split-side .systems-detail-hook { display: none; }
+
+  .panel-systems .systems-split-side .systems-view-tabs { margin-bottom: 1.2rem; }
+
+  .panel-systems .systems-split-side .systems-view-notes {
+    margin-top: 0;
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(var(--accent-rgb), 0.1);
   }
 
-  .panel-systems .systems-detail-body:has(> .systems-view-tabs) > .systems-view-tabs,
-  .panel-systems .systems-detail-body:has(> .systems-view-tabs) > .systems-view {
-    grid-column: 1 / -1;
+  .panel-systems .systems-detail-body--split > .systems-series-nav { grid-column: 1 / -1; }
+
+  /* the slide fills the right side but never grows taller than the panel */
+  .panel-systems .systems-split-main .systems-deck {
+    max-width: calc((min(100vh - 132px, 860px) - 110px) * 1.6);
   }
 
-  .panel-systems .systems-detail-body:has(> .systems-view-tabs) > .systems-view-tabs {
-    margin-top: 1.2rem;
-  }
+  .panel-systems .systems-split-main .systems-view--text,
+  .panel-systems .systems-split-main .systems-view--overview,
+  .panel-systems .systems-split-main .systems-view--method { padding-top: 0.2rem; }
 }
 
-@media (min-width: 1000px) {
-  .panel-systems .systems-deck {
-    /* chart height: what's left of the panel after the intro, tabs and dots */
-    --deck-h: clamp(300px, calc(min(100vh - 132px, 860px) - 390px), 520px);
-    max-width: calc(var(--deck-h) * 1.6 + 470px);
-  }
+/* ── Live charts inside slides (systems-charts.js) ───────────────────────── */
+.panel-systems .systems-deck-media--chart { position: relative; }
+.panel-systems .systems-deck-media--chart.is-live { background: #0c0d11; }
 
-  .panel-systems .systems-deck-slide {
-    display: grid;
-    grid-template-columns: calc(var(--deck-h) * 1.6) minmax(300px, 1fr);
-  }
+.panel-systems .systems-chart {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
 
-  .panel-systems .systems-deck-media {
-    aspect-ratio: auto;
-    height: var(--deck-h);
-  }
+.panel-systems .systems-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+  touch-action: pan-y;
+}
 
-  .panel-systems .systems-deck-info {
-    contain: size;           /* the chart sets the slide's height, not the text */
-    min-height: 0;
-    overflow-y: auto;
-    align-content: start;
-    gap: 0.5rem;
-    padding: 1.2rem 1.3rem;
-    border-top: 0;
-    border-left: 1px solid rgba(var(--accent-rgb), 0.08);
-    scrollbar-width: thin;
-    scrollbar-color: rgba(var(--accent-rgb), 0.22) transparent;
-  }
+.panel-systems .systems-chart .sc-grid { stroke: #262a35; stroke-width: 1; }
+.panel-systems .systems-chart .sc-tick { fill: #9aa3b5; font-size: 15px; }
+.panel-systems .systems-chart .sc-axis { fill: #9aa3b5; font-size: 15px; }
+.panel-systems .systems-chart .sc-hint { fill: #9aa3b5; font-size: 14px; font-style: italic; }
+.panel-systems .systems-chart .sc-fit { stroke: #efc488; stroke-width: 2.4; stroke-dasharray: 10 8; }
+.panel-systems .systems-chart .sc-fit-label { fill: #efc488; font-size: 15px; font-weight: 600; }
+.panel-systems .systems-chart .sc-dot { fill: #5d6577; fill-opacity: 0.75; stroke: #aab2c3; stroke-width: 1; }
+.panel-systems .systems-chart .sc-dot--me { fill: #8fd6ff; fill-opacity: 1; stroke: #f5f7fb; stroke-width: 2.5; }
+.panel-systems .systems-chart .sc-me-label { fill: #8fd6ff; font-size: 17px; font-weight: 700; }
+.panel-systems .systems-chart .sc-ring { fill: none; stroke: #f5f7fb; stroke-width: 2; pointer-events: none; }
+.panel-systems .systems-chart .sc-name {
+  fill: #f5f7fb; font-size: 16px; font-weight: 600; pointer-events: none;
+  paint-order: stroke; stroke: #0c0d11; stroke-width: 5px; stroke-linejoin: round;
+}
 
-  .panel-systems .systems-deck-title { font-size: 1.08rem; line-height: 1.3; }
-  .panel-systems .systems-deck-text { font-size: 0.88rem; line-height: 1.6; }
+.panel-systems .systems-chart .sp-ring { fill: none; stroke: #262a35; stroke-width: 1.5; }
+.panel-systems .systems-chart .sp-ring-label { fill: #9aa3b5; font-size: 14px; }
+.panel-systems .systems-chart .sp-line { stroke: #3a3f4c; stroke-width: 2; }
+.panel-systems .systems-chart .sp-base { fill: #f5f7fb; }
+.panel-systems .systems-chart .sp-base-label { fill: #c9cfdb; font-size: 15px; font-weight: 600; }
+.panel-systems .systems-chart .sp-dot--out { fill: #5d6577; fill-opacity: 0.8; }
+.panel-systems .systems-chart .sp-dot--safe { fill: #efc488; }
+.panel-systems .systems-chart .sp-dot--beat { fill: #8fd6ff; }
 
-  .panel-systems .systems-deck-arrows {
-    inset: 0 auto 0 0;
-    width: calc(var(--deck-h) * 1.6);
-    aspect-ratio: auto;
-  }
+.panel-systems .systems-chart-tip {
+  position: absolute;
+  z-index: 3;
+  max-width: 260px;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(20, 22, 29, 0.96);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transform: translate(14px, -50%);
+  pointer-events: none;
+}
+.panel-systems .systems-chart-tip.is-left { transform: translate(calc(-100% - 14px), -50%); }
+.panel-systems .systems-chart-tip.is-below { transform: translate(14px, 10px); }
+.panel-systems .systems-chart-tip.is-left.is-below { transform: translate(calc(-100% - 14px), 10px); }
+.panel-systems .systems-chart-tip[hidden] { display: none; }
+.panel-systems .systems-chart-tip p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(245, 247, 251, 0.8);
+  white-space: nowrap;
+}
+.panel-systems .systems-chart-tip p b { color: #ffffff; font-weight: 700; }
+.panel-systems .systems-chart-tip .tip-name { font-size: 0.86rem; font-weight: 700; color: #f5fbff; margin-bottom: 0.15rem; }
+
+.panel-systems .systems-chart-find {
+  position: absolute;
+  top: 3.2%;
+  left: 9.5%;
+  z-index: 2;
+}
+.panel-systems .systems-chart-find input {
+  width: 13rem;
+  max-width: 40vw;
+  font: inherit;
+  font-size: 0.8rem;
+  color: #f5f7fb;
+  background: rgba(20, 22, 29, 0.9);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  outline: none;
+}
+.panel-systems .systems-chart-find input:focus-visible { border-color: rgba(var(--accent-rgb), 0.6); }
+
+.panel-systems .systems-chart-controls {
+  position: absolute;
+  top: 2.5%;
+  left: 2.5%;
+  z-index: 2;
+  display: grid;
+  gap: 0.35rem;
+}
+.panel-systems .systems-chart-controls .chip-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.panel-systems .systems-chart-controls .chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font: inherit;
+  font-size: 0.72rem;
+  color: rgba(245, 247, 251, 0.55);
+  background: rgba(20, 22, 29, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 0.22rem 0.6rem;
+  cursor: pointer;
+}
+.panel-systems .systems-chart-controls .chip.is-on { color: #f5f7fb; border-color: rgba(var(--accent-rgb), 0.4); }
+.panel-systems .systems-chart-controls .chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.panel-systems .systems-chart-controls .chip--beat i { background: #8fd6ff; }
+.panel-systems .systems-chart-controls .chip--safe i { background: #efc488; }
+.panel-systems .systems-chart-controls .chip--out i { background: #5d6577; }
+.panel-systems .systems-chart-controls .chip:not(.is-on) i { opacity: 0.3; }
+
+.panel-systems .sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .panel-systems .systems-chart-controls .chip { font-size: 0.66rem; padding: 0.18rem 0.45rem; }
+  .panel-systems .systems-chart-find input { width: 9.5rem; }
+  .panel-systems .systems-chart-tip { max-width: 200px; }
+  .panel-systems .systems-chart-tip p { white-space: normal; }
 }
