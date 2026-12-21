@@ -708,6 +708,24 @@ const attachTabListeners = () => {
 };
 
     renderEntry(0);
+
+    // another section can open a given essay: dispatch "writing:open" with { id }
+    moduleEl.addEventListener("writing:open", event => {
+      const id = event.detail?.id;
+      if (!id) return;
+      let found = null;
+      entries.forEach((entry, i) => {
+        if (entry.id === id) found = [i, 0];
+        (entry.entries ?? []).forEach((sub, j) => { if (sub.id === id) found = [i, j]; });
+      });
+      if (!found) return;
+      renderEntry(...found);
+      // bring the opened tab into view where the tab row scrolls sideways
+      const tab = tabsShell.querySelector(".writing-tab.is-active");
+      const row = tab?.parentElement;
+      if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = tab.offsetLeft - row.offsetLeft - 16;
+    });
+
     moduleEl.dataset.writingTabsBound = "true";
   });
 }

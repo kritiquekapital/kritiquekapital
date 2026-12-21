@@ -73,8 +73,14 @@ function renderPiece(piece, group, number) {
         ${piece.movement ? `<p class="reel-movement">${escapeHTML(piece.movement)}${piece.line ? `<span class="reel-line">${escapeHTML(piece.line)}</span>` : ""}</p>` : ""}
         <h3 class="reel-title">${escapeHTML(piece.title)}</h3>
         ${piece.thesis ? `<blockquote class="reel-thesis">${escapeHTML(piece.thesis)}</blockquote>` : ""}
+        ${piece.essay ? `
+            <button type="button" class="reel-essay" data-reel-essay="${escapeHTML(piece.essay.id)}" data-reel-essay-section="${escapeHTML(piece.essay.section ?? "writing")}">
+              <span class="reel-essay-kicker">${escapeHTML(piece.essay.kicker ?? "full essay")}</span>
+              <span class="reel-essay-title">${escapeHTML(piece.essay.title)}</span>
+            </button>` : ""}
         <div class="reel-body">
           ${lead ? renderSection(lead) : ""}
+
           ${rest.length ? `
             <div class="reel-more" hidden>
               ${rest.map(renderSection).join("")}
@@ -256,6 +262,16 @@ export function initFilmReels() {
       showGroup(reel, go.dataset.reelGoto);
       if (go.dataset.reelGotoPiece) requestAnimationFrame(() => jumpTo(reel, go.dataset.reelGotoPiece));
       track("film_goto", { group: go.dataset.reelGoto, film: go.dataset.reelGotoPiece ?? "" });
+      return;
+    }
+
+    const essay = target.closest("[data-reel-essay]");
+    if (essay) {
+      const section = essay.dataset.reelEssaySection;
+      document.querySelector(`.panel-${section} .writing-feature-module`)
+        ?.dispatchEvent(new CustomEvent("writing:open", { detail: { id: essay.dataset.reelEssay } }));
+      document.dispatchEvent(new CustomEvent("kk:open-section", { detail: { section } }));
+      track("film_essay_open", { essay: essay.dataset.reelEssay });
       return;
     }
 
