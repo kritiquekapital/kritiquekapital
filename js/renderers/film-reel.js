@@ -113,9 +113,10 @@ function renderPiece(piece, group, number) {
               <span class="reel-essay-title">${escapeHTML(piece.essay.title)}</span>
             </button>` : ""}
         <div class="reel-body">
-          ${lead ? renderSection(lead) : ""}
+          ${piece.open ? body.map(renderSection).join("") : lead ? renderSection(lead) : ""}
+          ${renderRelated(piece)}
 
-          ${rest.length ? `
+          ${rest.length && !piece.open ? `
             <div class="reel-more" hidden>
               ${rest.map(renderSection).join("")}
             </div>
@@ -126,6 +127,35 @@ function renderPiece(piece, group, number) {
         </div>
       </div>
     </article>`;
+}
+
+// films from the world cinema list that tie into a project chapter
+function renderRelated(piece) {
+  if (!piece.related?.length) return "";
+  return `
+    <div class="reel-related">
+      <p class="reel-related-label">${escapeHTML(piece.relatedLabel ?? "in world cinema")}</p>
+      <div class="reel-related-links">
+        ${piece.related.map(r => `
+          <button type="button" class="reel-related-link" data-reel-goto="${escapeHTML(r.group ?? "world-cinema")}"
+            ${r.piece ? `data-reel-goto-piece="${escapeHTML(r.piece)}"` : `data-reel-goto-card="${escapeHTML(r.slug)}"`}>
+            ${escapeHTML(r.title)}${r.year ? `<span class="reel-related-year">${escapeHTML(r.year)}</span>` : ""}
+          </button>`).join("")}
+      </div>
+    </div>`;
+}
+
+// a small card in a list: scroll to it and light it up for a moment
+function jumpToCard(reel, slug) {
+  const scroller = reel.querySelector(".reel-scroll");
+  const group = reel.querySelector("[data-reel-group]:not([hidden])");
+  const card = group?.querySelector(`[data-reel-card="${CSS.escape(slug)}"]`);
+  if (!scroller || !card) return;
+  const top = card.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+  scroller.scrollTo({ top: Math.max(0, top - scroller.clientHeight / 3), behavior: "smooth" });
+  card.classList.remove("is-found");
+  void card.offsetWidth;
+  card.classList.add("is-found");
 }
 
 // the pieces in the order the group shows them
@@ -201,7 +231,7 @@ function renderCard(entry, number, posters) {
        </div>`
     : "";
   return `
-    <li class="reel-card${entry.see ? " has-writing" : ""}${poster ? " has-poster" : ""}">
+    <li class="reel-card${entry.see ? " has-writing" : ""}${poster ? " has-poster" : ""}" data-reel-card="${escapeHTML(entry.slug ?? "")}">
       ${poster}
       <div class="reel-card-body">
         <p class="reel-card-top">
@@ -361,7 +391,8 @@ export function initFilmReels() {
     if (go) {
       showGroup(reel, go.dataset.reelGoto);
       if (go.dataset.reelGotoPiece) requestAnimationFrame(() => jumpTo(reel, go.dataset.reelGotoPiece));
-      track("film_goto", { group: go.dataset.reelGoto, film: go.dataset.reelGotoPiece ?? "" });
+      else if (go.dataset.reelGotoCard) requestAnimationFrame(() => jumpToCard(reel, go.dataset.reelGotoCard));
+      track("film_goto", { group: go.dataset.reelGoto, film: go.dataset.reelGotoPiece ?? go.dataset.reelGotoCard ?? "" });
       return;
     }
 

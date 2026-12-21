@@ -6,6 +6,8 @@ const THREE_NATIONS_BASE = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/
 const WC = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/world-cinema";
 const HAIRPIN_BASE = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/hairpin";
 const UKRAINE_BASE = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/ukraine";
+// the stills from my Ukraine deck, one folder (small copies under thumbs/film/ukraine/deck/)
+const UKRAINE_DECK = `${UKRAINE_BASE}/deck`;
 // small posters for the world cinema list, made by make-posters.py; one per film, named by slug
 const FILM_POSTERS = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/posters";
 
@@ -134,7 +136,7 @@ export const filmSection = {
             { slug: "a-separation-2011", title: "A Separation", year: 2011, label: "Iranian Moral Drama", line: "everyone’s right, everyone’s fucked" },
             { slug: "leviathan-2014", title: "Leviathan", year: 2014, label: "Russian Crime-Drama", line: "state vs. man" },
             { slug: "the-wailing-2016", title: "The Wailing", year: 2016, label: "Korean Horror", line: "you ain’t ready" },
-            { slug: "state-funeral-2019", title: "State Funeral", year: 2019, label: "Death of Stalin", line: "funeralcore" },
+            { slug: "state-funeral-2019", title: "State Funeral", year: 2019, label: "Death of Stalin", line: "funeralcore", see: { group: "ukraine", piece: "war-trauma-satire" } },
             { slug: "israelism-2023", title: "Israelism", year: 2023, label: "American-Israeli", line: "unlearning zionism" },
             { slug: "no-other-land-2024", title: "No Other Land", year: 2024, label: "Palestinian-Israeli", line: "🇵🇸" },
             { slug: "you-can-see-everything-2026", title: "You Can See Everything", year: 2026, label: "American Documentary" },
@@ -362,8 +364,8 @@ export const filmSection = {
           id: "ukraine",
           label: "ukrainian cinema",
           project: true,
-          eyebrow: "national cinema project",
-          title: "molded by soviet constraints. bound to a proud history.",
+          eyebrow: "українське національне кіно · national cinema project",
+          title: "from soviet shadows emerge forgotten histories.",
           dek: "A project covering the expansive history of Ukrainian cinema, its shared roots in Russian and Soviet culture, and the culture this has produced through repression.",
           epigraph: { text: "Of all the arts, cinema is the most important.", by: "Vladimir Lenin" },
           pieces: [
@@ -381,38 +383,70 @@ export const filmSection = {
                   "During the Soviet era, filmmakers like Sergei Eisenstein and Dziga Vertov explored revolutionary themes through dynamic montage and experimental techniques, focusing on state progress and collective struggle. These works, such as Strike (1925) and Man with a Movie Camera (1929), defined early Soviet cinema.",
                   "However, while Soviet cinema sought to glorify the state, films like Dovzhenko’s Zvenygora and Earth blended revolutionary ideals with Ukrainian national identity, offering a more complex and multifaceted portrayal of Ukraine’s role within the Soviet system."
                 ] }
+              ],
+              related: [
+                { slug: "strike-1925", title: "Strike", year: 1925 },
+                { slug: "battleship-potemkin-1925", title: "Battleship Potemkin", year: 1925 },
+                { slug: "bed-and-sofa-1927", title: "Bed and Sofa", year: 1927 },
+                { piece: "man-with-a-movie-camera", title: "Man with a Movie Camera", year: 1929 }
               ]
             },
             {
               id: "ukrainian-trilogy",
-              title: "The Ukrainian Trilogy",
+              title: "The Ukraine Trilogy",
               director: "Oleksandr Dovzhenko",
               country: "Ukraine (Soviet era)",
               year: "1928–1930",
               movement: "bound to a proud history",
-              still: { src: `${UKRAINE_BASE}/stills/zvenygora-01.jpg`, alt: "Still from Zvenygora (1928)" },
+              still: { src: `${UKRAINE_DECK}/zvenygora.jpg`, alt: "Still from Zvenygora (1928)" },
               more: [
-                { src: `${UKRAINE_BASE}/stills/arsenal-01.jpg`, alt: "Still from Arsenal (1929)" },
-                { src: `${UKRAINE_BASE}/stills/earth-01.jpg`, alt: "Still from Earth (1930)" },
-                { src: `${UKRAINE_BASE}/stills/blue-earth-01.jpg`, alt: "Blue-toned still from Earth (1930)" }
+                { src: `${UKRAINE_DECK}/arsenal.jpg`, alt: "Still from Arsenal (1929)" },
+                { src: `${UKRAINE_DECK}/earth.jpg`, alt: "Still from Earth (1930)" }
               ],
               thesis: "Ukraine’s mythical roots, revolutionary spirit, and connection to the land.",
               body: [
                 { text: [
-                  "Dovzhenko’s Ukrainian Trilogy, Zvenygora (1928), Arsenal (1929), and Earth (1930), explores Ukraine’s mythical roots, revolutionary spirit, and connection to the land. These films blend Soviet-approved themes with Ukrainian historical narratives, offering a nuanced critique of revolution, identity, and cultural struggle.",
+                  "Dovzhenko’s Ukraine Trilogy, Zvenygora (1928), Arsenal (1929), and Earth (1930), explores Ukraine’s mythical roots, revolutionary spirit, and connection to the land. These films blend Soviet-approved themes with Ukrainian historical narratives, offering a nuanced critique of revolution, identity, and cultural struggle.",
                   "Dovzhenko’s work left an indelible mark on Ukrainian cinema, influencing the filmmakers who followed him and continued his exploration of identity and resistance."
                 ] },
                 { label: "Zvenygora · 1928", text: [
-                  "Mythical roots. Ukrainian identity.",
+                  "Mythical roots. Ukrainian identity. Blends folklore with history; dreamlike.",
                   "Blends Ukrainian folklore and history in a surreal, dreamlike narrative to convey the deep connection between the nation’s past and its identity."
                 ] },
                 { label: "Arsenal · 1929", text: [
-                  "Revolutionary spirit. Ukrainian struggle.",
+                  "Revolutionary spirit. Ukrainian struggle. Challenges the morality of conflict.",
                   "Challenges the glorification of revolution, presenting the human cost and the moral complexities of violent conflict."
                 ] },
                 { label: "Earth · 1930", text: [
-                  "Life, growth, hope, renewal, in stark contrast to the subject matter.",
+                  "Life, hope, renewal. Stark contrast. Individual identity vs. political ideology.",
                   "Explores the contrast between the ideal of Soviet collectivization and the deeply personal connection the Ukrainian peasant has with the land, emphasizing the tension between individual identity and political ideology."
+                ] }
+              ]
+            },
+            {
+              id: "collective-identity",
+              open: true,
+              title: "The Soviet Era and Collective Identity",
+              country: "Soviet Union",
+              year: "1950–2017",
+              movement: "shared roots",
+              still: { src: `${UKRAINE_DECK}/well-just-you-wait.jpg`, alt: "Still from Well, Just You Wait!" },
+              more: [
+                { src: `${UKRAINE_DECK}/dunno.jpg`, alt: "Still from Neznayka (Dunno)" },
+                { src: `${UKRAINE_DECK}/cossacks-of-the-kuban-1.jpg`, alt: "Still from Cossacks of the Kuban" },
+                { src: `${UKRAINE_DECK}/cossacks-of-the-kuban-2.jpg`, alt: "Still from Cossacks of the Kuban" },
+                { src: `${UKRAINE_DECK}/cossacks-of-the-kuban-3.jpg`, alt: "Still from Cossacks of the Kuban" },
+                { src: `${UKRAINE_DECK}/cossacks-of-the-kuban-4.jpg`, alt: "Still from Cossacks of the Kuban" }
+              ],
+              body: [
+                { label: "Well, Just You Wait! · 1969–2017 · Soyuzmultfilm", text: [
+                  "Folk archetypes. Culture through humor. A Soviet framework."
+                ] },
+                { label: "Neznayka (Dunno) · 1954–2004 · Nosov", text: [
+                  "Soviet childhood. Whimsical storytelling meets state ideology and values."
+                ] },
+                { label: "Cossacks of the Kuban · 1950 · Pyryev", text: [
+                  "Cossack identity reshaped by the Soviets. Musical propaganda. It recontextualizes."
                 ] }
               ]
             },
@@ -422,18 +456,132 @@ export const filmSection = {
               director: "Sergei Parajanov",
               country: "Ukraine (Soviet era)",
               year: 1965,
-              movement: "folklore and national identity",
+              movement: "ukrainian chaos",
               clip: {
                 src: `${UKRAINE_BASE}/clips/ukranian-wedding.mp4`,
-                poster: `${UKRAINE_BASE}/stills/ukrainian-wedding.jpg`,
-                alt: "Clip from Shadows of Forgotten Ancestors: the ritual outside the church",
-                caption: "the ritual outside the church"
+                poster: `${UKRAINE_DECK}/shadows-chaos.jpg`,
+                alt: "Clip from Shadows of Forgotten Ancestors: the camera races through the snowy village before the wedding",
+                caption: "the snowy village, before the wedding"
               },
               thesis: "Tradition and emotional intensity collide.",
               body: [
                 { text: [
+                  "The clip I chose zooms manically through the snowy village, practically speedrunning the rich history of the Hutsuls in the lead-up to the wedding. In a few frantic minutes, Parajanov lays out the people, the place, and the traditions the rest of the film is built on."
+                ] },
+                { label: "the ritual", text: [
                   "In this scene from Shadows of Forgotten Ancestors, we see a chaotic ritual outside the church, a striking example of how Parajanov immerses the viewer in the heart of Ukrainian folklore and spiritual tradition. The frantic dance and communal celebration are imbued with a sense of internal conflict, foreshadowing Ivanko’s future struggles.",
                   "This blend of personal turmoil with ritualistic celebration is a style often seen in Ukrainian cinema, where tradition and emotional intensity collide. The scene is not only a reflection of Ukrainian cultural identity but also a visual manifestation of the characters’ connection to the land, their ancestors, and the broader spiritual world."
+                ] }
+              ],
+              relatedLabel: "more on this film",
+              related: [
+                { group: "three-nations", piece: "shadows-of-forgotten-ancestors", title: "my still, in three nations" },
+                { slug: "shadows-of-forgotten-ancestors-1965", title: "in world cinema", year: 1965 }
+              ]
+            },
+            {
+              id: "folklore",
+              open: true,
+              title: "Folklore and National Identity",
+              director: "Sergei Parajanov",
+              year: "1965–1969",
+              movement: "refusal to assimilate",
+              still: { src: `${UKRAINE_DECK}/shadows-ritual.jpg`, alt: "Still from Shadows of Forgotten Ancestors" },
+              more: [
+                { src: `${UKRAINE_DECK}/shadows-church.jpg`, alt: "Still from Shadows of Forgotten Ancestors" },
+                { src: `${UKRAINE_DECK}/pomegranates-1.jpg`, alt: "Still from The Color of Pomegranates" },
+                { src: `${UKRAINE_DECK}/pomegranates-2.jpg`, alt: "Still from The Color of Pomegranates" }
+              ],
+              thesis: "The great split of Sergei Parajanov.",
+              body: [
+                { text: [
+                  "Folklore and identity is the great split of Sergei Parajanov. Parajanov was Armenian, but he worked in Ukraine under Soviet control, and he came to embody the Ukrainian story as fully as any Soviet citizen.",
+                  "His Armenian film, The Color of Pomegranates, shows that same passion turned toward his own culture. Side by side, the two films hold the duality of his two histories and his two passions."
+                ] },
+                { label: "refusal to assimilate", text: [
+                  "Parajanov uses symbolism and non-linear storytelling to subtly preserve Ukrainian culture within Soviet constraints, asserting national identity hidden within the Soviet narrative.",
+                  "Parajanov continues this approach, using symbolism to explore Armenian identity, another culture in the Soviet grasp, preserving it through artistic subtlety."
+                ] },
+                { label: "Shadows of Forgotten Ancestors · 1965 · Ukrainian", text: [
+                  "On the surface: the Hutsuls’ Romeo + Juliet. Hidden: a love letter to Ukrainian culture and history."
+                ] },
+                { label: "The Color of Pomegranates · 1969 · Armenian", text: [
+                  "A biopic without a narrative, told entirely through symbolism and abstract quotes."
+                ] }
+              ]
+            },
+            {
+              id: "war-trauma-satire",
+              open: true,
+              title: "War, Trauma, Satire",
+              year: "1977–2019",
+              movement: "shared trauma",
+              still: { src: `${UKRAINE_DECK}/ascent-1.jpg`, alt: "Still from The Ascent" },
+              more: [
+                { src: `${UKRAINE_DECK}/ascent-2.jpg`, alt: "Still from The Ascent" },
+                { src: `${UKRAINE_DECK}/state-funeral.jpg`, alt: "Still from State Funeral" },
+                { src: `${UKRAINE_DECK}/donbass-1.jpg`, alt: "Still from Donbass" },
+                { src: `${UKRAINE_DECK}/donbass-2.jpg`, alt: "Still from Donbass" },
+                { src: `${UKRAINE_DECK}/donbass-4.jpg`, alt: "Still from Donbass" }
+              ],
+              body: [
+                { label: "The Ascent · 1977 · Shepitko", text: [
+                  "Moral collapse. The inner cost of conflict and survival. Shared trauma."
+                ] },
+                { label: "State Funeral · 2019 · Loznitsa", text: [
+                  "The state controls grief, even in death. Collective trauma."
+                ] },
+                { label: "Donbass · 2018 · Loznitsa", text: [
+                  "The numbing effect of constant violence. Bureaucratic rot and its absurdity."
+                ] }
+              ],
+              related: [
+                { slug: "ballad-of-a-soldier-1959", title: "Ballad of a Soldier", year: 1959 },
+                { slug: "come-and-see-1985", title: "Come and See", year: 1985 },
+                { slug: "burnt-by-the-sun-1994", title: "Burnt by the Sun", year: 1994 },
+                { slug: "leviathan-2014", title: "Leviathan", year: 2014 },
+                { slug: "state-funeral-2019", title: "State Funeral", year: 2019 }
+              ]
+            },
+            {
+              id: "winter-on-fire",
+              title: "Ukraine’s Revolution",
+              director: "Evgeny Afineevsky",
+              country: "Ukraine",
+              year: 2015,
+              movement: "winter on fire",
+              clip: {
+                src: `${UKRAINE_BASE}/clips/ukraines-revolution.mp4`,
+                poster: `${UKRAINE_DECK}/winter-on-fire.jpg`,
+                alt: "Clip from Winter on Fire: Ukraine’s Fight for Freedom, fighting in the streets",
+                caption: "winter on fire: ukraine’s fight for freedom"
+              },
+              thesis: "Struggle for sovereignty. Moral resistance. Spiritual defiance.",
+              body: [
+                { text: [
+                  "A much shorter clip, cut in on a black slide: fighting in the streets, and a Ukrainian man saying he loves it, all for a free Ukraine.",
+                  "It marks the jump from film made under the Soviets to the fight for a free Ukraine as it is now."
+                ] }
+              ]
+            },
+            {
+              id: "contemporary",
+              open: true,
+              title: "Post-Independence & Contemporary Cinema",
+              country: "Ukraine",
+              year: "2020–2023",
+              movement: "art as survival",
+              still: { src: `${UKRAINE_DECK}/mavka.jpg`, alt: "Still from Mavka: The Forest Song" },
+              more: [
+                { src: `${UKRAINE_DECK}/earth-is-blue-1.jpg`, alt: "Still from The Earth Is Blue as an Orange" },
+                { src: `${UKRAINE_DECK}/earth-is-blue-2.jpg`, alt: "Still from The Earth Is Blue as an Orange" }
+              ],
+              body: [
+                { label: "Mavka: The Forest Song · 2023 · Ruban & Malamuzh", text: [
+                  "Preserving culture in the modern age. A hopeful vision, made in the midst of war."
+                ] },
+                { label: "The Earth Is Blue as an Orange · 2020 · Tsilyk", text: [
+                  "Art as survival. Resilience. Preserving identity through cinema."
                 ] }
               ]
             },
@@ -444,11 +592,16 @@ export const filmSection = {
               country: "Ukraine",
               year: 2018,
               movement: "ukraine speaks",
-              still: { src: `${UKRAINE_BASE}/stills/donbass-sausage-03.jpg`, alt: "Still from the closing sequence of Donbass" },
-              more: [{ src: `${UKRAINE_BASE}/stills/donbass-sausage-06.jpg`, alt: "Still from Donbass" }],
+              still: { src: `${UKRAINE_DECK}/donbass-outro.jpg`, alt: "Still from the closing sequence of Donbass" },
+              more: [
+                { src: `${UKRAINE_DECK}/donbass-3.jpg`, alt: "Still from Donbass" },
+                { src: `${UKRAINE_DECK}/donbass-5.jpg`, alt: "Still from Donbass" },
+                { src: `${UKRAINE_DECK}/donbass-6.jpg`, alt: "Still from Donbass" }
+              ],
               thesis: "From silence to satire, from montage to memory, Ukraine speaks.",
               body: [
                 { label: "the outro", text: [
+                  "The ending clip is the long, droning still shot of a framed cover-up that closes Donbass. My monologue runs over it and alongside it, using the silence Donbass leaves behind to carry the overall message.",
                   "This closing sequence echoes all the way back to Soviet City Symphonies. Films once crafted to glorify progress, union and spectacle of Soviet achievement. But here, that visual language is repurposed to a choreography of unease, satire and unresolved trauma.",
                   "This war did not begin in 2014, not in the 1900s, not in the 1800s. It is older. Older than Czars. Older than Empires. It stretches back to the Kyivan Rus’, to the deep roots of a people who have always been Ukrainian, even when they were not allowed to be.",
                   "And still, Ukraine lives in the shadow of those who try to define it, override it, erase it. But here it is, reclaiming its own story. Reclaiming the right to name its pain and imagine its future. And so, from silence to satire, from montage to memory, Ukraine speaks."

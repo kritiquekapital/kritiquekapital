@@ -1985,3 +1985,47 @@ a.reel-card-title:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.8
   .reel-chip { flex: 0 0 auto; white-space: nowrap; padding: 0.38rem 0.72rem; font-size: 0.82rem; }
   .reel-sources li { font-size: 0.82rem; }
 }
+
+/* films from the world cinema list that tie into a project chapter */
+.reel-related {
+  margin: 1.1rem 0 0.4rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.14);
+  border-radius: 12px;
+  background: rgba(var(--accent-rgb), 0.04);
+}
+.reel-related-label {
+  margin: 0 0 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(var(--accent-rgb), 0.85);
+}
+.reel-related-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.reel-related-link {
+  appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(245, 247, 251, 0.86);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+.reel-related-link:hover,
+.reel-related-link:focus-visible { outline: none; color: #fff; border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.1); }
+.reel-related-year { font-size: 0.72rem; color: rgba(245, 247, 251, 0.5); }
+
+/* a card someone jumped to from a project lights up for a moment */
+.reel-card.is-found { animation: reel-found 1.8s ease; }
+@keyframes reel-found {
+  0%, 30% { border-color: rgba(var(--accent-rgb), 0.8); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.25); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+}
+@media (prefers-reduced-motion: reduce) { .reel-card.is-found { animation: none; border-color: rgba(var(--accent-rgb), 0.8); } }
