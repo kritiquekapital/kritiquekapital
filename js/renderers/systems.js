@@ -168,6 +168,193 @@ function renderSeriesNav(nav, entries) {
   `;
 }
 
+// ── Views: tabs inside a project (an entry with `views`) ─────────────────────
+// A view is one of: "deck" (a slideshow of slides, each a chart with a line of
+// text, or a statement slide with no picture), "overview" (the entry's stats and
+// takeaways), "text" (headed paragraphs with optional pictures) and "method"
+// (bullets, the entry's code snippet and its links).
+
+function renderDeckSlide(slide, i, total) {
+  const counter = `${String(i + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+  const media = slide.statement
+    ? `<div class="systems-deck-statement"><p>${escapeHTML(slide.statement)}</p></div>`
+    : `<img class="systems-deck-image" src="${escapeHTML(slide.src ?? "")}" alt="${escapeHTML(slide.alt ?? "")}"
+            loading="${i === 0 ? "eager" : "lazy"}" decoding="async">`;
+  return `
+    <figure class="systems-deck-slide${i === 0 ? " is-active" : ""}" data-deck-slide="${i}"
+            aria-roledescription="slide" aria-label="${counter}"${i === 0 ? "" : " hidden"}>
+      <div class="systems-deck-media${slide.statement ? " systems-deck-media--statement" : ""}">${media}</div>
+      <figcaption class="systems-deck-info">
+        <p class="systems-deck-kicker"><span>${escapeHTML(slide.kicker ?? "")}</span><span class="systems-deck-count">${counter}</span></p>
+        ${slide.title ? `<p class="systems-deck-title">${escapeHTML(slide.title)}</p>` : ""}
+        ${(Array.isArray(slide.text) ? slide.text : slide.text ? [slide.text] : [])
+          .map(t => `<p class="systems-deck-text">${escapeHTML(t)}</p>`).join("")}
+      </figcaption>
+    </figure>
+  `;
+}
+
+function renderDeckView(view) {
+  const slides = Array.isArray(view.slides) ? view.slides : [];
+  return `
+    <div class="systems-deck" tabindex="0" aria-roledescription="carousel" aria-label="${escapeHTML(view.label ?? "slides")}">
+      <div class="systems-deck-stage">
+        ${slides.map((s, i) => renderDeckSlide(s, i, slides.length)).join("")}
+        <div class="systems-deck-arrows">
+          <button class="systems-deck-arrow systems-deck-arrow--prev" type="button" aria-label="previous slide">‹</button>
+          <button class="systems-deck-arrow systems-deck-arrow--next" type="button" aria-label="next slide">›</button>
+        </div>
+      </div>
+      <div class="systems-deck-dots">
+        ${slides.map((s, i) => `<button class="systems-deck-dot${i === 0 ? " is-active" : ""}" type="button"
+            data-deck-goto="${i}" aria-label="slide ${i + 1}${s.kicker ? `: ${escapeHTML(s.kicker)}` : ""}"></button>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderOverviewView(entry, view) {
+  const stats = Array.isArray(view.stats ?? entry.stats) ? (view.stats ?? entry.stats) : [];
+  const takeaways = Array.isArray(view.takeaways ?? entry.takeaways) ? (view.takeaways ?? entry.takeaways) : [];
+  return `
+    ${stats.length
+      ? `<div class="systems-detail-stats">
+           ${stats.map(s => `
+             <div class="systems-detail-stat">
+               <p class="systems-detail-stat-value">${escapeHTML(s.value ?? "")}</p>
+               <p class="systems-detail-stat-label">${escapeHTML(s.label ?? "")}</p>
+             </div>`).join("")}
+         </div>`
+      : ""}
+    ${takeaways.length
+      ? `<div class="systems-detail-takeaways">
+           <p class="systems-detail-section-label">${escapeHTML(view.takeawaysLabel ?? "key takeaways")}</p>
+           <ul class="systems-detail-takeaways-list">
+             ${takeaways.map(t => `<li>${escapeHTML(t)}</li>`).join("")}
+           </ul>
+         </div>`
+      : ""}
+    ${Array.isArray(view.blocks) && view.blocks.length
+      ? `<div class="systems-view-after">${renderTextView(view)}</div>`
+      : ""}
+  `;
+}
+
+function renderTextView(view) {
+  const blocks = Array.isArray(view.blocks) ? view.blocks : [];
+  return blocks.map(b => `
+    <div class="systems-view-block">
+      ${b.heading ? `<p class="systems-detail-section-label">${escapeHTML(b.heading)}</p>` : ""}
+      ${(b.paragraphs ?? []).map(p => `<p class="systems-view-text">${escapeHTML(p)}</p>`).join("")}
+      ${Array.isArray(b.bullets) && b.bullets.length
+        ? `<ul class="systems-detail-takeaways-list">${b.bullets.map(t => `<li>${escapeHTML(t)}</li>`).join("")}</ul>`
+        : ""}
+      ${b.image
+        ? `<img class="systems-view-image" src="${escapeHTML(b.image.src ?? "")}" alt="${escapeHTML(b.image.alt ?? "")}" loading="lazy" decoding="async">`
+        : ""}
+    </div>
+  `).join("");
+}
+
+function renderMethodView(entry, view) {
+  const links = Array.isArray(view.links) ? view.links : [];
+  return `
+    ${renderTextView(view)}
+    ${entry.codeSnippet
+      ? `<div class="systems-detail-code">
+           <p class="systems-detail-section-label">${escapeHTML(entry.codeSnippet.label ?? "")}</p>
+           <pre class="systems-detail-code-block"><code>${escapeHTML(entry.codeSnippet.code ?? "")}</code></pre>
+           ${entry.codeSnippet.caption ? `<p class="systems-detail-code-caption">${escapeHTML(entry.codeSnippet.caption)}</p>` : ""}
+         </div>`
+      : ""}
+    ${links.length
+      ? `<div class="systems-detail-links">${links.map(l => renderLink(l, "systems-detail-inline-link--quiet")).join("")}</div>`
+      : ""}
+  `;
+}
+
+function renderView(entry, view) {
+  switch (view.type) {
+    case "deck":     return renderDeckView(view);
+    case "overview": return renderOverviewView(entry, view);
+    case "method":   return renderMethodView(entry, view);
+    default:         return renderTextView(view);
+  }
+}
+
+function renderViews(entry) {
+  const views = entry.views;
+  const id = escapeHTML(entry.id ?? "project");
+  return `
+    <div class="systems-view-tabs" role="tablist" aria-label="${escapeHTML(entry.title ?? "project")} sections">
+      ${views.map((v, i) => `
+        <button class="systems-view-tab${i === 0 ? " is-active" : ""}" type="button" role="tab"
+                id="${id}-tab-${i}" aria-controls="${id}-view-${i}" aria-selected="${i === 0}"
+                tabindex="${i === 0 ? 0 : -1}" data-view-index="${i}">${escapeHTML(v.label ?? `part ${i + 1}`)}</button>`).join("")}
+    </div>
+    ${views.map((v, i) => `
+      <div class="systems-view${i === 0 ? " is-active" : ""}" role="tabpanel" id="${id}-view-${i}"
+           aria-labelledby="${id}-tab-${i}"${i === 0 ? "" : " hidden"}>
+        ${renderView(entry, v)}
+      </div>`).join("")}
+  `;
+}
+
+function bindDeck(deckEl, entryId) {
+  const slides = [...deckEl.querySelectorAll(".systems-deck-slide")];
+  const dots = [...deckEl.querySelectorAll(".systems-deck-dot")];
+  if (!slides.length) return;
+  let at = 0;
+  const go = (n, via) => {
+    at = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => { s.classList.toggle("is-active", i === at); s.hidden = i !== at; });
+    dots.forEach((d, i) => d.classList.toggle("is-active", i === at));
+    track("systems_deck_slide", { project: entryId, slide: at + 1, via });
+  };
+  deckEl.querySelector(".systems-deck-arrow--prev")?.addEventListener("click", () => go(at - 1, "arrow"));
+  deckEl.querySelector(".systems-deck-arrow--next")?.addEventListener("click", () => go(at + 1, "arrow"));
+  dots.forEach((d, i) => d.addEventListener("click", () => go(i, "dot")));
+  deckEl.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft")  { e.preventDefault(); go(at - 1, "key"); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1, "key"); }
+  });
+  let x0 = null;
+  deckEl.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  deckEl.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1), "swipe");
+    x0 = null;
+  }, { passive: true });
+}
+
+function bindViews(detailEl, entry) {
+  const tabs = [...detailEl.querySelectorAll(".systems-view-tab")];
+  const panels = [...detailEl.querySelectorAll(".systems-view")];
+  if (!tabs.length) return;
+  const show = (i, focus = false) => {
+    tabs.forEach((t, k) => {
+      const on = k === i;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    panels.forEach((p, k) => { p.classList.toggle("is-active", k === i); p.hidden = k !== i; });
+    track("systems_view_open", { project: entry.id, view: entry.views?.[i]?.id ?? i });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(i));
+    t.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        show((i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length, true);
+      }
+    });
+  });
+  detailEl.querySelectorAll(".systems-deck").forEach(d => bindDeck(d, entry.id));
+}
+
 function renderSystemsDetail(entry, entries = [], nav = null) {
   const stats = Array.isArray(entry.stats) ? entry.stats : [];
   const takeaways = Array.isArray(entry.takeaways) ? entry.takeaways : [];
@@ -201,6 +388,7 @@ function renderSystemsDetail(entry, entries = [], nav = null) {
 
         <p class="systems-detail-hook">${escapeHTML(entry.hook ?? "")}</p>
 
+        ${Array.isArray(entry.views) && entry.views.length ? renderViews(entry) : `
         ${stats.length
           ? `
             <div class="systems-detail-stats">
@@ -238,6 +426,7 @@ function renderSystemsDetail(entry, entries = [], nav = null) {
             </div>
           `
           : ""}
+        `}
 
         ${renderSeriesNav(nav, entries)}
       </div>
@@ -298,6 +487,8 @@ function bindSystemsGrid(scope = document) {
 
       detailShell.querySelector(".systems-detail-back")
         ?.addEventListener("click", showGrid);
+
+      bindViews(detailShell, entry);
 
       detailShell.querySelectorAll("[data-systems-goto]").forEach(btn => {
         btn.addEventListener("click", () => showDetail(Number(btn.dataset.systemsGoto), "series-nav"));
