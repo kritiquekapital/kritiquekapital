@@ -160,7 +160,7 @@ END AS tier`,
           stats: [
             { value: "+8.4 pts", label: "fewer outs than the league on the same bases-empty grounders (z = 4.0)" },
             { value: "≈21 runs", label: "above expected over two seasons, 15.7 of them in 2026" },
-            { value: "13",       label: "SQL modules, one question each" },
+            { value: "16",       label: "SQL modules, one question each" },
             { value: "5 of 544", label: "hitter-seasons with his mix of speed, weak contact + few strikeouts" }
           ],
           codeSnippet: {
@@ -178,12 +178,248 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
             caption: "Every grounder is graded against league grounders hit the same way (exit velocity, launch angle, direction), with Simpson left out. Statcast's own xBA already counts speed on some weak contact, so I built a rate that ignores it."
           },
           takeaways: [
-            "He wins most on the \"sure\" outs: on grounders the league turns into outs 90%+ of the time, his gap is +.110, more than double the speed group's +.045.",
-            "2026 was the breakout: from 67th of 294 hitters to 3rd of 301, with the same sprint speed, at home and on the road.",
-            "He avoids double plays and takes extra bases: first to third on 50% of singles against 37% expected, thrown out 0 times in 46 tries.",
-            "Expect some of it to stick, not all: the grounder edge barely repeats year to year (r = .16), so my 2027 estimate is about a third of his 2026 level.",
-            "Bat him leadoff: leadoff hitters start 65% of their trips with the bases empty, worth about 4.5 runs a season over batting ninth.",
+            "The expected stats can't see him: exit velocity, xBA and xwOBA read his results as luck, but most of his edge over his contact quality is speed.",
+            "He wins most on the sure outs: on grounders the league turns into outs 90%+ of the time, his gap is +.110, more than double the speed group's +.045.",
+            "He beat 27.4 expected outs on bases-empty grounders over two seasons, the most in baseball.",
+            "2026 was the breakout: from 67th of 294 hitters to 3rd of 301, at the same sprint speed, at home and on the road.",
+            "About 21 runs above expected over two seasons, 15.7 of them in 2026. WAR already counts them; the contact-quality view misses them.",
+            "Lead him off, right in front of Díaz: across all 144 real 2026 Rays lineups he started, leadoff was his best slot against righties, and slots 3 and 4 were his dead spots.",
+            "My cautious 2027 estimate keeps about a third of his 2026 edge. I read it as a floor, since his 2026 jump came with real changes in how he played.",
             "What didn't hold up: a carryover effect on the next hitter, and bunts setting up his swings. Both washed out with a bigger sample."
+          ],
+          // Tabs in the detail view. The first one opens by default.
+          views: [
+            {
+              id: "case",
+              label: "the case",
+              type: "deck",
+              slides: [
+                {
+                  kicker: "the thesis",
+                  statement: "Every ground ball Simpson hits is a three-leg parlay for the defense: field it, throw it, catch it. His speed shortens the odds on every leg. A walk caps him at first. A ball in play has no ceiling.",
+                  text: [
+                    "The standard models grade him on how hard he hits the ball, and he's in the 1st percentile for exit velocity. So wOBA, xBA and xwOBA read his results as luck. I think they're asking the wrong question. The real one is how often the defense wins all three legs.",
+                    "I tested it with every regular-season pitch from 2025 and 2026, in SQL and Python, against four control groups: the top 5% in sprint speed with Simpson left out, slow elite-contact hitters (the Arraez type), slow runners who still steal (the Naylor type) and average runners."
+                  ]
+                },
+                {
+                  kicker: "the parlay",
+                  src: "assets/images/systems/simpson/01_parlay_by_band.png",
+                  alt: "Bar chart: on sure-out grounders the league is out 94% of the time and Simpson 83%; likely outs 82% vs 74%; toss-ups 59% vs 54%.",
+                  title: "A sure out is still a three-leg bet.",
+                  text: [
+                    "On grounders the league turns into outs 90% of the time or more, he's out only 83% of the time. The surer the out, the bigger his edge, which is the parlay at its purest: the defense does everything right and still has to beat his legs.",
+                    "Across every bases-empty grounder, he was out 8.4 points less often than the league on balls hit the same way (z = 4.0). The rest of the top 5% of sprinters beat that line by 4.1 points, and average runners by zero."
+                  ]
+                },
+                {
+                  kicker: "the volume",
+                  src: "assets/images/systems/simpson/04_speed_vs_parlay.png",
+                  alt: "Scatter of sprint speed against grounder gap; Simpson's dot is the largest, 27.4 outs beaten.",
+                  title: "Not the fastest, not the top rate. The most outs beaten.",
+                  text: [
+                    "He beat 27.4 expected outs on bases-empty grounders over 2025-26, the most in baseball. Jackson Chourio was next at 21.6 and Bobby Witt Jr. at 20.2.",
+                    "Faster runners exist, and a few hitters post a higher rate on fewer chances. His rate still ranks 5th of 239, and on sure outs he's first among hitters with 40 or more. Nobody else puts this many grounders in play and wins this often."
+                  ]
+                },
+                {
+                  kicker: "the breakout",
+                  src: "assets/images/systems/simpson/02_breakout.png",
+                  alt: "Slope chart: Simpson's grounder gap rose from +.033 in 2025 to +.128 in 2026 while the speed group stayed near +.04.",
+                  title: "Same speed, triple the edge.",
+                  text: [
+                    "His sprint speed held at 29.5 ft/s, and his edge jumped from +.033 (67th of 294 hitters) to +.128 (3rd of 301). It held at home and on the road.",
+                    "The speed group stayed near +.04 both years. His legs didn't change, so the jump points to how he used them: what he did at the plate changed, not how fast he ran."
+                  ]
+                },
+                {
+                  kicker: "month by month",
+                  src: "assets/images/systems/simpson/07_month_by_month.png",
+                  alt: "Line chart of Simpson's monthly grounder gap, peaking at +.170 in July and +.218 in August 2026.",
+                  title: "It built through the season.",
+                  text: [
+                    "The 2026 edge grew as the year went on and peaked in July (+.170) and August (+.218), the opposite of a hot April that fades.",
+                    "It came with real changes in how he played: more than twice as many bunts and more chopped grounders. That's why I don't read the breakout as one lucky stretch."
+                  ]
+                },
+                {
+                  kicker: "the profile",
+                  src: "assets/images/systems/simpson/06_percentiles.png",
+                  alt: "Percentile bars: speed 95, strikeout avoidance 99, ground-ball rate 100; exit velocity 1, launch angle 0, walk rate 4.",
+                  title: "Elite at the parlay, last at what the models watch.",
+                  text: [
+                    "He's near the bottom of the league in exit velocity, launch angle and walk rate, and near the top in speed, strikeout avoidance and ground-ball rate. The models watch the first group. The parlay runs on the second.",
+                    "Only 5 of 544 hitter-seasons pair top-10% speed with bottom-10% exit velocity and rare strikeouts, and two of them are his. There's almost no one to compare him to, which is part of why the usual tools misread him."
+                  ]
+                },
+                {
+                  kicker: "on the bases",
+                  src: "assets/images/systems/simpson/12_on_the_bases.png",
+                  alt: "Bars: first to third on a single 50% vs 37% expected; double plays 21% vs 31% expected; steal success 78% vs 72% break-even.",
+                  title: "The parlay keeps paying once he's on.",
+                  text: [
+                    "He went first to third on half his chances against 37% expected and was never thrown out in 46 tries. He hit into a double play on 21% of his chances against 31% expected, and stole 90 bases in 116 tries, above the 72% break-even.",
+                    "With a runner on, though, the defense turns the bet down. When it can't get him at first, it takes the sure out at another base, so his outs cost his team a little more than expected."
+                  ]
+                },
+                {
+                  kicker: "the runs",
+                  src: "assets/images/systems/simpson/08_runs_line_score.png",
+                  alt: "Scoreboard of runs above expected: Simpson 2025 +5.1, Simpson 2026 +15.7, speed group average +3.1.",
+                  title: "15.7 runs in 2026.",
+                  text: [
+                    "About 21 runs above expected over two seasons, 15.7 of them in 2026. That's roughly 1.5 wins by the usual 10-runs-per-win rule, and about five times the average speed-group season.",
+                    "WAR already counts these runs, because it uses what actually happened. What misses them is the contact-quality view (exit velocity, xBA, xwOBA), which reads his results as luck. This study says most of it is speed."
+                  ]
+                },
+                {
+                  kicker: "the lineup",
+                  src: "assets/images/systems/simpson/10_lineup_card.png",
+                  alt: "Lineup card heat map: Simpson's runs by lineup slot against righties, against lefties and in 2027; slots 3 and 4 marked as dead spots.",
+                  title: "Lead him off. Keep him out of 3 and 4.",
+                  text: [
+                    "His edge lives with the bases empty, when the defense has no lead runner to take and has to win every leg against him. Leadoff hitters start 65% of their plate appearances that way, the most of any slot, and they bat the most, about 4.6 times a game.",
+                    "Slots 3 and 4 come up with the bases empty the least (53% and 51%), so the parlay has the least room to work. Across all 144 real Rays lineups he started in 2026, they were his worst slots in every version I ran."
+                  ]
+                },
+                {
+                  kicker: "simpson vs díaz",
+                  src: "assets/images/systems/simpson/11_swap_test.png",
+                  alt: "Bars: Simpson 1st and Díaz 2nd beats Díaz 1st by 2.7 runs per 162 games overall, and in every split.",
+                  title: "Simpson leading off wins in every split.",
+                  text: [
+                    "In the Rays' usual lineup, Simpson 1st and Díaz 2nd beats Díaz 1st and Simpson 2nd by 2.7 runs per 162 games. It wins at home and on the road, against both hands, and in 81% of 200 resamples.",
+                    "Both hitters gain from the swap. Simpson gets more bases-empty trips to the plate, and Díaz reaches base more often with runners on, so the two splits point the same way."
+                  ]
+                },
+                {
+                  kicker: "2027",
+                  src: "assets/images/systems/simpson/09_2027_range.png",
+                  alt: "Range: 4.5 runs at the cautious floor, 9.3 at his two-season level and 14.1 at his 2026 level.",
+                  title: "A floor, not a forecast.",
+                  text: [
+                    "Across the league, a grounder edge barely repeats from one year to the next (r = .16, against .95 for sprint speed). So my cautious estimate keeps about a third of his 2026 edge, worth about 4.5 runs a season.",
+                    "I read that as a floor. His edge pointed the same way both seasons, built through 2026 and came with changes in his approach, which a method that pulls everyone back toward average can't see. At his two-season level it's about 9 runs, and at his 2026 level about 14. With a lockout looming over 2027, the test may take longer to settle."
+                  ]
+                },
+                {
+                  kicker: "the verdict",
+                  statement: "Lead him off, every day, until he proves otherwise. He's a slap hitter slapping like no one else, and the data says the defense keeps losing the parlay.",
+                  text: [
+                    "That's my take from watching him and from the data. Against lefties the model slightly prefers him lower, but that split rests on 40 starts, and leading him off costs about a run a season, inside the model's margin of error.",
+                    "Even at the cautious 2027 estimate, leadoff and 9th come out about even, and batting 9th costs him about 140 plate appearances a season. Keep him at the top and let the parlay run."
+                  ]
+                }
+              ]
+            },
+            {
+              id: "findings",
+              label: "findings",
+              type: "overview",
+              blocks: [
+                {
+                  heading: "the question",
+                  paragraphs: [
+                    "Chandler Simpson almost never walks and rarely hits the ball hard, so contact-quality stats grade him as a weak hitter who got lucky. My question was whether that luck is really speed: whether a ground ball from the fastest player in baseball is worth more than the same ground ball from anyone else.",
+                    "To answer it, I graded every ball in play against league balls hit the same way, with Simpson left out, then priced the difference in runs. Each of the 16 SQL modules asks one question, from \"does he beat out more grounders?\" to \"where should the Rays bat him?\""
+                  ]
+                },
+                {
+                  heading: "what didn't hold up",
+                  bullets: [
+                    "Carryover to the next hitter: hitters did better after his infield singles at first (+.133 wOBA), but the interval crossed zero, and over about 400 plate appearances with him on first the effect disappeared. Pitchers did throw the next hitter more fastballs, but it didn't turn into runs.",
+                    "Bunting as a setup: his swinging grounders beat expectations by the same amount (about .08) whether or not he had bunted recently."
+                  ]
+                },
+                {
+                  heading: "limits",
+                  bullets: [
+                    "Two seasons, and most of the value comes from 2026. 2027 is the real test, and a lockout looms over it at the time of writing (December 2026).",
+                    "The expected rates don't account for fielder quality or how far in the infield was playing.",
+                    "The one-player samples are small (326 bases-empty grounders, 77 double-play chances, 68 extra-base chances), so the intervals are wide.",
+                    "The lineup model uses the starting pitcher's hand for the whole game and doesn't model pinch hitters or other in-game changes."
+                  ]
+                }
+              ]
+            },
+            {
+              id: "lineup",
+              label: "the lineup",
+              type: "text",
+              blocks: [
+                {
+                  heading: "where to bat him",
+                  paragraphs: [
+                    "The Rays lead off with Yandy Díaz, the modern choice: the best on-base hitter goes first. I built an exact model of a nine-inning game, steals included, and ran it on all 144 real lineups Simpson started in 2026, with each Ray's own results split by the starting pitcher's hand.",
+                    "Against righties, leadoff was his best slot. In the usual lineup, Simpson 1st and Díaz 2nd beat Díaz 1st by 2.7 runs per 162 games, at home and on the road, against both hands, and in 81% of 200 resamples (90% range -2.0 to +7.1). Díaz gains too: he reaches base more often with runners on."
+                  ],
+                  image: { src: "assets/images/systems/simpson/10_lineup_card.png", alt: "Lineup card heat map of Simpson's runs by slot." }
+                },
+                {
+                  heading: "why the middle of the order is a dead spot",
+                  paragraphs: [
+                    "This is the parlay applied to the lineup. His power is the havoc he causes on a ground ball with the bases empty, when the defense has no lead runner to take and has to win every leg against him. In 2026 his edge was worth +.030 runs per plate appearance with the bases empty and almost nothing with runners on.",
+                    "Slots 3 and 4 come up with the bases empty the least of any slot (53% and 51%, against 65% leading off), so that's where his edge has the least room to work, and they were his worst slots in every version. Leadoff does the opposite: the most bases-empty turns and the most turns. Ninth works for the same reason on a smaller scale, with the top of the order behind him."
+                  ]
+                },
+                {
+                  heading: "the best order, by pitcher hand",
+                  paragraphs: [
+                    "Searching for the best order of the Rays' usual nine puts Simpson first against righties and over all games, about 6 runs a season better than the order they used, with Aranda and Díaz behind him. Against lefties the search leads off with Caminero and bats Simpson 7th.",
+                    "If his edge shrinks to my cautious 2027 estimate, the swap gain falls to about a run and 9th, right in front of Aranda and Díaz, becomes his best slot. The search can miss the very best order, so I treat these as strong candidates rather than the final word."
+                  ]
+                },
+                {
+                  heading: "why lead off against lefties too",
+                  paragraphs: [
+                    "The model's preference for batting him lower against lefties comes from his split against left-handed pitching, which rests on 40 of his 144 starts. The parlay doesn't care who's pitching: a ground ball with the bases empty is the same three-leg bet against anyone.",
+                    "I'd trust the parlay over the split and let him learn lefties by facing them at the top of the order. If the split is real, it will show, and finding out costs about a run a season, which is inside the model's margin of error."
+                  ]
+                },
+                {
+                  heading: "my verdict",
+                  paragraphs: [
+                    "Lead him off, every day, until he proves otherwise. That's my take from watching him and from the data. Even at the cautious 2027 estimate, leadoff and 9th come out about even, and 9th costs him about 140 plate appearances a season."
+                  ]
+                }
+              ]
+            },
+            {
+              id: "method",
+              label: "method + code",
+              type: "method",
+              blocks: [
+                {
+                  heading: "the data",
+                  paragraphs: [
+                    "Every regular-season pitch from 2025 and 2026 from Baseball Savant (Statcast), pulled with pybaseball, plus steals and other game data from MLB's public stats API. It all loads into one SQLite database, and each module is a SQL file that builds its tables from the ones before it. Python handles the downloads, the statistics and the lineup model."
+                  ]
+                },
+                {
+                  heading: "how i measured it",
+                  bullets: [
+                    "A speed-blind expected rate: every ball in play is graded against the league average for balls hit the same way (exit velocity, launch angle, direction, and the base-out state where it matters), with Simpson left out. Statcast's own xBA already counts speed on some weak contact, so I built a rate that ignores it.",
+                    "Control groups: the top 5% in sprint speed, elite-contact slow hitters (the Arraez type), slow runners who still steal (the Naylor type) and average runners.",
+                    "Runs from run expectancy (RE24). Statcast's per-pitch run values scored a double play the same as a single out, so I priced every play from RE24 instead, where a double play costs about twice as much.",
+                    "Checks on everything: 95% intervals, permutation tests against the speed group, his rank among all hitters, and a league-wide test that sprint speed predicts each result (r = .40 for grounders, .54 for double plays, .60 for extra bases).",
+                    "Lineups: an exact Markov model of a nine-inning game, with steals, each runner's extra-base odds and double plays by speed, run on every real 2026 Rays lineup and split by pitcher hand, home and road."
+                  ]
+                },
+                {
+                  heading: "what i'd do next",
+                  bullets: [
+                    "Rerun everything on 2027 to see how much of the 2026 jump was skill, lockout permitting.",
+                    "Add infield defense to the expected rates, so a ball to an elite shortstop is expected to be an out more often.",
+                    "Test whether defenses play him shallower, using fielder starting positions, and whether that opens up line drives over the infield.",
+                    "Test Luis Durango, the Yankees prospect and lefty slap hitter, once he has enough Triple-A ground balls in public Statcast data.",
+                    "Make the lineup model more complete, with pinch hitters and the actual pitcher for each plate appearance."
+                  ]
+                }
+              ],
+              links: [
+                { label: "source", href: "https://github.com/kritiquekapital/.oSimpson.sql" }
+              ]
+            }
           ]
         },
         {
