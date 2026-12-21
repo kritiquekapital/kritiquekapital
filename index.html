@@ -3,14 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>.oCam</title>
+  <title>kritiquekapital | Cameron Greenleaf</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kritiquekapital">
+  <meta property="og:title" content="kritiquekapital | Cameron Greenleaf">
+  <meta property="og:url" content="https://kritiquekapital.com/">
+  <meta property="og:image" content="https://kritiquekapital.com/assets/brand/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="[kk] kritiquekapital logo with the name Cameron Greenleaf">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="kritiquekapital | Cameron Greenleaf">
+  <meta name="twitter:image" content="https://kritiquekapital.com/assets/brand/og-card.png">
 
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96x96.png">
   <link rel="icon" href="/assets/icons/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/assets/icons/site.webmanifest">
-  <link rel="mask-icon" href="/assets/icons/safari-pinned-tab.svg" color="#5bbad5">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +39,7 @@
 
   <meta name="msapplication-TileColor" content="#0c0d11">
   <meta name="theme-color" content="#0c0d11">
+  <script src="js/season.js"></script>
 
   <link rel="stylesheet" href="css/radial.css">
   <link rel="stylesheet" href="css/sections/resume-section.css">
@@ -89,7 +101,6 @@
           </div>
 
           <button class="center" id="centerHub" aria-label="Return to home view">
-            <span class="center-core">.oCam</span>
             <span class="center-greetings" aria-hidden="true">
               <span class="center-greeting" style="--greeting-delay: 0s;">hello!</span>
               <span class="center-greeting" style="--greeting-delay: 3.5s;">привет!</span>
@@ -104,12 +115,20 @@
   
   <a class="brand-mark" id="brandMark" href="/" aria-label="Kritique Kapital, home">
     <svg class="bm-svg" viewBox="0 0 190 120" aria-hidden="true" focusable="false">
-      <path d="M30 14H12V106H30" fill="none" stroke="#8fd6ff" stroke-width="10"/><path d="M122 14H140V106H122" fill="none" stroke="#8fd6ff" stroke-width="10"/>
-      <path fill="#8fd6ff" d="M39.62800000000001 86.75V33.248000000000005H48.656000000000006V64.402L62.642 47.826H73.224L60.2 62.922L73.964 86.75H63.604L54.428000000000004 69.508L48.656000000000006 75.05799999999999V86.75Z M81.81 86.75V33.248000000000005H90.838V64.402L104.824 47.826H115.406L102.382 62.922L116.146 86.75H105.786L96.61 69.508L90.838 75.05799999999999V86.75Z"/>
+      <path class="bm-br" d="M30 14H12V106H30" fill="none" stroke="#8fd6ff" stroke-width="10"/><path class="bm-br" d="M122 14H140V106H122" fill="none" stroke="#8fd6ff" stroke-width="10"/>
+      <path class="bm-acc" fill="#8fd6ff" d="M39.62800000000001 86.75V33.248000000000005H48.656000000000006V64.402L62.642 47.826H73.224L60.2 62.922L73.964 86.75H63.604L54.428000000000004 69.508L48.656000000000006 75.05799999999999V86.75Z M81.81 86.75V33.248000000000005H90.838V64.402L104.824 47.826H115.406L102.382 62.922L116.146 86.75H105.786L96.61 69.508L90.838 75.05799999999999V86.75Z"/>
       <g id="bmName" fill="#f5f7fb"></g>
       <rect id="bmCur" class="bm-cur" x="154" y="96" width="24" height="10" fill="#8fd6ff"/>
     </svg>
   </a>
+
+  <div class="season-picker" id="seasonPicker" role="group" aria-label="Site color">
+    <button type="button" data-season="auto" aria-label="Color follows the season" title="Auto: follows the season"><span></span></button>
+    <button type="button" data-season="winter" aria-label="Winter, ice blue" title="Winter" style="--dot:#8fd6ff"><span></span></button>
+    <button type="button" data-season="spring" aria-label="Spring, mint" title="Spring" style="--dot:#8edfc0"><span></span></button>
+    <button type="button" data-season="summer" aria-label="Summer, sun" title="Summer" style="--dot:#efc488"><span></span></button>
+    <button type="button" data-season="autumn" aria-label="Autumn, rust" title="Autumn" style="--dot:#ffb89d"><span></span></button>
+  </div>
 
   <span class="site-mark" aria-hidden="true">© .oCam Studios</span>
 
