@@ -1,22 +1,63 @@
 import { escapeHTML } from "../utils.js";
 import { track }      from "../analytics.js";
+import { renderThumbArt } from "./systems-thumbs.js";
+
+// ── Titles ────────────────────────────────────────────────────────────────────
+// A title that starts with ".o" (the .o series) gets its prefix styled on its own.
+
+function renderTitle(title = "") {
+  const text = String(title);
+  if (text.startsWith(".o")) {
+    const rest = text.slice(2);
+    return `<span class="systems-o-mark">.o</span>${rest ? `<span class="systems-o-name">${escapeHTML(rest)}</span>` : ""}`;
+  }
+  return escapeHTML(text);
+}
+
+function renderStatus(status, extraClass = "") {
+  if (!status?.label) return "";
+  const tone = status.tone === "wip" ? "wip" : "live";
+  return `<span class="systems-status systems-status--${tone} ${extraClass}">${escapeHTML(status.label)}</span>`;
+}
 
 // ── Card ──────────────────────────────────────────────────────────────────────
 
-function renderSystemsThumb(entry) {
-  return entry.image
-    ? `<div class="systems-card-thumb">
-         <img src="${escapeHTML(entry.image)}" alt="" loading="lazy" />
-       </div>`
-    : `<div class="systems-card-thumb systems-card-thumb--placeholder"></div>`;
+function renderSeriesNo(seriesPos) {
+  if (!seriesPos) return "";
+  const pad = n => String(n).padStart(2, "0");
+  return `<span class="systems-card-series-no" aria-hidden="true">${pad(seriesPos.n)}<span>/${pad(seriesPos.of)}</span></span>`;
 }
 
-function renderSystemsCard(entry, index) {
+function renderSystemsThumb(entry, seriesPos = null) {
+  const art = entry.thumbArt ? renderThumbArt(entry.thumbArt) : "";
+  if (art) {
+    return `<div class="systems-card-thumb systems-card-thumb--art" aria-hidden="true">
+         ${art}
+         ${renderSeriesNo(seriesPos)}
+       </div>`;
+  }
+  if (entry.image) {
+    return `<div class="systems-card-thumb">
+         <img src="${escapeHTML(entry.image)}" alt="" loading="lazy" />
+         ${renderSeriesNo(seriesPos)}
+       </div>`;
+  }
+  if (entry.glyph || seriesPos) {
+    return `<div class="systems-card-thumb systems-card-thumb--placeholder systems-card-thumb--glyph" aria-hidden="true">
+         ${entry.glyph ? `<span class="systems-card-glyph">${escapeHTML(entry.glyph)}</span>` : ""}
+         ${renderSeriesNo(seriesPos)}
+       </div>`;
+  }
+  return `<div class="systems-card-thumb systems-card-thumb--placeholder"></div>`;
+}
+
+function renderSystemsCard(entry, index, seriesPos = null) {
   const isFeatured = entry.variant === "featured";
+  const isSeries   = seriesPos !== null;
 
   return `
     <article
-      class="systems-card systems-card--${escapeHTML(entry.variant)}"
+      class="systems-card systems-card--${escapeHTML(entry.variant)}${isSeries ? " systems-card--series" : ""}"
       data-systems-index="${index}"
       data-systems-variant="${escapeHTML(entry.variant)}"
       tabindex="0"
@@ -28,13 +69,19 @@ function renderSystemsCard(entry, index) {
           ${entry.eyebrow
             ? `<p class="systems-card-eyebrow">${escapeHTML(entry.eyebrow)}</p>`
             : ""}
-          <h3 class="systems-card-title">${escapeHTML(entry.title ?? "")}</h3>
-          <p class="systems-card-hook">${escapeHTML(entry.hook ?? "")}</p>
-          ${isFeatured
-            ? `<span class="systems-card-cta">view project →</span>`
-            : `<span class="systems-card-cta systems-card-cta--mini">details ▾</span>`}
+          <h3 class="systems-card-title">${renderTitle(entry.title ?? "")}</h3>
+          ${entry.tagline
+            ? `<p class="systems-card-tagline">${escapeHTML(entry.tagline)}</p>`
+            : ""}
+          <p class="systems-card-hook">${escapeHTML(entry.cardHook ?? entry.hook ?? "")}</p>
+          <div class="systems-card-foot">
+            ${isFeatured
+              ? `<span class="systems-card-cta">view project →</span>`
+              : `<span class="systems-card-cta systems-card-cta--mini">details ▾</span>`}
+            ${renderStatus(entry.status)}
+          </div>
         </div>
-        ${renderSystemsThumb(entry)}
+        ${renderSystemsThumb(entry, seriesPos)}
       </div>
 
       ${!isFeatured
@@ -52,28 +99,102 @@ function renderSystemsCard(entry, index) {
   `;
 }
 
-// ── Featured detail stage ────────────────────────────────────────────────────
+// ── Groups (the .o series shelf, then everything else) ───────────────────────
 
-function renderSystemsDetail(entry) {
-  const stats = Array.isArray(entry.stats) ? entry.stats : [];
-  const takeaways = Array.isArray(entry.takeaways) ? entry.takeaways : [];
+function groupEntries(module, entries) {
+  const groups = Array.isArray(module.groups) ? module.groups : [];
+  if (!groups.length) return [{ group: null, items: entries.map((entry, index) => ({ entry, index })) }];
+
+  const out = groups.map(group => ({ group, items: [] }));
+  const leftovers = [];
+  entries.forEach((entry, index) => {
+    const slot = out.find(g => g.group.key === entry.group);
+    (slot ? slot.items : leftovers).push({ entry, index });
+  });
+  if (leftovers.length) out.push({ group: null, items: leftovers });
+  return out.filter(g => g.items.length);
+}
+
+function renderGroup({ group, items }) {
+  const isSeries = Boolean(group?.series);
+  const cards = items
+    .map(({ entry, index }, i) =>
+      renderSystemsCard(entry, index, isSeries ? { n: i + 1, of: items.length } : null))
+    .join("");
+
+  if (!group) return `<div class="systems-grid">${cards}</div>`;
 
   return `
-    <div class="systems-detail">
+    <div class="systems-group${isSeries ? " systems-group--series" : ""}">
+      <header class="systems-group-head">
+        <h3 class="systems-group-label">${renderTitle(group.label ?? "")}</h3>
+        ${group.note ? `<p class="systems-group-note">${escapeHTML(group.note)}</p>` : ""}
+      </header>
+      <div class="systems-grid${isSeries ? " systems-grid--series" : ""}">${cards}</div>
+    </div>
+  `;
+}
+
+// ── Featured detail stage ────────────────────────────────────────────────────
+
+function renderLink(link, extraClass = "") {
+  if (!link?.href) return "";
+  return `<a class="systems-detail-inline-link ${extraClass}" href="${escapeHTML(link.href)}" target="_blank" rel="noopener">
+       ${escapeHTML(link.label ?? "read more")} ↗
+     </a>`;
+}
+
+function renderSeriesNav(nav, entries) {
+  if (!nav) return "";
+  const prev = nav.prev !== null ? entries[nav.prev] : null;
+  const next = nav.next !== null ? entries[nav.next] : null;
+  return `
+    <nav class="systems-series-nav" aria-label="more in the .o series">
+      ${prev
+        ? `<button class="systems-series-step" type="button" data-systems-goto="${nav.prev}">
+             <span class="systems-series-step-dir">‹ previous</span>
+             <span class="systems-series-step-title">${renderTitle(prev.title)}</span>
+           </button>`
+        : `<span></span>`}
+      ${next
+        ? `<button class="systems-series-step systems-series-step--next" type="button" data-systems-goto="${nav.next}">
+             <span class="systems-series-step-dir">next ›</span>
+             <span class="systems-series-step-title">${renderTitle(next.title)}</span>
+           </button>`
+        : `<span></span>`}
+    </nav>
+  `;
+}
+
+function renderSystemsDetail(entry, entries = [], nav = null) {
+  const stats = Array.isArray(entry.stats) ? entry.stats : [];
+  const takeaways = Array.isArray(entry.takeaways) ? entry.takeaways : [];
+  const links = Array.isArray(entry.links) ? entry.links : [];
+
+  return `
+    <div class="systems-detail${nav ? " systems-detail--series" : ""}">
       <button class="systems-detail-back" type="button" aria-label="back to systems">
         <span>‹</span> systems
       </button>
 
       <div class="systems-detail-body">
+        ${nav
+          ? `<p class="systems-detail-series">${renderTitle(".o")}<span> series · ${String(nav.n).padStart(2, "0")} of ${String(nav.of).padStart(2, "0")}</span></p>`
+          : ""}
         ${entry.eyebrow
           ? `<p class="systems-detail-eyebrow">${escapeHTML(entry.eyebrow)}</p>`
           : ""}
-        <h2 class="systems-detail-title">${escapeHTML(entry.title ?? "")}</h2>
+        <h2 class="systems-detail-title">${renderTitle(entry.title ?? "")}</h2>
+        ${entry.tagline
+          ? `<p class="systems-detail-tagline">${escapeHTML(entry.tagline)}</p>`
+          : ""}
 
-        ${entry.writeupLink
-          ? `<a class="systems-detail-inline-link" href="${escapeHTML(entry.writeupLink.href ?? "#")}" target="_blank" rel="noopener">
-               ${escapeHTML(entry.writeupLink.label ?? "read more")} ↗
-             </a>`
+        ${entry.writeupLink || links.length || entry.status
+          ? `<div class="systems-detail-links">
+               ${renderLink(entry.writeupLink)}
+               ${links.map(l => renderLink(l, "systems-detail-inline-link--quiet")).join("")}
+               ${renderStatus(entry.status, "systems-status--detail")}
+             </div>`
           : ""}
 
         <p class="systems-detail-hook">${escapeHTML(entry.hook ?? "")}</p>
@@ -115,6 +236,8 @@ function renderSystemsDetail(entry) {
             </div>
           `
           : ""}
+
+        ${renderSeriesNav(nav, entries)}
       </div>
     </div>
   `;
@@ -127,21 +250,46 @@ function bindSystemsGrid(scope = document) {
     if (moduleEl.dataset.systemsBound === "true") return;
 
     let entries = [];
+    let seriesKeys = [];
     try {
       entries = JSON.parse(moduleEl.dataset.systemsEntries ?? "[]");
+      seriesKeys = JSON.parse(moduleEl.dataset.systemsSeries ?? "[]");
     } catch {
       entries = [];
+      seriesKeys = [];
     }
 
     const gridShell   = moduleEl.querySelector(".systems-grid-shell");
     const detailShell = moduleEl.querySelector(".systems-detail-shell");
     if (!gridShell || !detailShell) return;
 
-    const showDetail = index => {
+    // Where an entry sits in its series, for the "01 of 03" line and prev / next.
+    const seriesNav = index => {
+      const key = entries[index]?.group;
+      if (!key || !seriesKeys.includes(key)) return null;
+      const members = entries
+        .map((e, i) => (e.group === key && e.variant === "featured" ? i : null))
+        .filter(i => i !== null);
+      const pos = members.indexOf(index);
+      if (pos < 0) return null;
+      return {
+        n: pos + 1,
+        of: members.length,
+        prev: pos > 0 ? members[pos - 1] : null,
+        next: pos < members.length - 1 ? members[pos + 1] : null
+      };
+    };
+
+    const showGrid = () => {
+      detailShell.classList.remove("is-active");
+      gridShell.classList.remove("is-hidden");
+    };
+
+    const showDetail = (index, via = "grid") => {
       const entry = entries[index];
       if (!entry) return;
 
-      detailShell.innerHTML = renderSystemsDetail(entry);
+      detailShell.innerHTML = renderSystemsDetail(entry, entries, seriesNav(index));
       gridShell.classList.add("is-hidden");
       detailShell.classList.add("is-active");
       detailShell.scrollTop = 0; // keeps the top visible regardless of prior grid scroll
@@ -149,12 +297,11 @@ function bindSystemsGrid(scope = document) {
       detailShell.querySelector(".systems-detail-back")
         ?.addEventListener("click", showGrid);
 
-      track("systems_project_open", { project: entry.id ?? index });
-    };
+      detailShell.querySelectorAll("[data-systems-goto]").forEach(btn => {
+        btn.addEventListener("click", () => showDetail(Number(btn.dataset.systemsGoto), "series-nav"));
+      });
 
-    const showGrid = () => {
-      detailShell.classList.remove("is-active");
-      gridShell.classList.remove("is-hidden");
+      track("systems_project_open", { project: entry.id ?? index, via });
     };
 
     gridShell.querySelectorAll(".systems-card").forEach(card => {
@@ -191,6 +338,9 @@ function bindSystemsGrid(scope = document) {
 
 export function renderSystemsProjectGridModule(module) {
   const entries = Array.isArray(module.entries) ? module.entries : [];
+  const seriesKeys = (Array.isArray(module.groups) ? module.groups : [])
+    .filter(g => g.series)
+    .map(g => g.key);
 
   queueMicrotask(() => bindSystemsGrid(document));
 
@@ -198,11 +348,10 @@ export function renderSystemsProjectGridModule(module) {
     <section
       class="module systems-project-grid-module"
       data-systems-entries='${escapeHTML(JSON.stringify(entries))}'
+      data-systems-series='${escapeHTML(JSON.stringify(seriesKeys))}'
     >
       <div class="systems-grid-shell">
-        <div class="systems-grid">
-          ${entries.map((entry, i) => renderSystemsCard(entry, i)).join("")}
-        </div>
+        ${groupEntries(module, entries).map(renderGroup).join("")}
       </div>
       <div class="systems-detail-shell"></div>
     </section>
