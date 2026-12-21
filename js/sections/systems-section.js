@@ -204,7 +204,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
                 },
                 {
                   kicker: "the parlay",
-                  src: "assets/images/systems/simpson/01_parlay_by_band.png",
+                  src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/01_parlay_by_band.png",
                   alt: "Bar chart: on sure-out grounders the league is out 94% of the time and Simpson 83%; likely outs 82% vs 74%; toss-ups 59% vs 54%.",
                   title: "A sure out is still a three-leg bet.",
                   text: [
@@ -214,7 +214,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
                 },
                 {
                   kicker: "the volume",
-                  src: "assets/images/systems/simpson/04_speed_vs_parlay.png",
+                  src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/04_speed_vs_parlay.png",
                   alt: "Scatter of sprint speed against grounder gap; Simpson's dot is the largest, 27.4 outs beaten.",
                   title: "Not the fastest, not the top rate. The most outs beaten.",
                   text: [
@@ -224,7 +224,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
                 },
                 {
                   kicker: "the breakout",
-                  src: "assets/images/systems/simpson/02_breakout.png",
+                  src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/02_breakout.png",
                   alt: "Slope chart: Simpson's grounder gap rose from +.033 in 2025 to +.128 in 2026 while the speed group stayed near +.04.",
                   title: "Same speed, triple the edge.",
                   text: [
@@ -234,7 +234,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
                 },
                 {
                   kicker: "month by month",
-                  src: "assets/images/systems/simpson/07_month_by_month.png",
+                  src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/07_month_by_month.png",
                   alt: "Line chart of Simpson's monthly grounder gap, peaking at +.170 in July and +.218 in August 2026.",
                   title: "It built through the season.",
                   text: [
@@ -244,7 +244,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
                 },
                 {
                   kicker: "the profile",
-                  src: "assets/images/systems/simpson/06_percentiles.png",
+                  src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/06_percentiles.png",
                   alt: "Percentile bars: speed 95, strikeout avoidance 99, ground-ball rate 100; exit velocity 1, launch angle 0, walk rate 4.",
                   title: "Elite at the parlay, last at what the models watch.",
                   text: [
@@ -254,7 +254,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
                 },
                 {
                   kicker: "on the bases",
-                  src: "assets/images/systems/simpson/12_on_the_bases.png",
+                  src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/12_on_the_bases.png",
                   alt: "Bars: first to third on a single 50% vs 37% expected; double plays 21% vs 31% expected; steal success 78% vs 72% break-even.",
                   title: "The parlay keeps paying once he's on.",
                   text: [
@@ -264,7 +264,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
                 },
                 {
                   kicker: "the runs",
-                  src: "assets/images/systems/simpson/08_runs_line_score.png",
+                  src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/08_runs_line_score.png",
                   alt: "Scoreboard of runs above expected: Simpson 2025 +5.1, Simpson 2026 +15.7, speed group average +3.1.",
                   title: "15.7 runs in 2026.",
                   text: [
@@ -274,7 +274,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
                 },
                 {
                   kicker: "the lineup",
-                  src: "assets/images/systems/simpson/10_lineup_card.png",
+                  src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/10_lineup_card.png",
                   alt: "Lineup card heat map: Simpson's runs by lineup slot against righties, against lefties and in 2027; slots 3 and 4 marked as dead spots.",
                   title: "Lead him off. Keep him out of 3 and 4.",
                   text: [
@@ -284,7 +284,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
                 },
                 {
                   kicker: "simpson vs díaz",
-                  src: "assets/images/systems/simpson/11_swap_test.png",
+                  src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/11_swap_test.png",
                   alt: "Bars: Simpson 1st and Díaz 2nd beats Díaz 1st by 2.7 runs per 162 games overall, and in every split.",
                   title: "Simpson leading off wins in every split.",
                   text: [
@@ -294,7 +294,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
                 },
                 {
                   kicker: "2027",
-                  src: "assets/images/systems/simpson/09_2027_range.png",
+                  src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/09_2027_range.png",
                   alt: "Range: 4.5 runs at the cautious floor, 9.3 at his two-season level and 14.1 at his 2026 level.",
                   title: "A floor, not a forecast.",
                   text: [
@@ -353,7 +353,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
                     "The Rays lead off with Yandy Díaz, the modern choice: the best on-base hitter goes first. I built an exact model of a nine-inning game, steals included, and ran it on all 144 real lineups Simpson started in 2026, with each Ray's own results split by the starting pitcher's hand.",
                     "Against righties, leadoff was his best slot. In the usual lineup, Simpson 1st and Díaz 2nd beat Díaz 1st by 2.7 runs per 162 games, at home and on the road, against both hands, and in 81% of 200 resamples (90% range -2.0 to +7.1). Díaz gains too: he reaches base more often with runners on."
                   ],
-                  image: { src: "assets/images/systems/simpson/10_lineup_card.png", alt: "Lineup card heat map of Simpson's runs by slot." }
+                  image: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/systems/simpson/10_lineup_card.png", alt: "Lineup card heat map of Simpson's runs by slot." }
                 },
                 {
                   heading: "why the middle of the order is a dead spot",
