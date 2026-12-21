@@ -235,7 +235,10 @@ svg g:focus-visible {
     transform var(--ease),
     opacity var(--ease),
     color var(--ease),
-    text-shadow var(--ease);
+    text-shadow var(--ease),
+    background 360ms ease,
+    box-shadow 360ms ease,
+    padding 360ms ease;
 }
 
 .slice-label::before {
@@ -995,6 +998,21 @@ body:has(.section-panel.is-active) .site-mark {
   .radial:not(.is-active) .slice-label.is-hovered[data-slot="4"] { transform: translate(-50%, -50%) translate(calc(var(--wheel-size) * -0.009), calc(var(--wheel-size) * 0.016)); }
   .radial:not(.is-active) .slice-label.is-hovered[data-slot="5"] { transform: translate(-50%, -50%) translate(calc(var(--wheel-size) * -0.018), 0); }
   .radial:not(.is-active) .slice-label.is-hovered[data-slot="6"] { transform: translate(-50%, -50%) translate(calc(var(--wheel-size) * -0.009), calc(var(--wheel-size) * -0.016)); }
+}
+
+/* without small copies the collage holds still (see slice-previews.js) */
+.sp-still .sp-row { animation: none; }
+
+/* phones: the slice that's taking its turn shows its collage */
+.radial:not(.is-active) .slice-group.is-peek .slice-preview { opacity: 1; }
+.radial:not(.is-active) .slice-group.is-peek .sp-row { animation-play-state: running; }
+.radial:not(.is-active) .slice-group.is-peek .slice-path { fill: rgba(var(--accent-rgb), 0.05); }
+
+.radial:not(.is-active) .slice-label.is-peek {
+  padding: 0.4em 0.7em 0.45em;
+  border-radius: 12px;
+  background: rgba(8, 10, 15, 0.78);
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.35), 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
