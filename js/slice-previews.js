@@ -33,7 +33,9 @@ function strings(obj, out = []) {
 }
 
 function images(section) {
-  return [...new Set(strings(section).filter(s => s.includes(R2) && /\.(jpe?g|png|webp)$/i.test(s)))];
+  // pictures hosted on r2, plus stills kept in the repo (film's world cinema)
+  return [...new Set(strings(section).filter(s =>
+    (s.includes(R2) || s.startsWith("assets/images/")) && /\.(jpe?g|png|webp)$/i.test(s)))];
 }
 
 function textWidth(text, size, pad = 1.4) {
@@ -66,8 +68,18 @@ function systemsCells() {
   return { rowH: [7.5, 6, 8], cells };
 }
 
+// a new order on every visit, so no one slideshow takes over the collage
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 function imageCells(section, rowH) {
-  const pics = images(section);
+  const pics = shuffle(images(section));
   // varied tile widths so it reads as a collage; every image fills its tile edge to edge
   const widths = [rowH * 1.5, rowH * 1.1, rowH * 1.8, rowH * 0.9, rowH * 1.35];
   return { rowH: [rowH], cells: pics.map((src, i) => ({ kind: "img", src, w: widths[i % widths.length] })) };
