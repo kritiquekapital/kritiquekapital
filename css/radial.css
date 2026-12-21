@@ -29,6 +29,11 @@
   box-sizing: border-box;
 }
 
+/* no double-tap zoom anywhere: the wheel's own drag would leave no way to zoom back out */
+html {
+  touch-action: manipulation;
+}
+
 html,
 body {
   margin: 0;
@@ -913,6 +918,88 @@ body:has(.section-panel.is-active) .site-mark {
   }
 }
 
+/* ── Slice previews (js/slice-previews.js) ──────────────────────────────────
+   Desktop only: hovering a slice nudges it outward and fills it with a drifting
+   collage of what's inside. Nothing is drawn outside the slice. */
+
+.slice-preview {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 360ms ease;
+}
+
+.sp-row {
+  animation-duration: var(--dur);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.sp-left  { animation-name: sp-drift-left; }
+.sp-right { animation-name: sp-drift-right; }
+
+@keyframes sp-drift-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-1 * var(--run))); }
+}
+
+@keyframes sp-drift-right {
+  from { transform: translateX(calc(-1 * var(--run))); }
+  to   { transform: translateX(0); }
+}
+
+.sp-cell { stroke: rgba(255,255,255,0.07); stroke-width: 0.12; vector-effect: non-scaling-stroke; }
+.sp-t0  { fill: #12161f; }
+.sp-t1  { fill: #181d28; }
+.sp-t2  { fill: #1d2331; }
+.sp-t3  { fill: #0f1218; }
+.sp-t4  { fill: rgba(var(--accent-rgb), 0.2); }
+.sp-img { fill: #0f1218; }
+
+.sp-text   { fill: #f5f7fb; font-family: "Archivo", sans-serif; }
+.sp-mono   { font-family: "SFMono-Regular", Consolas, monospace; fill: rgba(var(--accent-rgb), 0.9); }
+.sp-italic { font-style: italic; fill: rgba(245,247,251,0.72); }
+.sp-accent { fill: rgb(var(--accent-rgb)); }
+.sp-shade  { fill: rgba(8,10,15,0.38); }
+
+@media (hover: hover) and (pointer: fine) {
+  .radial:not(.is-active) .slice-group:hover .slice-preview { opacity: 1; }
+  .radial:not(.is-active) .slice-group:hover .sp-row { animation-play-state: running; }
+
+  /* the hovered slice steps a little outward */
+  .radial:not(.is-active) .slice-systems:hover  { transform: translate(0.9px, -1.6px); }
+  .radial:not(.is-active) .slice-creative:hover { transform: translate(1.8px, 0); }
+  .radial:not(.is-active) .slice-resume:hover   { transform: translate(0.9px, 1.6px); }
+  .radial:not(.is-active) .slice-writing:hover  { transform: translate(-0.9px, 1.6px); }
+  .radial:not(.is-active) .slice-film:hover     { transform: translate(-1.8px, 0); }
+  .radial:not(.is-active) .slice-about:hover    { transform: translate(-0.9px, -1.6px); }
+
+  /* a lighter wash, so the collage shows through */
+  .radial:not(.is-active) .slice-group:hover .slice-path {
+    fill: rgba(var(--accent-rgb), 0.05);
+  }
+
+  /* the label gets a dark backing so it reads over the collage */
+  .radial:not(.is-active) .slice-label.is-hovered {
+    padding: 0.45em 0.8em 0.5em;
+    border-radius: 14px;
+    background: rgba(8, 10, 15, 0.78);
+    box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.35), 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  /* the label moves with its slice */
+  .radial:not(.is-active) .slice-label.is-hovered[data-slot="1"] { transform: translate(-50%, -50%) translate(calc(var(--wheel-size) * 0.009), calc(var(--wheel-size) * -0.016)); }
+  .radial:not(.is-active) .slice-label.is-hovered[data-slot="2"] { transform: translate(-50%, -50%) translate(calc(var(--wheel-size) * 0.018), 0); }
+  .radial:not(.is-active) .slice-label.is-hovered[data-slot="3"] { transform: translate(-50%, -50%) translate(calc(var(--wheel-size) * 0.009), calc(var(--wheel-size) * 0.016)); }
+  .radial:not(.is-active) .slice-label.is-hovered[data-slot="4"] { transform: translate(-50%, -50%) translate(calc(var(--wheel-size) * -0.009), calc(var(--wheel-size) * 0.016)); }
+  .radial:not(.is-active) .slice-label.is-hovered[data-slot="5"] { transform: translate(-50%, -50%) translate(calc(var(--wheel-size) * -0.018), 0); }
+  .radial:not(.is-active) .slice-label.is-hovered[data-slot="6"] { transform: translate(-50%, -50%) translate(calc(var(--wheel-size) * -0.009), calc(var(--wheel-size) * -0.016)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-row { animation: none; }
+}
+
 /* Kritique Kapital corner logo */
 .brand-mark {
   position: fixed;
@@ -952,6 +1039,7 @@ body:has(.section-panel.is-active) .brand-mark { opacity: 0; pointer-events: non
 .season-picker:hover,
 .season-picker:focus-within { opacity: 1; }
 .season-picker button {
+  touch-action: manipulation;
   width: 30px;
   height: 30px;
   padding: 0;
