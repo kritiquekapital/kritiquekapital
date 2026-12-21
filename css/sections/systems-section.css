@@ -1556,3 +1556,43 @@
   .panel-systems .systems-chart-tip { max-width: 200px; }
   .panel-systems .systems-chart-tip p { white-space: normal; }
 }
+
+/* ── Theatre button and zoom inside slides (js/viewer.js does the rest) ───── */
+.panel-systems .systems-deck-expand {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: rgba(12, 13, 17, 0.78);
+  color: #f5f7fb;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.18s ease, background 0.18s ease;
+}
+.panel-systems .systems-deck-expand:hover,
+.panel-systems .systems-deck-expand:focus-visible { opacity: 1; background: rgba(var(--accent-rgb), 0.22); }
+.panel-systems .systems-deck-expand svg {
+  width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+}
+.panel-systems .systems-deck.is-in-theatre .systems-deck-expand svg path { d: path("M8 3v5H3M12 3v5h5M8 17v-5H3M12 17v-5h5"); }
+
+.panel-systems .systems-deck.is-in-theatre .systems-deck-stage { border-color: rgba(var(--accent-rgb), 0.16); }
+.panel-systems .systems-deck.is-in-theatre .systems-deck-dots { margin-top: 0.8rem; }
+
+/* the slide's words in the theatre's side panel */
+.panel-systems.systems-theatre .kk-theatre-caption .systems-deck-kicker { margin-bottom: 0.45rem; }
+.panel-systems.systems-theatre .kk-theatre-caption .systems-deck-title { margin-bottom: 0.5rem; font-size: 1.12rem; }
+.panel-systems.systems-theatre .kk-theatre-caption .systems-deck-text { margin: 0 0 0.6rem; font-size: 0.9rem; line-height: 1.62; }
+
+/* names that appear once a chart is zoomed in */
+.panel-systems .systems-chart .sc-name--soft { fill: #c9cfdb; font-size: 14px; font-weight: 500; }
+
+/* chart zoom buttons sit above the bottom-right axis labels */
+.panel-systems .systems-chart .kk-zoom-buttons { bottom: 14%; right: 10px; flex-direction: column; }
