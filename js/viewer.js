@@ -31,12 +31,9 @@ export function bindZoomGestures(el, api, { wheel = "auto" } = {}) {
   ensureCss();
   el.classList.add("kk-zoomable");
   const sync = () => el.classList.toggle("is-zoomed", api.isZoomed());
-  // in a sideways theatre the content is turned 90° clockwise, so screen x/y swap
-  const turned = () => !!el.closest(".kk-theatre.is-rotated");
   const local = e => {
     const b = el.getBoundingClientRect();
-    const x = e.clientX - b.left, y = e.clientY - b.top;
-    return turned() ? { x: y, y: b.width - x } : { x, y };
+    return { x: e.clientX - b.left, y: e.clientY - b.top };
   };
   const onWheel = e => {
     const inTheatre = !!el.closest(".kk-theatre");
@@ -205,10 +202,6 @@ export function openTheatre(node, opts = {}) {
   root.innerHTML = `
     <div class="kk-theatre-tools">
       <div class="kk-theatre-slot"></div>
-      <button type="button" class="kk-theatre-rotate" aria-label="turn sideways" aria-pressed="false" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 4.5a7 7 0 0 1 8 0M16 4.5l-1.8-.3.4 1.8"/></svg>
-        <span>sideways</span>
-      </button>
       <button type="button" class="kk-theatre-close" aria-label="close">×</button>
     </div>
     <div class="kk-theatre-scope ${opts.scopeClass ?? ""}">
@@ -217,7 +210,6 @@ export function openTheatre(node, opts = {}) {
     </div>`;
   const content = root.querySelector(".kk-theatre-content");
   const tools = root.querySelector(".kk-theatre-slot");
-  const rotateBtn = root.querySelector(".kk-theatre-rotate");
   const cap = root.querySelector(".kk-theatre-caption");
   if (opts.caption) cap.innerHTML = opts.caption;
   content.appendChild(node);
@@ -225,41 +217,6 @@ export function openTheatre(node, opts = {}) {
   const prevOverflow = document.documentElement.style.overflow;
   document.documentElement.style.overflow = "hidden";
   requestAnimationFrame(() => root.classList.add("is-open"));
-
-  // sideways: on phones, show the piece turned for a landscape view. Android can lock
-  // the screen to landscape in full screen; elsewhere the viewer itself turns 90°, so
-  // the site behind it keeps its portrait layout.
-  const coarse = window.matchMedia?.("(pointer: coarse)").matches || window.innerWidth < 760;
-  if (opts.rotate !== false && coarse) rotateBtn.hidden = false;
-  let locked = false;
-  const setTurned = on => {
-    root.classList.toggle("is-rotated", on);
-    rotateBtn.setAttribute("aria-pressed", String(on));
-    rotateBtn.querySelector("span").textContent = on ? "upright" : "sideways";
-    opts.onRotate?.(on);
-  };
-  rotateBtn.addEventListener("click", async () => {
-    if (locked) {
-      locked = false;
-      try { screen.orientation.unlock(); } catch {}
-      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-      rotateBtn.setAttribute("aria-pressed", "false");
-      rotateBtn.querySelector("span").textContent = "sideways";
-      return;
-    }
-    if (root.classList.contains("is-rotated")) { setTurned(false); return; }
-    try {
-      if (!root.requestFullscreen || !screen.orientation?.lock) throw new Error("no lock");
-      await root.requestFullscreen();
-      await screen.orientation.lock("landscape");
-      locked = true;
-      rotateBtn.setAttribute("aria-pressed", "true");
-      rotateBtn.querySelector("span").textContent = "upright";
-    } catch {
-      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-      setTurned(true);
-    }
-  });
 
   const onKey = e => { if (e.key === "Escape") { e.preventDefault(); ctrl.close(); } };
   document.addEventListener("keydown", onKey);
@@ -278,8 +235,6 @@ export function openTheatre(node, opts = {}) {
       if (current !== ctrl) return;
       current = null;
       document.removeEventListener("keydown", onKey);
-      if (locked) { try { screen.orientation.unlock(); } catch {} }
-      if (document.fullscreenElement === root) document.exitFullscreen?.().catch(() => {});
       if (spot) spot.replaceWith(node); else node.remove();
       root.remove();
       document.documentElement.style.overflow = prevOverflow;

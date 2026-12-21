@@ -58,7 +58,7 @@
   .kk-theatre-scope:has(> .kk-theatre-caption[hidden]) { grid-template-columns: auto; }
 }
 
-/* toolbar along the top, outside the picture: tools (zoom), sideways, close */
+/* toolbar along the top, outside the picture: tools (zoom), close */
 .kk-theatre-tools {
   position: fixed;
   top: 12px;
@@ -70,8 +70,7 @@
 }
 .kk-theatre-slot { display: flex; gap: 8px; }
 .kk-theatre-tools .kk-zoom-buttons { position: static; }
-.kk-theatre-close,
-.kk-theatre-rotate {
+.kk-theatre-close {
   height: 40px;
   min-width: 40px;
   border-radius: 999px;
@@ -82,18 +81,7 @@
   cursor: pointer;
 }
 .kk-theatre-close { width: 40px; font-size: 1.5rem; line-height: 1; }
-.kk-theatre-rotate {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 12px;
-  font-size: 0.8rem;
-}
-.kk-theatre-rotate[hidden] { display: none; }
-.kk-theatre-rotate svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-.kk-theatre-close:hover, .kk-theatre-close:focus-visible,
-.kk-theatre-rotate:hover, .kk-theatre-rotate:focus-visible,
-.kk-theatre-rotate[aria-pressed="true"] { background: rgba(143, 214, 255, 0.2); }
+.kk-theatre-close:hover, .kk-theatre-close:focus-visible { background: rgba(143, 214, 255, 0.2); }
 
 /* leave room under the toolbar */
 .kk-theatre { padding-top: max(var(--kk-pad), 64px); }
@@ -182,7 +170,7 @@
 .kk-info { display: grid; gap: 0.2rem; }
 .kk-info strong { display: block; font-size: 1.02rem; color: #f5fbff; margin-bottom: 0.15rem; }
 
-/* phones held sideways: keep the info beside the picture, small */
+/* phones turned sideways: the viewer fills the landscape screen, info beside the picture */
 @media (orientation: landscape) and (max-height: 540px) {
   .kk-theatre { --kk-pad: 10px; --kk-cap-w: 200px; padding-top: 10px; }
   .kk-theatre-scope { grid-template-columns: auto var(--kk-cap-w); gap: 0.8rem; }
@@ -191,23 +179,3 @@
   .kk-theatre-tools { top: 6px; right: 8px; }
 }
 
-/* sideways on a phone that stays upright: the viewer turns 90°, the site does not */
-.kk-theatre.is-rotated { --kk-W: 100vh; --kk-H: 100vw; padding: 0; place-items: stretch; overflow: hidden; }
-.kk-theatre.is-rotated .kk-theatre-scope {
-  position: fixed;
-  top: 0;
-  left: 100vw;
-  width: 100vh !important;
-  height: 100vw;
-  transform-origin: 0 0;
-  transform: rotate(90deg);
-  grid-template-columns: auto;
-  align-content: center;
-  gap: 0.5rem;
-}
-.kk-theatre.is-rotated .kk-theatre-content {
-  width: min(calc(100vh - 24px), calc((100vw - 70px) * var(--kk-ratio)));
-}
-.kk-theatre.is-rotated .kk-theatre-caption { max-height: 3.6em; font-size: 0.76rem; width: calc(100vh - 24px); }
-.kk-theatre.is-rotated .kk-info { grid-auto-flow: column; justify-content: start; gap: 0.8rem; }
-.kk-theatre.is-rotated .kk-info strong { margin: 0; font-size: 0.86rem; }
