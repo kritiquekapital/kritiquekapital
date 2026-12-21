@@ -358,6 +358,7 @@ function openSection(section, clickedSlice, remember = true) {
   if (!slot) return;
 
   setActiveSection(section);
+  updateCenterLabel();
   clearSelectedState();
 
   clickedSlice.classList.add("is-selected");
@@ -383,6 +384,7 @@ function resetView(forget = true) {
   }
 
   setActiveSection(null);
+  updateCenterLabel();
   if (current && forget) forgetOpen();
   clearSelectedState();
   radial.classList.remove("is-active");
@@ -508,7 +510,11 @@ function bindEvents() {
     });
   });
 
-  centerHub?.addEventListener("click", () => { if (!shouldSuppressClick()) resetView(); });
+  centerHub?.addEventListener("click", () => {
+    if (shouldSuppressClick()) return;
+    if (getActive) { resetView(); return; }
+    nextGreetingAndSeason();
+  });
   document.addEventListener("click", event => {
     if (event.target instanceof Element && event.target.closest(".panel-home")) resetView();
   });
@@ -533,6 +539,47 @@ function bindEvents() {
   bindPanEvents();
 }
 
+// ── Center tap: next hello, next season ──────────────────────────────────────
+// On the home view, each tap on the photo shows the next hello and moves the site
+// color to the next season (js/season.js). With a section open, it goes back home.
+
+let greetingIndex = 0;
+
+function nextGreetingAndSeason() {
+  const greetings = centerHub?.querySelectorAll(".center-greeting") ?? [];
+  if (greetings.length) {
+    greetings[greetingIndex]?.classList.remove("is-shown");
+    greetingIndex = (greetingIndex + 1) % greetings.length;
+    greetings[greetingIndex].classList.add("is-shown");
+  }
+  const season = window.kkSeason?.cycle();
+  burstGreeting(greetings[greetingIndex]?.textContent ?? "");
+  track("center_tap", { season: season ?? "", greeting: greetingIndex });
+}
+
+// The hello shoots out from behind the photo in a random direction, passing
+// under the slices and fading as it leaves the wheel.
+function burstGreeting(text) {
+  if (!radial || !text) return;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const angle = Math.random() * Math.PI * 2;
+  const reach = radial.getBoundingClientRect().width * (0.58 + Math.random() * 0.14);
+  const burst = document.createElement("span");
+  burst.className = "greeting-burst";
+  burst.textContent = text;
+  burst.setAttribute("aria-hidden", "true");
+  burst.style.setProperty("--dx", `${Math.round(Math.cos(angle) * reach)}px`);
+  burst.style.setProperty("--dy", `${Math.round(Math.sin(angle) * reach)}px`);
+  burst.style.setProperty("--tilt", `${Math.round((Math.random() - 0.5) * 24)}deg`);
+  burst.addEventListener("animationend", () => burst.remove(), { once: true });
+  radial.appendChild(burst);
+}
+
+function updateCenterLabel() {
+  if (!centerHub) return;
+  centerHub.setAttribute("aria-label", getActive ? "Return to home view" : "Change the season color");
+}
+
 // ── Bootstrap ─────────────────────────────────────────────────────────────────
 
 identifySession();
@@ -545,3 +592,4 @@ updateSlideDescriptionModules();
 bindHoverEvents();
 bindEvents();
 centerRadialView();
+setTimeout(() => burstGreeting(centerHub?.querySelector(".center-greeting.is-shown")?.textContent ?? ""), 700);
