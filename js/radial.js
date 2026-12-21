@@ -587,6 +587,13 @@ identifySession();
 trackPageLoad();
 buildAllPanels();
 initFilmCollectionBrowsers();
+
+// A panel can send you to another section: dispatch "kk:open-section" with { section }
+document.addEventListener("kk:open-section", event => {
+  const section = event.detail?.section;
+  const slice   = section ? getSlice(section) : null;
+  if (slice && getActive !== section) openSection(section, slice);
+});
 initPosterStudies();
 initSlideshows();
 updateSlideDescriptionModules();
