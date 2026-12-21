@@ -29,8 +29,15 @@ function metaLine(piece) {
   return [piece.director, piece.country, piece.year].filter(Boolean).map(v => escapeHTML(v)).join(" · ");
 }
 
-function renderFigure(piece, poster) {
+function renderFigure(piece, poster, cycle = false) {
   const shots = piece.still ? [piece.still, ...(piece.more ?? [])] : [];
+
+  if (cycle && shots.length > 1) {
+    return `
+      <figure class="reel-figure">
+        <div class="reel-still">${renderCycle(shots, piece.title)}</div>
+      </figure>`;
+  }
 
   if (piece.clip) {
     // a clip from the film, with any stills as small frames under it
@@ -87,7 +94,117 @@ function renderSection(part) {
     </section>`;
 }
 
+// ── Slow slideshow ────────────────────────────────────────────────────────────
+// Several stills in one frame: they move on by themselves every few seconds while
+// in view, and a click (or a dot) moves them on sooner. Hovering holds the picture.
+
+function renderCycle(shots, title) {
+  if (!shots?.length) return "";
+  if (shots.length === 1) {
+    const s = shots[0];
+    return `<img class="reel-cycle-single" src="${escapeHTML(s.src)}" alt="${escapeHTML(s.alt ?? title)}" loading="lazy" decoding="async">`;
+  }
+  return `
+    <div class="reel-cycle" data-reel-cycle role="group" aria-roledescription="slideshow"
+         aria-label="${escapeHTML(title)}, ${shots.length} stills">
+      ${shots.map((s, i) => `
+        <img class="reel-cycle-img${i === 0 ? " is-on" : ""}" src="${escapeHTML(s.src)}" alt="${escapeHTML(s.alt ?? title)}"
+             loading="lazy" decoding="async"${i === 0 ? "" : ' aria-hidden="true"'}>`).join("")}
+      <div class="reel-cycle-dots">
+        ${shots.map((_, i) => `<button type="button" class="reel-cycle-dot${i === 0 ? " is-on" : ""}" data-reel-cycle-to="${i}" aria-label="still ${i + 1} of ${shots.length}"></button>`).join("")}
+      </div>
+    </div>`;
+}
+
+function stepCycle(cycle, to) {
+  const imgs = [...cycle.querySelectorAll(".reel-cycle-img")];
+  if (imgs.length < 2) return;
+  const now = imgs.findIndex(img => img.classList.contains("is-on"));
+  const next = to ?? (now + 1) % imgs.length;
+  imgs.forEach((img, i) => {
+    img.classList.toggle("is-on", i === next);
+    if (i === next) img.removeAttribute("aria-hidden"); else img.setAttribute("aria-hidden", "true");
+  });
+  cycle.querySelectorAll(".reel-cycle-dot").forEach((d, i) => d.classList.toggle("is-on", i === next));
+}
+
+function startCycles() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setInterval(() => {
+    if (document.hidden) return;
+    document.querySelectorAll(".film-reel [data-reel-cycle]").forEach(cycle => {
+      if (!cycle.offsetParent || cycle.matches(":hover, :focus-within")) return;
+      const r = cycle.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      stepCycle(cycle);
+    });
+  }, 4800);
+}
+
+// ── Project layouts ───────────────────────────────────────────────────────────
+// panels: a title, then three films side by side, each with its stills and points.
+// split: one director's two films on either side, with the reading between them.
+
+function renderPanel(panel) {
+  return `
+    <section class="reel-panel">
+      <div class="reel-panel-media">${renderCycle(panel.shots, panel.title)}</div>
+      <p class="reel-panel-meta">${[panel.year, panel.director].filter(Boolean).map(v => escapeHTML(v)).join(" · ")}</p>
+      <h4 class="reel-panel-title">${escapeHTML(panel.title)}</h4>
+      ${panel.points?.length ? `<ul class="reel-panel-points">${panel.points.map(pt => `<li>${escapeHTML(pt)}</li>`).join("")}</ul>` : ""}
+      ${(panel.text ?? []).map(t => `<p class="reel-panel-text">${escapeHTML(t)}</p>`).join("")}
+    </section>`;
+}
+
+function renderHead(piece, number, tag = "h3") {
+  return `
+    <p class="reel-meta">
+      <span class="reel-count">${String(number).padStart(2, "0")}</span>
+      <span>${metaLine(piece)}</span>
+    </p>
+    ${piece.movement ? `<p class="reel-movement">${escapeHTML(piece.movement)}${piece.line ? `<span class="reel-line">${escapeHTML(piece.line)}</span>` : ""}</p>` : ""}
+    <${tag} class="reel-title">${escapeHTML(piece.title)}</${tag}>
+    ${piece.thesis ? `<blockquote class="reel-thesis">${escapeHTML(piece.thesis)}</blockquote>` : ""}`;
+}
+
+function renderPanelsPiece(piece, group, number) {
+  return `
+    <article class="reel-piece reel-piece--panels" id="reel-${escapeHTML(`${group.id}-${piece.id}`)}" data-reel-piece="${escapeHTML(piece.id)}" data-year="${escapeHTML(piece.year ?? "")}">
+      <header class="reel-panels-head">
+        ${renderHead(piece, number)}
+        ${(piece.intro ?? []).map(t => `<p class="reel-panels-intro">${escapeHTML(t)}</p>`).join("")}
+      </header>
+      <div class="reel-panels">${(piece.panels ?? []).map(renderPanel).join("")}</div>
+      ${renderRelated(piece)}
+    </article>`;
+}
+
+function renderSplitSide(side) {
+  return `
+    <section class="reel-split-side">
+      <p class="reel-panel-meta">${[side.year, side.director].filter(Boolean).map(v => escapeHTML(v)).join(" · ")}</p>
+      <h4 class="reel-panel-title">${escapeHTML(side.title)}</h4>
+      ${(side.text ?? []).map(t => `<p class="reel-panel-text">${escapeHTML(t)}</p>`).join("")}
+      <div class="reel-panel-media">${renderCycle(side.shots, side.title)}</div>
+    </section>`;
+}
+
+function renderSplitPiece(piece, group, number) {
+  return `
+    <article class="reel-piece reel-piece--split" id="reel-${escapeHTML(`${group.id}-${piece.id}`)}" data-reel-piece="${escapeHTML(piece.id)}" data-year="${escapeHTML(piece.year ?? "")}">
+      ${renderSplitSide(piece.left)}
+      <section class="reel-split-center">
+        ${renderHead(piece, number)}
+        ${(piece.body ?? []).map(renderSection).join("")}
+        ${piece.coda ? `<p class="reel-split-coda">${escapeHTML(piece.coda)}</p>` : ""}
+      </section>
+      ${renderSplitSide(piece.right)}
+    </article>`;
+}
+
 function renderPiece(piece, group, number) {
+  if (piece.layout === "panels") return renderPanelsPiece(piece, group, number);
+  if (piece.layout === "split") return renderSplitPiece(piece, group, number);
   const key = `${group.id}-${piece.id}`;
   const lb = letterboxdOf(slugOfPiece.get(piece.id));
   const body = piece.body ?? [];
@@ -97,7 +214,7 @@ function renderPiece(piece, group, number) {
 
   return `
     <article class="reel-piece" id="reel-${escapeHTML(key)}" data-reel-piece="${escapeHTML(piece.id)}" data-year="${escapeHTML(piece.year ?? "")}">
-      ${renderFigure(piece, group.posters && !piece.noPoster && slugOfPiece.get(piece.id) ? `${group.posters}/${slugOfPiece.get(piece.id)}.jpg` : null)}
+      ${renderFigure(piece, group.posters && !piece.noPoster && slugOfPiece.get(piece.id) ? `${group.posters}/${slugOfPiece.get(piece.id)}.jpg` : null, group.project)}
       <div class="reel-text">
         <p class="reel-meta">
           <span class="reel-count">${String(number).padStart(2, "0")}</span>
@@ -373,6 +490,7 @@ let bound = false;
 export function initFilmReels() {
   if (bound || typeof document === "undefined") return;
   bound = true;
+  startCycles();
 
   document.addEventListener("click", event => {
     const target = event.target instanceof Element ? event.target : null;
@@ -410,6 +528,17 @@ export function initFilmReels() {
     if (tick) {
       jumpTo(reel, tick.dataset.reelJump);
       track("film_timeline_jump", { film: tick.dataset.reelJump });
+      return;
+    }
+
+    const cycleDot = target.closest("[data-reel-cycle-to]");
+    if (cycleDot) {
+      stepCycle(cycleDot.closest("[data-reel-cycle]"), Number(cycleDot.dataset.reelCycleTo));
+      return;
+    }
+    const cycle = target.closest("[data-reel-cycle]");
+    if (cycle) {
+      stepCycle(cycle);
       return;
     }
 

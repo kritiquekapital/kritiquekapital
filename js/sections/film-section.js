@@ -2,9 +2,10 @@
 // Text is his, from his World Cinema coursework, with small typo fixes only.
 // Stills for the world cinema group live on r2 at film/world-cinema/ (small copies under thumbs/film/world-cinema/).
 
+import { hairpinCircus } from "../data/hairpin-circus.js";
+
 const THREE_NATIONS_BASE = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/three-nations";
 const WC = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/world-cinema";
-const HAIRPIN_BASE = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/hairpin";
 const UKRAINE_BASE = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/ukraine";
 // the stills from my Ukraine deck, one folder (small copies under thumbs/film/ukraine/deck/)
 const UKRAINE_DECK = `${UKRAINE_BASE}/deck`;
@@ -393,61 +394,62 @@ export const filmSection = {
             },
             {
               id: "ukrainian-trilogy",
+              layout: "panels",
               title: "The Ukraine Trilogy",
               director: "Oleksandr Dovzhenko",
               country: "Ukraine (Soviet era)",
               year: "1928–1930",
               movement: "bound to a proud history",
-              still: { src: `${UKRAINE_DECK}/zvenygora.jpg`, alt: "Still from Zvenygora (1928)" },
-              more: [
-                { src: `${UKRAINE_DECK}/arsenal.jpg`, alt: "Still from Arsenal (1929)" },
-                { src: `${UKRAINE_DECK}/earth.jpg`, alt: "Still from Earth (1930)" }
+              intro: [
+                "Dovzhenko’s Ukraine Trilogy, Zvenygora (1928), Arsenal (1929), and Earth (1930), explores Ukraine’s mythical roots, revolutionary spirit, and connection to the land. These films blend Soviet-approved themes with Ukrainian historical narratives, offering a nuanced critique of revolution, identity, and cultural struggle. Dovzhenko’s work left an indelible mark on Ukrainian cinema, influencing the filmmakers who followed him and continued his exploration of identity and resistance."
               ],
-              thesis: "Ukraine’s mythical roots, revolutionary spirit, and connection to the land.",
-              body: [
-                { text: [
-                  "Dovzhenko’s Ukraine Trilogy, Zvenygora (1928), Arsenal (1929), and Earth (1930), explores Ukraine’s mythical roots, revolutionary spirit, and connection to the land. These films blend Soviet-approved themes with Ukrainian historical narratives, offering a nuanced critique of revolution, identity, and cultural struggle.",
-                  "Dovzhenko’s work left an indelible mark on Ukrainian cinema, influencing the filmmakers who followed him and continued his exploration of identity and resistance."
-                ] },
-                { label: "Zvenygora · 1928", text: [
-                  "Mythical roots. Ukrainian identity. Blends folklore with history; dreamlike.",
-                  "Blends Ukrainian folklore and history in a surreal, dreamlike narrative to convey the deep connection between the nation’s past and its identity."
-                ] },
-                { label: "Arsenal · 1929", text: [
-                  "Revolutionary spirit. Ukrainian struggle. Challenges the morality of conflict.",
-                  "Challenges the glorification of revolution, presenting the human cost and the moral complexities of violent conflict."
-                ] },
-                { label: "Earth · 1930", text: [
-                  "Life, hope, renewal. Stark contrast. Individual identity vs. political ideology.",
-                  "Explores the contrast between the ideal of Soviet collectivization and the deeply personal connection the Ukrainian peasant has with the land, emphasizing the tension between individual identity and political ideology."
-                ] }
+              panels: [
+                {
+                  title: "Zvenygora", year: 1928, director: "Dovzhenko",
+                  shots: [{ src: `${UKRAINE_DECK}/zvenygora.jpg`, alt: "Still from Zvenygora (1928)" }],
+                  points: ["Mythical roots", "Ukrainian identity", "Blends folklore with history; dreamlike"],
+                  text: ["Blends Ukrainian folklore and history in a surreal, dreamlike narrative to convey the deep connection between the nation’s past and its identity."]
+                },
+                {
+                  title: "Arsenal", year: 1929, director: "Dovzhenko",
+                  shots: [{ src: `${UKRAINE_DECK}/arsenal.jpg`, alt: "Still from Arsenal (1929)" }],
+                  points: ["Revolutionary spirit", "Ukrainian struggle", "Challenges the morality of conflict"],
+                  text: ["Challenges the glorification of revolution, presenting the human cost and the moral complexities of violent conflict."]
+                },
+                {
+                  title: "Earth", year: 1930, director: "Dovzhenko",
+                  shots: [
+                    { src: `${UKRAINE_DECK}/earth.jpg`, alt: "Still from Earth (1930)" },
+                    { src: `${UKRAINE_BASE}/stills/blue-earth-01.jpg`, alt: "Blue-toned still from Earth (1930)" }
+                  ],
+                  points: ["Life, hope, renewal", "Stark contrast", "Individual identity vs. political ideology"],
+                  text: ["Explores the contrast between the ideal of Soviet collectivization and the deeply personal connection the Ukrainian peasant has with the land, emphasizing the tension between individual identity and political ideology."]
+                }
               ]
             },
             {
               id: "collective-identity",
-              open: true,
+              layout: "panels",
               title: "The Soviet Era and Collective Identity",
               country: "Soviet Union",
               year: "1950–2017",
               movement: "shared roots",
-              still: { src: `${UKRAINE_DECK}/well-just-you-wait.jpg`, alt: "Still from Well, Just You Wait!" },
-              more: [
-                { src: `${UKRAINE_DECK}/dunno.jpg`, alt: "Still from Neznayka (Dunno)" },
-                { src: `${UKRAINE_DECK}/cossacks-of-the-kuban-1.jpg`, alt: "Still from Cossacks of the Kuban" },
-                { src: `${UKRAINE_DECK}/cossacks-of-the-kuban-2.jpg`, alt: "Still from Cossacks of the Kuban" },
-                { src: `${UKRAINE_DECK}/cossacks-of-the-kuban-3.jpg`, alt: "Still from Cossacks of the Kuban" },
-                { src: `${UKRAINE_DECK}/cossacks-of-the-kuban-4.jpg`, alt: "Still from Cossacks of the Kuban" }
-              ],
-              body: [
-                { label: "Well, Just You Wait! · 1969–2017 · Soyuzmultfilm", text: [
-                  "Folk archetypes. Culture through humor. A Soviet framework."
-                ] },
-                { label: "Neznayka (Dunno) · 1954–2004 · Nosov", text: [
-                  "Soviet childhood. Whimsical storytelling meets state ideology and values."
-                ] },
-                { label: "Cossacks of the Kuban · 1950 · Pyryev", text: [
-                  "Cossack identity reshaped by the Soviets. Musical propaganda. It recontextualizes."
-                ] }
+              panels: [
+                {
+                  title: "Well, Just You Wait!", year: "1969–2017", director: "Soyuzmultfilm",
+                  shots: [{ src: `${UKRAINE_DECK}/well-just-you-wait.jpg`, alt: "Still from Well, Just You Wait!" }],
+                  points: ["Folk archetypes", "Culture through humor", "Soviet framework"]
+                },
+                {
+                  title: "Neznayka (Dunno)", year: "1954–2004", director: "Nosov",
+                  shots: [{ src: `${UKRAINE_DECK}/dunno.jpg`, alt: "Still from Neznayka (Dunno)" }],
+                  points: ["Soviet childhood", "Whimsical storytelling meets state ideology and values"]
+                },
+                {
+                  title: "Cossacks of the Kuban", year: 1950, director: "Pyryev",
+                  shots: [1, 2, 3, 4].map(n => ({ src: `${UKRAINE_DECK}/cossacks-of-the-kuban-${n}.jpg`, alt: "Still from Cossacks of the Kuban" })),
+                  points: ["Cossack identity reshaped by Soviets", "Musical propaganda", "Recontextualizes"]
+                }
               ]
             },
             {
@@ -458,10 +460,10 @@ export const filmSection = {
               year: 1965,
               movement: "ukrainian chaos",
               clip: {
-                src: `${UKRAINE_BASE}/clips/ukranian-wedding.mp4`,
+                src: `${UKRAINE_BASE}/clips/ukrainian-chaos.mp4`,
                 poster: `${UKRAINE_DECK}/shadows-chaos.jpg`,
-                alt: "Clip from Shadows of Forgotten Ancestors: the camera races through the snowy village before the wedding",
-                caption: "the snowy village, before the wedding"
+                alt: "Clip from Shadows of Forgotten Ancestors: the camera races through the snowy village",
+                caption: "the snowy village"
               },
               thesis: "Tradition and emotional intensity collide.",
               body: [
@@ -480,60 +482,83 @@ export const filmSection = {
               ]
             },
             {
-              id: "folklore",
-              open: true,
-              title: "Folklore and National Identity",
+              id: "wedding",
+              title: "The Wedding",
               director: "Sergei Parajanov",
-              year: "1965–1969",
-              movement: "refusal to assimilate",
-              still: { src: `${UKRAINE_DECK}/shadows-ritual.jpg`, alt: "Still from Shadows of Forgotten Ancestors" },
-              more: [
-                { src: `${UKRAINE_DECK}/shadows-church.jpg`, alt: "Still from Shadows of Forgotten Ancestors" },
-                { src: `${UKRAINE_DECK}/pomegranates-1.jpg`, alt: "Still from The Color of Pomegranates" },
-                { src: `${UKRAINE_DECK}/pomegranates-2.jpg`, alt: "Still from The Color of Pomegranates" }
-              ],
-              thesis: "The great split of Sergei Parajanov.",
+              country: "Ukraine (Soviet era)",
+              year: 1965,
+              movement: "formal tradition",
+              clip: {
+                src: `${UKRAINE_BASE}/clips/ukranian-wedding.mp4`,
+                poster: `${UKRAINE_BASE}/stills/ukrainian-wedding.jpg`,
+                alt: "Clip from Shadows of Forgotten Ancestors: the wedding ceremony",
+                caption: "the wedding ceremony"
+              },
+              thesis: "Where the village races, the wedding slows down.",
               body: [
                 { text: [
-                  "Folklore and identity is the great split of Sergei Parajanov. Parajanov was Armenian, but he worked in Ukraine under Soviet control, and he came to embody the Ukrainian story as fully as any Soviet citizen.",
-                  "His Armenian film, The Color of Pomegranates, shows that same passion turned toward his own culture. Side by side, the two films hold the duality of his two histories and his two passions."
-                ] },
-                { label: "refusal to assimilate", text: [
-                  "Parajanov uses symbolism and non-linear storytelling to subtly preserve Ukrainian culture within Soviet constraints, asserting national identity hidden within the Soviet narrative.",
-                  "Parajanov continues this approach, using symbolism to explore Armenian identity, another culture in the Soviet grasp, preserving it through artistic subtlety."
-                ] },
-                { label: "Shadows of Forgotten Ancestors · 1965 · Ukrainian", text: [
-                  "On the surface: the Hutsuls’ Romeo + Juliet. Hidden: a love letter to Ukrainian culture and history."
-                ] },
-                { label: "The Color of Pomegranates · 1969 · Armenian", text: [
-                  "A biopic without a narrative, told entirely through symbolism and abstract quotes."
+                  "The second clip is the wedding ceremony itself. Where the snowy village rushes through Hutsul life, the ceremony showcases the formal side of the tradition, every step carried out as it has been for generations."
                 ] }
               ]
             },
             {
+              id: "folklore",
+              layout: "split",
+              title: "Folklore and National Identity",
+              director: "Sergei Parajanov",
+              year: "1965–1969",
+              movement: "the great split",
+              thesis: "One director, two histories, two passions.",
+              left: {
+                title: "Shadows of Forgotten Ancestors", year: 1965, director: "Parajanov (Ukrainian)",
+                text: ["On the surface: the Hutsuls’ Romeo + Juliet. Hidden: a love letter to Ukrainian culture and history."],
+                shots: [
+                  { src: `${UKRAINE_DECK}/shadows-ritual.jpg`, alt: "Still from Shadows of Forgotten Ancestors" },
+                  { src: `${UKRAINE_DECK}/shadows-church.jpg`, alt: "Still from Shadows of Forgotten Ancestors" }
+                ]
+              },
+              body: [
+                { text: [
+                  "Folklore and identity is the great split of Sergei Parajanov. Parajanov was Armenian, but he worked in Ukraine under Soviet control, and he came to embody the Ukrainian story as fully as any Soviet citizen.",
+                  "Parajanov uses symbolism and non-linear storytelling to subtly preserve Ukrainian culture within Soviet constraints, asserting national identity hidden within the Soviet narrative.",
+                  "He continues this approach in The Color of Pomegranates, using symbolism to explore Armenian identity, another culture in the Soviet grasp, preserving it through artistic subtlety. Side by side, the two films hold the duality of his two histories and his two passions."
+                ] }
+              ],
+              coda: "refusal to assimilate",
+              right: {
+                title: "The Color of Pomegranates", year: 1969, director: "Parajanov (Armenian)",
+                text: ["A biopic without a narrative, told entirely through symbolism and abstract quotes."],
+                shots: [
+                  { src: `${UKRAINE_DECK}/pomegranates-1.jpg`, alt: "Still from The Color of Pomegranates" },
+                  { src: `${UKRAINE_DECK}/pomegranates-2.jpg`, alt: "Still from The Color of Pomegranates" }
+                ]
+              }
+            },
+            {
               id: "war-trauma-satire",
-              open: true,
+              layout: "panels",
               title: "War, Trauma, Satire",
               year: "1977–2019",
               movement: "shared trauma",
-              still: { src: `${UKRAINE_DECK}/ascent-1.jpg`, alt: "Still from The Ascent" },
-              more: [
-                { src: `${UKRAINE_DECK}/ascent-2.jpg`, alt: "Still from The Ascent" },
-                { src: `${UKRAINE_DECK}/state-funeral.jpg`, alt: "Still from State Funeral" },
-                { src: `${UKRAINE_DECK}/donbass-1.jpg`, alt: "Still from Donbass" },
-                { src: `${UKRAINE_DECK}/donbass-2.jpg`, alt: "Still from Donbass" },
-                { src: `${UKRAINE_DECK}/donbass-4.jpg`, alt: "Still from Donbass" }
-              ],
-              body: [
-                { label: "The Ascent · 1977 · Shepitko", text: [
-                  "Moral collapse. The inner cost of conflict and survival. Shared trauma."
-                ] },
-                { label: "State Funeral · 2019 · Loznitsa", text: [
-                  "The state controls grief, even in death. Collective trauma."
-                ] },
-                { label: "Donbass · 2018 · Loznitsa", text: [
-                  "The numbing effect of constant violence. Bureaucratic rot and its absurdity."
-                ] }
+              panels: [
+                {
+                  title: "The Ascent", year: 1977, director: "Shepitko",
+                  shots: [
+                    { src: `${UKRAINE_DECK}/ascent-1.jpg`, alt: "Still from The Ascent" },
+                    { src: `${UKRAINE_DECK}/ascent-2.jpg`, alt: "Still from The Ascent" }
+                  ],
+                  points: ["Moral collapse", "Inner cost of conflict and survival", "Shared trauma"]
+                },
+                {
+                  title: "State Funeral", year: 2019, director: "Loznitsa",
+                  shots: [{ src: `${UKRAINE_DECK}/state-funeral.jpg`, alt: "Still from State Funeral" }],
+                  points: ["State controls grief, even in death", "Collective trauma"]
+                },
+                {
+                  title: "Donbass", year: 2018, director: "Loznitsa",
+                  shots: [{ src: `${UKRAINE_DECK}/donbass-1.jpg`, alt: "Still from Donbass: a Ukrainian man tied to a pole" }],
+                  points: ["Numbing effect of constant violence", "Bureaucratic rot and its absurdity"]
+                }
               ],
               related: [
                 { slug: "ballad-of-a-soldier-1959", title: "Ballad of a Soldier", year: 1959 },
@@ -541,6 +566,27 @@ export const filmSection = {
                 { slug: "burnt-by-the-sun-1994", title: "Burnt by the Sun", year: 1994 },
                 { slug: "leviathan-2014", title: "Leviathan", year: 2014 },
                 { slug: "state-funeral-2019", title: "State Funeral", year: 2019 }
+              ]
+            },
+            {
+              id: "donbass-clinic",
+              title: "Donbass: The Clinic",
+              director: "Sergei Loznitsa",
+              country: "Ukraine",
+              year: 2018,
+              movement: "bureaucratic rot",
+              still: { src: `${UKRAINE_DECK}/donbass-2.jpg`, alt: "Donbass: the clinic director shows off the sausages in the fridge" },
+              more: [
+                { src: `${UKRAINE_DECK}/donbass-3.jpg`, alt: "Donbass: more meat and sausage" },
+                { src: `${UKRAINE_DECK}/donbass-4.jpg`, alt: "Donbass: the clinic director with a visitor" },
+                { src: `${UKRAINE_DECK}/donbass-5.jpg`, alt: "Donbass: the director takes a phone call" },
+                { src: `${UKRAINE_DECK}/donbass-6.jpg`, alt: "Donbass: the back room" }
+              ],
+              thesis: "It shows the corruption.",
+              body: [
+                { text: [
+                  "This sequence follows the director of a health clinic as he shows off the sausages and the fridges, takes a phone call, and slips off to the back room, where a sexy lady appears. In a few minutes it lays the corruption bare."
+                ] }
               ]
             },
             {
@@ -566,23 +612,33 @@ export const filmSection = {
             },
             {
               id: "contemporary",
-              open: true,
+              layout: "panels",
               title: "Post-Independence & Contemporary Cinema",
               country: "Ukraine",
-              year: "2020–2023",
+              year: "2015–2023",
               movement: "art as survival",
-              still: { src: `${UKRAINE_DECK}/mavka.jpg`, alt: "Still from Mavka: The Forest Song" },
-              more: [
-                { src: `${UKRAINE_DECK}/earth-is-blue-1.jpg`, alt: "Still from The Earth Is Blue as an Orange" },
-                { src: `${UKRAINE_DECK}/earth-is-blue-2.jpg`, alt: "Still from The Earth Is Blue as an Orange" }
+              intro: [
+                "Post-independence cinema carries both sides of the story: the rich folk and animation history that Mavka brings into the modern age, and the war that Winter on Fire and The Earth Is Blue as an Orange put on screen."
               ],
-              body: [
-                { label: "Mavka: The Forest Song · 2023 · Ruban & Malamuzh", text: [
-                  "Preserving culture in the modern age. A hopeful vision, made in the midst of war."
-                ] },
-                { label: "The Earth Is Blue as an Orange · 2020 · Tsilyk", text: [
-                  "Art as survival. Resilience. Preserving identity through cinema."
-                ] }
+              panels: [
+                {
+                  title: "Winter on Fire: Ukraine’s Fight for Freedom", year: 2015, director: "Afineevsky",
+                  shots: [{ src: `${UKRAINE_DECK}/winter-on-fire.jpg`, alt: "Still from Winter on Fire" }],
+                  points: ["Struggle for sovereignty", "Moral resistance", "Spiritual defiance"]
+                },
+                {
+                  title: "Mavka: The Forest Song", year: 2023, director: "Ruban & Malamuzh",
+                  shots: [{ src: `${UKRAINE_DECK}/mavka.jpg`, alt: "Still from Mavka: The Forest Song" }],
+                  points: ["Preserving culture in the modern age", "Hopeful vision", "Midst of war"]
+                },
+                {
+                  title: "The Earth Is Blue as an Orange", year: 2020, director: "Tsilyk",
+                  shots: [
+                    { src: `${UKRAINE_DECK}/earth-is-blue-1.jpg`, alt: "Still from The Earth Is Blue as an Orange" },
+                    { src: `${UKRAINE_DECK}/earth-is-blue-2.jpg`, alt: "Still from The Earth Is Blue as an Orange" }
+                  ],
+                  points: ["Art as survival", "Resilience", "Preserving identity through cinema"]
+                }
               ]
             },
             {
@@ -592,12 +648,7 @@ export const filmSection = {
               country: "Ukraine",
               year: 2018,
               movement: "ukraine speaks",
-              still: { src: `${UKRAINE_DECK}/donbass-outro.jpg`, alt: "Still from the closing sequence of Donbass" },
-              more: [
-                { src: `${UKRAINE_DECK}/donbass-3.jpg`, alt: "Still from Donbass" },
-                { src: `${UKRAINE_DECK}/donbass-5.jpg`, alt: "Still from Donbass" },
-                { src: `${UKRAINE_DECK}/donbass-6.jpg`, alt: "Still from Donbass" }
-              ],
+              still: { src: `${UKRAINE_DECK}/donbass-outro.jpg`, alt: "Still from the closing shot of Donbass" },
               thesis: "From silence to satire, from montage to memory, Ukraine speaks.",
               body: [
                 { label: "the outro", text: [
@@ -642,96 +693,7 @@ export const filmSection = {
           }
         },
 
-        {
-          id: "hairpin-circus",
-          label: "hairpin circus",
-          project: true,
-          eyebrow: "scene analysis",
-          title: "the illusion of motive from the motion.",
-          dek: "Hairpin Circus (ヘアピン・サーカス) debuted in Japanese theaters sometime in 1972 (exact date unknown), largely overlooked due to its niche genre status and lack of western distribution.",
-          pieces: [
-            {
-              id: "hairpin-film",
-              title: "Hairpin Circus",
-              director: "Kiyoshi Nishimura",
-              country: "Japan",
-              year: 1972,
-              movement: "Japanese New Wave",
-              line: "car sex",
-              still: { src: `${HAIRPIN_BASE}/posters/hairpin-poster-1.jpg`, alt: "Hairpin Circus theatrical poster" },
-              more: [
-                { src: `${HAIRPIN_BASE}/posters/hairpin-poster-2.jpg`, alt: "Hairpin Circus theatrical poster, second design" },
-                { src: `${HAIRPIN_BASE}/posters/hairpin-poster-3.jpg`, alt: "Hairpin Circus theatrical poster, third design" }
-              ],
-              thesis: "These racers do not chase escape from tradition or modernity; they chase something more elusive: the illusion of motive from the motion.",
-              body: [
-                { label: "synopsis", text: [
-                  "Shimao, a former racing champion, carries the weight of hollow victory: his triumph at the Macau Grand Prix overshadowed by the death of his only Japanese rival and friend, in the very same race. Since having retired to the pit he’s been shackled to a rigid domestic routine as a driving instructor in Tokyo, his glory days reduced to dusty trophies and memories. A stable life, a wife, a newborn, yet under the hood, something still stirs.",
-                  "It finds ignition when a gang of hedonistic joyriders, heirs to the rebellious spirit of the Japanese Sun Tribe, crosses his path. Led by a fearless young woman driving a car as sharp as her smirk, her Toyota 2000GT, a stunning relic of Japan’s automotive ambition and legacy, becomes both a taunt and a siren call. Shimao peers under the hood into the racing underworld where these inheritors relegate their expression to.",
-                  "Becoming a student of these desires, old tragedies appear in the rearview, culminating in the death of an innocent. Desperate to outpace his guilt, Shimao returns to the only language he has ever truly known. Dialogue fades into the backseat. Engines roar, rubber screeches, neon bleeds, battling a rival jazz score by Masaaki Kikuchi for pole position. Yet these racers do not chase escape from tradition or modernity; they chase something more elusive: the illusion of motive from the motion."
-                ] },
-                { label: "cultural context", text: [
-                  "Nishimura is a lesser known figure in the Japanese New Wave movement. His works often explored marginalized perspectives, drifters, rebels, and restless youth, without the exoticized tropes. Here he uses Hairpin Circus to tackle Japan’s postwar identity crisis, as the country, unbeknownst to itself, faces a looming oil crisis while struggling between tradition and modernity."
-                ] }
-              ]
-            },
-            {
-              id: "two-lives",
-              title: "Lives for Subversion",
-              movement: "culture against tradition",
-              thesis: "Lives for subversion, against lives in service to that past.",
-              body: [
-                { text: [
-                  "Culture. Conformity. Cars. Lives for subversion.",
-                  "Tradition. Lost culture. Lives in service to that past.",
-                  "Exporting culture."
-                ] }
-              ]
-            },
-            {
-              id: "breaking-point",
-              title: "Shimao’s Breaking Point",
-              movement: "the scene",
-              thesis: "This scene is Shimao’s breaking point.",
-              body: [
-                { text: [
-                  "A coworker reveals that Shimao’s former student died in a car accident the night before, and it was Shimao’s fault. His mouth drops in a rapid zoom into an extreme close-up, and you can see his past trauma flash in his head.",
-                  "The use of focus is beautiful and intentional, following his night out all the way to this breaking point. The cracked window and the teapot boiling over are both symbolic."
-                ] }
-              ]
-            },
-            {
-              id: "peak-velocity",
-              title: "Peak Velocity",
-              movement: "the race",
-              clip: {
-                src: `${HAIRPIN_BASE}/clips/hairpin-prix.mp4`,
-                poster: `${HAIRPIN_BASE}/posters/hairpin-poster-1.jpg`,
-                alt: "Racing clip from Hairpin Circus"
-              },
-              thesis: "The film reaches peak velocity. Both ascend into bliss.",
-              body: [
-                { text: [
-                  "The film reaches peak velocity, and both drivers ascend into bliss. Both are finding motives."
-                ] }
-              ]
-            }
-          ],
-          sources: {
-            label: "sources",
-            groups: [
-              { items: [
-                { text: "Japanese Nostalgic Car: Friday video, Hairpin Circus", href: "https://japanesenostalgiccar.com/friday-video-hairpin-circus/" },
-                { text: "Midnight Eye: Hairpin Circus review", href: "http://www.midnighteye.com/reviews/hairpin-circus/" },
-                { text: "Tokyo Cowboy: the Sun Tribe", href: "https://www.tokyocowboy.co/articles/sun-tribe/" },
-                { text: "Movements in Film: Japanese New Wave films, 1956 to 1976", href: "https://www.movementsinfilm.com/blog/japanese-new-wave-films-1956-1976/" },
-                { text: "Sketches of Cinema: Hairpin Circus (1972)", href: "https://sketchesofcinema.wordpress.com/2010/04/23/hairpin-circus-1972/" },
-                { text: "Hagerty: Hairpin Circus is Japan’s first street racing movie", href: "https://www.hagerty.com/media/entertainment/hairpin-circus-is-japans-first-street-racing-movie-but-dont-expect-tokyo-drift/" },
-                { text: "JMDB: Kiyoshi Nishimura", href: "http://www.jmdb.ne.jp/person/p0219560.htm" }
-              ] }
-            ]
-          }
-        }
+        hairpinCircus
       ]
     }
   ]

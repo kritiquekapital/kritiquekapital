@@ -2029,3 +2029,148 @@ a.reel-card-title:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.8
   100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
 }
 @media (prefers-reduced-motion: reduce) { .reel-card.is-found { animation: none; border-color: rgba(var(--accent-rgb), 0.8); } }
+
+/* ── Slow slideshow (several stills in one frame) ───────────────────────── */
+.reel-cycle {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+  background: #000;
+}
+.reel-cycle-img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.reel-cycle-img.is-on { opacity: 1; }
+.reel-cycle-single { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; background: #000; }
+.reel-cycle-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.15rem;
+  pointer-events: none;
+}
+.reel-cycle-dot {
+  pointer-events: auto;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+.reel-cycle-dot::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
+  transition: width 200ms ease, background 200ms ease;
+}
+.reel-cycle-dot.is-on::before { width: 14px; border-radius: 3px; background: rgb(var(--accent-rgb)); }
+@media (prefers-reduced-motion: reduce) { .reel-cycle-img { transition: none; } }
+
+/* ── Panels: three films side by side ───────────────────────────────────── */
+.reel-piece--panels { display: block; }
+.reel-panels-head { max-width: 52rem; margin-bottom: 1.4rem; }
+.reel-panels-intro { margin: 0 0 0.9rem; color: rgba(245, 247, 251, 0.82); line-height: 1.7; }
+.reel-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  align-items: start;
+}
+.reel-panel-media {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+  aspect-ratio: 4 / 3;
+  display: grid;
+}
+.reel-panel-media > * { width: 100%; height: 100%; }
+.reel-panel-media .reel-cycle-img,
+.reel-panel-media .reel-cycle-single { max-height: none; object-fit: cover; }
+.reel-panel-meta {
+  margin: 0.85rem 0 0.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245, 247, 251, 0.5);
+}
+.reel-panel-title { margin: 0 0 0.5rem; font-size: 1.12rem; line-height: 1.25; color: #f5f7fb; }
+.reel-panel-points {
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.25rem;
+}
+.reel-panel-points li {
+  position: relative;
+  padding-left: 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(245, 247, 251, 0.86);
+}
+.reel-panel-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(var(--accent-rgb));
+}
+.reel-panel-text { margin: 0 0 0.5rem; font-size: 0.88rem; line-height: 1.6; color: rgba(245, 247, 251, 0.66); }
+.reel-piece--panels .reel-related { margin-top: 1.4rem; }
+
+/* ── Split: one director, two films, the reading between them ────────────── */
+.reel-piece--split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.8rem;
+  align-items: stretch;
+}
+.reel-split-side { display: flex; flex-direction: column; }
+.reel-split-side .reel-panel-meta { margin-top: 0; }
+.reel-split-side .reel-panel-media { margin-top: auto; aspect-ratio: 1 / 1; }
+.reel-split-center { padding: 0 0.4rem; text-align: center; }
+.reel-split-center .reel-meta { justify-content: center; }
+.reel-split-center .reel-thesis { border-left: 0; padding-left: 0; }
+.reel-split-center .reel-part p { text-align: left; }
+.reel-split-coda {
+  margin: 1.2rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--accent-rgb));
+}
+
+@media (max-width: 1000px) {
+  .reel-panels { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .reel-piece--split { grid-template-columns: minmax(0, 1fr); }
+  .reel-split-center { order: -1; text-align: left; padding: 0; }
+  .reel-split-center .reel-meta { justify-content: flex-start; }
+  .reel-split-side .reel-panel-media { aspect-ratio: 4 / 3; margin-top: 0.4rem; }
+}
+
+@media (max-width: 760px) {
+  .reel-panels-intro { font-size: 0.95rem; line-height: 1.66; }
+}
