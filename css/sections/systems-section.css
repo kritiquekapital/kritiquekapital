@@ -1,5 +1,10 @@
 /* ── Panel sizing (matches writing pattern) ─────────────────────────────────── */
 
+/* as wide as the writing panel, instead of the default 720px section box */
+.panel-systems {
+  width: min(1480px, 93vw);
+}
+
 .panel-systems .systems-project-grid-module {
   min-width: 0;
   position: relative;
@@ -308,11 +313,10 @@
 
 .panel-systems .systems-group-label {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: lowercase;
-  color: rgba(245, 247, 251, 0.86);
+  letter-spacing: -0.01em;
+  color: #f5fbff;
 }
 
 .panel-systems .systems-group-note {
@@ -322,13 +326,13 @@
   color: rgba(245, 247, 251, 0.5);
 }
 
-.panel-systems .systems-group--series .systems-group-head {
+.panel-systems .systems-group-head {
   border-bottom: 0;
   position: relative;
 }
 
-/* the line that ties the series together */
-.panel-systems .systems-group--series .systems-group-head::after {
+/* the line under each group's title */
+.panel-systems .systems-group-head::after {
   content: "";
   position: absolute;
   left: 0.2rem;
@@ -343,10 +347,13 @@
   );
 }
 
-.panel-systems .systems-group--series .systems-group-label {
-  font-size: 1.15rem;
-  text-transform: none;
-  letter-spacing: -0.01em;
+.panel-systems .systems-group:not(.systems-group--series) .systems-group-head::after {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 247, 251, 0.32) 0%,
+    rgba(245, 247, 251, 0.1) 45%,
+    rgba(245, 247, 251, 0) 100%
+  );
 }
 
 /* ── The .o mark ─────────────────────────────────────────────────────────── */
@@ -913,6 +920,28 @@
 }
 
 @media (max-width: 760px) {
+  /* the 01/03 numbers crowd the card on phones; desktop keeps them */
+  .panel-systems .systems-card-eyebrow-row .systems-card-series-no {
+    display: none;
+  }
+
+  .panel-systems .systems-group-head {
+    display: grid;
+    gap: 0.25rem;
+    margin-bottom: 0.9rem;
+    padding: 0 0.35rem 0.7rem;
+  }
+
+  .panel-systems .systems-group-label {
+    font-size: 1.3rem;
+  }
+
+  .panel-systems .systems-group-note {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: rgba(245, 247, 251, 0.58);
+  }
+
   .panel-systems .thumb-slip {
     gap: 0.15rem;
     padding: 0.4rem 0.7rem;
