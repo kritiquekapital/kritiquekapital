@@ -32,6 +32,21 @@ function metaLine(piece) {
 function renderFigure(piece, poster) {
   const shots = piece.still ? [piece.still, ...(piece.more ?? [])] : [];
 
+  if (piece.clip) {
+    // a clip from the film, with any stills as small frames under it
+    return `
+      <figure class="reel-figure">
+        <div class="reel-still reel-clip">
+          <video class="reel-clip-video" controls playsinline preload="none"
+            ${piece.clip.poster ? `poster="${escapeHTML(piece.clip.poster)}"` : ""}
+            aria-label="${escapeHTML(piece.clip.alt ?? `clip from ${piece.title}`)}">
+            <source src="${escapeHTML(piece.clip.src)}" type="video/mp4">
+          </video>
+        </div>
+        ${piece.clip.caption ? `<figcaption class="reel-clip-caption">${escapeHTML(piece.clip.caption)}</figcaption>` : ""}
+      </figure>`;
+  }
+
   if (!shots.length) {
     // No still for this one: a silent-film style title card instead
     return `
@@ -132,7 +147,43 @@ function renderTimeline(group) {
     </nav>`;
 }
 
-const GOTO_LABEL = { "three-nations": "read it in three nations", "projects": "open the project" };
+const GOTO_LABEL = {
+  "three-nations": "read it in three nations",
+  "hairpin-circus": "open the scene analysis",
+  "ukraine": "open the project"
+};
+
+// project tabs: an opening quote under the title, and the sources at the end
+function renderEpigraph(group) {
+  const e = group.epigraph;
+  if (!e) return "";
+  return `
+    <blockquote class="reel-epigraph">
+      <p>${escapeHTML(e.text)}</p>
+      ${e.by ? `<cite>${escapeHTML(e.by)}</cite>` : ""}
+    </blockquote>`;
+}
+
+function renderSources(group) {
+  const s = group.sources;
+  if (!s) return "";
+  return `
+    <section class="reel-sources">
+      <h4 class="reel-part-label">${escapeHTML(s.label ?? "sources")}</h4>
+      ${s.note ? `<p class="reel-sources-note">${escapeHTML(s.note)}</p>` : ""}
+      ${(s.groups ?? []).map(g => `
+        <div class="reel-sources-group">
+          ${g.label ? `<p class="reel-sources-head">${escapeHTML(g.label)}</p>` : ""}
+          <ul>
+            ${(g.items ?? []).map(item => typeof item === "string"
+              ? `<li>${escapeHTML(item)}</li>`
+              : `<li>${item.href
+                  ? `<a href="${escapeHTML(item.href)}" target="_blank" rel="noopener">${escapeHTML(item.text)}<span aria-hidden="true"> ↗</span></a>`
+                  : escapeHTML(item.text)}</li>`).join("")}
+          </ul>
+        </div>`).join("")}
+    </section>`;
+}
 
 function renderCard(entry, number, posters) {
   const goto = entry.see
@@ -197,7 +248,9 @@ function renderGroup(group, groupIndex) {
         <h3 class="reel-group-title">${escapeHTML(group.title)}</h3>
         ${group.dek ? `<p class="reel-dek">${escapeHTML(group.dek)}</p>` : ""}
       </header>
+      ${renderEpigraph(group)}
       ${body}
+      ${renderSources(group)}
     </div>`;
 }
 
@@ -215,7 +268,7 @@ export function renderFilmReelModule(module) {
           ${groups.map((group, i) => `
             <button type="button" class="reel-chip${i === 0 ? " is-active" : ""}" role="tab"
               aria-selected="${i === 0}" data-reel-chip="${escapeHTML(group.id)}">
-              ${escapeHTML(group.label)}${group.legacy ? "" : `<span class="reel-chip-count">${(group.list ?? group.pieces).length}</span>`}
+              ${escapeHTML(group.label)}${group.legacy || group.project ? "" : `<span class="reel-chip-count">${(group.list ?? group.pieces).length}</span>`}
             </button>`).join("")}
         </div>
         ${groups.map((group, i) => group.timeline
@@ -242,6 +295,12 @@ function showGroup(reel, id) {
   });
   reel.querySelectorAll("[data-reel-group]").forEach(g => { g.hidden = g.dataset.reelGroup !== id; });
   reel.querySelectorAll("[data-reel-timeline]").forEach(t => { t.hidden = t.dataset.reelTimeline !== id; });
+  // on a phone the tabs slide sideways; bring the picked one into view
+  const row = reel.querySelector(".reel-chips"), chip = reel.querySelector(".reel-chip.is-active");
+  if (row && chip && row.scrollWidth > row.clientWidth + 1) {
+    const r = row.getBoundingClientRect(), c = chip.getBoundingClientRect();
+    row.scrollTo({ left: Math.max(0, row.scrollLeft + (c.left - r.left) - (r.width - c.width) / 2), behavior: "smooth" });
+  }
   const scroller = reel.querySelector(".reel-scroll");
   if (scroller) scroller.scrollTop = 0;
   updateCurrent(reel);

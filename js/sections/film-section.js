@@ -112,7 +112,7 @@ export const filmSection = {
             { slug: "playtime-1967", title: "PlayTime", year: 1967, label: "French New Wave", line: "the stage is a world" },
             { slug: "weekend-1967", piece: "weekend" },
             { slug: "memories-of-underdevelopment-1968", title: "Memories of Underdevelopment", year: 1968, label: "Cuban Modernism", line: "revolution, alienated" },
-            { slug: "hairpin-circus-1972", title: "Hairpin Circus", year: 1972, label: "Japanese New Wave", line: "car sex", see: { group: "projects", piece: "hairpin-circus" } },
+            { slug: "hairpin-circus-1972", title: "Hairpin Circus", year: 1972, label: "Japanese New Wave", line: "car sex", see: { group: "hairpin-circus", piece: "hairpin-film" } },
             { slug: "touki-bouki-1973", title: "Touki Bouki", year: 1973, label: "Senegalese Modernism", line: "escape fantasy" },
             { slug: "xala-1975", title: "Xala", year: 1975, label: "African Postcolonialism", line: "dick don’t work, empire did" },
             { slug: "here-and-elsewhere-1976", title: "Here and Elsewhere", year: 1976, label: "Soviet-French-Palestinian Neorealism", line: "images can lie" },
@@ -359,480 +359,223 @@ export const filmSection = {
         },
 
         {
-          id: "projects",
-          label: "projects",
-          eyebrow: "longer projects",
-          title: "two bigger projects.",
-          dek: "A national cinema project on Ukraine and a scene analysis of Hairpin Circus, shown as they were while I rework them.",
-          legacy: {
-            type: "film-collection-browser",
-            title: "projects",
-            description: "",
-            collections: [
-    {
-              id: "hairpin-circus",
-              label: "hairpin circus",
-              eyebrow: "featured film study",
-              title: "Hairpin Circus (ヘアピン・サーカス)",
-              dek:
-                "Speed isn’t freedom–glare, velocity, and machine pressure say more than exposition ever could.",
-              layout: [
-                ["poster-study", "stills"]
-              ],
-              modules: [
-                {
-                  id: "poster-study",
-                  type: "poster-study",
-                  title: "ヘアピン・サーカス",
-                  kicker: "poster study",
-                  slides: [
-                    {
-                      src: `${HAIRPIN_BASE}/posters/hairpin-poster-1.jpg`,
-                      alt: "Hairpin Circus poster one",
-                      pieceTitle: "projection through speed",
-                      background:
-                        "Hairpin Circus sits at the intersection of youth drift, machine fixation, and postwar restlessness, where driving stops reading as pastime and starts reading as compulsion. The film treats speed less as escape than as a way characters press against guilt, desire, and the limits of control.",
-                      thesis:
-                        "The first poster is the clearest statement of the film’s logic: face, roadway, machine, and distance collapse into the same image. The car is no longer just an object inside the frame–it becomes the surface onto which feeling, memory, and pressure are projected.",
-                      facts: [
-                        { label: "country", value: "Japan" },
-                        { label: "studio", value: "Toho Co., Ltd." },
-                        { label: "year", value: "1972" },
-                        { label: "format", value: "theatrical poster" }
-                      ]
-                    },
-                    {
-                      src: `${HAIRPIN_BASE}/posters/hairpin-poster-2.jpg`,
-                      alt: "Hairpin Circus poster two",
-                      pieceTitle: "tunnel enclosure",
-                      background:
-                        "Again and again, the film turns the road into a corridor rather than an opening. Lanes, tunnel walls, headlights, and barriers compress motion into something directed and claustrophobic, making speed feel less like liberation than like confinement under force.",
-                      thesis:
-                        "This poster foregrounds that enclosure. Its tunnel glare and compressed roadway reduce romance and danger to the same visual channel, making forward motion feel controlled, luminous, and trapped all at once. The thrill is real, but freedom never is.",
-                      facts: [
-                        { label: "country", value: "Japan" },
-                        { label: "studio", value: "Toho Co., Ltd." },
-                        { label: "year", value: "1972" },
-                        { label: "format", value: "theatrical poster" }
-                      ]
-                    },
-                    {
-                      src: `${HAIRPIN_BASE}/posters/hairpin-poster-3.jpg`,
-                      alt: "Hairpin Circus poster three",
-                      pieceTitle: "collision logic",
-                      background:
-                        "At its strongest, Hairpin Circus is not just about racing but about unstable desire pushed through machinery. Its cars carry attraction, rivalry, guilt, and fatal drift, so that movement itself begins to look like a form of damage already in progress.",
-                      thesis:
-                        "The third poster is the harshest of the set because it abandons atmosphere for rupture. Blown contrast, impact energy, and near-crash force turn the automobile from seductive icon into unstable body–something already tipping from velocity into failure.",
-                      facts: [
-                        { label: "country", value: "Japan" },
-                        { label: "studio", value: "Toho Co., Ltd." },
-                        { label: "year", value: "1972" },
-                        { label: "format", value: "theatrical poster" }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  id: "stills",
-                  type: "slideshow",
-                  title: "image groups",
-                  description: "",
-                  series: [
-                    {
-                      id: "flash",
-                      label: "flash",
-                      cover: `${HAIRPIN_BASE}/stills/flash-01.jpg`,
-                      slides: [
-                        {
-                          src: `${HAIRPIN_BASE}/stills/flash-01.jpg`,
-                          alt: "Hairpin Circus flash still 01",
-                          pieceTitle: "glare threshold",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a more specific reading of glare, motion, and visual pressure in the shot."
-                        },
-                        {
-                          src: `${HAIRPIN_BASE}/stills/flash-02.jpg`,
-                          alt: "Hairpin Circus flash still 02",
-                          pieceTitle: "visibility as pressure",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a closer explanation of reflections, distortion, and roadway intensity."
-                        },
-                        {
-                          src: `${HAIRPIN_BASE}/stills/flash-03.jpg`,
-                          alt: "Hairpin Circus flash still 03",
-                          pieceTitle: "corridor of glare",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of compressed space and the tunnel-like logic of speed."
-                        },
-                        {
-                          src: `${HAIRPIN_BASE}/stills/flash-04.jpg`,
-                          alt: "Hairpin Circus flash still 04",
-                          pieceTitle: "machine body",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of the car as the film’s expressive body."
-                        },
-                        {
-                          src: `${HAIRPIN_BASE}/stills/flash-05.jpg`,
-                          alt: "Hairpin Circus flash still 05",
-                          pieceTitle: "light bleed",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of smeared light and unstable navigation."
-                        }
-                      ]
-                    },
-                    {
-                      id: "tide",
-                      label: "tide",
-                      cover: `${HAIRPIN_BASE}/stills/tide-01.jpg`,
-                      slides: [
-                        {
-                          src: `${HAIRPIN_BASE}/stills/tide-01.jpg`,
-                          alt: "Hairpin Circus tide still 01",
-                          pieceTitle: "composure inside speed",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of face, control, and interior tension."
-                        },
-                        {
-                          src: `${HAIRPIN_BASE}/stills/tide-02.jpg`,
-                          alt: "Hairpin Circus tide still 02",
-                          pieceTitle: "attention held in profile",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of profile framing and withheld intimacy."
-                        },
-                        {
-                          src: `${HAIRPIN_BASE}/stills/tide-03.jpg`,
-                          alt: "Hairpin Circus tide still 03",
-                          pieceTitle: "interiority through glass",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of reflection, enclosure, and filtered emotion."
-                        },
-                        {
-                          src: `${HAIRPIN_BASE}/stills/tide-04.jpg`,
-                          alt: "Hairpin Circus tide still 04",
-                          pieceTitle: "drift toward impact",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of diagonal movement and unresolved danger."
-                        },
-                        {
-                          src: `${HAIRPIN_BASE}/stills/tide-05.jpg`,
-                          alt: "Hairpin Circus tide still 05",
-                          pieceTitle: "shared acceleration",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of speed as proximity and emotional exchange."
-                        }
-                      ]
-                    },
-                    {
-                      id: "snow",
-                      label: "snow",
-                      cover: `${HAIRPIN_BASE}/stills/snow-01.jpg`,
-                      slides: [
-                        {
-                          src: `${HAIRPIN_BASE}/stills/snow-01.jpg`,
-                          alt: "Hairpin Circus snow still 01",
-                          pieceTitle: "engineering in climate",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of traction, terrain, and machine control."
-                        },
-                        {
-                          src: `${HAIRPIN_BASE}/stills/snow-02.jpg`,
-                          alt: "Hairpin Circus snow still 02",
-                          pieceTitle: "motion against blankness",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of motion set against open, stripped-down land."
-                        }
-                      ]
-                    },
-                    {
-                      id: "crash",
-                      label: "crash",
-                      cover: `${HAIRPIN_BASE}/stills/crash-01.jpg`,
-                      slides: [
-                        {
-                          src: `${HAIRPIN_BASE}/stills/crash-01.jpg`,
-                          alt: "Hairpin Circus crash still 01",
-                          pieceTitle: "threshold of rupture",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of collision pressure, glare, and the edge of failure."
-                        },
-                        {
-                          src: `${HAIRPIN_BASE}/posters/hairpin-poster-1.jpg`,
-                          alt: "Hairpin Circus racing clip poster frame",
-                          pieceTitle: "anchor fragment",
-                          mediaType: "video",
-                          videoSrc: `${HAIRPIN_BASE}/clips/hairpin-prix.mp4`,
-                          poster: `${HAIRPIN_BASE}/posters/hairpin-poster-1.jpg`,
-                          fullDescription:
-                            "Placeholder description for this video frame. This slot can later describe how the moving sequence confirms the film’s rhythm, sound, and roadway pressure."
-                        }
-                      ]
-                    },
-                    {
-                      id: "ready",
-                      label: "ready",
-                      cover: `${HAIRPIN_BASE}/stills/ready-01.jpg`,
-                      slides: [
-                        {
-                          src: `${HAIRPIN_BASE}/stills/ready-01.jpg`,
-                          alt: "Hairpin Circus ready still 01",
-                          pieceTitle: "aftermath enters the room",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of restraint, aftermath, and consequence."
-                        },
-                        {
-                          src: `${HAIRPIN_BASE}/stills/ready-02.jpg`,
-                          alt: "Hairpin Circus ready still 02",
-                          pieceTitle: "shock held inward",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of inward reaction and emotional containment."
-                        },
-                        {
-                          src: `${HAIRPIN_BASE}/stills/ready-03.jpg`,
-                          alt: "Hairpin Circus ready still 03",
-                          pieceTitle: "calm delivery, violent content",
-                          fullDescription:
-                            "Placeholder description for this frame. This note can later be replaced with a reading of composure colliding with catastrophe."
-                        }
-                      ]
-                    }
-                  ]
-                }
+          id: "ukraine",
+          label: "ukrainian cinema",
+          project: true,
+          eyebrow: "national cinema project",
+          title: "molded by soviet constraints. bound to a proud history.",
+          dek: "A project covering the expansive history of Ukrainian cinema, its shared roots in Russian and Soviet culture, and the culture this has produced through repression.",
+          epigraph: { text: "Of all the arts, cinema is the most important.", by: "Vladimir Lenin" },
+          pieces: [
+            {
+              id: "soviet-era",
+              title: "The Soviet Era and National Expression",
+              director: "Sergei Eisenstein & Dziga Vertov",
+              country: "Soviet Union",
+              year: "1925–1929",
+              movement: "molded by soviet constraints",
+              still: { src: `${UKRAINE_BASE}/man-w-a-cam.jpg`, alt: "Still from Man with a Movie Camera" },
+              thesis: "While Soviet cinema sought to glorify the state, Dovzhenko blended revolutionary ideals with Ukrainian national identity.",
+              body: [
+                { text: [
+                  "During the Soviet era, filmmakers like Sergei Eisenstein and Dziga Vertov explored revolutionary themes through dynamic montage and experimental techniques, focusing on state progress and collective struggle. These works, such as Strike (1925) and Man with a Movie Camera (1929), defined early Soviet cinema.",
+                  "However, while Soviet cinema sought to glorify the state, films like Dovzhenko’s Zvenygora and Earth blended revolutionary ideals with Ukrainian national identity, offering a more complex and multifaceted portrayal of Ukraine’s role within the Soviet system."
+                ] }
               ]
             },
-    
             {
-              id: "ukraine-national-cinema",
-              label: "ukrainian cinema",
-              eyebrow: "national cinema project",
-              title: "Ukraine. A National Cinema Project.",
-              dek:
-                "A deeper project body tracing Ukrainian cinema through early image-worlds, Soviet entanglement, folklore, rupture, and reassertion.",
-              layout: [
-                ["overview", "deck"],
-                ["historical-line", "historical-line"],
-                ["clip-foundations", "clip-entanglement"],
-                ["ending-clip", "ending-clip"]
+              id: "ukrainian-trilogy",
+              title: "The Ukrainian Trilogy",
+              director: "Oleksandr Dovzhenko",
+              country: "Ukraine (Soviet era)",
+              year: "1928–1930",
+              movement: "bound to a proud history",
+              still: { src: `${UKRAINE_BASE}/stills/zvenygora-01.jpg`, alt: "Still from Zvenygora (1928)" },
+              more: [
+                { src: `${UKRAINE_BASE}/stills/arsenal-01.jpg`, alt: "Still from Arsenal (1929)" },
+                { src: `${UKRAINE_BASE}/stills/earth-01.jpg`, alt: "Still from Earth (1930)" },
+                { src: `${UKRAINE_BASE}/stills/blue-earth-01.jpg`, alt: "Blue-toned still from Earth (1930)" }
               ],
-              modules: [
-                {
-                  id: "overview",
-                  type: "film-analysis",
-                  title: "project frame",
-                  subtitle: "history, pressure, and reassertion",
-                  media: {
-                    type: "image",
-                    src: `${UKRAINE_BASE}/man-w-a-cam.jpg`,
-                    ariaLabel: "Camera and figure image for the Ukrainian cinema project"
-                  },
-                  claim:
-                    "This project follows Ukrainian cinema as a layered national formation rather than a thin resistance summary. It moves from Dovzhenko’s early image-world through Soviet structures of production and pressure, into folklore, overlapping identities, rupture, satire, memory, and later forms of reassertion.",
-                  bullets: [
-                    "Soviet connection is treated as both condition and constraint -- a shared cinema space structured by uneven power, not a neutral inheritance.",
-                    "The project refuses to collapse Ukrainian cinema into Russian cinema or a generic Soviet category even when institutions, circulation, and visual languages overlap.",
-                    "Land, ritual, memory, and collective image-life persist across domination and historical upheaval, giving the cinema a continuity deeper than any one period label.",
-                    "Later work is approached as recovery and reassertion -- not as a cinema appearing from nowhere after collapse, but as one reworking what endured beneath pressure."
-                  ],
-                  footer:
-                    "The deck’s own movement -- The Ukraine Trilogy, the Soviet era and collective identity, and folklore and national identity -- supplies the spine for the whole section."
-                },
-                {
-                  id: "deck",
-                  type: "slideshow",
-                  title: "project line",
-                  description: "A deck-like image line built from the project material itself rather than an embedded slideshow.",
-                  series: [
-                    {
-                      id: "foundations",
-                      label: "foundations",
-                      slides: [
-                        {
-                          src: `${UKRAINE_BASE}/stills/zvenygora-01.jpg`,
-                          alt: "Still from Zvenygora",
-                          pieceTitle: "myth, land, and origin",
-                          fullDescription:
-                            "The project opens with early Ukrainian cinema as an image-world of land, labor, myth, and collective life. Dovzhenko matters here not just as a canonical director, but as a way of seeing: the earth carries memory, bodies move within seasonal rhythm, and national cinema begins as visual relation before it becomes program or slogan."
-                        },
-                        {
-                          src: `${UKRAINE_BASE}/stills/arsenal-01.jpg`,
-                          alt: "Still from Arsenal",
-                          pieceTitle: "collective life under historical force",
-                          fullDescription:
-                            "Even at the level of the early frame, private feeling and public crisis are fused. The image does not isolate national identity from upheaval; it shows identity being formed inside conflict, labor, and the pressure of modern history."
-                        },
-                        {
-                          src: `${UKRAINE_BASE}/stills/earth-01.jpg`,
-                          alt: "Still from Earth",
-                          pieceTitle: "agrarian poetics",
-                          fullDescription:
-                            "Land is not backdrop here. It is inheritance, cosmology, and social ground. This is one of the key reasons the project keeps returning to Dovzhenko: later Ukrainian cinema repeatedly reactivates this bond between image, earth, collective life, and loss."
-                        },
-                        {
-                          src: `${UKRAINE_BASE}/stills/blue-earth-01.jpg`,
-                          alt: "Blue-toned Earth still",
-                          pieceTitle: "the image after memory",
-                          fullDescription:
-                            "Even when recolored, reframed, or encountered later, the early image keeps functioning as a source. The point is not purity of origin but durability -- the survival of a visual grammar that later periods inherit under very different political names."
-                        }
-                      ]
-                    },
-                    {
-                      id: "entanglement",
-                      label: "soviet entanglement",
-                      slides: [
-                        {
-                          src: `${UKRAINE_BASE}/stills/state-funeral-01.jpg`,
-                          alt: "State Funeral still",
-                          pieceTitle: "spectacle and collective identity",
-                          fullDescription:
-                            "The Soviet era expands scale, circulation, and institutional force while tightening ideological legibility. Collective identity becomes something staged as mass image, and cinema is pulled toward spectacle, pedagogy, and the managed visibility of belonging."
-                        },
-                        {
-                          src: `${UKRAINE_BASE}/stills/well-just-you-wait.jpg`,
-                          alt: "Well, Just You Wait still",
-                          pieceTitle: "shared space, uneven control",
-                          fullDescription:
-                            "Shared animation and popular culture matter here because they complicate the map. Ukrainian cinema is not sealed off from Soviet forms; it is entangled with them. But entanglement is not equality. The cultural field is shared while authority over naming, prestige, and historical centrality remains uneven."
-                        },
-                        {
-                          src: `${UKRAINE_BASE}/stills/neznayka-01.jpg`,
-                          alt: "Neznayka still",
-                          pieceTitle: "side stories and overlapping identities",
-                          fullDescription:
-                            "This is where the project widens beyond a single heroic line. Side stories, animation, and cross-regional production histories show how identity survives in lateral forms as well -- not only in major auteur work, but in the strange, popular, and half-overlooked edges of the archive."
-                        },
-                        {
-                          src: `${UKRAINE_BASE}/stills/poma-01.jpg`,
-                          alt: "Still associated with Sergei Parajanov's visual field",
-                          pieceTitle: "ritual excess against flattening",
-                          fullDescription:
-                            "Figures like Parajanov belong at the hinge of this section because they reveal the instability of Soviet classification itself. Folklore, costume, ornament, and ritual image-life push against ideological simplification while still moving through the institutions of the period."
-                        }
-                      ]
-                    },
-                    {
-                      id: "reassertion",
-                      label: "reassertion / rupture",
-                      slides: [
-                        {
-                          src: `${UKRAINE_BASE}/stills/ukrainian-costume.jpg`,
-                          alt: "Ukrainian costume still",
-                          pieceTitle: "folklore as persistence",
-                          fullDescription:
-                            "Folklore is not decorative in this project. It is one of the ways national cinema remembers itself across rupture -- through costume, ritual pattern, oral inheritance, and symbolic excess that keeps reappearing when official narratives shift."
-                        },
-                        {
-                          src: `${UKRAINE_BASE}/stills/ukrainian-wedding.jpg`,
-                          alt: "Ukrainian wedding still",
-                          pieceTitle: "ritual, continuity, survival",
-                          fullDescription:
-                            "Wedding imagery matters because it binds private ceremony to collective continuity. The frame becomes a site where culture is performed, remembered, and handed forward -- not outside history, but stubbornly within it."
-                        },
-                        {
-                          src: `${UKRAINE_BASE}/stills/mavka-01.jpg`,
-                          alt: "Mavka still",
-                          pieceTitle: "myth returns in new form",
-                          fullDescription:
-                            "Later Ukrainian cinema and animation do not simply abandon the old symbolic archive. They repurpose it. Myth, folklore, and land return under altered conditions, showing reassertion as development rather than nostalgic retreat."
-                        },
-                        {
-                          src: `${UKRAINE_BASE}/stills/donbass-sausage-06.jpg`,
-                          alt: "Donbass still",
-                          pieceTitle: "satire after inheritance",
-                          fullDescription:
-                            "By the time the project reaches contemporary work, the tone can turn satirical, fractured, and brutal without severing itself from the earlier line. The cinema remembers what came before even while exposing the absurdity, violence, and residue of the present."
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  id: "historical-line",
-                  type: "film-analysis-grid",
-                  title: "historical line",
-                  items: [
-                    {
-                      heading: "foundations",
-                      copy:
-                        "Dovzhenko anchors the earliest layer: agrarian space, collective life, and land as more than backdrop. Ukrainian cinema begins here as a poetic image-world in which earth, labor, myth, and social being are already fused."
-                    },
-                    {
-                      heading: "soviet entanglement",
-                      copy:
-                        "The Soviet period expands resources and circulation while tightening ideological control. Cinema becomes a shared institutional field, but never an evenly governed one. Collective identity, censorship, and political pressure shape what can be seen, who can define it, and how it is remembered."
-                    },
-                    {
-                      heading: "reassertion / rupture",
-                      copy:
-                        "Later Ukrainian cinema returns with fracture, memory, folklore, satire, and refusal. National cinema here is not simple aftermath. It is reassertion: a recovery of image, language, ritual, and historical continuity against erasure and flattening."
-                    }
-                  ]
-                },
-                {
-                  id: "clip-foundations",
-                  type: "film-analysis",
-                  title: "clip study I",
-                  subtitle: "ritual continuity",
-                  media: {
-                    type: "video",
-                    src: `${UKRAINE_BASE}/clips/ukranian-wedding.mp4`,
-                    poster: `${UKRAINE_BASE}/stills/ukrainian-wedding.jpg`,
-                    ariaLabel: "Ukrainian wedding clip study"
-                  },
-                  claim:
-                    "This supporting clip keeps the project close to ritual, land, and inherited symbolic life. Instead of treating culture as background, the sequence shows ceremony as a way cinema stores continuity -- bodily, visually, and collectively.",
-                  bullets: [
-                    "The force of the clip is in repetition, costume, and gesture: culture survives by being performed, not merely referenced.",
-                    "It helps tie folklore to national identity without turning either into museum material or empty authenticity.",
-                    "Placed after the historical line, it lets the earlier foundational grammar return as living practice rather than distant origin."
-                  ],
-                  footer:
-                    "This card should read as support, not climax -- a reminder that continuity often survives through ritual form."
-                },
-                {
-                  id: "clip-entanglement",
-                  type: "film-analysis",
-                  title: "clip study II",
-                  subtitle: "rupture, street energy, and reassertion",
-                  media: {
-                    type: "video",
-                    src: `${UKRAINE_BASE}/clips/ukraines-revolution.mp4`,
-                    poster: `${UKRAINE_BASE}/stills/winter-fire-01.jpg`,
-                    ariaLabel: "Ukraine's revolution clip study"
-                  },
-                  claim:
-                    "This second support clip shifts the project into rupture. The frame becomes crowded with movement, collective force, and historical urgency, showing national cinema not as stable essence but as something reasserted in the midst of conflict.",
-                  bullets: [
-                    "It connects earlier collective image-life to a later, more exposed political moment without pretending the terms are identical.",
-                    "The value of the clip is in pressure: bodies, public space, and national visibility all become unstable at once.",
-                    "Seen beside the ritual card, it makes clear that continuity and rupture are not opposites here -- they are part of the same historical cinema line."
-                  ],
-                  footer:
-                    "This is the sharper support card, where inherited identity has to pass through modern crisis and public confrontation."
-                },
-                {
-                  id: "ending-clip",
-                  type: "film-analysis",
-                  title: "featured ending clip",
-                  subtitle: "closing argument",
-                  media: {
-                    type: "image",
-                    src: `${UKRAINE_BASE}/stills/donbass-sausage-03.jpg`,
-                    ariaLabel: "Placeholder still for featured ending clip"
-                  },
-                  claim:
-                    "The ending clip is where the whole project folds back through itself. What began with land, collective life, and visual inheritance returns under pressure as satire, memory, spectacle, and survival. Earlier histories are not left behind; they are repurposed inside a harsher present.",
-                  bullets: [
-                    "This final sequence should land as culmination, not example -- the project’s entire argument compressed into one late image-event.",
-                    "Memory matters here because the frame carries earlier Soviet and Ukrainian image logics at once, then bends them into critique rather than obedience.",
-                    "Satire and inheritance should coexist in the ending: the image can mock, wound, remember, and refuse without resolving into purity.",
-                    "What survives at the close is not innocence, but persistence -- a national cinema still bearing historical weight while refusing disappearance."
-                  ],
-                  footer:
-                    "Swap the final clip URL here when ready. For now, the card is built to hold the project’s strongest script and function as the closing thesis in motion."
-                }
+              thesis: "Ukraine’s mythical roots, revolutionary spirit, and connection to the land.",
+              body: [
+                { text: [
+                  "Dovzhenko’s Ukrainian Trilogy, Zvenygora (1928), Arsenal (1929), and Earth (1930), explores Ukraine’s mythical roots, revolutionary spirit, and connection to the land. These films blend Soviet-approved themes with Ukrainian historical narratives, offering a nuanced critique of revolution, identity, and cultural struggle.",
+                  "Dovzhenko’s work left an indelible mark on Ukrainian cinema, influencing the filmmakers who followed him and continued his exploration of identity and resistance."
+                ] },
+                { label: "Zvenygora · 1928", text: [
+                  "Mythical roots. Ukrainian identity.",
+                  "Blends Ukrainian folklore and history in a surreal, dreamlike narrative to convey the deep connection between the nation’s past and its identity."
+                ] },
+                { label: "Arsenal · 1929", text: [
+                  "Revolutionary spirit. Ukrainian struggle.",
+                  "Challenges the glorification of revolution, presenting the human cost and the moral complexities of violent conflict."
+                ] },
+                { label: "Earth · 1930", text: [
+                  "Life, growth, hope, renewal, in stark contrast to the subject matter.",
+                  "Explores the contrast between the ideal of Soviet collectivization and the deeply personal connection the Ukrainian peasant has with the land, emphasizing the tension between individual identity and political ideology."
+                ] }
+              ]
+            },
+            {
+              id: "shadows",
+              title: "Shadows of Forgotten Ancestors",
+              director: "Sergei Parajanov",
+              country: "Ukraine (Soviet era)",
+              year: 1965,
+              movement: "folklore and national identity",
+              clip: {
+                src: `${UKRAINE_BASE}/clips/ukranian-wedding.mp4`,
+                poster: `${UKRAINE_BASE}/stills/ukrainian-wedding.jpg`,
+                alt: "Clip from Shadows of Forgotten Ancestors: the ritual outside the church",
+                caption: "the ritual outside the church"
+              },
+              thesis: "Tradition and emotional intensity collide.",
+              body: [
+                { text: [
+                  "In this scene from Shadows of Forgotten Ancestors, we see a chaotic ritual outside the church, a striking example of how Parajanov immerses the viewer in the heart of Ukrainian folklore and spiritual tradition. The frantic dance and communal celebration are imbued with a sense of internal conflict, foreshadowing Ivanko’s future struggles.",
+                  "This blend of personal turmoil with ritualistic celebration is a style often seen in Ukrainian cinema, where tradition and emotional intensity collide. The scene is not only a reflection of Ukrainian cultural identity but also a visual manifestation of the characters’ connection to the land, their ancestors, and the broader spiritual world."
+                ] }
+              ]
+            },
+            {
+              id: "donbass",
+              title: "Donbass",
+              director: "Sergei Loznitsa",
+              country: "Ukraine",
+              year: 2018,
+              movement: "ukraine speaks",
+              still: { src: `${UKRAINE_BASE}/stills/donbass-sausage-03.jpg`, alt: "Still from the closing sequence of Donbass" },
+              more: [{ src: `${UKRAINE_BASE}/stills/donbass-sausage-06.jpg`, alt: "Still from Donbass" }],
+              thesis: "From silence to satire, from montage to memory, Ukraine speaks.",
+              body: [
+                { label: "the outro", text: [
+                  "This closing sequence echoes all the way back to Soviet City Symphonies. Films once crafted to glorify progress, union and spectacle of Soviet achievement. But here, that visual language is repurposed to a choreography of unease, satire and unresolved trauma.",
+                  "This war did not begin in 2014, not in the 1900s, not in the 1800s. It is older. Older than Czars. Older than Empires. It stretches back to the Kyivan Rus’, to the deep roots of a people who have always been Ukrainian, even when they were not allowed to be.",
+                  "And still, Ukraine lives in the shadow of those who try to define it, override it, erase it. But here it is, reclaiming its own story. Reclaiming the right to name its pain and imagine its future. And so, from silence to satire, from montage to memory, Ukraine speaks."
+                ] }
               ]
             }
+          ],
+          sources: {
+            label: "works cited",
+            groups: [
+              { label: "the film list", items: [
+                { text: "кіно: my Soviet and Ukrainian film list on Letterboxd", href: "https://letterboxd.com/marjork/list/filmlist:62237864/" }
+              ] },
+              { label: "films", items: [
+                "Dovzhenko, Oleksandr, director. Zvenygora. 1928.",
+                "Dovzhenko, Oleksandr, director. Arsenal. 1929.",
+                "Dovzhenko, Oleksandr, director. Earth. 1930.",
+                "Kovalyov, Vyacheslav, creator. Well, Just You Wait! 1969–2006.",
+                "Nosov, Nikolay, author. Dunno on the Moon.",
+                "Tsekhanovsky, Mstislav, director. The Cossacks. 1949.",
+                "Parajanov, Sergei, director. Shadows of Forgotten Ancestors. 1965.",
+                "Parajanov, Sergei, director. The Color of Pomegranates. 1969.",
+                "Shepitko, Larisa, director. The Ascent. 1977.",
+                "Loznitsa, Sergei, director. State Funeral. 2019.",
+                "Loznitsa, Sergei, director. Donbass. 2018.",
+                "Afineevsky, Evgeny, director. Winter on Fire: Ukraine’s Fight for Freedom. 2015.",
+                "Malamuzh, Oleh, and Oleksandra Ruban, directors. Mavka: The Forest Song. 2023.",
+                "Tsilyk, Iryna, director. The Earth Is Blue as an Orange. 2020."
+              ] },
+              { label: "reading", items: [
+                "Thompson, John M. Russia and the Soviet Union: A Historical Introduction from the Kievan State to the Present. 7th ed., Westview Press, 2013.",
+                "First, Joshua. Ukrainian Cinema: Belonging and Identity during the Soviet Thaw. Bloomsbury, 2015.",
+                "Bahry, Romana M. “Subversions in Dovzhenko’s Earth.” Harvard Ukrainian Studies, vol. 28, no. 1/2, 2006, pp. 1–18.",
+                "Harvard Ukrainian Research Institute. “Ukraïnica and Other Teaching Resources.” Harvard University.",
+                "Interviews and informal conversations with Ukrainian-born individuals who lived in the Soviet Union."
+              ] }
+            ]
+          }
+        },
+
+        {
+          id: "hairpin-circus",
+          label: "hairpin circus",
+          project: true,
+          eyebrow: "scene analysis",
+          title: "the illusion of motive from the motion.",
+          dek: "Hairpin Circus (ヘアピン・サーカス) debuted in Japanese theaters sometime in 1972 (exact date unknown), largely overlooked due to its niche genre status and lack of western distribution.",
+          pieces: [
+            {
+              id: "hairpin-film",
+              title: "Hairpin Circus",
+              director: "Kiyoshi Nishimura",
+              country: "Japan",
+              year: 1972,
+              movement: "Japanese New Wave",
+              line: "car sex",
+              still: { src: `${HAIRPIN_BASE}/posters/hairpin-poster-1.jpg`, alt: "Hairpin Circus theatrical poster" },
+              more: [
+                { src: `${HAIRPIN_BASE}/posters/hairpin-poster-2.jpg`, alt: "Hairpin Circus theatrical poster, second design" },
+                { src: `${HAIRPIN_BASE}/posters/hairpin-poster-3.jpg`, alt: "Hairpin Circus theatrical poster, third design" }
+              ],
+              thesis: "These racers do not chase escape from tradition or modernity; they chase something more elusive: the illusion of motive from the motion.",
+              body: [
+                { label: "synopsis", text: [
+                  "Shimao, a former racing champion, carries the weight of hollow victory: his triumph at the Macau Grand Prix overshadowed by the death of his only Japanese rival and friend, in the very same race. Since having retired to the pit he’s been shackled to a rigid domestic routine as a driving instructor in Tokyo, his glory days reduced to dusty trophies and memories. A stable life, a wife, a newborn, yet under the hood, something still stirs.",
+                  "It finds ignition when a gang of hedonistic joyriders, heirs to the rebellious spirit of the Japanese Sun Tribe, crosses his path. Led by a fearless young woman driving a car as sharp as her smirk, her Toyota 2000GT, a stunning relic of Japan’s automotive ambition and legacy, becomes both a taunt and a siren call. Shimao peers under the hood into the racing underworld where these inheritors relegate their expression to.",
+                  "Becoming a student of these desires, old tragedies appear in the rearview, culminating in the death of an innocent. Desperate to outpace his guilt, Shimao returns to the only language he has ever truly known. Dialogue fades into the backseat. Engines roar, rubber screeches, neon bleeds, battling a rival jazz score by Masaaki Kikuchi for pole position. Yet these racers do not chase escape from tradition or modernity; they chase something more elusive: the illusion of motive from the motion."
+                ] },
+                { label: "cultural context", text: [
+                  "Nishimura is a lesser known figure in the Japanese New Wave movement. His works often explored marginalized perspectives, drifters, rebels, and restless youth, without the exoticized tropes. Here he uses Hairpin Circus to tackle Japan’s postwar identity crisis, as the country, unbeknownst to itself, faces a looming oil crisis while struggling between tradition and modernity."
+                ] }
+              ]
+            },
+            {
+              id: "two-lives",
+              title: "Lives for Subversion",
+              movement: "culture against tradition",
+              thesis: "Lives for subversion, against lives in service to that past.",
+              body: [
+                { text: [
+                  "Culture. Conformity. Cars. Lives for subversion.",
+                  "Tradition. Lost culture. Lives in service to that past.",
+                  "Exporting culture."
+                ] }
+              ]
+            },
+            {
+              id: "breaking-point",
+              title: "Shimao’s Breaking Point",
+              movement: "the scene",
+              thesis: "This scene is Shimao’s breaking point.",
+              body: [
+                { text: [
+                  "A coworker reveals that Shimao’s former student died in a car accident the night before, and it was Shimao’s fault. His mouth drops in a rapid zoom into an extreme close-up, and you can see his past trauma flash in his head.",
+                  "The use of focus is beautiful and intentional, following his night out all the way to this breaking point. The cracked window and the teapot boiling over are both symbolic."
+                ] }
+              ]
+            },
+            {
+              id: "peak-velocity",
+              title: "Peak Velocity",
+              movement: "the race",
+              clip: {
+                src: `${HAIRPIN_BASE}/clips/hairpin-prix.mp4`,
+                poster: `${HAIRPIN_BASE}/posters/hairpin-poster-1.jpg`,
+                alt: "Racing clip from Hairpin Circus"
+              },
+              thesis: "The film reaches peak velocity. Both ascend into bliss.",
+              body: [
+                { text: [
+                  "The film reaches peak velocity, and both drivers ascend into bliss. Both are finding motives."
+                ] }
+              ]
+            }
+          ],
+          sources: {
+            label: "sources",
+            groups: [
+              { items: [
+                { text: "Japanese Nostalgic Car: Friday video, Hairpin Circus", href: "https://japanesenostalgiccar.com/friday-video-hairpin-circus/" },
+                { text: "Midnight Eye: Hairpin Circus review", href: "http://www.midnighteye.com/reviews/hairpin-circus/" },
+                { text: "Tokyo Cowboy: the Sun Tribe", href: "https://www.tokyocowboy.co/articles/sun-tribe/" },
+                { text: "Movements in Film: Japanese New Wave films, 1956 to 1976", href: "https://www.movementsinfilm.com/blog/japanese-new-wave-films-1956-1976/" },
+                { text: "Sketches of Cinema: Hairpin Circus (1972)", href: "https://sketchesofcinema.wordpress.com/2010/04/23/hairpin-circus-1972/" },
+                { text: "Hagerty: Hairpin Circus is Japan’s first street racing movie", href: "https://www.hagerty.com/media/entertainment/hairpin-circus-is-japans-first-street-racing-movie-but-dont-expect-tokyo-drift/" },
+                { text: "JMDB: Kiyoshi Nishimura", href: "http://www.jmdb.ne.jp/person/p0219560.htm" }
+              ] }
             ]
           }
         }
