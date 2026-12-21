@@ -304,6 +304,7 @@ export const filmSection = {
               line: "also me",
               still: null,
               thesis: "When the film embraces its ambiguity it reaches near brilliance.",
+              essay: { section: "writing", id: "persona-essay", kicker: "my psychology essay on it", title: "The Self in Another’s Silence" },
               body: [
                 { text: [
                   "I truthfully loved this film and took it as one of the best psychological-horror films I’ve ever seen. I do think it falters a bit where it is trying to expand on its meaning with its opening sequence being the perfect example of this. While the messages of motherly love, identity, and the whole are portrayed through the scenes of the child in the sterile room or the one played near the close of the film, I largely find these to be unnecessary. These imposed meaning suggesters attempt to command meaning too heavily in a film that is already constructing so much with so little. Whether or not it is Bergman bearing his own Jungian mask by placing these they almost undermine his own creation. A film about the fluidity of meaning—where two characters' roles, meaning, and very lives become almost indistinguishable from one another—ironically attempts to set its own meaning in stone.",
