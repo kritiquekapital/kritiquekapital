@@ -645,19 +645,7 @@ function clickCenter() {
   centerHub.classList.add("is-clicked");
 }
 
-// Safari paints the strip under its toolbar in the page's theme color. While
-// writing is open on a phone, that strip sits right under the frosted song bar,
-// so it takes the bar's color; everywhere else it stays the site's background.
-const themeMeta = document.querySelector('meta[name="theme-color"]');
-const themeDefault = themeMeta?.getAttribute("content") ?? "#0c0d11";
-function syncThemeColor() {
-  if (!themeMeta) return;
-  const writingOnPhone = getActive === "writing" && window.matchMedia("(max-width: 760px)").matches;
-  themeMeta.setAttribute("content", writingOnPhone ? "#161b26" : themeDefault);
-}
-
 function updateCenterLabel() {
-  syncThemeColor();
   if (!centerHub) return;
   centerHub.setAttribute("aria-label", getActive ? "Return to home view" : "Change the season color");
 }
