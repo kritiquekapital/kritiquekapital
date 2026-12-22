@@ -940,7 +940,7 @@
     z-index: 2;
     display: flex;
     align-items: center;
-    height: 48px;
+    height: 44px;
     margin: 0 -0.9rem;
     padding: 0 0.4rem;
     background: rgb(18, 22, 30);
@@ -951,7 +951,7 @@
     appearance: none;
     display: flex;
     align-items: center;
-    height: 48px;
+    height: 44px;
     padding: 0;
     border: 0;
     background: transparent;
@@ -1108,6 +1108,41 @@
   height: 100%;
   display: grid;
 }
+
+/* Full screen button, same look as the galleries' (creative-section.css .slideshow-zoom) */
+.writing-pres-zoom {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 999px;
+  background: rgba(8, 10, 15, 0.72);
+  color: #f5f7fb;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 160ms ease, background 160ms ease, transform 160ms ease;
+}
+.writing-pres-zoom svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.writing-pres-viewer:hover .writing-pres-zoom,
+.writing-pres-zoom:focus-visible { opacity: 1; }
+.writing-pres-zoom:hover { background: rgba(var(--accent-rgb), 0.22); transform: scale(1.05); }
+.writing-pres-zoom:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.8); outline-offset: 2px; }
+.writing-pres-viewer img.writing-pres-slide.is-active { cursor: zoom-in; }
+@media (hover: none) { .writing-pres-zoom { opacity: 0.9; } }
 
 .writing-pres-slide {
   grid-area: 1 / 1;
@@ -1408,7 +1443,7 @@
 
   .panel-writing .writing-tabs-shell {
     margin-inline: -12px;
-    padding: 0.9rem 12px 0.85rem;
+    padding: 0.55rem 12px 0.5rem;
     border-bottom: 1px solid var(--line);
   }
 
@@ -1420,7 +1455,7 @@
   }
 
   .panel-writing .writing-subtabs {
-    padding: 0.55rem 8px 0 calc(8px - 0.3rem);
+    padding: 0.3rem 8px 0 calc(8px - 0.3rem);
   }
 
   .panel-writing .writing-body-card {
@@ -1450,5 +1485,62 @@
     margin-inline: -12px;
     padding-inline: 12px;
     background: rgb(18, 22, 30);
+  }
+}
+
+/* Phones: a slide deck is one column of slides to scroll instead of one slide
+   in a tall box, so the wide slides fill the width with no empty bands above
+   and below. Tap a slide (or the button) for full screen and zoom.           */
+@media (max-width: 760px) {
+  .panel-writing .writing-pres-viewer {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    background: transparent;
+  }
+
+  .panel-writing .writing-pres-viewer::-webkit-scrollbar { display: none; }
+
+  .panel-writing .writing-pres-track {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 0 14px;
+  }
+
+  .panel-writing .writing-pres-slide {
+    grid-area: auto;
+    height: auto;
+    opacity: 1;
+    pointer-events: auto;
+    transition: none;
+    background: #080a0f;
+  }
+
+  .panel-writing img.writing-pres-slide { cursor: zoom-in; }
+
+  .panel-writing .writing-pres-slide--video {
+    aspect-ratio: 16 / 9;
+  }
+
+  .panel-writing .writing-pres-arrow,
+  .panel-writing .writing-pres-counter {
+    display: none;
+  }
+
+  /* the button rides along at the top right while the slides scroll under it */
+  .panel-writing .writing-pres-viewer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel-writing .writing-pres-zoom {
+    order: -1;
+    position: sticky;
+    top: 0.6rem;
+    flex: 0 0 auto;
+    align-self: flex-end;
+    margin: 1.2rem 0.6rem -3.6rem 0;
   }
 }

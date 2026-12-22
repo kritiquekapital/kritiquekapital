@@ -110,12 +110,46 @@ function setBaseCamera(slot) {
   applyCombinedCamera();
 }
 
+// ── Drag with spring-back ────────────────────────────────────────────────────
+// A drag pulls the view along with growing resistance (the further you pull, the
+// less it moves), and letting go springs it back to where it was.
+const PAN_PULL_LIMIT = 110; // px the view can be pulled at most
+const panRaw = { x: 0, y: 0 };
+
+function rubberBand(d) {
+  const a = Math.abs(d);
+  return Math.sign(d) * PAN_PULL_LIMIT * (1 - 1 / (a * 0.55 / PAN_PULL_LIMIT + 1));
+}
+
+function pullPan(dx, dy) {
+  panRaw.x += dx;
+  panRaw.y += dy;
+  panOffset.x = rubberBand(panRaw.x);
+  panOffset.y = rubberBand(panRaw.y);
+  applyCombinedCamera();
+}
+
+function springBackPan() {
+  panRaw.x = 0;
+  panRaw.y = 0;
+  if (!spaceCamera || (!panOffset.x && !panOffset.y)) { resetPanOffset(); return; }
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  spaceCamera.style.transition = reduce ? "" : "transform 560ms cubic-bezier(0.34, 1.45, 0.64, 1)";
+  resetPanOffset();
+  clearTimeout(springBackPan.timer);
+  springBackPan.timer = setTimeout(() => {
+    if (!isPrimaryPanning && !isMiddlePanning) spaceCamera.style.transition = "";
+  }, 600);
+}
+
 function setPanTransitionEnabled(enabled) {
   if (!spaceCamera) return;
   spaceCamera.style.transition = enabled ? "" : "none";
 }
 
 function resetPanOffset() {
+  panRaw.x = 0;
+  panRaw.y = 0;
   panOffset.x = 0;
   panOffset.y = 0;
   applyCombinedCamera();
@@ -223,10 +257,8 @@ function startMiddlePan(event) {
 
 function moveMiddlePan(event) {
   if (!isMiddlePanning || event.pointerId !== middlePanPointerId) return;
-  panOffset.x += event.clientX - lastPanPoint.x;
-  panOffset.y += event.clientY - lastPanPoint.y;
+  pullPan(event.clientX - lastPanPoint.x, event.clientY - lastPanPoint.y);
   lastPanPoint = { x: event.clientX, y: event.clientY };
-  applyCombinedCamera();
 }
 
 function endMiddlePan(event) {
@@ -236,6 +268,7 @@ function endMiddlePan(event) {
   middlePanPointerId = null;
   setPanTransitionEnabled(true);
   markDraggingState(isPrimaryPanning);
+  if (!isPrimaryPanning) springBackPan();
 }
 
 // Primary-button / touch pan
@@ -276,10 +309,8 @@ function movePrimaryPan(event) {
   }
 
   event.preventDefault();
-  panOffset.x += event.clientX - primaryPanLastPoint.x;
-  panOffset.y += event.clientY - primaryPanLastPoint.y;
+  pullPan(event.clientX - primaryPanLastPoint.x, event.clientY - primaryPanLastPoint.y);
   primaryPanLastPoint = { x: event.clientX, y: event.clientY };
-  applyCombinedCamera();
 }
 
 function cancelPrimaryPan(pointerId) {
@@ -290,6 +321,7 @@ function cancelPrimaryPan(pointerId) {
   releasePointerCaptureSafe(pointerId);
   setPanTransitionEnabled(true);
   markDraggingState(isMiddlePanning);
+  if (!isMiddlePanning) springBackPan();
 }
 
 function endPrimaryPan(event) {
@@ -301,6 +333,7 @@ function endPrimaryPan(event) {
   releasePointerCaptureSafe(event.pointerId);
   setPanTransitionEnabled(true);
   markDraggingState(isMiddlePanning);
+  if (!isMiddlePanning) springBackPan();
   if (didDrag) suppressClickUntil = performance.now() + 220;
 }
 
@@ -515,7 +548,9 @@ function bindEvents() {
     if (shouldSuppressClick()) return;
     if (getActive) { resetView(); return; }
     nextGreetingAndSeason();
+    clickCenter();
   });
+  bindCenterPress();
   document.addEventListener("click", event => {
     if (event.target instanceof Element && event.target.closest(".panel-home")) resetView();
   });
@@ -529,7 +564,8 @@ function bindEvents() {
   panels.forEach(panel => panelObserver.observe(panel));
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") resetView();
+    // Escape closes a full-screen viewer first; only the next one leaves the section
+    if (event.key === "Escape" && !document.querySelector(".kk-theatre")) resetView();
   });
 
   window.addEventListener("resize", () => {
@@ -574,6 +610,39 @@ function burstGreeting(text) {
   burst.style.setProperty("--tilt", `${Math.round((Math.random() - 0.5) * 24)}deg`);
   burst.addEventListener("animationend", () => burst.remove(), { once: true });
   radial.appendChild(burst);
+}
+
+// The photo works like a physical button: it sinks while held and springs back
+// with a quick ring when you let go (css/radial.css .center.is-pressed / .is-clicked).
+function bindCenterPress() {
+  if (!centerHub) return;
+  let pressId = null;
+  const up = event => {
+    if (event.pointerId !== pressId) return;
+    pressId = null;
+    centerHub.classList.remove("is-pressed");
+  };
+  centerHub.addEventListener("pointerdown", event => {
+    if (event.button > 0) return;
+    pressId = event.pointerId;
+    centerHub.classList.add("is-pressed");
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(type => centerHub.addEventListener(type, up));
+  centerHub.addEventListener("keydown", event => {
+    if (event.key === " " || event.key === "Enter") centerHub.classList.add("is-pressed");
+  });
+  centerHub.addEventListener("keyup", () => centerHub.classList.remove("is-pressed"));
+  centerHub.addEventListener("blur", () => centerHub.classList.remove("is-pressed"));
+  centerHub.addEventListener("animationend", event => {
+    if (event.animationName === "center-click") centerHub.classList.remove("is-clicked");
+  });
+}
+
+function clickCenter() {
+  if (!centerHub) return;
+  centerHub.classList.remove("is-clicked");
+  void centerHub.offsetWidth; // restart the ring on quick taps
+  centerHub.classList.add("is-clicked");
 }
 
 function updateCenterLabel() {

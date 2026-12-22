@@ -69,20 +69,36 @@ el.addEventListener("mouseleave", () => { if (!noHover.matches) go(false); });
 el.addEventListener("focus", () => { if (!noHover.matches) go(true); });
 el.addEventListener("blur", () => { if (!noHover.matches) go(false); });
 
-// Phones: the first tap types the name, a second tap goes home. If there's no
-// second tap, it folds back up on its own, or as soon as you touch anywhere else.
-const HOLD_MS = 2600;
-let foldTimer = null;
-function fold() { clearTimeout(foldTimer); foldTimer = null; el.blur(); go(false); }
-el.addEventListener("click", (e) => {
-  if (!noHover.matches) return;
-  if (str === NAME && expanded) { clearTimeout(foldTimer); return; } // second tap: go home
-  e.preventDefault();
+// Phones: press and hold to type the name out; let go and it folds back up
+// (after it finishes typing, so a quick tap still shows the whole name).
+// A tap never reloads the page here, since the logo only shows on the home view.
+const LINGER_MS = 700;
+let foldTimer = null, held = false, touchId = null;
+function clearFold() { clearTimeout(foldTimer); foldTimer = null; }
+function typingLeft() { return queue.reduce((t, s) => t + s[1], 0) + (timer ? TYPE_MS : 0); }
+function fold() { clearFold(); held = false; touchId = null; el.blur(); go(false); }
+function release() {
+  if (!held) return;
+  held = false; touchId = null;
+  el.blur();
+  clearFold();
+  foldTimer = setTimeout(fold, typingLeft() + LINGER_MS);
+}
+el.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "mouse") return;
+  held = true; touchId = e.pointerId;
+  clearFold();
   go(true);
-  clearTimeout(foldTimer);
-  foldTimer = setTimeout(fold, HOLD_MS + NAME.length * TYPE_MS);
 });
+el.addEventListener("pointerup", (e) => { if (e.pointerId === touchId) release(); });
+el.addEventListener("pointercancel", (e) => { if (e.pointerId === touchId) release(); });
+el.addEventListener("pointerleave", (e) => { if (e.pointerId === touchId) release(); });
+el.addEventListener("click", (e) => {
+  // Touch taps (and the click a phone sends after one) don't navigate. Mouse and keyboard still go home.
+  if (noHover.matches || (e.pointerType && e.pointerType !== "mouse")) { e.preventDefault(); el.blur(); }
+});
+el.addEventListener("contextmenu", (e) => { if (held || noHover.matches) e.preventDefault(); });
 document.addEventListener("touchstart", (e) => {
-  if (expanded && noHover.matches && !el.contains(e.target)) fold();
+  if (expanded && !held && !el.contains(e.target)) fold();
 }, { passive: true });
 })();
