@@ -1573,9 +1573,13 @@
     margin-inline: 0;
     transform: translateX(-50%);
     padding: 0 12px calc(env(safe-area-inset-bottom, 0px));
-    /* dark frost: tinted with the page color (#0c0d11), the same color Safari
-       paints in its strip below the page, so the bar and the strip read as one */
-    background: rgba(12, 13, 17, 0.66);
+    /* frost behind the bar, fading into the page color by the bottom edge so it
+       runs straight on into the strip Safari paints below the page (#0c0d11) */
+    --frost: rgba(18, 22, 31, 0.5);
+    background: linear-gradient(to bottom,
+      var(--frost) 0,
+      var(--frost) calc(100% - env(safe-area-inset-bottom, 0px) - 6px),
+      rgba(12, 13, 17, 0.96) 100%);
     -webkit-backdrop-filter: blur(18px) saturate(1.6);
             backdrop-filter: blur(18px) saturate(1.6);
     border-top: 1px solid rgba(255, 255, 255, 0.07);
@@ -1588,11 +1592,11 @@
 
   /* opened: a little more glass, and the bar keeps its own frost as the sheet scrolls */
   .section-panel.panel-writing .writing-meta-card:has(.writing-companion.is-open) {
-    background: rgba(12, 13, 17, 0.82);
+    --frost: rgba(16, 20, 28, 0.72);
   }
 
   .panel-writing .writing-companion.is-open .writing-companion-bar {
-    background: rgba(12, 13, 17, 0.6);
+    background: rgba(16, 20, 28, 0.6);
     -webkit-backdrop-filter: blur(14px);
             backdrop-filter: blur(14px);
   }
