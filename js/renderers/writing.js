@@ -120,6 +120,110 @@ function renderWritingBody(entry = {}) {
   `;
 }
 
+// ── Short takes entry ─────────────────────────────────────────────────────────
+
+// type "writing-takes": one scroll of short pieces in theme groups, with chips that
+// jump to a group. Each take: era line, a card per work it reads (styled like the
+// film section's title cards), an optional title, then the text.
+// take: { id, title?, era, works: [{ work, by, form, year, link }], body }
+function renderTakeWork(work = {}) {
+  const meta = [work.by, work.form, work.year].filter(Boolean).map(escapeHTML).join(" · ");
+  return `
+    <div class="take-work">
+      <span class="take-work-rule" aria-hidden="true"></span>
+      <span class="take-work-title">${escapeHTML(work.work ?? "")}</span>
+      ${meta ? `<span class="take-work-meta">${meta}</span>` : ""}
+      ${work.link
+        ? `<a class="take-work-link" href="${escapeHTML(work.link)}" target="_blank" rel="noopener noreferrer" data-take-link>read it free ↗</a>`
+        : ""}
+    </div>
+  `;
+}
+
+function renderTake(take = {}) {
+  const works = Array.isArray(take.works) ? take.works : [];
+  const body  = Array.isArray(take.body) ? take.body : [];
+
+  return `
+    <article class="take" ${take.id ? `id="${escapeHTML(take.id)}"` : ""}>
+      ${take.era ? `<p class="take-era">${escapeHTML(take.era)}</p>` : ""}
+      ${take.title ? `<h4 class="take-title">${escapeHTML(take.title)}</h4>` : ""}
+      ${works.length
+        ? `<div class="take-works${works.length > 1 ? " is-several" : ""}">${works.map(renderTakeWork).join("")}</div>`
+        : ""}
+      ${body.map(item => `<div class="writing-block">${[item].flat().map(renderWritingBlock).join("")}</div>`).join("")}
+    </article>
+  `;
+}
+
+function renderTakesBody(entry = {}) {
+  const groups = Array.isArray(entry.groups) ? entry.groups : [];
+
+  return `
+    <div class="writing-body-card writing-takes">
+      <div class="writing-body-scroll">
+        ${entry.title
+          ? `<h2 class="writing-body-title">${escapeHTML(entry.title)}</h2>`
+          : ""}
+        ${entry.dek
+          ? `<p class="writing-body-dek">${escapeHTML(entry.dek)}</p>`
+          : ""}
+        ${groups.length > 1
+          ? `<nav class="takes-jump" aria-label="groups">
+               ${groups
+                 .map((group, i) => `
+                   <button class="takes-jump-chip" type="button" data-takes-jump="${i}">
+                     ${escapeHTML(group.label ?? "")}
+                     <span class="takes-jump-count">${(group.takes ?? []).length}</span>
+                   </button>`)
+                 .join("")}
+             </nav>`
+          : ""}
+        <div class="writing-body-rule"></div>
+        <div class="writing-body-text takes-groups">
+          ${groups
+            .map((group, i) => `
+              <section class="takes-group" data-takes-group="${i}">
+                ${group.label ? `<h3 class="takes-group-label">${escapeHTML(group.label)}</h3>` : ""}
+                ${(group.takes ?? []).map(renderTake).join("")}
+              </section>`)
+            .join("")}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function bindTakes(scope = document) {
+  const card = scope.querySelector(".writing-takes");
+  if (!card) return;
+
+  card.querySelectorAll("[data-takes-jump]").forEach(chip => {
+    chip.addEventListener("click", event => {
+      event.preventDefault();
+      const target = card.querySelector(`[data-takes-group="${chip.dataset.takesJump}"]`);
+      if (!target) return;
+
+      const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      const scroller = card.querySelector(".writing-body-scroll");
+      // Desktop scrolls inside the card; phones scroll the page, so fall back to that
+      if (scroller && scroller.scrollHeight > scroller.clientHeight + 4 && getComputedStyle(scroller).overflowY !== "visible") {
+        const top = scroller.scrollTop + target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 12;
+        scroller.scrollTo({ top, behavior: smooth });
+      } else {
+        target.scrollIntoView({ block: "start", behavior: smooth });
+      }
+      track("writing_takes_jump", { group: Number(chip.dataset.takesJump) });
+    });
+  });
+
+  card.querySelectorAll("[data-take-link]").forEach(link => {
+    link.addEventListener("click", () => {
+      track("writing_take_link", { take: link.closest(".take")?.id ?? "" });
+    });
+  });
+}
+
 // The piece that plays beside a writing entry (song, clip, etc.). On phones it is
 // the now-playing bar every entry has; without a companion the bar only expands.
 // companion: { title, by, year, why?, src, aspectRatio, cue? } – why = a line or two on the choice
@@ -394,6 +498,15 @@ function renderWritingStage(entry = {}, seriesLabel = "") {
       <div class="writing-stage writing-stage--presentation">
         ${renderPresentationBody(entry)}
         ${renderPresentationMeta(entry, seriesLabel)}
+      </div>
+    `;
+  }
+
+  if (entry.type === "writing-takes") {
+    return `
+      <div class="writing-stage writing-stage--takes">
+        ${renderTakesBody(entry)}
+        ${renderWritingMeta(entry, seriesLabel)}
       </div>
     `;
   }
@@ -737,6 +850,7 @@ const renderEntry = (index, subIndex = 0) => {
   stageShell.innerHTML = renderWritingStage(activeEntry, parentEntry.label);
 
   bindPresentationArrows(stageShell);
+  bindTakes(stageShell);
   bindCompanion(stageShell, activeEntry.companion);
   attachTabListeners();
 
