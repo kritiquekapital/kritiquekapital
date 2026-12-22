@@ -1545,20 +1545,66 @@
   }
 }
 
-/* Phones: the song bar is the bottom of the screen. It sits lower, and its color
-   runs on down to the edge, under Safari's toolbar, so the bottom reads as one
-   bar instead of a bar, a gap and a different strip.                          */
+/* Phones: the song bar floats over the essay as frosted glass, down at the
+   bottom edge of the screen (above the home bar). The words scroll on under
+   it, and tapping it up opens the details as a frosted sheet over the text.   */
 @media (max-width: 760px) {
-  .section-panel.panel-writing .writing-feature-module {
-    height: calc(100% + 12px);
-    clip-path: inset(0 -100vmax -100vmax);
+  .section-panel.panel-writing .writing-feature-module:has(.writing-companion) {
+    height: calc(100% + 8px + env(safe-area-inset-bottom, 0px));
   }
 
-  .section-panel.panel-writing .writing-meta-card {
-    box-shadow: 0 100vmax 0 100vmax rgb(18, 22, 30);
+  .panel-writing .writing-stage:has(.writing-companion) {
+    position: relative;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .panel-writing .writing-stage:has(.writing-companion) > .writing-body-card,
+  .panel-writing .writing-stage:has(.writing-companion) > .writing-pres-viewer {
+    grid-row: 1;
+    border-bottom: 0;
+  }
+
+  .section-panel.panel-writing .writing-meta-card:has(.writing-companion) {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: 5;
+    width: 100vw;
+    margin-inline: 0;
+    transform: translateX(-50%);
+    padding: 0 12px env(safe-area-inset-bottom, 0px);
+    background: rgba(18, 22, 31, 0.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+            backdrop-filter: blur(18px) saturate(1.6);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .panel-writing .writing-meta-card:has(.writing-companion) .writing-companion-bar {
+    background: transparent;
+  }
+
+  /* opened: a little more glass, and the bar keeps its own frost as the sheet scrolls */
+  .section-panel.panel-writing .writing-meta-card:has(.writing-companion.is-open) {
+    background: rgba(16, 20, 28, 0.72);
+  }
+
+  .panel-writing .writing-companion.is-open .writing-companion-bar {
+    background: rgba(16, 20, 28, 0.6);
+    -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+  }
+
+  /* room at the end of the words and slides so the last line clears the bar */
+  .panel-writing .writing-stage:has(.writing-companion) .writing-body-scroll {
+    padding-bottom: calc(2rem + 44px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .panel-writing .writing-stage:has(.writing-companion) .writing-pres-track {
+    padding-bottom: calc(14px + 44px + env(safe-area-inset-bottom, 0px));
   }
 
   html:has(.section-panel.panel-writing.is-active) {
-    background: rgb(18, 22, 30);
+    background: rgb(14, 18, 26);
   }
 }
