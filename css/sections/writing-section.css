@@ -1549,26 +1549,8 @@
    bottom edge of the screen (above the home bar). The words scroll on under
    it, and tapping it up opens the details as a frosted sheet over the text.   */
 @media (max-width: 760px) {
-  /* The strip that Safari's toolbar covers: the essay and the frost carry on
-     under it instead of stopping above it (0 where the browser can't tell). */
-  .panel-writing {
-    --under-toolbar: 0px;
-  }
-
-  @supports (height: 100lvh) {
-    .panel-writing {
-      --under-toolbar: max(0px, calc(100lvh - 100dvh));
-    }
-  }
-
-  html:has(.section-panel.panel-writing.is-active) body,
-  html:has(.section-panel.panel-writing.is-active) .space-view {
-    overflow-x: clip;
-    overflow-y: visible;
-  }
-
   .section-panel.panel-writing .writing-feature-module:has(.writing-companion) {
-    height: calc(100% + 8px + env(safe-area-inset-bottom, 0px) + var(--under-toolbar));
+    height: calc(100% + 8px + env(safe-area-inset-bottom, 0px));
   }
 
   .panel-writing .writing-stage:has(.writing-companion) {
@@ -1590,7 +1572,7 @@
     width: 100vw;
     margin-inline: 0;
     transform: translateX(-50%);
-    padding: 0 12px calc(env(safe-area-inset-bottom, 0px) + var(--under-toolbar));
+    padding: 0 12px calc(env(safe-area-inset-bottom, 0px));
     background: rgba(18, 22, 31, 0.5);
     -webkit-backdrop-filter: blur(18px) saturate(1.6);
             backdrop-filter: blur(18px) saturate(1.6);
@@ -1615,14 +1597,18 @@
 
   /* room at the end of the words and slides so the last line clears the bar */
   .panel-writing .writing-stage:has(.writing-companion) .writing-body-scroll {
-    padding-bottom: calc(2rem + 44px + env(safe-area-inset-bottom, 0px) + var(--under-toolbar));
+    padding-bottom: calc(2rem + 44px + env(safe-area-inset-bottom, 0px));
   }
 
   .panel-writing .writing-stage:has(.writing-companion) .writing-pres-track {
-    padding-bottom: calc(14px + 44px + env(safe-area-inset-bottom, 0px) + var(--under-toolbar));
+    padding-bottom: calc(14px + 44px + env(safe-area-inset-bottom, 0px));
   }
 
-  html:has(.section-panel.panel-writing.is-active) {
-    background: rgb(14, 18, 26);
+  /* Safari fills the strip under its toolbar with the page's own color, not
+     with page content, so that color is set to match the frosted bar (and
+     js/radial.js sets the theme color to match while writing is open). */
+  html:has(.section-panel.panel-writing.is-active),
+  html:has(.section-panel.panel-writing.is-active) body {
+    background-color: #161b26;
   }
 }
