@@ -72,9 +72,13 @@ function getCameraTargets() {
   return window.innerWidth <= 760 ? mobileCameraTargets : desktopCameraTargets;
 }
 
+// The camera's own transform is set directly. (Changing a variable on the root
+// made the browser restyle the whole page on every frame of a drag.)
 function applyCombinedCamera() {
-  root.style.setProperty("--camera-x", `${baseCamera.x + panOffset.x}px`);
-  root.style.setProperty("--camera-y", `${baseCamera.y + panOffset.y}px`);
+  if (!spaceCamera) return;
+  const x = baseCamera.x + panOffset.x;
+  const y = baseCamera.y + panOffset.y;
+  spaceCamera.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
 }
 
 // Nudge from screen center to the center of the area between the notch / island
@@ -113,12 +117,15 @@ function setBaseCamera(slot) {
 // ── Drag with spring-back ────────────────────────────────────────────────────
 // A drag pulls the view along with growing resistance (the further you pull, the
 // less it moves), and letting go springs it back to where it was.
-const PAN_PULL_LIMIT = 110; // px the view can be pulled at most
+// It follows the finger one to one for a good stretch, then gives a little.
+const PAN_FREE = 160;      // px that move freely with the finger
+const PAN_GIVE = 0.55;     // how much of the finger's move counts past that
 const panRaw = { x: 0, y: 0 };
+let panFrame = 0;
 
 function rubberBand(d) {
   const a = Math.abs(d);
-  return Math.sign(d) * PAN_PULL_LIMIT * (1 - 1 / (a * 0.55 / PAN_PULL_LIMIT + 1));
+  return Math.sign(d) * (a <= PAN_FREE ? a : PAN_FREE + (a - PAN_FREE) * PAN_GIVE);
 }
 
 function pullPan(dx, dy) {
@@ -126,20 +133,23 @@ function pullPan(dx, dy) {
   panRaw.y += dy;
   panOffset.x = rubberBand(panRaw.x);
   panOffset.y = rubberBand(panRaw.y);
-  applyCombinedCamera();
+  // one camera move per screen frame, however many touch events arrive
+  if (!panFrame) panFrame = requestAnimationFrame(() => { panFrame = 0; applyCombinedCamera(); });
 }
 
 function springBackPan() {
   panRaw.x = 0;
   panRaw.y = 0;
+  cancelAnimationFrame(panFrame);
+  panFrame = 0;
   if (!spaceCamera || (!panOffset.x && !panOffset.y)) { resetPanOffset(); return; }
   const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  spaceCamera.style.transition = reduce ? "" : "transform 560ms cubic-bezier(0.34, 1.45, 0.64, 1)";
+  spaceCamera.style.transition = reduce ? "" : "transform 460ms cubic-bezier(0.3, 1.35, 0.5, 1)";
   resetPanOffset();
   clearTimeout(springBackPan.timer);
   springBackPan.timer = setTimeout(() => {
     if (!isPrimaryPanning && !isMiddlePanning) spaceCamera.style.transition = "";
-  }, 600);
+  }, 500);
 }
 
 function setPanTransitionEnabled(enabled) {

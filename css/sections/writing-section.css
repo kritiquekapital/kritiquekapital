@@ -1564,49 +1564,60 @@
     border-bottom: 0;
   }
 
+  /* A floating glass capsule, like Safari's own controls under it, instead
+     of a full-width band: the essay keeps running behind and below it, so
+     there's no hard line where the bar meets Safari's dark edge. */
   .section-panel.panel-writing .writing-meta-card:has(.writing-companion) {
     position: absolute;
     left: 50%;
-    bottom: 0;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
     z-index: 5;
-    width: 100vw;
+    width: calc(100vw - 20px);
     margin-inline: 0;
     transform: translateX(-50%);
-    padding: 0 12px calc(env(safe-area-inset-bottom, 0px));
-    /* frost behind the bar, fading into the page color by the bottom edge so it
-       runs straight on into the strip Safari paints below the page (#0c0d11) */
-    --frost: rgba(18, 22, 31, 0.5);
-    background: linear-gradient(to bottom,
-      var(--frost) 0,
-      var(--frost) calc(100% - env(safe-area-inset-bottom, 0px) - 6px),
-      rgba(12, 13, 17, 0.96) 100%);
-    -webkit-backdrop-filter: blur(18px) saturate(1.6);
-            backdrop-filter: blur(18px) saturate(1.6);
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 26px;
+    background: rgba(24, 28, 38, 0.55);
+    -webkit-backdrop-filter: blur(20px) saturate(1.7);
+            backdrop-filter: blur(20px) saturate(1.7);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   }
 
   .panel-writing .writing-meta-card:has(.writing-companion) .writing-companion-bar {
     background: transparent;
   }
 
-  /* opened: a little more glass, and the bar keeps its own frost as the sheet scrolls */
+  /* closed: a little taller, with the album art sitting inside it with room around */
+  .panel-writing .writing-meta-card:has(.writing-companion) .writing-companion-bar,
+  .panel-writing .writing-meta-card:has(.writing-companion) .writing-companion-play,
+  .panel-writing .writing-meta-card:has(.writing-companion) .writing-companion-expand {
+    height: 54px;
+  }
+
+  .panel-writing .writing-companion:not(.is-open) .writing-companion-frame {
+    top: 9px;
+  }
+
+  /* opened: the capsule grows up into a sheet, a bit more solid so the
+     details read clearly, and the bar keeps its own frost as the sheet scrolls */
   .section-panel.panel-writing .writing-meta-card:has(.writing-companion.is-open) {
-    --frost: rgba(16, 20, 28, 0.72);
+    border-radius: 22px;
+    background: rgba(20, 24, 33, 0.82);
   }
 
   .panel-writing .writing-companion.is-open .writing-companion-bar {
-    background: rgba(16, 20, 28, 0.6);
+    background: rgba(20, 24, 33, 0.7);
     -webkit-backdrop-filter: blur(14px);
             backdrop-filter: blur(14px);
   }
 
-  /* room at the end of the words and slides so the last line clears the bar */
+  /* room at the end of the words and slides so the last line clears the capsule */
   .panel-writing .writing-stage:has(.writing-companion) .writing-body-scroll {
-    padding-bottom: calc(2rem + 44px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(2rem + 64px + env(safe-area-inset-bottom, 0px));
   }
 
   .panel-writing .writing-stage:has(.writing-companion) .writing-pres-track {
-    padding-bottom: calc(14px + 44px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(14px + 64px + env(safe-area-inset-bottom, 0px));
   }
 }
