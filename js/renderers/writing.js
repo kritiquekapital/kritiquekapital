@@ -322,6 +322,11 @@ function renderPresentationBody(entry = {}) {
         <span>›</span>
       </button>
 
+      ${slides.some(slide => slide.type !== "video" && slide.src) ? `
+      <button class="writing-pres-zoom" type="button" aria-label="View full screen and zoom">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>` : ""}
+
       <div class="writing-pres-counter" aria-live="polite">
         <span class="writing-pres-counter-current">1</span>
         <span>/</span>
@@ -449,10 +454,62 @@ function bindPresentationArrows(scope = document) {
       if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
     });
 
+    // Full screen with zoom (the shared viewer, js/viewer.js), like the other
+    // galleries: the ⤢ button, or a tap on the picture. Videos stay in the deck.
+    const viewerEl = stageEl.querySelector(".writing-pres-viewer");
+    // Phones show the deck as one column of slides to scroll (writing-section.css),
+    // so every video gets its player, loaded only as it scrolls near.
+    const phone = window.matchMedia("(max-width: 760px)");
+    if (phone.matches) {
+      slideEls.forEach(el => {
+        const iframe = el.querySelector(".writing-pres-iframe");
+        if (iframe && !iframe.getAttribute("src")) { iframe.loading = "lazy"; iframe.src = iframe.dataset.src; }
+      });
+    }
+
+    const openFull = async (fromIndex = current) => {
+      const pics = slideEls
+        .map((el, index) => ({ el, index }))
+        .filter(({ el }) => el.tagName === "IMG" && el.getAttribute("src"));
+      if (!pics.length) return;
+      let viewer;
+      try { viewer = await import("../viewer.js"); } catch { return; }
+      const shown = slideEls[fromIndex];
+      const ratio = shown?.naturalWidth && shown?.naturalHeight ? shown.naturalWidth / shown.naturalHeight : 16 / 9;
+      let start = pics.findIndex(({ index }) => index >= fromIndex);
+      if (start < 0) start = pics.length - 1;
+      const title = stageEl.querySelector(".writing-meta-title")?.textContent?.trim() ?? "";
+      viewer.openGallery(
+        pics.map(({ el }) => ({ src: el.getAttribute("src"), alt: el.alt ?? "", caption: escapeHTML(el.alt ?? "") })),
+        start,
+        {
+          label: `${title || "slides"} viewer`,
+          ratio,
+          stackInfo: false,
+          onChange: at => {
+            if (phone.matches) pics[at].el.scrollIntoView({ block: "nearest" });
+            else if (pics[at].index !== current) go(pics[at].index);
+          }
+        }
+      );
+      track("writing_pres_fullscreen", { slideIndex: current });
+    };
+    viewerEl?.addEventListener("click", event => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      if (target.closest(".writing-pres-zoom")) {
+        event.preventDefault();
+        openFull();
+      } else if (target.matches("img.writing-pres-slide") && (phone.matches || target.classList.contains("is-active"))) {
+        event.preventDefault();
+        openFull(slideEls.indexOf(target));
+      }
+    });
+
     stageEl.dataset.presBound = "true";
 
     // load the first slide if it's a video
-    resumeVideo(slideEls[0]);
+    if (!phone.matches) resumeVideo(slideEls[0]);
   });
 }
 
@@ -660,12 +717,22 @@ const renderEntry = (index, subIndex = 0) => {
   // The line beside the section title says what the open tab is for
   if (kickerEl) kickerEl.textContent = parentEntry.aim ?? defaultKicker;
 
+  // The tab rows are rebuilt below, so keep where they were scrolled sideways
+  const keepScroll = [".writing-tabs", ".writing-subtabs"]
+    .map(sel => [sel, tabsShell.querySelector(sel)?.scrollLeft ?? 0]);
+
   tabsShell.innerHTML = `
     ${renderWritingTabs(entries, index)}
     ${parentEntry.entries
       ? renderWritingSubTabs(parentEntry, subIndex)
       : ""}
   `;
+
+  keepScroll.forEach(([sel, left]) => {
+    const row = tabsShell.querySelector(sel);
+    if (row) row.scrollLeft = left;
+  });
+  revealActiveTabs();
 
   stageShell.innerHTML = renderWritingStage(activeEntry, parentEntry.label);
 
@@ -679,6 +746,19 @@ const renderEntry = (index, subIndex = 0) => {
   });
 };
     
+// Slide a tab row only as far as needed to show its active tab in full
+const revealActiveTabs = () => {
+  [[".writing-tabs", ".writing-tab.is-active"], [".writing-subtabs", ".writing-subtab.is-active"]].forEach(([rowSel, tabSel]) => {
+    const row = tabsShell.querySelector(rowSel);
+    const tab = row?.querySelector(tabSel);
+    if (!row || !tab || row.scrollWidth <= row.clientWidth) return;
+    const pad = 16;
+    const r = row.getBoundingClientRect(), t = tab.getBoundingClientRect();
+    if (t.left < r.left + pad) row.scrollLeft -= (r.left + pad) - t.left;
+    else if (t.right > r.right - pad) row.scrollLeft += t.right - (r.right - pad);
+  });
+};
+
 const attachTabListeners = () => {
   tabsShell.querySelectorAll(".writing-tab").forEach(tab => {
     tab.addEventListener("click", event => {
@@ -719,11 +799,7 @@ const attachTabListeners = () => {
         (entry.entries ?? []).forEach((sub, j) => { if (sub.id === id) found = [i, j]; });
       });
       if (!found) return;
-      renderEntry(...found);
-      // bring the opened tab into view where the tab row scrolls sideways
-      const tab = tabsShell.querySelector(".writing-tab.is-active");
-      const row = tab?.parentElement;
-      if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = tab.offsetLeft - row.offsetLeft - 16;
+      renderEntry(...found); // also brings the opened tab into view
     });
 
     moduleEl.dataset.writingTabsBound = "true";
