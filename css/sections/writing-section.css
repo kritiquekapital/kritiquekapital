@@ -1443,7 +1443,7 @@
 
   .panel-writing .writing-tabs-shell {
     margin-inline: -12px;
-    padding: 0.55rem 12px 0.5rem;
+    padding: 0.55rem 12px 0.85rem;
     border-bottom: 1px solid var(--line);
   }
 
@@ -1542,5 +1542,23 @@
     flex: 0 0 auto;
     align-self: flex-end;
     margin: 1.2rem 0.6rem -3.6rem 0;
+  }
+}
+
+/* Phones: the song bar is the bottom of the screen. It sits lower, and its color
+   runs on down to the edge, under Safari's toolbar, so the bottom reads as one
+   bar instead of a bar, a gap and a different strip.                          */
+@media (max-width: 760px) {
+  .section-panel.panel-writing .writing-feature-module {
+    height: calc(100% + 12px);
+    clip-path: inset(0 -100vmax -100vmax);
+  }
+
+  .section-panel.panel-writing .writing-meta-card {
+    box-shadow: 0 100vmax 0 100vmax rgb(18, 22, 30);
+  }
+
+  html:has(.section-panel.panel-writing.is-active) {
+    background: rgb(18, 22, 30);
   }
 }
