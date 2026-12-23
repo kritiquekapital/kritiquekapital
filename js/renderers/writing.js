@@ -127,6 +127,8 @@ function renderWritingBody(entry = {}) {
 // jump to a group. Each take: era line, a card per work it reads (styled like the
 // film section's title cards), an optional title, then the text.
 // take: { id, title?, era, works: [{ work, by, form, year, link }], body }
+// figure (optional): { src, alt, caption?, after? } – a picture set into the text,
+// after paragraph `after` (default 1, so it follows the opening paragraph)
 function renderTakeWork(work = {}) {
   const meta = [work.by, work.form, work.year].filter(Boolean).map(escapeHTML).join(" · ");
   return `
@@ -141,9 +143,21 @@ function renderTakeWork(work = {}) {
   `;
 }
 
+function renderTakeFigure(figure = {}) {
+  if (!figure.src) return "";
+  return `
+    <figure class="take-figure">
+      <img src="${escapeHTML(figure.src)}" alt="${escapeHTML(figure.alt ?? "")}" loading="lazy" decoding="async">
+      ${figure.caption ? `<figcaption class="take-figure-caption">${escapeHTML(figure.caption)}</figcaption>` : ""}
+    </figure>
+  `;
+}
+
 function renderTake(take = {}) {
   const works = Array.isArray(take.works) ? take.works : [];
   const body  = Array.isArray(take.body) ? take.body : [];
+  const figure   = take.figure?.src ? take.figure : null;
+  const figureAt = Number.isInteger(take.figure?.after) ? take.figure.after : 1;
 
   return `
     <article class="take" ${take.id ? `id="${escapeHTML(take.id)}"` : ""}>
@@ -152,7 +166,10 @@ function renderTake(take = {}) {
       ${works.length
         ? `<div class="take-works${works.length > 1 ? " is-several" : ""}">${works.map(renderTakeWork).join("")}</div>`
         : ""}
-      ${body.map(item => `<div class="writing-block">${[item].flat().map(renderWritingBlock).join("")}</div>`).join("")}
+      ${body.map((item, i) => `
+        ${figure && i === figureAt ? renderTakeFigure(figure) : ""}
+        <div class="writing-block">${[item].flat().map(renderWritingBlock).join("")}</div>`).join("")}
+      ${figure && figureAt >= body.length ? renderTakeFigure(figure) : ""}
     </article>
   `;
 }
@@ -339,12 +356,14 @@ function renderWritingEndCard(entry = {}) {
     { label: "publication", value: entry.publication ?? null },
     { label: "year",        value: entry.year        ?? null },
   ].filter(f => f.value);
-  if (!fields.length && !tags.length && !entry.note && !entry.sources?.length && !media) return "";
+  if (!fields.length && !tags.length && !entry.note && !entry.sources?.length && !entry.links?.length && !media) return "";
 
   return `
     <footer class="writing-end-card">
+      ${renderPresentationLinks(entry.links)}
       ${media
         ? `<button class="writing-end-song" type="button" data-open-companion>
+             <span class="writing-end-video" aria-hidden="true"></span>
              <span class="writing-meta-label">companion piece</span>
              <span class="writing-end-song-title">${escapeHTML(media.title ?? "")}</span>
              <span class="writing-end-song-by">${escapeHTML(companionCredit(media))}</span>
@@ -486,6 +505,17 @@ function renderPresentationBody(entry = {}) {
   `;
 }
 
+// links (optional): [{ label, url }] – buttons under the dek, e.g. a project site
+function renderPresentationLinks(links) {
+  const list = Array.isArray(links) ? links.filter(l => l && l.url && l.label) : [];
+  if (!list.length) return "";
+  return `
+    <div class="writing-pres-links">
+      ${list.map(l => `<a class="writing-pres-link" href="${escapeHTML(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(l.label)} ↗</a>`).join("")}
+    </div>
+  `;
+}
+
 function renderPresentationMeta(entry = {}, seriesLabel = "") {
   const tags = Array.isArray(entry.tags) ? entry.tags : [];
 
@@ -506,6 +536,7 @@ function renderPresentationMeta(entry = {}, seriesLabel = "") {
         ${entry.dek
           ? `<p class="writing-pres-dek">${escapeHTML(entry.dek)}</p>`
           : ""}
+        ${renderPresentationLinks(entry.links)}
         ${renderWritingCompanion(entry)}
 
         ${fields.length
@@ -682,7 +713,7 @@ function bindPresentationArrows(scope = document) {
 // It steps aside once the end note, which names the song too, is in view.
 const PILL_WIDE_MS     = 3500;
 const PILL_TUCK_MS     = 3000;
-const PILL_FLICK_PX_MS = 1.2; // scroll speed that counts as a flick
+const PILL_HOME_MS     = 560; // the video's trip between the pill and the end note
 
 function bindCompanionPill(scope = document) {
   if (!window.matchMedia("(max-width: 760px)").matches) return;
@@ -693,10 +724,12 @@ function bindCompanionPill(scope = document) {
   const endCard   = scope.querySelector(".writing-end-card");
 
   let timer = 0, wideTimer = 0, wideUntil = 0;
+  let home = false; // the video is sitting in the end note
   const isOpen = () => companion.classList.contains("is-open");
-  const tuck   = () => { if (!isOpen()) card.classList.remove("is-wide"), card.classList.add("is-tucked"); };
+  const tuck   = () => { if (!isOpen() && !home) card.classList.remove("is-wide"), card.classList.add("is-tucked"); };
   const narrow = () => card.classList.remove("is-wide");
   const show   = () => {
+    if (home) return;
     card.classList.remove("is-tucked");
     card.classList.add("is-wide");
     clearTimeout(timer);
@@ -720,30 +753,140 @@ function bindCompanionPill(scope = document) {
     show();
   }, true);
 
-  let lastTop = scroller?.scrollTop ?? 0, lastTime = performance.now();
+  // ---- the video's home in the end note ----
+  // The video can't move into the end note for real (moving the player would
+  // restart the song), so it stays in the pill and is drawn over its spot there.
+  const frame = companion.querySelector(".writing-companion-frame");
+  const slot  = endCard?.querySelector(".writing-end-video");
+  let flight = 0, flying = false, slotIn = false, offX = 0, offY = 0;
+  let pose = null; // where the video is drawn now: x, y, width, corner radius
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const mix  = (a, b, t) => a + (b - a) * t;
+
+  const clearFrame = () => {
+    frame.style.transform = frame.style.borderRadius = frame.style.clipPath = "";
+  };
+  // the video's untransformed spot, measured from the card's corner
+  const measureBase = () => {
+    const keep = frame.style.transform;
+    frame.style.transform = "none";
+    const f = frame.getBoundingClientRect(), c = card.getBoundingClientRect();
+    frame.style.transform = keep;
+    offX = f.left - c.left;
+    offY = f.top - c.top;
+  };
+  const place = next => {
+    pose = next;
+    const c = card.getBoundingClientRect();
+    const s = next.w / frame.offsetWidth;
+    frame.style.transform = `translate(${next.x - c.left - offX}px, ${next.y - c.top - offY}px) scale(${s})`;
+    // keep it inside the reading area, so it never covers the tabs
+    let clip = "";
+    if (scroller) {
+      const r = scroller.getBoundingClientRect(), h = next.w * frame.offsetHeight / frame.offsetWidth;
+      const top = Math.max(0, r.top - next.y) / s, bottom = Math.max(0, next.y + h - r.bottom) / s;
+      if (top || bottom) clip = `inset(${top}px 0 ${bottom}px 0)`;
+    }
+    frame.style.clipPath = clip;
+    frame.style.borderRadius = `${next.r / s}px`;
+  };
+  const slotPose = () => {
+    const r = slot.getBoundingClientRect();
+    return { x: r.left, y: r.top, w: r.width, r: 10 };
+  };
+  const fly = (from, to, done) => {
+    cancelAnimationFrame(flight);
+    flying = true;
+    const start = performance.now();
+    const step = now => {
+      const t = reduced ? 1 : Math.min(1, (now - start) / PILL_HOME_MS), e = ease(t), end = to();
+      place({ x: mix(from.x, end.x, e), y: mix(from.y, end.y, e), w: mix(from.w, end.w, e), r: mix(from.r, end.r, e) });
+      if (t < 1) flight = requestAnimationFrame(step);
+      else { flying = false; done?.(); }
+    };
+    flight = requestAnimationFrame(step);
+  };
+
+  const goHome = () => {
+    if (home || isOpen() || !slot || !frame) return;
+    home = true;
+    clearTimeout(timer);
+    clearTimeout(wideTimer);
+    const r = frame.getBoundingClientRect();
+    const from = pose && flying ? pose : { x: r.left, y: r.top, w: r.width, r: 0 };
+    card.classList.remove("is-wide", "is-tucked", "is-away");
+    card.classList.add("is-flying", "is-home");
+    measureBase();
+    fly(from, slotPose);
+  };
+  const leaveHome = () => {
+    if (!home) return;
+    home = false;
+    const from = pose ?? slotPose();
+    card.classList.remove("is-home");
+    // where the pill shows the video, read with our drawing taken off for a moment
+    const keep = [frame.style.transform, frame.style.borderRadius, frame.style.clipPath];
+    clearFrame();
+    const target = frame.getBoundingClientRect(), c0 = card.getBoundingClientRect();
+    [frame.style.transform, frame.style.borderRadius, frame.style.clipPath] = keep;
+    fly(from, () => {
+      const c = card.getBoundingClientRect();
+      return { x: target.left + c.left - c0.left, y: target.top + c.top - c0.top, w: target.width, r: 0 };
+    }, () => {
+      clearFrame();
+      pose = null;
+      card.classList.remove("is-flying");
+      waitToTuck();
+    });
+  };
+  // drop the drawing at once, for when the player opens
+  const dropHome = () => {
+    cancelAnimationFrame(flight);
+    flying = false;
+    home = false;
+    pose = null;
+    if (frame) clearFrame();
+    card.classList.remove("is-home", "is-flying");
+  };
+
+  // reading only resets the wait before it tucks; scrolling never brings it out
+  let follow = 0;
   scroller?.addEventListener("scroll", () => {
-    const now = performance.now();
-    const speed = Math.abs(scroller.scrollTop - lastTop) / Math.max(1, now - lastTime);
-    lastTop = scroller.scrollTop;
-    lastTime = now;
-    if (speed > PILL_FLICK_PX_MS) { show(); return; }
-    waitToTuck();
+    if (home && !flying) {
+      cancelAnimationFrame(follow);
+      follow = requestAnimationFrame(() => { if (home && !flying) place(slotPose()); });
+      return;
+    }
+    if (!home) waitToTuck();
   }, { passive: true });
+  window.addEventListener("resize", () => { if (home && !flying && card.isConnected) place(slotPose()); });
 
   // opening keeps it out; a new song at a cue shows its name for a moment
   let wasOpen = false, wasCue = false;
   new MutationObserver(() => {
     const open = isOpen(), cue = companion.classList.contains("is-cue");
-    if (open) { clearTimeout(timer); clearTimeout(wideTimer); card.classList.remove("is-tucked", "is-wide"); }
+    if (open) { dropHome(); clearTimeout(timer); clearTimeout(wideTimer); card.classList.remove("is-tucked", "is-wide"); }
+    else if (wasOpen && slotIn) goHome();
     else if ((cue && !wasCue) || wasOpen) show();
     wasOpen = open;
     wasCue = cue;
   }).observe(companion, { attributes: true, attributeFilter: ["class"] });
 
   if (endCard && scroller && "IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      card.classList.toggle("is-away", entry.isIntersecting && !isOpen());
-    }, { root: scroller, threshold: 0.15 }).observe(endCard);
+    if (slot && frame) {
+      // the video settles into its spot once the spot is mostly on screen,
+      // and goes back to the pill once it's mostly gone
+      new IntersectionObserver(([entry]) => {
+        const ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
+        if (ratio >= 0.8) { slotIn = true; goHome(); }
+        else if (ratio <= 0.35) { slotIn = false; leaveHome(); }
+      }, { root: scroller, threshold: [0, 0.35, 0.8, 1] }).observe(slot);
+    } else {
+      new IntersectionObserver(([entry]) => {
+        card.classList.toggle("is-away", entry.isIntersecting && !isOpen());
+      }, { root: scroller, threshold: 0.15 }).observe(endCard);
+    }
   }
 
   // the end note's song line opens the player
