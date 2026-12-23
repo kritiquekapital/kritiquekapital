@@ -1162,6 +1162,7 @@ const renderEntry = (index, subIndex = 0) => {
     if (row) row.scrollLeft = left;
   });
   revealActiveTabs();
+  bindTabRows(tabsShell);
 
   stageShell.innerHTML = renderWritingStage(activeEntry, parentEntry.label);
 
@@ -1177,6 +1178,50 @@ const renderEntry = (index, subIndex = 0) => {
   });
 };
     
+// Desktop: a mouse wheel slides the tab rows sideways, and arrows at the ends
+// show there's more and step through it (phones swipe, so they get neither)
+const bindTabRows = shell => {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  shell.classList.add("has-tab-arrows");
+  const placers = [];
+  shell.querySelectorAll(".writing-tabs, .writing-subtabs").forEach(row => {
+    const arrow = dir => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.tabIndex = -1;
+      btn.className = `writing-tabs-arrow ${dir < 0 ? "is-left" : "is-right"}`;
+      btn.setAttribute("aria-label", dir < 0 ? "earlier tabs" : "more tabs");
+      btn.addEventListener("click", () => row.scrollBy({ left: dir * row.clientWidth * 0.7, behavior: "smooth" }));
+      shell.appendChild(btn);
+      return btn;
+    };
+    const left = arrow(-1), right = arrow(1);
+    const place = () => {
+      const top = row.offsetTop + row.offsetHeight / 2;
+      left.style.top = right.style.top = `${top}px`;
+      const max = row.scrollWidth - row.clientWidth;
+      left.hidden  = row.scrollLeft <= 2;
+      right.hidden = row.scrollLeft >= max - 2;
+      row.classList.toggle("has-more-left", !left.hidden);
+      row.classList.toggle("has-more-right", !right.hidden);
+    };
+    row.addEventListener("scroll", place, { passive: true });
+    row.addEventListener("wheel", event => {
+      if (row.scrollWidth <= row.clientWidth || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      row.scrollLeft += event.deltaY;
+    }, { passive: false });
+    placers.push(place);
+    place();
+  });
+  requestAnimationFrame(() => placers.forEach(place => place()));
+  shell.placeTabArrows = () => placers.forEach(place => place());
+  if (!shell.dataset.arrowResize) {
+    shell.dataset.arrowResize = "1";
+    window.addEventListener("resize", () => shell.placeTabArrows?.());
+  }
+};
+
 // Slide a tab row only as far as needed to show its active tab in full
 const revealActiveTabs = () => {
   [[".writing-tabs", ".writing-tab.is-active"], [".writing-subtabs", ".writing-subtab.is-active"]].forEach(([rowSel, tabSel]) => {

@@ -109,6 +109,65 @@
   display: none;
 }
 
+/* desktop: arrows at the ends of a tab row that runs past the edge, and a fade
+   on the side that has more */
+.writing-tabs-shell.has-tab-arrows {
+  position: relative;
+}
+
+.has-tab-arrows .writing-tabs,
+.has-tab-arrows .writing-subtabs {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent 100%);
+}
+
+.has-tab-arrows .has-more-left  { --fade-left: 64px; }
+.has-tab-arrows .has-more-right { --fade-right: 64px; }
+
+.writing-tabs-arrow {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  background: rgba(20, 24, 33, 0.92);
+  color: #f5f7fb;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.writing-tabs-arrow[hidden] {
+  display: none;
+}
+
+.writing-tabs-arrow:hover {
+  border-color: rgba(var(--accent-rgb), 0.5);
+  color: rgb(var(--accent-rgb));
+}
+
+.writing-tabs-arrow.is-left  { left: 8px; }
+.writing-tabs-arrow.is-right { right: 8px; }
+
+.writing-tabs-arrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+.writing-tabs-arrow.is-left::before {
+  margin-left: 3px;
+  transform: rotate(-135deg);
+}
+
 .writing-tab {
   appearance: none;
   flex: 0 0 auto;

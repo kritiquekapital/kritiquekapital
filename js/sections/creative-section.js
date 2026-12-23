@@ -666,33 +666,6 @@ export const creativeSection = {
               fullDescription: "Placeholder extended work text for loose work 02."
             }
           ]
-        },
-        {
-          id: "loosies",
-          label: "loosies",
-          cover: "https://pub-REPLACE_WITH_YOUR_R2_DOMAIN/creative/loosies/cover.jpg",
-          slides: [
-            {
-              src: "https://pub-REPLACE_WITH_YOUR_R2_DOMAIN/creative/loosies/placeholder-01.jpg",
-              alt: "Loose work placeholder 1",
-              pieceTitle: "loose work 01",
-              size: "placeholder size",
-              medium: "placeholder medium",
-              year: "2026",
-              location: "USA",
-              fullDescription: "Placeholder extended work text for loose work 01."
-            },
-            {
-              src: "https://pub-REPLACE_WITH_YOUR_R2_DOMAIN/creative/loosies/placeholder-02.jpg",
-              alt: "Loose work placeholder 2",
-              pieceTitle: "loose work 02",
-              size: "placeholder size",
-              medium: "placeholder medium",
-              year: "2026",
-              location: "USA",
-              fullDescription: "Placeholder extended work text for loose work 02."
-            }
-          ]
         }
       ]
     },
