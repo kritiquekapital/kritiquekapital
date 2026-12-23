@@ -819,7 +819,8 @@ export const writingSection = {
           tags: ["conservation", "economics", "poaching", "eco-tourism", "drones", "mozambique"],
           // companion: placeholder, the song is yours to pick. Fill in and uncomment:
           // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
-          note: "A think tank action plan, with revisions after feedback. Course and year are yours to add.",   // placeholder
+          year: "2025",
+          note: "A think tank action plan for Biology, 2025, with revisions after feedback.",
           sources: [
             { text: "Economic data: Did approved ivory trade spur illegal activity? (NBER Digest)", url: "https://www.nber.org/digest/sep16/did-legal-ivory-sale-increase-smuggling-and-poaching" },
             { text: "Conservation data: comparable conservation study, open border, plane survey (WWF, KAZA elephant survey)", url: "https://files.worldwildlife.org/wwfcmsprod/files/Publication/file/1mo57uy5sd_KAZA_Elephant_Survey_Fact_Sheet.pdf" },
@@ -1035,7 +1036,7 @@ export const writingSection = {
           form: "short takes",
           subject: "American Literature II",
           year: "2026",
-          note: "Short weekly responses from American Literature II, spring 2026, grouped by theme.",
+          note: "Short weekly responses from American Literature II, spring 2026, grouped by theme, plus a few trimmed from earlier essays.",
           // groups: label (placeholder, rename freely) and its takes, in reading order
           // take: era (movement · year), works (cards: work, by, form, year, link), body
           // add  title: "..."  to a take to give it one; it shows above the work card
@@ -1223,6 +1224,23 @@ export const writingSection = {
                     `Lowell’s “The Captured Goddess,” moves away from this clarity. The image of something “captured” suggests meaning as something momentary–almost contained, but never fully held. The goddess itself is not fixed in a single form, but appears through shifting, almost fluid imagery, never settling into something concrete. She is first encountered through flashes of color and motion – “a shiver of amethyst,” “rainbow feathers,” “spirals of vermilion” – something followed but never fully grasped. Yet when she is finally captured, she becomes “bound and trembling,” her wings fastened, no longer something pursued, but something reduced – stripped of the very motion and color that once defined her. What was once fluid becomes fixed, but in that fixation it loses coherence rather than gaining it. The act of capturing does not clarify meaning, but diminishes it, suggesting that once something is forced into form, it ceases to hold what made it meaningful in the first place.`,
                     `The difference lies in how each treats meaning itself: Frost constructs it into something that can be held, while Lowell presents it as something fleeting, something that resists being fully contained.`,
                   ]
+                },
+                {
+                  id: "take-the-lake",
+                  era: "Romanticism · 1827",
+                  works: [
+                    { work: "The Lake", by: "Edgar Allan Poe", form: "poem", year: "1827", link: "https://poets.org/poem/lake" },
+                  ],
+                  // trimmed from your Composition 102 essay (March 2025), your words with small fixes
+                  body: [
+                    [
+                      { quote: [`“Yet that terror was not fright,`, `But a tremulous delight—”`], by: `Edgar Allan Poe, “The Lake”` },
+                      `Unlike many of Poe’s works, “The Lake” is all about crafting a serene landscape through natural delight and otherworldly fright. This fright is not found through murder or the macabre, but rather through the unknown and the introspection brought on by one’s surroundings.`,
+                    ],
+                    `Keeping the usual gothic tone, Poe uses the word pall to describe the darkness that eventually envelops the lake. The word choice links the night to death, as a pall is a cloth used to cover a coffin. His presence at the lake is reduced to that of a specter.`,
+                    `Like the archetypal tortured poet, Poe does not reject life’s unsettling emotions; rather, he fully embraces them. He likens fear and beauty to a yin-yang relationship, not opposites but necessary for coexistence. Rather than fear destroying the serenity found in the light at the lake, the darkness transforms it into something just as beautiful and profound.`,
+                    `The French call it l’appel du vide, the call of the void: not suicidal, but “What if I jumped from this window?” It is not the end point of death that calls someone to it, but the uncertainty on the way to death and beyond that intrigues the soul.`,
+                  ]
                 }
               ]
             }
@@ -1320,7 +1338,10 @@ export const writingSection = {
             { text: "O’Brien, Tim. The Things They Carried. Spark Publishing, 2003." }
           ],
           body: [
-            `In love and war, the most honest stories are often lies. In “How to Tell a True War Story,” Tim O’Brien juxtaposes mythologized heroism– narratives that sanitize war to uphold cultural ideals of glory– with visceral, fragmented accounts that confront those ideals, arguing that authentic war storytelling must dismantle societal delusions to properly confront war’s irreconcilable trauma and moral chaos.`,
+            [
+              { quote: `“Can the foot soldier teach anything important about war, merely for having been there? I think not. He can tell war stories.”`, by: `Tim O’Brien, If I Die in a Combat Zone (1973)`, lead: true },
+              `In love and war, the most honest stories are often lies. In “How to Tell a True War Story,” Tim O’Brien juxtaposes mythologized heroism– narratives that sanitize war to uphold cultural ideals of glory– with visceral, fragmented accounts that confront those ideals, arguing that authentic war storytelling must dismantle societal delusions to properly confront war’s irreconcilable trauma and moral chaos.`
+            ],
             [
               `The first delusion O’Brien attempts to confront is the myth of heroic sacrifice, often painted over proposed gladiators, through his narrative choices. O’Brien compresses the life and death of Curt Lemon into less than a page, opening with a blunt introduction of a lost soul, “The dead guy’s name was Curt Lemon” (O’Brien 2), and ending with an emphatic description of his death where all he can quite recall is the beauty of it all:`,
               { quote: `Sharp grey eyes, lean and narrow-waisted, and when he died it was almost beautiful, the way the sunlight came around him and lifted him up and sucked him high into a tree full of moss and vines and white blossoms`, by: `O’Brien 2` },
