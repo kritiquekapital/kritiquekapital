@@ -664,3 +664,27 @@
   border: 0;
   white-space: pre-line;
 }
+
+/* The section header already says what this is, so the slideshow's own
+   title and line ("selected visual works", "my explorations of creative
+   authorship") are kept for screen readers only. The series tabs lead. */
+.panel-creative .slideshow-heading-copy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Desktop: the viewer leaves room for the details card right under it,
+   so the work and its details are seen together without scrolling. */
+@media (min-width: 761px) {
+  .panel-creative .creative-stage-card .slideshow-image-shell {
+    max-height: max(260px, calc(100vh - 404px));
+  }
+
+  .panel-creative .creative-stage-card .slideshow-series-switch {
+    margin-bottom: 0.85rem;
+  }
+}

@@ -319,6 +319,15 @@ body.is-mobile-device {
     padding: 1.5rem 0 1.4rem;
   }
 
+  /* creative: the work, its details and its direction sit close together */
+  .section-panel.panel-creative .creative-stage-card .module-inner {
+    padding: 0.2rem 0 1rem;
+  }
+
+  .section-panel.panel-creative :is(.creative-info-card, .slide-description-module) .module-inner {
+    padding: 0.95rem 0 1rem;
+  }
+
   .section-panel.panel-resume .resume-card-main {
     padding-top: 0.2rem;
   }

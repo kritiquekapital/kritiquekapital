@@ -1179,13 +1179,14 @@ const renderEntry = (index, subIndex = 0) => {
   });
 };
     
-// Desktop: a mouse wheel slides the tab rows sideways, and arrows at the ends
-// show there's more and step through it (phones swipe, so they get neither)
+// Desktop: a mouse wheel slides the main tab row sideways, and arrows at the
+// ends show there's more and step through it (phones swipe, so they get
+// neither). The part row under it is short enough to need no arrows.
 const bindTabRows = shell => {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   shell.classList.add("has-tab-arrows");
   const placers = [];
-  shell.querySelectorAll(".writing-tabs, .writing-subtabs").forEach(row => {
+  shell.querySelectorAll(".writing-tabs").forEach(row => {
     const arrow = dir => {
       const btn = document.createElement("button");
       btn.type = "button";
