@@ -801,7 +801,7 @@ export const writingSection = {
                   id: "take-it-dont-seem-natural",
                   era: "Realism · 1884",
                   works: [
-                    { work: "Adventures of Huckleberry Finn", by: "Mark Twain", form: "novel", year: "1884", link: "" },
+                    { work: "Adventures of Huckleberry Finn", by: "Mark Twain", form: "novel", year: "1884", link: "https://www.gutenberg.org/ebooks/76" },
                   ],
                   body: [
                     [
@@ -817,7 +817,7 @@ export const writingSection = {
                   // your own heading from the assignment: title: "Who Interprets Justice",
                   era: "Harlem Renaissance · 1930",
                   works: [
-                    { work: "Sanctuary", by: "Nella Larsen", form: "short story", year: "1930", link: "" },
+                    { work: "Sanctuary", by: "Nella Larsen", form: "short story", year: "1930", link: "https://standardebooks.org/ebooks/nella-larsen/short-fiction/text/sanctuary" },
                   ],
                   body: [
                     `When Annie Poole tells Jim Hammer to “thank yo’ Jesus he done gib you dat black face,” it reframes race not as identity, but as a condition that determines who is protected and why. This comes immediately after she learns that Jim has killed her son, yet instead of turning him over, she allows him to leave. That decision is not rooted in forgiveness or sympathy as a whole, but in a shared racial identity that overrides personal loss.`,
@@ -849,8 +849,8 @@ export const writingSection = {
                   id: "take-sympathy-story-of-an-hour",
                   era: "Realism · 1894 & 1899",
                   works: [
-                    { work: "The Story of an Hour", by: "Kate Chopin", form: "short story", year: "1894", link: "" },
-                    { work: "Sympathy", by: "Paul Laurence Dunbar", form: "poem", year: "1899", link: "" },
+                    { work: "The Story of an Hour", by: "Kate Chopin", form: "short story", year: "1894", link: "https://www.katechopin.org/story-hour/" },
+                    { work: "Sympathy", by: "Paul Laurence Dunbar", form: "poem", year: "1899", link: "https://www.poetryfoundation.org/poems/46459/sympathy-56d22658afbc0" },
                   ],
                   body: [
                     `Chopin’s “Desiree’s Baby” is an excellent critique of the one-drop rule, but another of her works felt like a more natural fit for comparison with Dunbar’s poem. Both Paul Laurence Dunbar’s poem “Sympathy” and Kate Chopin’s short story “The Story of an Hour” explore themes of freedom through imagery drawn from nature, particularly birds. In Dunbar’s poem, the caged bird becomes a direct symbol of confinement, beating its wings “till its blood is red on the cruel bars.” While birdsong usually invokes joy, Dunbar explicitly reveals that he knows the song is a “prayer that he sends from his heart’s deep core,” a plea for freedom rather than an expression of happiness. The bird’s song can be read as echoing the role of spirituals and field songs sung by enslaved people–music that often sounds joyful to outside listeners but carries deeper expressions of suffering and longing for freedom. Chopin employs similar imagery in a more indirect way. When Mrs. Mallard retreats to her room after hearing of her husband’s supposed death, she peers out an open window–hearing birds sing songs of freedom, noticing signs of spring, new beginnings, and life. These images mirror her private realization that she may have finally broken out of her cage.`,
@@ -862,7 +862,7 @@ export const writingSection = {
                   id: "take-hands",
                   era: "Modernism · 1919",
                   works: [
-                    { work: "Hands", by: "Sherwood Anderson", form: "short story, Winesburg, Ohio", year: "1919", link: "" },
+                    { work: "Hands", by: "Sherwood Anderson", form: "short story, Winesburg, Ohio", year: "1919", link: "https://standardebooks.org/ebooks/sherwood-anderson/winesburg-ohio" },
                   ],
                   body: [
                     [
@@ -876,7 +876,7 @@ export const writingSection = {
                   id: "take-harlem-dancer",
                   era: "Harlem Renaissance · 1917",
                   works: [
-                    { work: "The Harlem Dancer", by: "Claude McKay", form: "sonnet", year: "1917", link: "" },
+                    { work: "The Harlem Dancer", by: "Claude McKay", form: "sonnet", year: "1917", link: "https://poets.org/poem/harlem-dancer" },
                   ],
                   body: [
                     [
@@ -895,7 +895,7 @@ export const writingSection = {
                   id: "take-the-lynching",
                   era: "Harlem Renaissance · 1920",
                   works: [
-                    { work: "The Lynching", by: "Claude McKay", form: "sonnet", year: "1920", link: "" },
+                    { work: "The Lynching", by: "Claude McKay", form: "sonnet", year: "1920", link: "https://www.poetryfoundation.org/poems/56983/the-lynching" },
                   ],
                   body: [
                     `“Perchance the one that ever guided him” turns the star in “The Lynching” into a symbol of failed guidance and cruel distance. Instead of offering protection or hope, the “bright and solitary star” hangs above the burned and hanging body as a silent witness, making the victim seem even more abandoned. McKay takes an image usually tied to direction, faith, or divine order and makes it painfully passive. That same effect appears earlier when he writes, “His spirit in smoke ascended to high heaven,” using religious imagery to elevate the victim even as the world below remains brutal and unchanged. The real horror of the poem is not only the murder itself, but the way the society around it has absorbed that violence so completely. By the end, when children “danced round the dreadful thing in fiendish glee,” the poem shows that the corruption has already passed into the next generation. The star, then, becomes a symbol of how distant any moral order feels from the reality of racial terror.`,
@@ -905,7 +905,7 @@ export const writingSection = {
                   id: "take-black-and-tan",
                   era: "Harlem Renaissance · 1929",
                   works: [
-                    { work: "Black and Tan", by: "Dudley Murphy, with Duke Ellington", form: "short film", year: "1929", link: "" },
+                    { work: "Black and Tan", by: "Dudley Murphy, with Duke Ellington", form: "short film", year: "1929", link: "https://blackfilmarchive.com/Black-and-Tan" },
                   ],
                   body: [
                     `In Black and Tan (1929), jazz shapes not only the music but the way the film builds meaning through image and movement. Around 10:20, the kaleidoscopic visuals fragment and repeat the performers, creating a rhythmic, almost psychedelic effect that mirrors how jazz constructs feeling through variation rather than linear storytelling. The performers become inseparable from the music, their identities dissolving into rhythm. The plot directly emphasizes the contrast here, where the dancer’s failing health contrasts with the vitality of her performance, making the moment feel like an extension of life even as it slips away. She is shown to be deeply in love with the music and with Ellington himself, even knowing that her heart condition puts her at risk. When she dances to “Cotton Club Stomp,” it is not ignorance or accident–it is a choice to continue, to give herself fully to the performance despite the cost. The earlier sequence feels so charged because its fragmentation reflects how completely she is absorbed into the music. Later, around 14:38, the focus shifts to shadows cast by performers singing and playing while she lies in bed, emphasizing presence through absence. The shadows move across the space as if the performance continues beyond her physical body, carrying what she gave into something communal and ongoing. Jazz, in both moments, becomes the force that allows the film to express what cannot be shown directly, holding together life, loss, and collective memory–it is not just present in the film, but what the film becomes.`,
@@ -933,7 +933,7 @@ export const writingSection = {
                   id: "take-to-build-a-fire",
                   era: "Naturalism · 1908",
                   works: [
-                    { work: "To Build a Fire", by: "Jack London", form: "short story", year: "1908", link: "" },
+                    { work: "To Build a Fire", by: "Jack London", form: "short story", year: "1908", link: "https://standardebooks.org/ebooks/jack-london/lost-face/text/to-build-a-fire" },
                   ],
                   body: [
                     [
@@ -949,10 +949,13 @@ export const writingSection = {
                   id: "take-book-of-the-grotesque",
                   era: "Modernism · 1919",
                   works: [
-                    { work: "The Book of the Grotesque", by: "Sherwood Anderson", form: "short story, Winesburg, Ohio", year: "1919", link: "" },
+                    { work: "The Book of the Grotesque", by: "Sherwood Anderson", form: "short story, Winesburg, Ohio", year: "1919", link: "https://standardebooks.org/ebooks/sherwood-anderson/winesburg-ohio" },
                   ],
                   body: [
-                    `“Convictions are more dangerous enemies of truth than lies.” Nietzsche's words reflect the instability at the center of Sherwood Anderson’s grotesques, where truth becomes distorted the moment it is treated as fixed and complete. Yet Anderson’s own attempt to define this distortion risks the same reduction, as he claims that “All of the men and women the writer had ever known had become grotesques.”`,
+                    [
+                      { quote: `“Convictions are more dangerous enemies of truth than lies.”`, by: `Friedrich Nietzsche`, lead: true },
+                      `Nietzsche's words reflect the instability at the center of Sherwood Anderson’s grotesques, where truth becomes distorted the moment it is treated as fixed and complete. Yet Anderson’s own attempt to define this distortion risks the same reduction, as he claims that “All of the men and women the writer had ever known had become grotesques.”`,
+                    ],
                     `This claim reduces an entire range of human experience into a single category – a single truth – that mirrors the very process Anderson critiques. If the grotesque emerges when a person clings to one truth and allows it to define them completely, then this statement functions in the same way, transforming complexity into something singular and fixed. Rather than acting as an extension of a fluid human identity, it imposes a rigid framework that flattens difference and limits understanding. What was once a condition of distortion within individuals becomes a universal label, where variation collapses into sameness. The grotesque is not only a condition within the characters, but something that emerges through the act of defining them, where the attempt to explain distortion begins to reproduce it.`,
                     [
                       `This same reduction reflects a broader modernist condition, where identity and meaning no longer exist as stable or unified forms. Anderson’s grotesques are not simply isolated individuals, but early expressions of a world in which truth itself has fractured. Rather than existing within a shared reality, each person constructs a version of truth that completes them–even if knowingly left partial. This produces a kind of fractured individualism, where identity becomes self-defined yet increasingly disconnected from others. In a world without a single, stable truth, the effort to create one does not resolve uncertainty, but compounds it, stacking partial versions of truth on top of each other. Yet this raises a deeper question: whether this distortion is a failure, or simply the nature of truth itself. If every attempt to define reality produces only another version of it, then the grotesque may not be an exception, but the rule. As Nietzsche suggests:`,
@@ -964,9 +967,9 @@ export const writingSection = {
                   id: "take-frost-lowell",
                   era: "Modernism · 1913–1916",
                   works: [
-                    { work: "Mowing", by: "Robert Frost", form: "poem", year: "1913", link: "" },
-                    { work: "The Road Not Taken", by: "Robert Frost", form: "poem", year: "1916", link: "" },
-                    { work: "The Captured Goddess", by: "Amy Lowell", form: "poem", year: "1914", link: "" },
+                    { work: "Mowing", by: "Robert Frost", form: "poem", year: "1913", link: "https://poets.org/poem/mowing" },
+                    { work: "The Road Not Taken", by: "Robert Frost", form: "poem", year: "1916", link: "https://poets.org/poem/road-not-taken" },
+                    { work: "The Captured Goddess", by: "Amy Lowell", form: "poem", year: "1914", link: "https://poets.org/poem/captured-goddess" },
                   ],
                   body: [
                     `If Frost suggests the path is relatively straightforward, that it may not matter as much as we think, Lowell suggests that meaning itself may not be as stable as we think–a style that resists clarity rather than attempts to portray it cleanly. Frost reinforces this through controlled structure and grounded imagery, as seen in “Mowing,” where he claims that “the fact is the sweetest dream that labor knows,” rooting meaning in physical experience rather than abstraction. Similarly, in “The Road Not Taken,” the diverging paths are ultimately “really about the same,” suggesting that meaning is not inherent in the choice itself, but something constructed afterward. While this highlights Frost’s clarity, Lowell differs not only in clarity but in how meaning itself is experienced.`,

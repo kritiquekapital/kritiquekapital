@@ -137,7 +137,7 @@ function renderTakeWork(work = {}) {
       <span class="take-work-title">${escapeHTML(work.work ?? "")}</span>
       ${meta ? `<span class="take-work-meta">${meta}</span>` : ""}
       ${work.link
-        ? `<a class="take-work-link" href="${escapeHTML(work.link)}" target="_blank" rel="noopener noreferrer" data-take-link>read it free ↗</a>`
+        ? `<a class="take-work-link" href="${escapeHTML(work.link)}" target="_blank" rel="noopener noreferrer" data-take-link>${/film/.test(work.form ?? "") ? "watch it free" : "read it free"} ↗</a>`
         : ""}
     </div>
   `;
