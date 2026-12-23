@@ -335,6 +335,8 @@ function renderSources(group) {
 function renderCard(entry, number, posters) {
   const goto = entry.see
     ? `<button type="button" class="reel-card-go" data-reel-goto="${escapeHTML(entry.see.group)}" data-reel-goto-piece="${escapeHTML(entry.see.piece ?? "")}">${escapeHTML(GOTO_LABEL[entry.see.group] ?? "read it")}</button>`
+    : entry.essay
+    ? `<button type="button" class="reel-card-go" data-reel-essay="${escapeHTML(entry.essay.id)}" data-reel-essay-section="${escapeHTML(entry.essay.section ?? "writing")}">${escapeHTML(entry.essay.label ?? "read my essay")}</button>`
     : "";
   const lb = letterboxdOf(entry.slug);
   const credit = creditOf(entry.slug);
@@ -348,7 +350,7 @@ function renderCard(entry, number, posters) {
        </div>`
     : "";
   return `
-    <li class="reel-card${entry.see ? " has-writing" : ""}${poster ? " has-poster" : ""}" data-reel-card="${escapeHTML(entry.slug ?? "")}">
+    <li class="reel-card${entry.see || entry.essay ? " has-writing" : ""}${poster ? " has-poster" : ""}" data-reel-card="${escapeHTML(entry.slug ?? "")}">
       ${poster}
       <div class="reel-card-body">
         <p class="reel-card-top">
@@ -491,6 +493,16 @@ export function initFilmReels() {
   if (bound || typeof document === "undefined") return;
   bound = true;
   startCycles();
+
+  // another section can send you to a film: dispatch "film:goto" with
+  // { group, piece } for a full write-up or { group, card: slug } for a small card
+  document.addEventListener("film:goto", event => {
+    const { group = "world-cinema", piece, card } = event.detail ?? {};
+    const reel = document.querySelector(".film-reel");
+    if (!reel) return;
+    showGroup(reel, group);
+    requestAnimationFrame(() => (piece ? jumpTo(reel, piece) : card && jumpToCard(reel, card)));
+  });
 
   document.addEventListener("click", event => {
     const target = event.target instanceof Element ? event.target : null;

@@ -140,6 +140,7 @@ export const filmSection = {
             { slug: "state-funeral-2019", title: "State Funeral", year: 2019, label: "Death of Stalin", line: "funeralcore", see: { group: "ukraine", piece: "war-trauma-satire" } },
             { slug: "israelism-2023", title: "Israelism", year: 2023, label: "American-Israeli", line: "unlearning zionism" },
             { slug: "no-other-land-2024", title: "No Other Land", year: 2024, label: "Palestinian-Israeli", line: "🇵🇸" },
+            { slug: "louis-theroux-the-settlers-2025", title: "Louis Theroux: The Settlers", year: 2025, label: "British Documentary", essay: { section: "writing", id: "people-are-people-essay", label: "read my essay" } },   // label is a placeholder, and a line is yours to add
             { slug: "you-can-see-everything-2026", title: "You Can See Everything", year: 2026, label: "American Documentary" },
           ],
           pieces: [

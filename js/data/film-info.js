@@ -56,5 +56,6 @@ export const filmInfo = {
   "sans-soleil-1983": { tmdb: 1563, director: ["Chris Marker"], country: ["France"] },
   "a-separation-2011": { tmdb: 60243, director: ["Asghar Farhadi"], country: ["Iran", "France"] },
   // added by hand; no TMDB number yet, so no Letterboxd link until make-posters fills it in
+  "louis-theroux-the-settlers-2025": { director: ["Josh Baker"], country: ["United Kingdom"] },
   "you-can-see-everything-2026": { director: ["Nathan Fielder", "Lance Oppenheim"], country: ["United States"] }
 };

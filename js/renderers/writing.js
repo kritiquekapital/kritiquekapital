@@ -1,5 +1,6 @@
 import { escapeHTML }             from "../utils.js";
 import { track, bindScrollDepth } from "../analytics.js";
+import { filmInfo }               from "../data/film-info.js";
 
 // ── Tabs ──────────────────────────────────────────────────────────────────────
 
@@ -98,6 +99,55 @@ function renderWritingBlock(part) {
   `;
 }
 
+// ── Film cards ───────────────────────────────────────────────────────────────
+// films (optional): [{ slug, title, year, group?, piece? }] – the films an essay
+// leans on. Each card shows the poster and credit from the film section's data
+// and jumps to that film there: to its full write-up (piece) or its small card.
+const FILM_POSTERS = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/posters";
+
+function renderFilmCards(films) {
+  const list = Array.isArray(films) ? films.filter(f => f && f.slug && f.title) : [];
+  if (!list.length) return "";
+  return `
+    <div class="writing-films">
+      ${list.map(f => {
+        const director = (filmInfo[f.slug]?.director ?? []).slice(0, 2).join(" & ");
+        const meta = [director, f.year].filter(Boolean).map(escapeHTML).join(" · ");
+        return `
+          <button type="button" class="writing-film" data-writing-film="${escapeHTML(f.slug)}"
+            data-film-group="${escapeHTML(f.group ?? "world-cinema")}" ${f.piece ? `data-film-piece="${escapeHTML(f.piece)}"` : ""}>
+            <span class="writing-film-poster">
+              <img src="${escapeHTML(`${FILM_POSTERS}/${f.slug}.jpg`)}" alt="" loading="lazy" decoding="async" data-writing-film-poster>
+              <span class="writing-film-poster-blank" aria-hidden="true">${escapeHTML(f.title)}</span>
+            </span>
+            <span class="writing-film-text">
+              <span class="writing-film-kicker">in the film section</span>
+              <span class="writing-film-title">${escapeHTML(f.title)}</span>
+              ${meta ? `<span class="writing-film-meta">${meta}</span>` : ""}
+              <span class="writing-film-go">see it in film →</span>
+            </span>
+          </button>`;
+      }).join("")}
+    </div>
+  `;
+}
+
+// one listener for every film card: open the film section, then jump to the film
+if (typeof document !== "undefined") {
+  document.addEventListener("click", event => {
+    const card = event.target instanceof Element ? event.target.closest("[data-writing-film]") : null;
+    if (!card) return;
+    const detail = { group: card.dataset.filmGroup, piece: card.dataset.filmPiece, card: card.dataset.writingFilm };
+    document.dispatchEvent(new CustomEvent("kk:open-section", { detail: { section: "film" } }));
+    setTimeout(() => document.dispatchEvent(new CustomEvent("film:goto", { detail })), 450);
+    track("writing_film_open", { film: detail.card });
+  });
+  // a poster that isn't on r2 yet: drop it so the title card underneath shows
+  document.addEventListener("error", event => {
+    if (event.target instanceof HTMLImageElement && event.target.hasAttribute("data-writing-film-poster")) event.target.remove();
+  }, true);
+}
+
 function renderWritingBody(entry = {}) {
   const paragraphs = Array.isArray(entry.body) ? entry.body : [];
 
@@ -110,6 +160,7 @@ function renderWritingBody(entry = {}) {
         ${entry.dek
           ? `<p class="writing-body-dek">${escapeHTML(entry.dek)}</p>`
           : ""}
+        ${renderFilmCards(entry.films)}
         <div class="writing-body-rule"></div>
         <div class="writing-body-text">
           ${paragraphs
