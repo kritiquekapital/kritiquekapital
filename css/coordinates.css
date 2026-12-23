@@ -394,11 +394,22 @@
   stroke: rgba(var(--accent-rgb), 0.3);
 }
 
-.trail-clear {
+/* "clear trail", just above the season dots; shown once there's a trail */
+.trail-tools {
   position: fixed;
   left: calc(0.7rem + env(safe-area-inset-left, 0px));
   bottom: calc(0.35rem + 30px + 0.15rem + env(safe-area-inset-bottom, 0px));
   z-index: 40;
+  display: flex;
+  gap: 0.2rem;
+}
+
+.trail-tools[hidden] {
+  display: none;
+}
+
+.trail-save,
+.trail-clear {
   min-height: 28px;
   padding: 0 0.45rem;
   border: 0;
@@ -412,16 +423,77 @@
   transition: color 0.18s ease;
 }
 
+.trail-save:hover,
+.trail-save:focus-visible,
 .trail-clear:hover,
 .trail-clear:focus-visible {
   outline: none;
   color: rgb(var(--accent-rgb));
 }
 
-.trail-clear[hidden] {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .trail-tick { transition: none; }
 }
+
+/* Cam's hidden constellation viewer (#constellation) */
+.kk-constellation-viewer {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 70;
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: 16px;
+  background: rgba(12, 13, 17, 0.96);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  color: #f5f7fb;
+  font-size: 0.82rem;
+}
+
+.kk-cv-top { display: flex; align-items: center; justify-content: space-between; }
+.kk-cv-heading { margin: 0; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.7rem; color: rgba(var(--accent-rgb), 0.9); }
+.kk-cv-help,
+.kk-cv-note { margin: 0; color: rgba(245, 247, 251, 0.6); line-height: 1.4; }
+
+.kk-cv-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f5f7fb;
+  font: inherit;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.kk-cv-preview svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.kk-cv-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+.kk-cv-close,
+.kk-cv-mine,
+.kk-cv-save {
+  appearance: none;
+  min-height: 32px;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: #f5f7fb;
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.kk-cv-save { background: rgba(var(--accent-rgb), 0.16); }

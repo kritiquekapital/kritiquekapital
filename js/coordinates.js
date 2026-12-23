@@ -73,8 +73,13 @@ const openPiece = {
 };
 
 export function travelTo(coord) {
-  // a guided route (#route/<name>) or the hidden route builder (#route-builder)
+  // a guided route (#route/<name>), the hidden route builder (#route-builder)
+  // or the hidden constellation viewer (#constellation)
   const raw = String(coord ?? "").replace(/^#?\/?/, "");
+  if (/^constellation\/?$/i.test(raw)) {
+    document.dispatchEvent(new CustomEvent("kk:constellation"));
+    return true;
+  }
   if (/^route-builder\/?$/i.test(raw)) {
     document.dispatchEvent(new CustomEvent("kk:route-builder"));
     return true;
