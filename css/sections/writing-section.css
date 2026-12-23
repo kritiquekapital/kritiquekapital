@@ -1659,12 +1659,34 @@
     padding: 0;
   }
 
+  /* the title and artist start after the video, so the video itself isn't a button */
   .panel-writing .writing-meta-card .writing-companion:not(.is-open) .writing-companion-expand {
     order: -1;
     flex: 1 1 auto;
     width: auto;
-    min-width: 80px;
-    padding: 0 0 0 80px;
+    min-width: 0;
+    margin-left: 80px;
+    padding: 0;
+  }
+
+  /* small: only play can be pressed; wide: play, and the title and artist for more.
+     Taps anywhere else on the pill go through to the page. */
+  .section-panel.panel-writing .writing-meta-card:has(.writing-companion:not(.is-open)) {
+    pointer-events: none;
+  }
+
+  .panel-writing .writing-meta-card .writing-companion:not(.is-open) .writing-companion-play,
+  .panel-writing .writing-meta-card.is-wide .writing-companion:not(.is-open) .writing-companion-expand {
+    pointer-events: auto;
+  }
+
+  .panel-writing .writing-meta-card:not(.is-wide) .writing-companion:not(.is-open) .writing-companion-expand {
+    pointer-events: none;
+  }
+
+  /* tucked: the whole tab brings it back out */
+  .section-panel.panel-writing .writing-meta-card.is-tucked:has(.writing-companion:not(.is-open)) {
+    pointer-events: auto;
   }
 
   .panel-writing .writing-meta-card .writing-companion:not(.is-open) .writing-companion-play {
@@ -1724,31 +1746,19 @@
 
   /* at the end: the pill fades away and only the video stays, drawn over its
      spot in the end note */
-  .section-panel.panel-writing .writing-meta-card.is-flying:has(.writing-companion:not(.is-open)) {
-    overflow: visible;
-  }
-
   .section-panel.panel-writing .writing-meta-card.is-home:has(.writing-companion:not(.is-open)) {
+    overflow: visible;
     border-color: transparent;
     background: transparent;
     box-shadow: none;
     -webkit-backdrop-filter: none;
             backdrop-filter: none;
     transform: none;
-    pointer-events: none;
-    transition:
-      width 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      background 260ms ease,
-      border-color 260ms ease,
-      box-shadow 260ms ease;
-  }
-
-  .panel-writing .writing-meta-card .writing-companion:not(.is-open) .writing-companion-bar {
-    transition: opacity 260ms ease;
+    transition: none;
   }
 
   .panel-writing .writing-meta-card.is-home .writing-companion:not(.is-open) .writing-companion-bar {
-    opacity: 0;
+    visibility: hidden;
   }
 
   /* tucked while the song plays: little moving bars on the tab */
@@ -1826,6 +1836,72 @@
     aspect-ratio: 4 / 3;
     border-radius: 10px;
     background: #000;
+  }
+
+  .writing-end-songs {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .writing-end-song-count {
+    margin-left: 0.35rem;
+    color: rgba(245, 247, 251, 0.45);
+    letter-spacing: 0.02em;
+  }
+
+  .writing-end-song-why {
+    margin: 0;
+    font-size: var(--type-small);
+    line-height: 1.55;
+    color: rgba(245, 247, 251, 0.72);
+  }
+
+  /* more than one song: step through them */
+  .writing-end-song-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .writing-end-song-step {
+    appearance: none;
+    width: 40px;
+    height: 36px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #f5f7fb;
+    font: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .writing-end-song-dot {
+    appearance: none;
+    width: 28px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .writing-end-song-dot::before {
+    content: "";
+    display: block;
+    width: 7px;
+    height: 7px;
+    margin: auto;
+    border-radius: 50%;
+    background: rgba(245, 247, 251, 0.3);
+    transition: background 200ms ease, transform 200ms ease;
+  }
+
+  .writing-end-song-dot.is-current::before {
+    background: rgb(var(--accent-rgb));
+    transform: scale(1.25);
   }
 
   .writing-end-song-title {

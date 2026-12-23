@@ -346,6 +346,16 @@ function showEyebrow(entry, seriesLabel = "") {
 
 // Phones: the piece's details sit under its last paragraph (or last slide) as an
 // end note, so the song pill can stay small. Desktop keeps them in the side card.
+// every song a piece plays, in order, once each (a cue can bring back the opener)
+function companionSongs(media) {
+  if (!media?.src) return [];
+  const songs = [media];
+  [media.cue ?? []].flat().forEach(cue => {
+    if (!cue.opener && cue.src && !songs.some(s => s.src === cue.src)) songs.push(cue);
+  });
+  return songs;
+}
+
 function renderWritingEndCard(entry = {}) {
   const media  = entry.companion?.src ? entry.companion : null;
   const tags   = Array.isArray(entry.tags) ? entry.tags : [];
@@ -362,12 +372,27 @@ function renderWritingEndCard(entry = {}) {
     <footer class="writing-end-card">
       ${renderPresentationLinks(entry.links)}
       ${media
-        ? `<button class="writing-end-song" type="button" data-open-companion>
-             <span class="writing-end-video" aria-hidden="true"></span>
-             <span class="writing-meta-label">companion piece</span>
-             <span class="writing-end-song-title">${escapeHTML(media.title ?? "")}</span>
-             <span class="writing-end-song-by">${escapeHTML(companionCredit(media))}</span>
-           </button>`
+        ? (() => {
+            const songs = companionSongs(media);
+            const many  = songs.length > 1;
+            return `
+              <div class="writing-end-songs" data-song-count="${songs.length}">
+                <button class="writing-end-song" type="button" data-open-companion>
+                  <span class="writing-end-video" aria-hidden="true"></span>
+                  <span class="writing-meta-label">${many ? `companion piece <span class="writing-end-song-count">1 of ${songs.length}</span>` : "companion piece"}</span>
+                  <span class="writing-end-song-title">${escapeHTML(media.title ?? "")}</span>
+                  <span class="writing-end-song-by">${escapeHTML(companionCredit(media))}</span>
+                </button>
+                ${media.why ? `<p class="writing-end-song-why">${escapeHTML(media.why)}</p>` : `<p class="writing-end-song-why" hidden></p>`}
+                ${many
+                  ? `<div class="writing-end-song-nav">
+                       <button class="writing-end-song-step" type="button" data-song-step="-1" aria-label="previous song">‹</button>
+                       ${songs.map((s, i) => `<button class="writing-end-song-dot${i ? "" : " is-current"}" type="button" data-song-pick="${i}" aria-label="${escapeHTML(s.title ?? `song ${i + 1}`)}"></button>`).join("")}
+                       <button class="writing-end-song-step" type="button" data-song-step="1" aria-label="next song">›</button>
+                     </div>`
+                  : ""}
+              </div>`;
+          })()
         : ""}
       ${fields.length
         ? `<dl class="writing-end-fields">
@@ -713,7 +738,6 @@ function bindPresentationArrows(scope = document) {
 // It steps aside once the end note, which names the song too, is in view.
 const PILL_WIDE_MS     = 3500;
 const PILL_TUCK_MS     = 3000;
-const PILL_HOME_MS     = 560; // the video's trip between the pill and the end note
 
 function bindCompanionPill(scope = document) {
   if (!window.matchMedia("(max-width: 760px)").matches) return;
@@ -758,11 +782,7 @@ function bindCompanionPill(scope = document) {
   // restart the song), so it stays in the pill and is drawn over its spot there.
   const frame = companion.querySelector(".writing-companion-frame");
   const slot  = endCard?.querySelector(".writing-end-video");
-  let flight = 0, flying = false, slotIn = false, offX = 0, offY = 0;
-  let pose = null; // where the video is drawn now: x, y, width, corner radius
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ease = t => 1 - Math.pow(1 - t, 3);
-  const mix  = (a, b, t) => a + (b - a) * t;
+  let slotIn = false, offX = 0, offY = 0;
 
   const clearFrame = () => {
     frame.style.transform = frame.style.borderRadius = frame.style.clipPath = "";
@@ -777,7 +797,6 @@ function bindCompanionPill(scope = document) {
     offY = f.top - c.top;
   };
   const place = next => {
-    pose = next;
     const c = card.getBoundingClientRect();
     const s = next.w / frame.offsetWidth;
     frame.style.transform = `translate(${next.x - c.left - offX}px, ${next.y - c.top - offY}px) scale(${s})`;
@@ -795,72 +814,41 @@ function bindCompanionPill(scope = document) {
     const r = slot.getBoundingClientRect();
     return { x: r.left, y: r.top, w: r.width, r: 10 };
   };
-  const fly = (from, to, done) => {
-    cancelAnimationFrame(flight);
-    flying = true;
-    const start = performance.now();
-    const step = now => {
-      const t = reduced ? 1 : Math.min(1, (now - start) / PILL_HOME_MS), e = ease(t), end = to();
-      place({ x: mix(from.x, end.x, e), y: mix(from.y, end.y, e), w: mix(from.w, end.w, e), r: mix(from.r, end.r, e) });
-      if (t < 1) flight = requestAnimationFrame(step);
-      else { flying = false; done?.(); }
-    };
-    flight = requestAnimationFrame(step);
-  };
-
+  // the video jumps straight into its spot, and straight back
   const goHome = () => {
     if (home || isOpen() || !slot || !frame) return;
     home = true;
     clearTimeout(timer);
     clearTimeout(wideTimer);
-    const r = frame.getBoundingClientRect();
-    const from = pose && flying ? pose : { x: r.left, y: r.top, w: r.width, r: 0 };
     card.classList.remove("is-wide", "is-tucked", "is-away");
-    card.classList.add("is-flying", "is-home");
+    card.classList.add("is-home");
     measureBase();
-    fly(from, slotPose);
+    place(slotPose());
+  };
+  const dropHome = () => {
+    home = false;
+    if (frame) clearFrame();
+    card.classList.remove("is-home");
   };
   const leaveHome = () => {
     if (!home) return;
-    home = false;
-    const from = pose ?? slotPose();
-    card.classList.remove("is-home");
-    // where the pill shows the video, read with our drawing taken off for a moment
-    const keep = [frame.style.transform, frame.style.borderRadius, frame.style.clipPath];
-    clearFrame();
-    const target = frame.getBoundingClientRect(), c0 = card.getBoundingClientRect();
-    [frame.style.transform, frame.style.borderRadius, frame.style.clipPath] = keep;
-    fly(from, () => {
-      const c = card.getBoundingClientRect();
-      return { x: target.left + c.left - c0.left, y: target.top + c.top - c0.top, w: target.width, r: 0 };
-    }, () => {
-      clearFrame();
-      pose = null;
-      card.classList.remove("is-flying");
-      waitToTuck();
-    });
-  };
-  // drop the drawing at once, for when the player opens
-  const dropHome = () => {
-    cancelAnimationFrame(flight);
-    flying = false;
-    home = false;
-    pose = null;
-    if (frame) clearFrame();
-    card.classList.remove("is-home", "is-flying");
+    dropHome();
+    waitToTuck();
   };
 
   // reading only resets the wait before it tucks; scrolling never brings it out
   let follow = 0;
   scroller?.addEventListener("scroll", () => {
-    if (home && !flying) {
+    if (home) {
       cancelAnimationFrame(follow);
-      follow = requestAnimationFrame(() => { if (home && !flying) place(slotPose()); });
+      follow = requestAnimationFrame(() => { if (home) place(slotPose()); });
       return;
     }
     if (!home) waitToTuck();
   }, { passive: true });
-  window.addEventListener("resize", () => { if (home && !flying && card.isConnected) place(slotPose()); });
+  window.addEventListener("resize", () => { if (home && card.isConnected) place(slotPose()); });
+  // a new song can change the video's shape; keep it fitted to its spot
+  companion.addEventListener("writing:song", () => { if (home) requestAnimationFrame(() => place(slotPose())); });
 
   // opening keeps it out; a new song at a cue shows its name for a moment
   let wasOpen = false, wasCue = false;
@@ -1028,6 +1016,21 @@ function bindCompanion(scope = document, companionData = null) {
   });
   if (steps.length < 2 || !scrollEl) return;
 
+  // the end note lists every song; it shows the one playing and can switch
+  const songs    = companionSongs(companionData).map(s => s === companionData ? s : steps.find(st => st.media.src === s.src)?.media ?? s);
+  const endSongs = scope.querySelector(".writing-end-songs");
+  const showEnd  = media => {
+    if (!endSongs) return;
+    const i = Math.max(0, songs.findIndex(s => s.src === media.src));
+    const why = endSongs.querySelector(".writing-end-song-why");
+    endSongs.querySelector(".writing-end-song-title").textContent = media.title ?? "";
+    endSongs.querySelector(".writing-end-song-by").textContent    = companionCredit(media);
+    const count = endSongs.querySelector(".writing-end-song-count");
+    if (count) count.textContent = `${i + 1} of ${songs.length}`;
+    if (why) { why.textContent = media.why ?? ""; why.hidden = !media.why; }
+    endSongs.querySelectorAll("[data-song-pick]").forEach(dot => dot.classList.toggle("is-current", Number(dot.dataset.songPick) === i));
+  };
+
   const videoId = media => media.src.match(/embed\/([^?/]+)/)?.[1] ?? "";
   const show = media => {
     frame.style.aspectRatio = media.aspectRatio ?? "16 / 9";
@@ -1037,12 +1040,14 @@ function bindCompanion(scope = document, companionData = null) {
     companion.querySelector(".writing-companion-title").textContent     = media.title ?? "";
     companion.querySelector(".writing-companion-credit").textContent    = companionCredit(media);
     companion.querySelector(".writing-companion-why").textContent       = media.why ?? "";
+    showEnd(media);
+    companion.dispatchEvent(new CustomEvent("writing:song"));
   };
 
   let step    = 0;
   const times = new Map(); // where each song was left
 
-  const goTo = next => {
+  const goTo = (next, picked = false) => {
     const listening = (playing || wanted || ended) && !muted;
     const { media } = steps[next];
     times.set(steps[step].media, ended ? 0 : time);
@@ -1062,15 +1067,38 @@ function bindCompanion(scope = document, companionData = null) {
     // Music already on: the next song takes over with sound. Reading in silence:
     // cues play muted, which is also all a browser allows without a tap.
     whenReady(() => {
-      const silentCue = !listening && next > 0;
+      // a song picked in the end note waits for play unless music is already on
+      const silentCue = !listening && next > 0 && !picked;
       setMuted(silentCue);
       command(listening || silentCue ? "loadVideoById" : "cueVideoById", videoId(media), start);
       if (!listening && !silentCue) { playing = false; updateButton(); }
     });
   };
 
+  // picking a song in the end note holds it there until the end note is scrolled away
+  let picked = false;
+  const endCard = scope.querySelector(".writing-end-card");
+  const pick = i => {
+    const media = songs[(i + songs.length) % songs.length];
+    const next  = media === companionData ? 0 : steps.findIndex(st => st.media === media);
+    if (next < 0) return;
+    picked = true;
+    if (next !== step) goTo(next, true);
+  };
+  const current = () => Math.max(0, songs.findIndex(s => s.src === steps[step].media.src));
+  endSongs?.addEventListener("click", event => {
+    const dot  = event.target.closest("[data-song-pick]");
+    const move = event.target.closest("[data-song-step]");
+    if (dot)  pick(Number(dot.dataset.songPick));
+    if (move) pick(current() + Number(move.dataset.songStep));
+  });
+
   scrollEl.addEventListener("scroll", () => {
     const view  = scrollEl.getBoundingClientRect();
+    if (picked) {
+      if (endCard && endCard.getBoundingClientRect().top < view.bottom - 40) return;
+      picked = false;
+    }
     const depth = index => (steps[index].target.getBoundingClientRect().top - view.top) / view.height;
     const atEnd = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 4;
 
