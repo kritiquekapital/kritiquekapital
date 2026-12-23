@@ -14,6 +14,11 @@
 // Ids are the ones already in js/sections/*.js. Keep them stable once a link
 // has been shared, or the link will only reach the section.
 
+import { threads }        from "./data/threads.js";
+import { writingSection } from "./sections/writing-section.js";
+import { filmSection }    from "./sections/film-section.js";
+import { systemsSection } from "./sections/systems-section.js";
+
 const SITE = "https://kritiquekapital.com/";
 const SECTIONS = ["writing", "film", "systems", "music", "creative", "resume"];
 const WAIT_FOR_WHEEL = 1100;   // the wheel and greeting settle first
@@ -84,8 +89,9 @@ function takeFromAddress() {
 }
 
 // ── Copy link ───────────────────────────────────────────────────────────────
-// A small "copy link" sits on each writing piece, film write-up and systems
-// project. It copies kritiquekapital.com/#<coordinate>.
+// A small "copy link" sits on each writing piece (in its side card and at its
+// end), each take, film write-up and systems project. It copies
+// kritiquekapital.com/#<coordinate>.
 
 const linkFor = coord => SITE + "#" + coord.split("/").map(encodeURIComponent).join("/");
 
@@ -127,18 +133,65 @@ function decorate() {
   const stage = panelOf("writing")?.querySelector(".writing-stage-shell");
   const writingId = stage?.dataset.writingOpen;
   const inner = stage?.querySelector(".writing-meta-inner");
-  if (inner && writingId && !inner.querySelector(`[data-kk-copy="writing/${CSS.escape(writingId)}"]`)) {
-    inner.querySelectorAll(".kk-copy-link").forEach(old => old.remove());
+  if (inner && writingId && !inner.querySelector(`.kk-copy-link[data-kk-copy="writing/${CSS.escape(writingId)}"]`)) {
+    inner.querySelectorAll(".kk-copy-link, .kk-threads").forEach(old => old.remove());
     const fields = inner.querySelector(".writing-meta-fields");
     const button = copyButton(`writing/${writingId}`);
     fields ? fields.after(button) : inner.append(button);
+    const block = threadBlock(`writing/${writingId}`);
+    if (block) button.after(block);
   }
+  // and again at the very end of the piece, for when you finish reading
+  const scroll = stage?.querySelector(".writing-body-scroll");
+  if (scroll && writingId) {
+    const last = scroll.lastElementChild;
+    if (!(last?.classList.contains("kk-copy-link") && last.dataset.kkCopy === `writing/${writingId}`)) {
+      scroll.querySelectorAll(":scope > .kk-copy-link").forEach(old => old.remove());
+      const end = copyButton(`writing/${writingId}`);
+      end.classList.add("kk-copy-link--end");
+      scroll.append(end);
+    }
+  }
+  // takes (marginalia, journals) each have their own place
+  stage?.querySelectorAll(".take[id]").forEach(take => {
+    if (take.querySelector(":scope > .kk-take-tools")) return;
+    const tools = document.createElement("div");
+    tools.className = "kk-take-tools";
+    tools.append(copyButton(`writing/${take.id}`));
+    const block = threadBlock(`writing/${take.id}`);
+    if (block) tools.append(block);
+    take.append(tools);
+  });
 
   // film: each full write-up
   panelOf("film")?.querySelectorAll("[data-reel-group] [data-reel-piece]").forEach(piece => {
     const group = piece.closest("[data-reel-group]")?.dataset.reelGroup;
     const meta = piece.querySelector(".reel-meta");
     if (group && meta) place(meta, `film/${group}/${piece.dataset.reelPiece}`);
+    if (group && !piece.querySelector(":scope > .kk-threads")) {
+      const block = threadBlock(`film/${group}/${piece.dataset.reelPiece}`);
+      if (block) piece.append(block);
+    }
+  });
+
+  // film: small cards with a thread get a link in their foot
+  panelOf("film")?.querySelectorAll("[data-reel-group] [data-reel-card]").forEach(card => {
+    if (card.querySelector(".kk-thread")) return;
+    const group = card.closest("[data-reel-group]")?.dataset.reelGroup;
+    const links = threadsFrom(`film/${group}/${card.dataset.reelCard}`);
+    if (!group || !links.length) return;
+    let foot = card.querySelector(".reel-card-foot");
+    if (!foot) {
+      foot = document.createElement("div");
+      foot.className = "reel-card-foot";
+      card.append(foot);
+    }
+    card.classList.add("has-writing");
+    // a card is small, so it uses the card's own wording
+    links.forEach(link => foot.prepend(threadButton(
+      { ...link, why: null, name: link.to.startsWith("writing/") ? "read my essay" : link.name },
+      "reel-card-go"
+    )));
   });
 
   // systems: the open project page
@@ -151,8 +204,88 @@ function decorate() {
   }
 }
 
+// ── Threads ─────────────────────────────────────────────────────────────────
+// The pairs live in js/data/threads.js. Each end gets a link to the other.
+
+const normalize = coord => parse(coord) ? [parse(coord).section, ...parse(coord).rest].join("/") : "";
+
+// a readable name for any place, from the section data
+const names = new Map();
+(function indexNames() {
+  const walkWriting = (list = []) => list.forEach(entry => {
+    if (!entry || typeof entry !== "object") return;
+    if (entry.id) names.set(`writing/${entry.id}`, entry.fullLabel ?? entry.title ?? entry.label);
+    walkWriting(entry.entries);
+    (entry.groups ?? []).forEach(group => walkWriting(group.takes));
+  });
+  (writingSection.modules ?? []).forEach(module => walkWriting(module.entries));
+
+  (filmSection.modules ?? []).forEach(module => (module.groups ?? []).forEach(group => {
+    (group.pieces ?? []).forEach(piece => names.set(`film/${group.id}/${piece.id}`, piece.title));
+    (group.list ?? []).forEach(card => {
+      if (card.slug && card.title) names.set(`film/${group.id}/${card.slug}`, card.title);
+    });
+  }));
+
+  (systemsSection.modules ?? []).forEach(module => (module.entries ?? []).forEach(entry => {
+    if (entry.id) names.set(`systems/${entry.id}`, entry.title);
+  }));
+})();
+
+const nameOf = (coord, given) => given ?? names.get(coord) ?? coord.split("/").pop().replace(/-/g, " ");
+
+const SECTION_WORD = { writing: "in writing", film: "in film", systems: "in systems", creative: "in creative", music: "in music" };
+
+// every link that should show at this place
+function threadsFrom(coord) {
+  const here = normalize(coord);
+  const out = [];
+  threads.forEach(t => {
+    if (!t || t.inline) return;
+    const a = normalize(t.a), b = normalize(t.b);
+    if (a === here) out.push({ to: b, name: nameOf(b, t.bName), why: t.why });
+    else if (b === here && !t.oneWay) out.push({ to: a, name: nameOf(a, t.aName), why: t.why });
+  });
+  return out;
+}
+
+function threadButton(link, extraClass = "") {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = `kk-thread ${extraClass}`.trim();
+  button.dataset.kkTravel = link.to;
+  const section = link.to.split("/")[0];
+  button.innerHTML = `<span class="kk-thread-name"></span><span class="kk-thread-where"></span>`;
+  button.querySelector(".kk-thread-name").textContent = link.name;
+  button.querySelector(".kk-thread-where").textContent =
+    [link.why, SECTION_WORD[section]].filter(Boolean).join(" · ");
+  return button;
+}
+
+function threadBlock(coord) {
+  const links = threadsFrom(coord);
+  if (!links.length) return null;
+  const block = document.createElement("div");
+  block.className = "kk-threads";
+  const label = document.createElement("p");
+  label.className = "kk-threads-label";
+  label.textContent = "threads";
+  const row = document.createElement("div");
+  row.className = "kk-threads-row";
+  links.forEach(link => row.append(threadButton(link)));
+  block.append(label, row);
+  return block;
+}
+
 function bindCopy() {
   document.addEventListener("click", event => {
+    const thread = event.target instanceof Element ? event.target.closest("[data-kk-travel]") : null;
+    if (thread) {
+      event.preventDefault();
+      event.stopPropagation();
+      travelTo(thread.dataset.kkTravel);
+      return;
+    }
     const button = event.target instanceof Element ? event.target.closest("[data-kk-copy]") : null;
     if (!button) return;
     event.preventDefault();

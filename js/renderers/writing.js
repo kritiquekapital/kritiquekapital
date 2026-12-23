@@ -1328,13 +1328,35 @@ const attachTabListeners = () => {
     moduleEl.addEventListener("writing:open", event => {
       const id = event.detail?.id;
       if (!id) return;
-      let found = null;
+      let found = null, take = null;
+      const hasTake = piece => (piece?.groups ?? []).some(group => (group.takes ?? []).some(t => t.id === id));
       entries.forEach((entry, i) => {
         if (entry.id === id) found = [i, 0];
-        (entry.entries ?? []).forEach((sub, j) => { if (sub.id === id) found = [i, j]; });
+        else if (!found && hasTake(entry)) { found = [i, 0]; take = id; }
+        (entry.entries ?? []).forEach((sub, j) => {
+          if (sub.id === id) found = [i, j];
+          else if (!found && hasTake(sub)) { found = [i, j]; take = id; }
+        });
       });
       if (!found) return;
       renderEntry(...found); // also brings the opened tab into view
+
+      // one take (a marginalia take, a journal): scroll to it and light it up
+      if (take) requestAnimationFrame(() => {
+        const target = stageShell.querySelector(`.take[id="${CSS.escape(take)}"]`);
+        if (!target) return;
+        const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+        const scroller = stageShell.querySelector(".writing-body-scroll");
+        if (scroller && scroller.scrollHeight > scroller.clientHeight + 4 && getComputedStyle(scroller).overflowY !== "visible") {
+          const top = scroller.scrollTop + target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 12;
+          scroller.scrollTo({ top, behavior: smooth });
+        } else {
+          target.scrollIntoView({ block: "start", behavior: smooth });
+        }
+        target.classList.remove("is-found");
+        void target.offsetWidth;
+        target.classList.add("is-found");
+      });
     });
 
     moduleEl.dataset.writingTabsBound = "true";
