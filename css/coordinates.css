@@ -198,3 +198,151 @@
   color: rgb(var(--accent-rgb));
   border-bottom-color: rgba(var(--accent-rgb), 0.9);
 }
+
+/* guided routes (#route/<name>): a small bar with the stop's note, "2 of 3",
+   next, and wander off */
+.kk-route-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  width: min(440px, calc(100vw - 24px));
+  transform: translateX(-50%);
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.75rem 0.9rem 0.65rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: 16px;
+  background: rgba(12, 13, 17, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  color: #f5f7fb;
+}
+
+.kk-route-title {
+  margin: 0;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(var(--accent-rgb), 0.85);
+}
+
+.kk-route-note {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.kk-route-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.kk-route-count {
+  margin-right: auto;
+  font-size: 0.72rem;
+  color: rgba(245, 247, 251, 0.5);
+}
+
+.kk-route-off,
+.kk-route-next {
+  appearance: none;
+  min-height: 36px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.kk-route-off {
+  border: 0;
+  background: transparent;
+  color: rgba(245, 247, 251, 0.55);
+}
+
+.kk-route-next {
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--accent-rgb), 0.14);
+  color: #f5f7fb;
+}
+
+.kk-route-off:hover,
+.kk-route-off:focus-visible { outline: none; color: #f5f7fb; }
+.kk-route-next:hover,
+.kk-route-next:focus-visible { outline: none; background: rgba(var(--accent-rgb), 0.26); }
+
+/* the hidden route builder (#route-builder) */
+.kk-route-builder {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 70;
+  width: min(380px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: 16px;
+  background: rgba(12, 13, 17, 0.96);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  color: #f5f7fb;
+  font-size: 0.82rem;
+}
+
+.kk-rb-top { display: flex; align-items: center; justify-content: space-between; }
+.kk-rb-heading { margin: 0; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.7rem; color: rgba(var(--accent-rgb), 0.9); }
+.kk-rb-help { margin: 0; color: rgba(245, 247, 251, 0.6); line-height: 1.4; }
+
+.kk-rb-input,
+.kk-rb-out {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f5f7fb;
+  font: inherit;
+}
+
+.kk-rb-out {
+  min-height: 9rem;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  white-space: pre;
+}
+
+.kk-rb-stops { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+.kk-rb-stop { display: grid; grid-template-columns: 1fr auto auto; gap: 0.3rem; align-items: center; }
+.kk-rb-stop-name { grid-column: 1 / -1; font-weight: 600; }
+.kk-rb-stop-go { grid-column: 1 / -1; font-size: 0.68rem; color: rgba(245, 247, 251, 0.5); }
+
+.kk-rb-close,
+.kk-rb-add,
+.kk-rb-copy,
+.kk-rb-try,
+.kk-rb-mini {
+  appearance: none;
+  min-height: 32px;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: #f5f7fb;
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.kk-rb-mini { min-width: 32px; padding: 0; }
+.kk-rb-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+.kk-rb-copy { background: rgba(var(--accent-rgb), 0.16); }
+
+/* in builder mode the copy links say what they'll do */
+.is-building-route .kk-copy-link { color: rgba(var(--accent-rgb), 0.9); }

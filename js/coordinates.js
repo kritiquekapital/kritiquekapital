@@ -18,6 +18,7 @@ import { threads }        from "./data/threads.js";
 import { writingSection } from "./sections/writing-section.js";
 import { filmSection }    from "./sections/film-section.js";
 import { systemsSection } from "./sections/systems-section.js";
+import { creativeSection } from "./sections/creative-section.js";
 
 const SITE = "https://kritiquekapital.com/";
 const SECTIONS = ["writing", "film", "systems", "music", "creative", "resume"];
@@ -72,6 +73,17 @@ const openPiece = {
 };
 
 export function travelTo(coord) {
+  // a guided route (#route/<name>) or the hidden route builder (#route-builder)
+  const raw = String(coord ?? "").replace(/^#?\/?/, "");
+  if (/^route-builder\/?$/i.test(raw)) {
+    document.dispatchEvent(new CustomEvent("kk:route-builder"));
+    return true;
+  }
+  if (/^route\//i.test(raw)) {
+    document.dispatchEvent(new CustomEvent("kk:route", { detail: { name: raw.split("/")[1] ?? "" } }));
+    return true;
+  }
+
   const place = parse(coord);
   if (!place) return false;   // not a place on the map: stay on the wheel
   document.dispatchEvent(new CustomEvent("kk:open-section", { detail: { section: place.section } }));
@@ -214,7 +226,7 @@ const names = new Map();
 (function indexNames() {
   const walkWriting = (list = []) => list.forEach(entry => {
     if (!entry || typeof entry !== "object") return;
-    if (entry.id) names.set(`writing/${entry.id}`, entry.fullLabel ?? entry.title ?? entry.label);
+    if (entry.id) names.set(`writing/${entry.id}`, entry.fullLabel ?? entry.title ?? entry.label ?? entry.works?.[0]?.work);
     walkWriting(entry.entries);
     (entry.groups ?? []).forEach(group => walkWriting(group.takes));
   });
@@ -223,14 +235,46 @@ const names = new Map();
   (filmSection.modules ?? []).forEach(module => (module.groups ?? []).forEach(group => {
     (group.pieces ?? []).forEach(piece => names.set(`film/${group.id}/${piece.id}`, piece.title));
     (group.list ?? []).forEach(card => {
-      if (card.slug && card.title) names.set(`film/${group.id}/${card.slug}`, card.title);
+      const piece = card.piece ? (group.pieces ?? []).find(p => p.id === card.piece) : null;
+      const title = card.title ?? piece?.title;
+      if (card.slug && title) names.set(`film/${group.id}/${card.slug}`, title);
     });
   }));
 
   (systemsSection.modules ?? []).forEach(module => (module.entries ?? []).forEach(entry => {
     if (entry.id) names.set(`systems/${entry.id}`, entry.title);
   }));
+
+  // creative series: anything in the creative data with an id and a label
+  const walkCreative = node => {
+    if (Array.isArray(node)) return node.forEach(walkCreative);
+    if (!node || typeof node !== "object") return;
+    if (node.id && node.label) names.set(`creative/${slug(node.label)}`, node.label);
+    Object.values(node).forEach(walkCreative);
+  };
+  walkCreative(creativeSection.modules);
 })();
+
+// is this a real place? A section alone always is; a piece has to exist
+export function placeExists(coord) {
+  const place = parse(coord);
+  if (!place) return false;
+  if (!place.rest.length) return true;
+  if (place.section === "creative") return names.has(`creative/${slug(place.rest[0])}`);
+  if (place.section === "film" && place.rest.length === 1) {
+    return (filmSection.modules ?? []).some(m => (m.groups ?? []).some(g => g.id === place.rest[0]));
+  }
+  return names.has(normalize(coord));
+}
+
+export { nameOfPlace as nameOf };
+function nameOfPlace(coord) {
+  const place = parse(coord);
+  if (!place) return "";
+  if (!place.rest.length) return place.section;
+  return names.get(place.section === "creative" ? `creative/${slug(place.rest[0])}` : normalize(coord))
+    ?? place.rest[place.rest.length - 1].replace(/-/g, " ");
+}
 
 const nameOf = (coord, given) => given ?? names.get(coord) ?? coord.split("/").pop().replace(/-/g, " ");
 
