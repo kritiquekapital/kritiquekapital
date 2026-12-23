@@ -79,14 +79,16 @@ export function renderResumeEducationCard(module) {
                 <div class="stack-card-inner">
                   ${item.logo
                     ? `<div class="school-head">
-                         <div class="school-name">
+                         <div class="school-text">
                            <h4 class="stack-card-title">${escapeHTML(item.title)}</h4>
-                           <p class="module-copy">${escapeHTML(item.copy)}</p>
+                           <p class="module-copy school-degree">${escapeHTML(item.copy)}</p>
+                           ${item.honors ? `<p class="module-copy school-honors">${escapeHTML(item.honors)}</p>` : ""}
                          </div>
                          <img class="school-logo" src="${escapeHTML(item.logo)}" alt="" loading="lazy" decoding="async">
                        </div>`
                     : `<h4 class="stack-card-title">${escapeHTML(item.title)}</h4>
-                       <p class="module-copy">${escapeHTML(item.copy)}</p>`}
+                       <p class="module-copy">${escapeHTML(item.copy)}</p>
+                       ${item.honors ? `<p class="module-copy school-honors">${escapeHTML(item.honors)}</p>` : ""}`}
                   <div class="module-subsection">
                     <h4 class="module-subtitle">${escapeHTML(item.subTitle)}</h4>
                     <p class="module-copy">${escapeHTML(item.subCopy)}</p>

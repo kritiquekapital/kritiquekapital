@@ -422,33 +422,69 @@
   }
 }
 
-/* a school's name and degree on the left, its logo in the space on the right */
+/* a school's name, degree and GPA in one tight stack, with its logo beside
+   them on the right; nothing runs past the logo */
 .panel-resume .school-head {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.9rem;
+  column-gap: 0.9rem;
 }
 
-.panel-resume .school-name {
-  flex: 1 1 auto;
+.panel-resume .school-text {
+  display: grid;
+  row-gap: 0.2rem;
   min-width: 0;
 }
 
-.panel-resume .school-name .module-copy {
+.section-panel.panel-resume .school-head .stack-card-title {
   margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #f5f7fb;
 }
 
 .panel-resume .school-logo {
-  flex: 0 0 auto;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
   border-radius: 50%;
+}
+
+.panel-resume .school-text .module-copy {
+  margin: 0;
+}
+
+.panel-resume .school-degree {
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+/* GPA, honors, double major: a quieter line under the degree */
+.panel-resume .school-honors {
+  font-size: 0.82em;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: rgba(245, 247, 251, 0.5);
 }
 
 /* school names keep their own capitals */
 .panel-resume .paired-stack-card .stack-card-title {
   text-transform: none;
   letter-spacing: 0.01em;
+}
+
+/* desktop columns are narrow: a smaller name and logo */
+@media (min-width: 761px) {
+  .section-panel.panel-resume .school-head .stack-card-title {
+    font-size: 1.02rem;
+  }
+
+  .panel-resume .school-logo {
+    width: 36px;
+    height: 36px;
+  }
 }

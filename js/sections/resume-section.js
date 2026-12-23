@@ -68,14 +68,16 @@ export const resumeSection = {
         {
           title: "UMass Boston",
           logo: "assets/logos/umass-boston.svg",
-          copy: "Supply Chain Management & Finance B.S. (Double Major)",
+          copy: "B.S., Supply Chain Management & Finance",
+          honors: "Double Major",
           subTitle: "coursework",
           subCopy: "Financial Management | Computer and Information Systems | Professional Communication & Critical Analysis | Globalization & Labor | Architecture, Design & Society | Theory of Finance | Investments | Managing Organizations | Business Environment & Public Policy | Managerial Decision Making"
         },
         {
           title: "North Shore C.C.",
           logo: "assets/logos/north-shore.png",
-          copy: "Associate of Arts | GPA 3.62 | Cum Laude",
+          copy: "A.A., Business Administration",
+          honors: "GPA 3.62 · Cum Laude",
           subTitle: "coursework",
           subCopy: "Financial & Managerial Accounting | Principles of Management | Digital Marketing | Business Law | Micro & Macroeconomics | Statistics | Integrated Media Design | Visual Design Theory | Digital Photography | Speech & Communication | Composition I & II | American Literature II | World Cinema | Philosophy | Global Conflicts & Human Behaviors | History of the Soviet Union & Russia: Post 1917 | Sociology | Social Psychology | Biology | Pre-Calculus | Intermediate Algebra | Introduction to Hazardous Materials | Paralegal Studies"
         }
