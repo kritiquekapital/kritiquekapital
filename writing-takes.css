@@ -1,0 +1,326 @@
+/* ── Short takes (writing tab, type "writing-takes") ─────────────────────────
+   Kept apart from writing-section.css. Paragraphs, title and rule reuse the
+   writing classes; this file adds the jump chips, theme groups, era lines and
+   the work cards, which borrow the film section's title-card look. */
+
+.takes-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.3rem;
+}
+
+.takes-jump-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.75rem;
+  border: 1px solid rgba(245, 247, 251, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(245, 247, 251, 0.72);
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.takes-jump-chip:hover,
+.takes-jump-chip:focus-visible {
+  outline: none;
+  color: #f5fbff;
+  border-color: rgba(var(--accent-rgb), 0.55);
+  background: rgba(var(--accent-rgb), 0.08);
+}
+
+.takes-jump-count {
+  font-size: 0.68rem;
+  color: rgba(var(--accent-rgb), 0.85);
+}
+
+.takes-groups {
+  gap: 3.2rem;
+}
+
+.takes-group {
+  display: grid;
+  gap: 2.6rem;
+  scroll-margin-top: 1rem;
+}
+
+.takes-group-label {
+  margin: 0;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.28);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(var(--accent-rgb), 0.92);
+}
+
+.take {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+  scroll-margin-top: 1rem;
+}
+
+.take + .take {
+  padding-top: 2.4rem;
+  border-top: 1px solid rgba(245, 247, 251, 0.07);
+}
+
+.take-era {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 247, 251, 0.5);
+}
+
+.take-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #f5fbff;
+}
+
+/* the work itself: a small title card, like the film reel's intertitles */
+.take-works {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.take-works.is-several {
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.take-work {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.5rem;
+  padding: 1.1rem 1.2rem;
+  text-align: center;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.05), transparent 70%),
+    #07080b;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.take-work-rule {
+  width: 48px;
+  height: 1px;
+  background: rgba(var(--accent-rgb), 0.55);
+}
+
+.take-work-title {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.2;
+  color: #f1ece1;
+}
+
+.take-work-meta {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(241, 236, 225, 0.55);
+}
+
+.take-work-link {
+  margin-top: 0.15rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: rgba(var(--accent-rgb), 0.92);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.35);
+}
+
+.take-work-link:hover,
+.take-work-link:focus-visible {
+  outline: none;
+  color: #f5fbff;
+  border-bottom-color: rgba(var(--accent-rgb), 0.8);
+}
+
+@media (max-width: 760px) {
+  .takes-jump {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -0.2rem;
+    padding: 0 0.2rem 0.2rem;
+  }
+
+  .takes-jump::-webkit-scrollbar { display: none; }
+
+  .takes-jump-chip { flex: 0 0 auto; }
+
+  .takes-groups { gap: 2.6rem; }
+
+  .takes-group { gap: 2rem; }
+
+  .take + .take { padding-top: 2rem; }
+
+  .take-work { padding: 0.95rem 1rem; border-radius: 10px; }
+
+  .take-works.is-several { grid-template-columns: 1fr; }
+}
+
+/* ── Pictures inside a take ─────────────────────────────────────────────── */
+.take-figure {
+  margin: 0.4rem 0 1.4rem;
+}
+
+.take-figure img {
+  display: block;
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.take-figure-caption {
+  margin-top: 0.55rem;
+  font-size: var(--type-small, 0.85rem);
+  line-height: 1.5;
+  color: rgba(245, 247, 251, 0.55);
+  font-style: italic;
+}
+
+/* ── Link buttons in a presentation's side panel (project site, charts) ─── */
+.writing-pres-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.writing-pres-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.8rem;
+  border: 1px solid rgba(var(--accent-rgb, 143, 214, 255), 0.45);
+  border-radius: 999px;
+  font-size: var(--type-small, 0.85rem);
+  color: rgb(var(--accent-rgb, 143, 214, 255));
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.writing-pres-link:hover,
+.writing-pres-link:focus-visible {
+  background: rgba(var(--accent-rgb, 143, 214, 255), 0.12);
+}
+
+@media (max-width: 760px) {
+  .take-figure img { max-height: 320px; border-radius: 10px; }
+}
+
+/* ── Film tiles in an essay's details, above works cited ────────────────── */
+/* side card on desktop, end note on phones; links to the film section        */
+.writing-films {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.1rem 0 0.2rem;
+}
+
+.writing-films-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 0.6rem;
+}
+
+.writing-film {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.5rem 0.5rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.writing-film:hover,
+.writing-film:focus-visible {
+  border-color: rgba(var(--accent-rgb, 143, 214, 255), 0.45);
+  background: rgba(var(--accent-rgb, 143, 214, 255), 0.06);
+}
+
+.writing-film-poster {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 7px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.writing-film-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.writing-film-poster-blank {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  text-align: center;
+  color: rgba(245, 247, 251, 0.6);
+}
+
+.writing-film-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+  padding: 0 0.15rem;
+}
+
+.writing-film-title {
+  font-weight: 600;
+  line-height: 1.2;
+  color: #f5f7fb;
+}
+
+.writing-film-meta {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: rgba(245, 247, 251, 0.6);
+}
+
+.writing-film-go {
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  color: rgb(var(--accent-rgb, 143, 214, 255));
+}
+
+@media (max-width: 760px) {
+  .writing-films { margin-top: 0; }
+  .writing-films-row { grid-template-columns: repeat(auto-fill, minmax(120px, 140px)); }
+}
