@@ -175,3 +175,26 @@
 .reel-piece > .kk-threads {
   margin: 1.2rem 0 0;
 }
+
+/* resume: a skill or course with work behind it is a faint link to that work */
+.resume-link {
+  appearance: none;
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted rgba(var(--accent-rgb), 0.45);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.resume-link:hover,
+.resume-link:focus-visible {
+  outline: none;
+  color: rgb(var(--accent-rgb));
+  border-bottom-color: rgba(var(--accent-rgb), 0.9);
+}

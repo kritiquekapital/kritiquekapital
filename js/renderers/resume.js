@@ -1,5 +1,17 @@
 import { escapeHTML }        from "../utils.js";
 import { renderHeaderActions, renderHomeButton } from "./text.js";
+import { resumeLinks }       from "../data/resume-links.js";
+
+// a list written as "a | b | c": items with work behind them (js/data/resume-links.js)
+// become faint links that travel to it; the rest stay plain text
+function renderLinkedList(text = "") {
+  return String(text).split(" | ").map(item => {
+    const to = resumeLinks[item.trim()];
+    return to
+      ? `<button type="button" class="resume-link" data-kk-travel="${escapeHTML(to)}">${escapeHTML(item)}</button>`
+      : escapeHTML(item);
+  }).join(" | ");
+}
 
 // ── Sub-renderers ─────────────────────────────────────────────────────────────
 
@@ -28,7 +40,7 @@ export function renderResumeSkillsCard(module) {
               const body = rest.join(":").trim();
               return `
                 <div class="resume-pill-item">
-                  <span><strong>${escapeHTML(label)}:</strong> ${escapeHTML(body)}</span>
+                  <span><strong>${escapeHTML(label)}:</strong> ${renderLinkedList(body)}</span>
                 </div>
               `;
             })
@@ -91,7 +103,7 @@ export function renderResumeEducationCard(module) {
                        ${item.honors ? `<p class="module-copy school-honors">${escapeHTML(item.honors)}</p>` : ""}`}
                   <div class="module-subsection">
                     <h4 class="module-subtitle">${escapeHTML(item.subTitle)}</h4>
-                    <p class="module-copy">${escapeHTML(item.subCopy)}</p>
+                    <p class="module-copy">${renderLinkedList(item.subCopy)}</p>
                   </div>
                 </div>
               </article>

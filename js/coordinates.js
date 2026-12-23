@@ -283,6 +283,11 @@ function bindCopy() {
     if (thread) {
       event.preventDefault();
       event.stopPropagation();
+      // leave a step behind, so the back button returns to this section,
+      // still scrolled to the same spot
+      const here = thread.closest(".section-panel")?.dataset.section;
+      const there = parse(thread.dataset.kkTravel)?.section;
+      if (here && there && here !== there) history.pushState({ section: here }, "");
       travelTo(thread.dataset.kkTravel);
       return;
     }
