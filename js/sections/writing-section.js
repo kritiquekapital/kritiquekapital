@@ -1,3 +1,71 @@
+// ── Integrated Media Design capstone: Neighbors In Need ──────────────────────
+// The year-long nonprofit group redesign, built like the Architecture Journals.
+// slides: the deck (slide 17, the elevator animation, left out) plus two Gantt charts
+// drawn from the team's sheet, all on r2 under writing/imda-capstone/.
+// Upload that folder to the bucket before committing, or set this to false to hide it.
+const SHOW_IMDA_CAPSTONE = true;
+
+const imdaCapstone = {
+  id: "imda-nonprofit-redesign",
+  label: "v.",
+  fullLabel: "neighbors in need",                  // placeholder tab name
+  type: "writing-presentation",
+  eyebrow: "integrated media design",
+  title: "Neighbors In Need",                     // placeholder title, yours to pick
+  dek: "Local Food. Local Help. Local Impact.",    // the campaign's tagline, swap freely
+  author: ".oCam",                                 // your group is credited in the note
+  form: "group project",
+  subject: "A rebrand and outreach campaign for Neighbors In Need, a mobile food market serving Greater Lawrence",
+  year: "2026",
+  tags: ["design", "nonprofit", "branding", "web design", "project management", "gantt"],
+  // companion: placeholder, the song is yours to pick
+  // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
+  note: "The year-long group capstone for Integrated Media Design, with Adriana, Colin, and Terrence: research, branding, a style guide, prototypes, and a production schedule.",
+  sources: [
+    { text: "Project site: Neighbors In Need (Google Sites)", url: "https://sites.google.com/northshore.edu/non-profit-project/home" },
+    { text: "Non-Profit Research (Google Slides, 36 slides)", url: "https://docs.google.com/presentation/d/e/2PACX-1vTy_z4Kj8KrgTiU7m6rU1l5YCMgFlcQtSlHCJS_U1uWDLM34hYiUXFFTobyetQ-2fMqwi-jAiMD9351/pub" },
+  ],
+  slides: [
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-01.png", alt: "Title – Neighbors In Need, Serving Greater Lawrence" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-02.png", alt: "Organization Mission & Vision" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-03.png", alt: "Statement – a change towards the consequences of poverty" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-04.png", alt: "Current Audience & Demographics" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-05.png", alt: "Current Marketing & Design Tools" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-06.png", alt: "Our Consistent Message" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-07.png", alt: "Messaging Style & Theme" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-08.png", alt: "SWOT on Marketing Tools" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-09.png", alt: "New Target Audience & Demographics" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-10.png", alt: "Message To Reach New Target Audience" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-11.png", alt: "Strategic Messaging Recommendations" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-12.png", alt: "Message Voice & Tone" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-13.png", alt: "Visual Identity Guide" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-14.png", alt: "Crafted Message" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-15.png", alt: "Call To Action – Volunteer. Donate. Deliver Hope." },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-16.png", alt: "How Will We Measure Success" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-18.png", alt: "Design Concepts" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-19.png", alt: "Brochure Design – concept sketches" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-20.png", alt: "Web Design – concept sketches" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-21.png", alt: "App Design – concept sketches" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-22.png", alt: "Social Media Design – concept sketches" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-23.png", alt: "PSA – storyboard sketches" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-24.png", alt: "Team Members & Roles" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-25.png", alt: "Production Schedule & Task Timeline" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/gantt-overview.png", alt: "Production Schedule at a Glance – six deliverables, Feb to May" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/gantt-tasks.png", alt: "Production Schedule – every task by deliverable and team member" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-26.png", alt: "Production Considerations and Risk" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-27.png", alt: "Vendors & Social Media Marketing Strategy" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-28.png", alt: "Web Design Prototypes – Home" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-29.png", alt: "Web Design Prototypes – Services" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-30.png", alt: "Web Design Prototypes – Get Involved" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-31.png", alt: "Web Design Prototypes – Donate" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-32.png", alt: "App Design Prototypes – Home + Maps" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-33.png", alt: "App Design Prototypes – Donate + Services" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-34.png", alt: "Works Cited" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-35.png", alt: "PSA – Filming & Equipment" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-36.png", alt: "PSA Shot Schedule – Gantt chart" },
+  ]
+};
+
 export const writingSection = {
   title: "writing",
   kicker: "criticism, analysis, and close reading on cinema, music, and visual culture",
@@ -518,6 +586,113 @@ export const writingSection = {
                 { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/carpenter-center-site-visit/carpenter-14.png", alt: "Final Thoughts – A Long Exhale" },
               ]
             },
+          ]
+        },
+        {
+          label: "Integrated Media Design",   // group name, rename freely
+          aim: "design is never neutral",     // placeholder kicker line (from Journal 3), swap freely
+          type: "writing-series",
+          entries: [
+            {
+              id: "imda-neutral-design-journal",
+              label: "i.",
+              fullLabel: "journal 3 · neutral design",   // placeholder tab name, follows the title you pick
+              eyebrow: "integrated media design",
+              title: "Journal 3: Neutral Design",   // placeholder title, yours to pick
+              dek: "Design is never empty. It remembers everything. It carries everything.",   // a line from your text, swap freely
+              author: ".oCam",
+              form: "reflection",
+              subject: "Values and a paycheck, the myth of neutral design, and how cultural assumptions shape layout, color, and type",
+              year: "2026",
+              tags: ["design", "visual culture", "bauhaus", "color", "typography", "sergei parajanov"],
+              // companion: placeholder, the song is yours to pick. Fill in and uncomment:
+              // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
+              note: "Journal 3 for Integrated Media Design.",
+              body: [
+                `I usually wouldn’t work for a company that does not align with my values—nor cosign something that does not as well. When I have found myself inside structures that don’t fully reflect what I believe, I try to work from within, instilling my values where I can, within what is acceptable. I find filmmakers like Sergei Parajanov a great inspiration. Working within the Soviet state’s controls, he created masterpieces that evoked layered meanings–acceptable to the rigorous, yet loosened censors of the Khrushchev thaw, yet daringly stepping away from the dominant style of socialist realism, bringing about the poetic cinema in films like “Shadows of Forgotten Ancestors”–daringly writing a love letter to the Hutsuls (Native Ukrainians), one of many cultures dating back to Kievan Rus’, long before the Soviets or Tsarist Russia. Parajanov was labeled bisexual and traitorous, imprisoned and silenced for refusing aesthetic conformity–and this is a cost I take notice of too, because integrity in art has never been without consequence–it is nothing without it.`,
+                `There is no such thing as neutral design. Neutral often means inoffensive, vapid, or simply popular. Yet even among these descriptions I choose, none are neutral. Neutral often means normative–and normative, to most of the world, means Western. Even the Bauhaus school, which brought about the neutral design that dominated many cultures in the 20th century, emerged from European context and thought.`,
+                `Both historical and modern stigmas attach themselves to visual language in ways we often can’t help or erase. Brutalist, blocky forms can carry the ideological burden of Soviet rigidity. Gothic fonts–particularly in German contexts–heavily recall their use in Nazi propaganda. Even when detached from their origins or once-used meanings, the prior intent can echo strongly. Design–like all art–is one continuous memory, forever being reshaped–never reinvented–by the human consciousness.`,
+                `And then there’s what I find the most hollow: the aesthetic of the modern corporate capitalist–exaggerated minimalism, approachability that somehow inspires zero intrigue, ideology requiring inoffensiveness–resulting in a neutral design, chock-full of ideology.`,
+                `In Chinese tradition, red envelopes–known as hongbao–are given during Lunar New Year and other major life events as symbols of luck and prosperity. When I, as an American, envision red, many things come to mind, and they couldn’t be more different: -1000 points on the DOW, some lush red lipstick, a slasher film. Nothing in the hue has changed–only the mental cues.`,
+                `Cultural assumptions shape meaning long before conscious interpretation begins. That alone alters layout, translation, and hierarchy–all before the viewer has formed an opinion. Some cultures read right-to-left, others top-to-bottom; that alone transforms flow and emphasis. Take it from a lefty: my own culture forced me to translate half the world into my own handedness. Every art piece I’ve ever made was half imprinted into my own hand, every stroke begins differently than any 10 of my peers’, every meaning begins fundamentally different. Design operates similarly: what feels intuitive to one can feel imposed to another. Design is never empty. It remembers everything. It carries everything. And whether we resist, conform to, or transform it is the only illusion of neutrality we are ever offered.`
+              ]
+            },
+            {
+              id: "imda-nonprofit-design-journal",
+              label: "ii.",
+              fullLabel: "journal 4 · nonprofit design",   // placeholder tab name, follows the title you pick
+              eyebrow: "integrated media design",
+              title: "Journal 4: Nonprofit Design",   // placeholder title, yours to pick
+              dek: "The design isn’t just persuasive; it is integral. It communicates legitimacy.",   // a line from your text, swap freely
+              author: ".oCam",
+              form: "reflection",
+              subject: "Visual branding for nonprofits, and how it differs from branding a product or service",
+              year: "2026",
+              tags: ["design", "nonprofit", "branding", "trust", "ux", "pro bono"],
+              // companion: placeholder, the song is yours to pick. Fill in and uncomment:
+              // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
+              note: "Journal 4 for Integrated Media Design.",
+              body: [
+                `There’s a different weight to nonprofit visual design. With a product or service, design often showcases utility; it entices–if the thing works well enough or fills a real gap in the market, people might tolerate mediocre branding or even a flawed user experience. With a nonprofit, the “product” is often something much more intangible–trust, credibility, moral clarity, urgency–that powerful brands attempt to cultivate. The design isn’t just persuasive; it is integral. It communicates legitimacy. It showcases a clear path and vision. It assures people who may choose to live by it, involve themselves in it, or fund it, that their time, money, or pledges of support will be handled responsibly and continuously align with those it serves. The margin for error is minuscule; the visual layer is inseparable from the organization’s perceived integrity.`,
+                `A corporation like Coca-Cola can tailor campaigns to different demographics, seasons, or cultural moments while still selling the same product; its messaging can shift in tone and aesthetic as long as the core offering remains intact. A nonprofit organization, however, cannot afford that kind of elasticity in its moral positioning. While it may adjust language for donors, volunteers, or policymakers, it cannot filter or fragment what it stands for depending on the audience. All brands must maintain cohesiveness–a motive and purpose–but the nonprofit must maintain moral coherence above all. Any aesthetic dissonance between its visual identity and its mission risks eroding the very trust it depends on. Its design cannot simply persuade; it must consistently reflect its values, communicate legitimacy, and reinforce a clear path and vision.`,
+                `With that in mind, my responsibility as a designer for a nonprofit becomes entangled with the propagation of its ethos. Successfully designing is not about making a cause look noble; it is about making participation seamless and trust intuitive. That shifts the focus from aesthetic indulgence to structural cohesion. A donation page must never slow a user at the moment they feel compelled to act. It should never cause them to ask, “Where is this going?” or “How is this helping?” Financial transparency should be visible rather than buried; hierarchy should guide the eye with clarity rather than ornament. Every structural decision either reinforces the mission and the organization’s credibility or quietly undermines both. When friction arises in the interaction, doubt arises about the mission itself.`,
+                `Working with organizations committed to social impact would likely be some of the most meaningful work I could take on as a designer. That being said, meaningful work requires time, effort, and dedication and does not negate the need for compensation, just as a compelling slogan does not replace operating funds. I, however, recognize that nonprofit organizations often have to operate under constrained budgets, and I would be open to adjusting my rate when the mission genuinely aligns with my values and the scope of work is clearly outlined. In these cases, the experience gained and the tangible impact on the world can hold a different kind of value than traditional commercial projects. Lower costs should never translate to lower quality; if anything, work tied to real change deserves even greater care and precision.`
+              ]
+            },
+            {
+              id: "imda-print-media-journal",
+              label: "iii.",
+              fullLabel: "journal 5 · print media",   // placeholder tab name, follows the title you pick
+              eyebrow: "integrated media design",
+              title: "Journal 5: Print Media",   // placeholder title, yours to pick
+              dek: "A tangible moment that makes you feel; that makes you believe.",   // a line from your text, swap freely
+              author: ".oCam",
+              form: "reflection",
+              subject: "Why print still matters in a nonprofit's outreach, with the QR code as its latest adaptation",
+              year: "2026",
+              tags: ["design", "print", "nonprofit", "outreach", "qr code", "media history"],
+              // companion: placeholder, the song is yours to pick. Fill in and uncomment:
+              // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
+              note: "Journal 5 for Integrated Media Design.",
+              body: [
+                `“Print is the sharpest and strongest weapon of our party.” Joseph Stalin’s predecessor had a differing opinion at the time, in a quote I actually love from Lenin: “Of all the arts, film is the most important.” The point is, media has evolved rapidly over the past century–thanks in large part to the printing press–with each medium evolving and adapting to every opposing form. So when digital mail started rolling off of the proverbial printing press, many believers proclaimed the physical age was over. To this day, those claims have never truly disappeared, and neither has print media’s necessity to adapt.`,
+                `The QR code is the latest great adaptation. Just like film crossing over into the more casual realm of television–or into anyone’s hands on YouTube or Twitch–print needed to bridge into what was impossible for hard print: rapidly changing information and markets, constant feedback and revision, and most importantly, instant access. By linking printed materials directly to digital resources, organizations preserve the emotional and physical presence of print while still accessing the speed, analytics, and adaptability of online platforms.`,
+                `Nonprofit organizations in particular rely heavily on print. Older demographics still respond particularly well to printed media, as it's what they're comfortable with. And even the younger generations still yearn for that, even if they didn’t grow up with it; just look at the Pokémon card crazes and comic books. But the reason these hit all demographics so close to home is that they're literally close to home. A call to action that will affect someone a state, or even a nation away, is a large task in today’s world, where many don’t even know their neighbor’s name.`,
+                `That same distance that is ingrained in society today is also what drives that level of distrust and "question everything” mentality we all must carry in the age of the democratized printing press. So when you can feel the message, touch the message, talk about the message outside of the digital bubbles we all happen into–it hits in such a way that you believe it. Fintech apps such as Acorns and Robinhood offer debit card programs that act as full-fledged banks. This is a precarious selling point, “Hey, we’re a bank you can't walk into. Let us hold your money!” But it’s amazing what intentional physical media can do. If you ever sign up for one of these apps’ cards, they'll send you a small box with your card that is an unboxing experience on its own. Acorns even sends you a metal card; it’s weighty; it feels like value.`,
+                `That same principle is what nonprofits have been doing for ages. A well designed postcard, brochure, or mailer does so much more than simply communicate information–it creates a tangible moment that makes you feel; that makes you believe. When the QR code on that print bridges the gap between physical and digital, it extends that same ethos and the moment it created. In a world where feelings or moments of absolute belief in something is so hard to come by, print serves as that anchor–grounding those digital efforts that spread like wildfire but can go out like a candle, in something real that instills a feeling or belief in you that lasts longer than your next swipe up.`
+              ]
+            },
+            {
+              id: "good-ideas-fail-essay",
+              label: "iv.",
+              fullLabel: "good ideas fail",
+              eyebrow: "integrated media design",
+              title: "Good Ideas Fail",
+              dek: "Success depends not only on the strength of an idea, but on the ability to make others believe in it.",   // a line from your text, swap freely
+              author: ".oCam",
+              form: "essay",
+              subject: "The Pitch (AMC, 2012–2013), read as a performance on both sides of the table",
+              year: "2026",
+              tags: ["business", "pitching", "the pitch", "performance", "startups", "ux"],
+              // companion: placeholder, the song is yours to pick. Fill in and uncomment:
+              // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
+              note: "Written for Integrated Media Design, April 2026.",
+              sources: [
+                { text: "“The Pitch Season 1 Episode 5.” YouTube, uploaded by Observer, 10 June 2015.", url: "https://www.youtube.com/watch?v=KdTKyNqxRfM" },
+                { text: "“The Pitch Season 1 Episode 6.” YouTube, uploaded by Observer, 10 June 2015.", url: "https://www.youtube.com/watch?v=4RaaHjXMeMc" },
+                { text: "“The Pitch Season 2 Episode 5.” YouTube, uploaded by Observer, 10 June 2015.", url: "https://www.youtube.com/watch?v=Gqs_VJQhgVw" }
+              ],
+              body: [
+                `Businesses aren’t just profit models–they’re performances. Not in the sense that they’re fake, but in the sense that they have to be presented, staged, and believed in to function at all. A pitch isn’t just explaining what a company does; it’s constructing a version of reality where that company matters. The television show The Pitch demonstrates that success depends not only on the strength of an idea, but on the ability to make others believe in it.`,
+                `Both sides in The Pitch are performing. The agencies present creativity, confidence, and vision, but the businesses are also performing–projecting authority, openness, and a clear sense of identity. The pitch becomes less of a one-sided presentation and more of a staged interaction in which each side is trying to convince the other of something. Agencies attempt to prove they understand the brand and can elevate it, while companies signal what kind of partner they are and what kind of vision they are willing to accept–“95% of what we do is investing in people” (The Pitch, Season 1, Episode 5).`,
+                `The structure of a successful pitch in the show becomes especially clear in moments where presenters lay out not just an idea, but a complete narrative of identity and intent. In one episode, a founder introduces his company by explaining, “1UPPlayer is a platform that turns your smartphone…into a game controller” (The Pitch, Season 1, Episode 6), before immediately grounding the idea in personal experience: “I was born and grew up mostly in Nigeria and come from a family of entrepreneurs” (The Pitch, Season 1, Episode 6). The pitch moves beyond a product description into a story–who he is, where he comes from, and why it matters. This is followed by a statement of purpose and need, emphasizing both commitment and direction: “The next step really is building out the team…” and “This is my life” (The Pitch, Season 1, Episode 6). By the end, it expands into vision, imagining a future where “the phone that’s in your pocket is the way you control everything” (The Pitch, Season 1, Episode 6). What emerges is not just an explanation of a company, but a layered performance that establishes credibility, identity, urgency, and possibility all at once. The effectiveness of the pitch lies in how these elements are sequenced, guiding the audience from understanding to belief–from observer to partner.`,
+                `Even when a pitch is structured, clear, and creatively executed, The Pitch shows that success ultimately depends on whether the audience accepts the vision being presented. In the same sequence, the response is immediate: “I just don’t really understand what the business is… it was cool, it was pretty elegant, it was nicely designed, but I’m just not sure what the business is” (The Pitch, Season 1, Episode 6). This reaction follows directly from that pitch—not because the idea lacks structure, but because the performance fails to fully translate that structure into something the investors can inhabit. The concept is there, the design is there, but the belief does not take hold. What this reveals is that pitching is not simply about presenting information clearly–it is about making that information feel real and convincing enough that others can see themselves inside it, rather than merely being able to see others within it.`,
+                `Moments of direct questioning further reveal how pitching functions as an interactive performance rather than a one-sided presentation. In one exchange, a presenter argues that accessing friends’ music is overly complicated, explaining that “you have to be very active,” while a client immediately responds, “or follow them on Spotify” (The Pitch, Season 2, Episode 5). The presenter continues by describing the process–“go to their profile, see what they’re listening to, pick the songs out…it’s a really tedious process” (The Pitch, Season 2, Episode 5). While the objection is partially correct, it functions less as a contradiction and more as a test. The client is not simply offering an alternative solution, but asking the presenter to justify why their idea needs to exist in the first place. Here, momentum shifts from explanation to defense, forcing the presenter to clarify the value of their concept beyond what already exists. What this reveals is that a successful pitch must anticipate resistance and respond to it convincingly. It is not enough to identify a problem; the presenter must demonstrate that their solution meaningfully improves upon current options in a way the audience can accept.`,
+                `Even when the investors disagree on the viability of an idea, The Pitch often reveals more important underlying constraints. In this case, the discussion shifts toward whether social music platforms truly do not exist, a claim the investors challenge. While the objection is valid on the surface, it overlooks the more significant issue raised in the exchange: the difficulty is not the idea itself, but its execution. As the conversation suggests, “it needs to be a seamless experience” (The Pitch, Season 2, Episode 5). This reframes the problem entirely. Social music sharing does exist in various forms, but many of these startup platforms fail because they introduce friction rather than removing it. The concept is not new; what is missing is an experience that integrates naturally into existing user behavior. The idea is not being rejected because it is incorrect, but because it has not yet demonstrated how it overcomes the true barrier–ease of use, even if it is functionally superior. The success of later features such as Spotify’s “Blend” reflects this same principle in practice, even if quite ineffectively, showing that ideas only become viable when they align with how people already move through digital spaces. More than a decade later, the problem remains largely unresolved, not because the idea lacks validity, but because functional constraints continue to prevent it from operating seamlessly at scale.`,
+                `Ultimately, The Pitch reveals that success in business is not determined solely by the strength of an idea, but by the conditions that allow that idea to be believed in and sustained. A pitch may be structured, compelling, and even correct, yet still fail if it cannot translate into a reality that others can inhabit or support. What emerges is a distinction between ideas that are conceptually valid and those that are functionally viable. The most effective pitches do not simply present solutions–they align those solutions with human behavior, institutional constraints, and the expectations of the people evaluating them. The idea may be right–but if it cannot be believed and lived in, it will never exist.`
+              ]
+            },
+              ...(SHOW_IMDA_CAPSTONE ? [imdaCapstone] : [])
           ]
         },
         {
