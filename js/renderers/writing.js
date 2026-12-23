@@ -674,11 +674,14 @@ function bindPresentationArrows(scope = document) {
 
 // Drives the YouTube player beside an entry: play/pause from the phone bar, expand
 // for details, and optional cues that swap the video at given paragraphs.
-// Phones: the song is a small pill in the bottom right corner. While you read
-// (about 3 seconds with no scrolling) it tucks into the screen edge, leaving a
-// thin tab of the album art; a tap on the tab or a quick flick brings it back.
-// It steps aside for good once the end note, which names the song too, is in view.
-const PILL_TUCK_MS   = 3000;
+// Phones: the song is a pill in the bottom right corner that grows and shrinks.
+// When it appears, when a new song comes in at a cue, after a quick flick or a
+// tap on its tab, it widens to show the art, title and artist; a few seconds
+// later it shrinks back to the art; while you read (about 3 seconds with no
+// scrolling) it tucks into the screen edge, leaving a thin tab of the art.
+// It steps aside once the end note, which names the song too, is in view.
+const PILL_WIDE_MS     = 3500;
+const PILL_TUCK_MS     = 3000;
 const PILL_FLICK_PX_MS = 1.2; // scroll speed that counts as a flick
 
 function bindCompanionPill(scope = document) {
@@ -689,13 +692,24 @@ function bindCompanionPill(scope = document) {
   const scroller  = scope.querySelector(".writing-body-scroll, .writing-pres-viewer");
   const endCard   = scope.querySelector(".writing-end-card");
 
-  let timer = 0;
+  let timer = 0, wideTimer = 0, wideUntil = 0;
   const isOpen = () => companion.classList.contains("is-open");
-  const tuck   = () => { if (!isOpen()) card.classList.add("is-tucked"); };
+  const tuck   = () => { if (!isOpen()) card.classList.remove("is-wide"), card.classList.add("is-tucked"); };
+  const narrow = () => card.classList.remove("is-wide");
   const show   = () => {
     card.classList.remove("is-tucked");
+    card.classList.add("is-wide");
     clearTimeout(timer);
-    timer = setTimeout(tuck, PILL_TUCK_MS);
+    clearTimeout(wideTimer);
+    wideUntil = performance.now() + PILL_WIDE_MS;
+    wideTimer = setTimeout(narrow, PILL_WIDE_MS);
+    timer = setTimeout(tuck, PILL_WIDE_MS + PILL_TUCK_MS);
+  };
+  // reading restarts the wait before it tucks, but never cuts the name short
+  const waitToTuck = () => {
+    clearTimeout(timer);
+    const now = performance.now();
+    timer = setTimeout(tuck, Math.max(PILL_TUCK_MS, wideUntil + PILL_TUCK_MS - now));
   };
 
   // a tap on the tucked tab brings the pill out instead of pressing what's under it
@@ -713,15 +727,17 @@ function bindCompanionPill(scope = document) {
     lastTop = scroller.scrollTop;
     lastTime = now;
     if (speed > PILL_FLICK_PX_MS) { show(); return; }
-    clearTimeout(timer);
-    timer = setTimeout(tuck, PILL_TUCK_MS);
+    waitToTuck();
   }, { passive: true });
 
-  // opening keeps it out; a new song at a cue peeks it out for a moment
+  // opening keeps it out; a new song at a cue shows its name for a moment
+  let wasOpen = false, wasCue = false;
   new MutationObserver(() => {
-    if (isOpen()) { clearTimeout(timer); card.classList.remove("is-tucked"); }
-    else if (companion.classList.contains("is-cue")) show();
-    else { clearTimeout(timer); timer = setTimeout(tuck, PILL_TUCK_MS); }
+    const open = isOpen(), cue = companion.classList.contains("is-cue");
+    if (open) { clearTimeout(timer); clearTimeout(wideTimer); card.classList.remove("is-tucked", "is-wide"); }
+    else if ((cue && !wasCue) || wasOpen) show();
+    wasOpen = open;
+    wasCue = cue;
   }).observe(companion, { attributes: true, attributeFilter: ["class"] });
 
   if (endCard && scroller && "IntersectionObserver" in window) {
@@ -736,7 +752,17 @@ function bindCompanionPill(scope = document) {
     if (!isOpen()) companion.querySelector(".writing-companion-expand")?.click();
   });
 
-  timer = setTimeout(tuck, PILL_TUCK_MS);
+  // start when the writing section is on screen (it's built before it opens),
+  // and show the song again each time the section is opened
+  const panel = scope.closest(".section-panel");
+  if (!panel) { show(); return; }
+  if (panel.classList.contains("is-active")) show();
+  let wasActive = panel.classList.contains("is-active");
+  new MutationObserver(() => {
+    const active = panel.classList.contains("is-active");
+    if (active && !wasActive && scope.contains(card)) show();
+    wasActive = active;
+  }).observe(panel, { attributes: true, attributeFilter: ["class"] });
 }
 
 function bindCompanion(scope = document, companionData = null) {

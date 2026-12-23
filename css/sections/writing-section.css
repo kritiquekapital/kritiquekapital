@@ -1660,9 +1660,34 @@
     padding: 0;
   }
 
-  .panel-writing .writing-companion:not(.is-open) .writing-companion-bar-text,
   .panel-writing .writing-companion:not(.is-open) .writing-companion-chevron {
     display: none;
+  }
+
+  /* the title and artist fold away to just the art, and unfold when it's wide */
+  .panel-writing .writing-companion:not(.is-open) .writing-companion-bar-text {
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    white-space: nowrap;
+    transition: max-width 420ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 260ms ease;
+  }
+
+  .panel-writing .writing-companion:not(.is-open) .writing-companion-bar-text > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .panel-writing .writing-meta-card.is-wide .writing-companion:not(.is-open) .writing-companion-bar-text {
+    max-width: calc(100vw - 150px);
+    opacity: 1;
+    transition: max-width 420ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease 80ms;
+  }
+
+  .panel-writing .writing-meta-card.is-wide .writing-companion:not(.is-open) .writing-companion-expand {
+    flex: 0 1 auto;
+    width: auto;
+    padding: 0 0.6rem 0 62px;
   }
 
   .panel-writing .writing-meta-card .writing-companion:not(.is-open) .writing-companion-frame {
@@ -1711,24 +1736,6 @@
   /* entries with no song have nothing to show in a pill: their details are in the end note */
   .section-panel.panel-writing .writing-meta-card:has(.writing-companion.is-bare) {
     display: none;
-  }
-
-  /* opened: the video and the note on the song; the rest is in the end note */
-  .panel-writing .writing-meta-card .writing-companion.is-open ~ .writing-meta-fields,
-  .panel-writing .writing-meta-card .writing-companion.is-open ~ .writing-meta-tags,
-  .panel-writing .writing-meta-card .writing-companion.is-open ~ .writing-meta-note,
-  .panel-writing .writing-meta-card .writing-companion.is-open ~ .writing-meta-sources {
-    display: none;
-  }
-
-  .panel-writing .writing-meta-card .writing-companion.is-open .writing-companion-frame {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    width: 100%;
-  }
-
-  .panel-writing .writing-meta-card .writing-companion.is-open .writing-companion-why {
-    grid-row: auto;
   }
 
   /* the end note */
