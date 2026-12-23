@@ -88,9 +88,7 @@ const marks = new Map();   // coord -> { tick, x, y }
 let line = null;
 let clearButton = null;
 
-function slotOf(section) {
-  return Number(document.querySelector(`.slice-group[data-section="${section}"]`)?.dataset.slot ?? 0);
-}
+const sliceOf = section => document.querySelector(`.slice-group[data-section="${section}"]`);
 
 function build() {
   if (!svg || !layer) return;
@@ -101,22 +99,29 @@ function build() {
   line.setAttribute("class", "trail-line");
   layer.append(line);
 
-  const PAD = 5;   // degrees kept clear at each end of a slice
+  // Each slice spreads its ticks evenly across its whole arc: n pieces get n
+  // equal steps, with half a step at each end. Add or remove a piece in the
+  // section data and the ticks re-space themselves.
   Object.entries(pieces).forEach(([section, list]) => {
-    const slot = slotOf(section);
+    const slice = sliceOf(section);
+    const slot = Number(slice?.dataset.slot ?? 0);
     if (!slot || !list.length) return;
-    const start = -90 + 60 * (slot - 1) + PAD;
-    const span = 60 - PAD * 2;
+    const start = -90 + 60 * (slot - 1);
+    // the ticks live inside the slice, so they move and light up with it on hover
+    const group = document.createElementNS(SVG, "g");
+    group.setAttribute("class", "trail-ticks");
+    group.setAttribute("aria-hidden", "true");
+    slice.append(group);
     list.forEach((coord, i) => {
-      const angle = (start + span * (i + 0.5) / list.length) * Math.PI / 180;
+      const angle = (start + 60 * (i + 0.5) / list.length) * Math.PI / 180;
       const cos = Math.cos(angle), sin = Math.sin(angle);
       const tick = document.createElementNS(SVG, "line");
       tick.setAttribute("class", "trail-tick");
-      tick.setAttribute("x1", (50 + 46.6 * cos).toFixed(3));
-      tick.setAttribute("y1", (50 + 46.6 * sin).toFixed(3));
-      tick.setAttribute("x2", (50 + 48.4 * cos).toFixed(3));
-      tick.setAttribute("y2", (50 + 48.4 * sin).toFixed(3));
-      layer.append(tick);
+      tick.setAttribute("x1", (50 + 47 * cos).toFixed(3));
+      tick.setAttribute("y1", (50 + 47 * sin).toFixed(3));
+      tick.setAttribute("x2", (50 + 48.3 * cos).toFixed(3));
+      tick.setAttribute("y2", (50 + 48.3 * sin).toFixed(3));
+      group.append(tick);
       marks.set(coord, { tick, x: 50 + 45.6 * cos, y: 50 + 45.6 * sin });
     });
   });

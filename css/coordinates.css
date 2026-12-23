@@ -350,28 +350,48 @@
 /* trails: a tick per piece on the wheel's outer edge, lit once opened, and a
    faint line joining the lit ones in the order they were visited
    (js/trails.js; kept only in the visitor's browser) */
-.trail-layer {
+.trail-layer,
+.trail-ticks {
   pointer-events: none;
 }
 
 .trail-tick {
-  stroke: rgba(245, 247, 251, 0.16);
-  stroke-width: 0.32;
+  stroke: rgba(245, 247, 251, 0.09);
+  stroke-width: 0.28;
   stroke-linecap: round;
-  transition: stroke 0.4s ease, stroke-width 0.4s ease;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
 }
 
 .trail-tick.is-lit {
+  stroke: rgba(var(--accent-rgb), 0.7);
+  stroke-width: 0.4;
+}
+
+/* the ticks wake up with their slice: hover or its turn in the preview cycle */
+.radial:not(.is-active) .slice-group:hover .trail-tick,
+.radial:not(.is-active) .slice-group:focus-visible .trail-tick,
+.radial:not(.is-active) .slice-group.is-peek .trail-tick {
+  stroke: rgba(245, 247, 251, 0.3);
+}
+
+.radial:not(.is-active) .slice-group:hover .trail-tick.is-lit,
+.radial:not(.is-active) .slice-group:focus-visible .trail-tick.is-lit,
+.radial:not(.is-active) .slice-group.is-peek .trail-tick.is-lit {
   stroke: rgb(var(--accent-rgb));
   stroke-width: 0.5;
 }
 
 .trail-line {
   fill: none;
-  stroke: rgba(var(--accent-rgb), 0.26);
-  stroke-width: 0.2;
+  stroke: rgba(var(--accent-rgb), 0.15);
+  stroke-width: 0.18;
   stroke-linejoin: round;
   stroke-linecap: round;
+  transition: stroke 0.3s ease;
+}
+
+.radial:not(.is-active):hover .trail-line {
+  stroke: rgba(var(--accent-rgb), 0.3);
 }
 
 .trail-clear {
