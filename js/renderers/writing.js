@@ -101,9 +101,10 @@ function renderWritingBlock(part) {
 
 // ── Film cards ───────────────────────────────────────────────────────────────
 // films (optional): [{ slug, title, year, group?, piece? }] – the films an essay
-// leans on. Each card is a small upright tile floated right of the summary, with
-// the poster and credit from the film section's data, and jumps to that film
-// there: to its full write-up (piece) or its small card.
+// leans on. They sit in the details, just above works cited (the side card on
+// desktop, the end note on phones). Each is a small upright tile with the poster
+// and credit from the film section's data, and jumps to that film there: to its
+// full write-up (piece) or its small card.
 const FILM_POSTERS = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/posters";
 
 function renderFilmCards(films) {
@@ -111,6 +112,8 @@ function renderFilmCards(films) {
   if (!list.length) return "";
   return `
     <div class="writing-films">
+      <p class="writing-meta-label">in the film section</p>
+      <div class="writing-films-row">
       ${list.map(f => {
         const director = (filmInfo[f.slug]?.director ?? []).slice(0, 2).join(" & ");
         const meta = [director, f.year].filter(Boolean).map(escapeHTML).join(" · ");
@@ -122,13 +125,13 @@ function renderFilmCards(films) {
               <span class="writing-film-poster-blank" aria-hidden="true">${escapeHTML(f.title)}</span>
             </span>
             <span class="writing-film-text">
-              <span class="writing-film-kicker">in the film section</span>
               <span class="writing-film-title">${escapeHTML(f.title)}</span>
               ${meta ? `<span class="writing-film-meta">${meta}</span>` : ""}
               <span class="writing-film-go">see it in film →</span>
             </span>
           </button>`;
       }).join("")}
+      </div>
     </div>
   `;
 }
@@ -158,7 +161,6 @@ function renderWritingBody(entry = {}) {
         ${entry.title
           ? `<h2 class="writing-body-title">${escapeHTML(entry.title)}</h2>`
           : ""}
-        ${renderFilmCards(entry.films)}
         ${entry.dek
           ? `<p class="writing-body-dek">${escapeHTML(entry.dek)}</p>`
           : ""}
@@ -310,7 +312,7 @@ function companionCredit(media = {}) {
 }
 
 function companionLabel(media = {}) {
-  return [media.title, media.by].filter(Boolean).join(" -- ");
+  return [media.title, media.by].filter(Boolean).join("\u00a0– ");
 }
 
 function renderWritingCompanion(entry = {}) {
@@ -419,7 +421,7 @@ function renderWritingEndCard(entry = {}) {
     { label: "publication", value: entry.publication ?? null },
     { label: "year",        value: entry.year        ?? null },
   ].filter(f => f.value);
-  if (!fields.length && !tags.length && !entry.note && !entry.sources?.length && !entry.links?.length && !media) return "";
+  if (!fields.length && !tags.length && !entry.note && !entry.sources?.length && !entry.links?.length && !entry.films?.length && !media) return "";
 
   return `
     <footer class="writing-end-card">
@@ -463,6 +465,7 @@ function renderWritingEndCard(entry = {}) {
       ${tags.length
         ? `<div class="writing-meta-tags">${tags.map(tag => `<span class="writing-meta-tag">${escapeHTML(tag)}</span>`).join("")}</div>`
         : ""}
+      ${renderFilmCards(entry.films)}
       ${renderWritingSources(entry.sources)}
     </footer>
   `;
@@ -511,6 +514,7 @@ function renderWritingMeta(entry = {}, seriesLabel = "") {
              </div>`
           : ""}
 
+        ${renderFilmCards(entry.films)}
         ${renderWritingSources(entry.sources)}
       </div>
     </aside>

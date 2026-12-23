@@ -14,14 +14,14 @@ export const creativeSection = {
         slides: [
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/vpmv-01.png",
-              alt: "Visual Principles Made Visceral -- title slide by .oCam",
+              alt: "Visual Principles Made Visceral – title slide by .oCam",
               artist: ".oCam",
               pieceTitle: "visual principles made visceral",
               size: "variable dimensions",
               medium: "poster series",
               year: "2026",
               location: "USA",
-              fullDescription: "My posters combine the loud flat color and graphic energy of pop art with the educational clarity of Bauhaus design -- Warhol would never make something this didactic, and Bauhaus would never be this loud. Each poster was designed with the intention you'd feel the concept before you read it."
+              fullDescription: "My posters combine the loud flat color and graphic energy of pop art with the educational clarity of Bauhaus design – Warhol would never make something this didactic, and Bauhaus would never be this loud. Each poster was designed with the intention you'd feel the concept before you read it."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/line-FINAL.png?v=2",
@@ -32,7 +32,7 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "Line is demonstrated not as drawn mark but as interval. Each vertical band of color is a line with width, and the accumulation of those intervals is the image itself. The word recedes into the surface -- present but absorbed, legible only once you've already felt the concept."
+              fullDescription: "Line is demonstrated not as drawn mark but as interval. Each vertical band of color is a line with width, and the accumulation of those intervals is the image itself. The word recedes into the surface – present but absorbed, legible only once you've already felt the concept."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/shape-FINAL.png?v=2",
@@ -43,7 +43,7 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "Shape is demonstrated through nesting -- rectangle inside rectangle, each one a boundary that defines the next. The structure does not describe shape from outside; it performs containment as a condition. Flat color eliminates depth, forcing every reading to stay on the surface where shape alone does the work."
+              fullDescription: "Shape is demonstrated through nesting – rectangle inside rectangle, each one a boundary that defines the next. The structure does not describe shape from outside; it performs containment as a condition. Flat color eliminates depth, forcing every reading to stay on the surface where shape alone does the work."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/form-FINAL.png",
@@ -54,7 +54,7 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "The letterforms of FORM are themselves the demonstration -- figures built from positive and negative that oscillate between type and architecture. Two colors, no gradients. The rectangles don't illustrate the concept; they are it. Nothing decorative, everything structural."
+              fullDescription: "The letterforms of FORM are themselves the demonstration – figures built from positive and negative that oscillate between type and architecture. Two colors, no gradients. The rectangles don't illustrate the concept; they are it. Nothing decorative, everything structural."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/space-FINAL.png",
@@ -65,7 +65,7 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "The only quiet poster in a loud series. The letters dissolve instead of assert -- fading into the white field they claim to name. Space is not shown by filling it, but by letting it win. The only honest way to represent a concept that exists through absence."
+              fullDescription: "The only quiet poster in a loud series. The letters dissolve instead of assert – fading into the white field they claim to name. Space is not shown by filling it, but by letting it win. The only honest way to represent a concept that exists through absence."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/value-FINAL.png",
@@ -76,7 +76,7 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "Value is demonstrated as a continuous spectrum held in discrete bands -- white to black in steps, each column a rung on the scale. A single letterform persists across the transition, rendered in the tone immediately adjacent to its background: visible only through the narrowest contrast, barely held."
+              fullDescription: "Value is demonstrated as a continuous spectrum held in discrete bands – white to black in steps, each column a rung on the scale. A single letterform persists across the transition, rendered in the tone immediately adjacent to its background: visible only through the narrowest contrast, barely held."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/texture-FINAL.png",
@@ -87,7 +87,7 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "Texture is demonstrated through halftone -- a field of uniform dots that reads as surface, as grain, as something you could almost touch. The word is spelled in the same dots, darker and denser, making the label and the thing it names the same material. On screen, optical texture is the only texture available."
+              fullDescription: "Texture is demonstrated through halftone – a field of uniform dots that reads as surface, as grain, as something you could almost touch. The word is spelled in the same dots, darker and denser, making the label and the thing it names the same material. On screen, optical texture is the only texture available."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/color-FINAL.png",
@@ -98,7 +98,7 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "Color is demonstrated as atmosphere -- concentric rings radiating from a yellow core outward into dark, each band a temperature shift. The composition has no edges it respects; color overflows structure. The hand-drawn label sits inside the warmth, insisting on presence inside something that doesn't need to be named."
+              fullDescription: "Color is demonstrated as atmosphere – concentric rings radiating from a yellow core outward into dark, each band a temperature shift. The composition has no edges it respects; color overflows structure. The hand-drawn label sits inside the warmth, insisting on presence inside something that doesn't need to be named."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/emphasis-FINAL.png",
@@ -109,7 +109,7 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "Emphasis is demonstrated through a cascade of shrinking rectangles -- each one smaller, each one less. The widest rectangle commands. The final mark barely registers. Scale and containment do the work; nothing is said that isn't already structural."
+              fullDescription: "Emphasis is demonstrated through a cascade of shrinking rectangles – each one smaller, each one less. The widest rectangle commands. The final mark barely registers. Scale and containment do the work; nothing is said that isn't already structural."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/balance-FINAL.png",
@@ -120,7 +120,7 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "Balance is demonstrated through diagonal -- two opposing bands cutting across a teal field, tiles anchoring the corners, the word split across the axis. The most honest of the group, though maybe too overt: balance shown symmetrically rather than felt through asymmetric tension."
+              fullDescription: "Balance is demonstrated through diagonal – two opposing bands cutting across a teal field, tiles anchoring the corners, the word split across the axis. The most honest of the group, though maybe too overt: balance shown symmetrically rather than felt through asymmetric tension."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/contrast-FINAL.png",
@@ -131,7 +131,7 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "Contrast is demonstrated through a single typographic move -- a massive navy C bleeds off the poster while lowercase coral type completes the word inside it. Scale, weight, color, and case are all opposed in one composition. The concept needs no explanation once the C lands."
+              fullDescription: "Contrast is demonstrated through a single typographic move – a massive navy C bleeds off the poster while lowercase coral type completes the word inside it. Scale, weight, color, and case are all opposed in one composition. The concept needs no explanation once the C lands."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/pattern-FINAL.png",
@@ -142,7 +142,7 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "Pattern is demonstrated as total coverage -- a brick grid of saturated rectangles that leaves no ground visible. The word dissolves into what it names, each letter occupying a cell in the system. The image doesn't depict repetition; it is repetition. No hierarchy, no exit from the field."
+              fullDescription: "Pattern is demonstrated as total coverage – a brick grid of saturated rectangles that leaves no ground visible. The word dissolves into what it names, each letter occupying a cell in the system. The image doesn't depict repetition; it is repetition. No hierarchy, no exit from the field."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/rhythm-FINAL.png",
@@ -153,7 +153,7 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "Rhythm is demonstrated through vertical columns of repeating letterforms, each column a different hue, the word cycling through itself top to bottom without resolution. The eye is forced to scan rather than land. Beat is created through color change and repetition, not through sound -- a visual metronome."
+              fullDescription: "Rhythm is demonstrated through vertical columns of repeating letterforms, each column a different hue, the word cycling through itself top to bottom without resolution. The eye is forced to scan rather than land. Beat is created through color change and repetition, not through sound – a visual metronome."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/variety-FINAL.png",
@@ -164,7 +164,7 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "Variety is demonstrated as collision -- elements from across the series reappear in the same frame, each one distinct in color, scale, mark, and structure. No single system governs the composition. The typeface is not fully integrated, which keeps the poster honest: variety without control is the actual subject."
+              fullDescription: "Variety is demonstrated as collision – elements from across the series reappear in the same frame, each one distinct in color, scale, mark, and structure. No single system governs the composition. The typeface is not fully integrated, which keeps the poster honest: variety without control is the actual subject."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/unity-FINAL.png",
@@ -175,11 +175,11 @@ export const creativeSection = {
               medium: "digital poster",
               year: "2026",
               location: "USA",
-              fullDescription: "Unity is demonstrated through a grid of the same letterforms rendered in shifting typefaces, weights, and colors -- each cell a different version of the same character. The word UNITY is assembled from its own variation. Difference is the method; cohesion is the result. The grid holds what the individual marks cannot."
+              fullDescription: "Unity is demonstrated through a grid of the same letterforms rendered in shifting typefaces, weights, and colors – each cell a different version of the same character. The word UNITY is assembled from its own variation. Difference is the method; cohesion is the result. The grid holds what the individual marks cannot."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/vpmv-02.png?v=3",
-              alt: "Visual Principles Made Visceral -- elements overview by .oCam",
+              alt: "Visual Principles Made Visceral – elements overview by .oCam",
               artist: ".oCam",
               pieceTitle: "elements overview",
               size: "variable dimensions",
@@ -190,18 +190,18 @@ export const creativeSection = {
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/vpmv-03.png?v=2",
-              alt: "Visual Principles Made Visceral -- principles overview by .oCam",
+              alt: "Visual Principles Made Visceral – principles overview by .oCam",
               artist: ".oCam",
               pieceTitle: "principles overview",
               size: "variable dimensions",
               medium: "poster series",
               year: "2026",
               location: "USA",
-              fullDescription: "The seven principles of visual design: emphasis, balance, contrast, pattern, rhythm, variety, unity. Each one a relationship rather than a thing -- the series argues that principles can only be felt, never merely stated."
+              fullDescription: "The seven principles of visual design: emphasis, balance, contrast, pattern, rhythm, variety, unity. Each one a relationship rather than a thing – the series argues that principles can only be felt, never merely stated."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/vpmv-04.png",
-              alt: "Visual Principles Made Visceral -- unifying elements by .oCam",
+              alt: "Visual Principles Made Visceral – unifying elements by .oCam",
               artist: ".oCam",
               pieceTitle: "unifying elements",
               size: "variable dimensions",
@@ -238,7 +238,7 @@ export const creativeSection = {
               medium: "digital photograph",
               year: "2026",
               location: "USA",
-              fullDescription: "In quandry-11 color functions as a system of conflict. Orange expands as heat and density, while blue enters as signal -- cool, disruptive, and resistant. Pink emerges not as balance, but as residue, a byproduct of collision and compression between opposing states. The image does not resolve into harmony; instead, it accumulates interference, where each color asserts itself through obstruction. Perception is forced to negotiate between competing signals, making color unstable -- not as a palette, but as a field of ongoing disruption."
+              fullDescription: "In quandry-11 color functions as a system of conflict. Orange expands as heat and density, while blue enters as signal – cool, disruptive, and resistant. Pink emerges not as balance, but as residue, a byproduct of collision and compression between opposing states. The image does not resolve into harmony; instead, it accumulates interference, where each color asserts itself through obstruction. Perception is forced to negotiate between competing signals, making color unstable – not as a palette, but as a field of ongoing disruption."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/SIG.DECAY_01.gif",
@@ -260,7 +260,7 @@ export const creativeSection = {
               medium: "digital photograph",
               year: "2026",
               location: "USA",
-              fullDescription: "ever industry demonstrates contrast in size not as measurement, but as condition. The industrial structure occupies the frame as continuous and unending, imposing itself with a cold, persistent violence that dominates the space. The sparse organic growth refuses absorption or diminishment, asserting itself without expansion or concession. What appears large or small is not determined by proportion, but by what persists within the space. Size is unstable -- dominance belongs not to what is largest, but to what remains, and to what does not yield."
+              fullDescription: "ever industry demonstrates contrast in size not as measurement, but as condition. The industrial structure occupies the frame as continuous and unending, imposing itself with a cold, persistent violence that dominates the space. The sparse organic growth refuses absorption or diminishment, asserting itself without expansion or concession. What appears large or small is not determined by proportion, but by what persists within the space. Size is unstable – dominance belongs not to what is largest, but to what remains, and to what does not yield."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/heat.jpg",
@@ -271,7 +271,7 @@ export const creativeSection = {
               medium: "digital photograph",
               year: "2026",
               location: "USA",
-              fullDescription: "heat demonstrates contrast in space through the isolation of a single figure within a nearly blank white field, where space does not exist as a stable environment but only becomes legible through what is impressed onto it. His tracks remain visible, marking movement and entry, while the glow around him functions as a heat signature -- a temporary inscription of life within a space that actively erases it. Presence is not inherent to the space itself, but produced through these traces. Space is defined not by what it contains, but by what manages to leave an impression before disappearing."
+              fullDescription: "heat demonstrates contrast in space through the isolation of a single figure within a nearly blank white field, where space does not exist as a stable environment but only becomes legible through what is impressed onto it. His tracks remain visible, marking movement and entry, while the glow around him functions as a heat signature – a temporary inscription of life within a space that actively erases it. Presence is not inherent to the space itself, but produced through these traces. Space is defined not by what it contains, but by what manages to leave an impression before disappearing."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/afterparty.jpg",
@@ -304,7 +304,7 @@ export const creativeSection = {
               medium: "digital photograph",
               year: "2026",
               location: "USA",
-              fullDescription: "surface through space demonstrates contrast between two-dimensional and three-dimensional space where depth is not inherent, but produced through what is impressed onto the surface. Light, shadow, and edge construct the appearance of volume while remaining marks on a flat plane. This construction does not fully stabilize; the image oscillates between depth and flatness, never committing to either. What reads as space is continuously inferred, then withdrawn, exposing depth as a fragile effect rather than a condition. The image does not contain space -- it performs it, and in doing so, reveals its failure to hold."
+              fullDescription: "surface through space demonstrates contrast between two-dimensional and three-dimensional space where depth is not inherent, but produced through what is impressed onto the surface. Light, shadow, and edge construct the appearance of volume while remaining marks on a flat plane. This construction does not fully stabilize; the image oscillates between depth and flatness, never committing to either. What reads as space is continuously inferred, then withdrawn, exposing depth as a fragile effect rather than a condition. The image does not contain space – it performs it, and in doing so, reveals its failure to hold."
             }
           ]
         },
@@ -504,7 +504,7 @@ export const creativeSection = {
               location: "",
               fullDescription: "my peace",
               // the page's words, read by screen readers and search, never shown
-              poem: "awaits, april\n\nwind’s teeth\non still water --\n\nmud cracks\nits brittle\ncode.\n\nbuds\nhold\ntheir first\nunspoken vowels.\n\nsky’s edge\ndissolves --\nsilt drinks\nthe light.\n\nthe pond\na breath\nheld\ntoo long.\n\nstones\nwhisper\nof green hunger --\nhorizon.\na throat\nchoked\non\nalmost-green."
+              poem: "awaits, april\n\nwind’s teeth\non still water –\n\nmud cracks\nits brittle\ncode.\n\nbuds\nhold\ntheir first\nunspoken vowels.\n\nsky’s edge\ndissolves –\nsilt drinks\nthe light.\n\nthe pond\na breath\nheld\ntoo long.\n\nstones\nwhisper\nof green hunger –\nhorizon.\na throat\nchoked\non\nalmost-green."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-02.webp",
@@ -517,7 +517,7 @@ export const creativeSection = {
               location: "",
               fullDescription: "my mom",
               // the page's words, read by screen readers and search, never shown
-              poem: "september, suspends\n\ncold gnaws\nthe clock’s tongue --\nrust.\n\nher mirror\nswallows\nA silhouette.\nof dust --\nher face\nunlearned\nmist writes\nits cursive\non the sill:\nforgotten.\n\nthe phone\nrots,\nits silence\na root\n\ni tug\nuntil\nthe line\nsnaps\n\nnight gnaws\nthe edges\nof her voice\nin my throat.\n\nseptember\nunspools\ninto a season\nof small vanishings:\n\nsnow\nswallowing\nthe path\nwhere her laughter\nonce frayed\nthe dark"
+              poem: "september, suspends\n\ncold gnaws\nthe clock’s tongue –\nrust.\n\nher mirror\nswallows\nA silhouette.\nof dust –\nher face\nunlearned\nmist writes\nits cursive\non the sill:\nforgotten.\n\nthe phone\nrots,\nits silence\na root\n\ni tug\nuntil\nthe line\nsnaps\n\nnight gnaws\nthe edges\nof her voice\nin my throat.\n\nseptember\nunspools\ninto a season\nof small vanishings:\n\nsnow\nswallowing\nthe path\nwhere her laughter\nonce frayed\nthe dark"
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-03.webp",
@@ -543,7 +543,7 @@ export const creativeSection = {
               location: "",
               fullDescription: "deaths",
               // the page's words, read by screen readers and search, never shown
-              poem: "Mousam\nLake\n\nheaded north\ninto the fractured\nland of lakes --\n\ntrails, ghost towns,\nabandon.\n\n900 acres of sky\npress\ndown\ninto\ndark, deep\nwater.\n88 feet.\n\nMaine\nstill\npines\nlean, but do not speak\nof\nwho left.\n\npretending\n\nno one drowned."
+              poem: "Mousam\nLake\n\nheaded north\ninto the fractured\nland of lakes –\n\ntrails, ghost towns,\nabandon.\n\n900 acres of sky\npress\ndown\ninto\ndark, deep\nwater.\n88 feet.\n\nMaine\nstill\npines\nlean, but do not speak\nof\nwho left.\n\npretending\n\nno one drowned."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-05.webp",
@@ -556,7 +556,7 @@ export const creativeSection = {
               location: "",
               fullDescription: "sweet",
               // the page's words, read by screen readers and search, never shown
-              poem: "vanilla\nfraise\n\nsugar-bruised\nblush\n\nseeds cling\nto stolen\nlight --\n\nthe recipe whispers\n\nit’s lie: a blade\nslick\nwith cream\n\nwe melt\nslick and blood-sweet,\nagainst the blade’s\ncold bite."
+              poem: "vanilla\nfraise\n\nsugar-bruised\nblush\n\nseeds cling\nto stolen\nlight –\n\nthe recipe whispers\n\nit’s lie: a blade\nslick\nwith cream\n\nwe melt\nslick and blood-sweet,\nagainst the blade’s\ncold bite."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-06.webp",
@@ -606,7 +606,7 @@ export const creativeSection = {
               medium: "digital mixed media collage",
               year: "2026",
               location: "USA",
-              fullDescription: "This image works more like a burrow than a scene. It pulls together fragments of film, propaganda, fantasy, humor, decay, and private symbolism into one dense visual field where nothing fully explains itself, but everything still feels chosen. Meaning emerges through the way certain fragments cling to one another -- through attraction, interruption, and private gravity -- until the image begins to operate like a lived atmosphere rather than a readable scene. What gives the work its force is the coexistence of affection and disturbance. The imagery is crowded, strange, and unstable, but not random. Certain forms feel beloved, others absurd, others ominous, and many sit in more than one register at once. That tension gives the piece its atmosphere. It is less concerned with resolving contradiction than with preserving it, allowing humor, tenderness, obsession, and unease to remain alive together in the same space."
+              fullDescription: "This image works more like a burrow than a scene. It pulls together fragments of film, propaganda, fantasy, humor, decay, and private symbolism into one dense visual field where nothing fully explains itself, but everything still feels chosen. Meaning emerges through the way certain fragments cling to one another – through attraction, interruption, and private gravity – until the image begins to operate like a lived atmosphere rather than a readable scene. What gives the work its force is the coexistence of affection and disturbance. The imagery is crowded, strange, and unstable, but not random. Certain forms feel beloved, others absurd, others ominous, and many sit in more than one register at once. That tension gives the piece its atmosphere. It is less concerned with resolving contradiction than with preserving it, allowing humor, tenderness, obsession, and unease to remain alive together in the same space."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/dreams-in-the-interface/4.5,6-through.png",
@@ -616,7 +616,7 @@ export const creativeSection = {
               medium: "digital mixed media collage",
               year: "2026",
               location: "USA",
-              fullDescription: "This image works more like a burrow than a scene. It pulls together fragments of film, propaganda, fantasy, humor, decay, and private symbolism into one dense visual field where nothing fully explains itself, but everything still feels chosen. Meaning emerges through the way certain fragments cling to one another -- through attraction, interruption, and private gravity -- until the image begins to operate like a lived atmosphere rather than a readable scene. What gives the work its force is the coexistence of affection and disturbance. The imagery is crowded, strange, and unstable, but not random. Certain forms feel beloved, others absurd, others ominous, and many sit in more than one register at once. That tension gives the piece its atmosphere. It is less concerned with resolving contradiction than with preserving it, allowing humor, tenderness, obsession, and unease to remain alive together in the same space."
+              fullDescription: "This image works more like a burrow than a scene. It pulls together fragments of film, propaganda, fantasy, humor, decay, and private symbolism into one dense visual field where nothing fully explains itself, but everything still feels chosen. Meaning emerges through the way certain fragments cling to one another – through attraction, interruption, and private gravity – until the image begins to operate like a lived atmosphere rather than a readable scene. What gives the work its force is the coexistence of affection and disturbance. The imagery is crowded, strange, and unstable, but not random. Certain forms feel beloved, others absurd, others ominous, and many sit in more than one register at once. That tension gives the piece its atmosphere. It is less concerned with resolving contradiction than with preserving it, allowing humor, tenderness, obsession, and unease to remain alive together in the same space."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/dreams-in-the-interface/frozen-devotion.png",

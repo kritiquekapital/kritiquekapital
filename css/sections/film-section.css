@@ -2175,25 +2175,63 @@ a.reel-card-title:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.8
   .reel-panels-intro { font-size: 0.95rem; line-height: 1.66; }
 }
 
-/* a small card's further reading: outside pieces on the film, under its buttons */
-.reel-card-reading {
+/* a small card's buttons: their own row across the bottom, starting under the
+   poster, so every card in a row lines them up at the same height             */
+.reel-card { position: relative; grid-template-rows: 1fr auto; }
+
+.reel-card-foot {
+  grid-column: 1 / -1;
+  align-self: end;
+  padding-top: 0.15rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  margin-top: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
 }
 
-.reel-card-reading-label {
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(245, 247, 251, 0.45);
+.reel-card-foot .reel-card-go { margin-top: 0; }
+
+/* further reading: a small toggle; the list floats over the shelf instead of
+   stretching every card in the row                                            */
+.reel-card-reading { position: static; }   /* the list sits against the card, not the toggle */
+
+.reel-card-reading-toggle {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.3rem 0.1rem;
+  font-size: 0.76rem;
+  color: rgba(var(--accent-rgb), 0.9);
+}
+
+.reel-card-reading-toggle::-webkit-details-marker { display: none; }
+
+.reel-card-reading-toggle:hover { text-decoration: underline; }
+
+.reel-card-reading-count {
+  margin-left: 0.2em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(245, 247, 251, 0.5);
+}
+
+.reel-card-reading-list {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% - 0.35rem);
+  left: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: 10px;
+  background: #11141b;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
 }
 
 .reel-card-read {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   line-height: 1.3;
-  color: rgba(var(--accent-rgb), 0.9);
+  color: rgba(var(--accent-rgb), 0.95);
   text-decoration: none;
 }
 

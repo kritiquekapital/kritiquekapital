@@ -361,13 +361,18 @@ function renderCard(entry, number, posters) {
         ${credit ? `<span class="reel-card-credit">${escapeHTML(credit)}</span>` : ""}
         <span class="reel-card-label">${escapeHTML(entry.label ?? "")}</span>
         ${entry.line ? `<span class="reel-card-line">${escapeHTML(entry.line)}</span>` : ""}
+      </div>
+      ${goto || entry.reading?.length ? `
+      <div class="reel-card-foot">
         ${goto}
         ${entry.reading?.length ? `
-        <span class="reel-card-reading">
-          <span class="reel-card-reading-label">further reading</span>
-          ${entry.reading.map(r => `<a class="reel-card-read" href="${escapeHTML(r.url)}" target="_blank" rel="noopener">${escapeHTML(r.label)}<span aria-hidden="true">↗</span></a>`).join("")}
-        </span>` : ""}
-      </div>
+        <details class="reel-card-reading">
+          <summary class="reel-card-reading-toggle">reading <span class="reel-card-reading-count">${entry.reading.length}</span></summary>
+          <div class="reel-card-reading-list">
+            ${entry.reading.map(r => `<a class="reel-card-read" href="${escapeHTML(r.url)}" target="_blank" rel="noopener">${escapeHTML(r.label)}<span aria-hidden="true">↗</span></a>`).join("")}
+          </div>
+        </details>` : ""}
+      </div>` : ""}
     </li>`;
 }
 
@@ -501,6 +506,12 @@ export function initFilmReels() {
 
   // another section can send you to a film: dispatch "film:goto" with
   // { group, piece } for a full write-up or { group, card: slug } for a small card
+  // a card's reading list floats over the shelf; a click anywhere else folds it away
+  document.addEventListener("click", event => {
+    const inside = event.target instanceof Element ? event.target.closest(".reel-card-reading") : null;
+    document.querySelectorAll(".reel-card-reading[open]").forEach(d => { if (d !== inside) d.open = false; });
+  });
+
   document.addEventListener("film:goto", event => {
     const { group = "world-cinema", piece, card } = event.detail ?? {};
     const reel = document.querySelector(".film-reel");

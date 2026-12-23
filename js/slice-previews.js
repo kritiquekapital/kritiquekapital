@@ -120,7 +120,7 @@ function writingCells() {
 
 // pick: the skills shown on the resume slice (each must appear in the resume's skills list)
 const RESUME_SKILLS = [
-  "SQL -- In Progress", "Microsoft Office Suite & Excel -- Advanced", "Data Visualization",
+  "SQL – In Progress", "Microsoft Office Suite & Excel – Advanced", "Data Visualization",
   "Market & Portfolio Analysis", "Portfolio Risk Controls", "HTML, CSS & JavaScript",
   "Inventory & Resource Management", "Photography", "Research & Systems Analysis"
 ];
@@ -135,7 +135,7 @@ function resumeCells() {
   const mods = resumeSection.modules;
   const byType = t => mods.filter(m => m.type === t);
   const listCard = title => mods.find(m => m.type === "list-card" && m.title === title)?.items ?? [];
-  const allSkills = strings(byType("resume-skills")).join(" | ");
+  const allSkills = strings(byType("resume-skills")).join(" | ").replace(/\u00a0/g, " ");   // the resume keeps each dash on the word before it with a no-break space
   const units = [];                                      // a logo stays next to its name
   const text = (t, size, tone, weight = 500) => ({ kind: "text", text: t, size, tone, weight, w: textWidth(t, size) });
   const logo = (src, w = 6) => ({ kind: "logo", src, w });

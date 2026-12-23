@@ -228,15 +228,18 @@
   .take-figure img { max-height: 320px; border-radius: 10px; }
 }
 
-/* ── Film tiles beside an essay's summary (link to the film section) ────── */
-/* an upright tile floated right, so the summary and opening text wrap beside it */
+/* ── Film tiles in an essay's details, above works cited ────────────────── */
+/* side card on desktop, end note on phones; links to the film section        */
 .writing-films {
-  float: right;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.1rem 0 0.2rem;
+}
+
+.writing-films-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
   gap: 0.6rem;
-  width: 150px;
-  margin: 0.2rem 0 1rem 1.4rem;
 }
 
 .writing-film {
@@ -299,13 +302,6 @@
   padding: 0 0.15rem;
 }
 
-.writing-film-kicker {
-  font-size: 0.6rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(245, 247, 251, 0.45);
-}
-
 .writing-film-title {
   font-weight: 600;
   line-height: 1.2;
@@ -324,10 +320,7 @@
   color: rgb(var(--accent-rgb, 143, 214, 255));
 }
 
-@media (max-width: 700px) {
-  .writing-films {
-    width: 112px;
-    margin-left: 0.9rem;
-  }
-  .writing-film-kicker { display: none; }
+@media (max-width: 760px) {
+  .writing-films { margin-top: 0; }
+  .writing-films-row { grid-template-columns: repeat(auto-fill, minmax(120px, 140px)); }
 }

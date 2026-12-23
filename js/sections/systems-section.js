@@ -89,7 +89,7 @@ export const systemsSection = {
           codeSnippet: {
             label: "the market rules live in SQL",
             code:
-`-- Fiery run: price at least 2x its 90-day VWAP for 5 days in a row
+`– Fiery run: price at least 2x its 90-day VWAP for 5 days in a row
 MIN(w.price / NULLIF(w.vwap_90, 0)) OVER (PARTITION BY w.artist ORDER BY w.day
     ROWS BETWEEN 4 PRECEDING AND CURRENT ROW) >= 2 AS fiery,
 CASE
@@ -169,8 +169,8 @@ END AS tier`,
           codeSnippet: {
             label: "speed-blind expected outs",
             code:
-`-- League out rate per bucket, built without Simpson
--- so he can't grade himself.
+`– League out rate per bucket, built without Simpson
+– so he can't grade himself.
 CREATE TABLE gb_bucket_fine AS
 SELECT season, ev_bin, la_bin, spray_bin,
        COUNT(*) AS n, AVG(is_out) AS out_rate
@@ -455,7 +455,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
           title: "ideo.cam Analytics SQL",
           thumbArt: "events",
           image: null,
-          hook: "ideo.cam is a site I designed, coded, and host myself -- so when I wanted to understand how people actually interact with it, I built a SQL analytics stack too.",
+          hook: "ideo.cam is a site I designed, coded, and host myself – so when I wanted to understand how people actually interact with it, I built a SQL analytics stack too.",
             writeupLink: {
               label: "read the full technical write-up",
               href: "#"
@@ -470,7 +470,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
           takeaways: [
             "The Kiss Button is the most-used feature on the site: 71.7% of engaged visits clicked it.",
             "The Photo Gallery isn't far behind: 56.5% of engaged visits browsed the respective camera rolls.",
-            "Mobile is the best-engaging device on the site, ahead of desktop -- 70.9% of mobile visits took a real action.",
+            "Mobile is the best-engaging device on the site, ahead of desktop – 70.9% of mobile visits took a real action.",
             "Instagram drives over a third of total traffic (86 of 247 visits)",
             "Bot, dev testing and spam-referral traffic isn't deleted from the model; it's identified and labeled."
           ],

@@ -9,7 +9,7 @@ export const musicSection = {
           id: "this-charming-man",
           label: "this charming man",
           eyebrow: "Everyone But Him",
-          title: "The Smiths -- This Charming Man",
+          title: "The Smiths – This Charming Man",
           dek: "On one person at two distances form the same vanishing point.",
           video: {
             title: "music video",
@@ -59,10 +59,10 @@ export const musicSection = {
               label: "reading I",
               title: "Everyone But Him",
               paragraphs: [
-                "This Charming Man presents itself as a seduction and ends as something far darker -- the complete portrait of a self that elected its own erasure one small choice at a time. The charming man and the boy on the hillside are not two people. They are one person at different distances from the same vanishing point. The boy still has a bicycle, a ring, and a body particular enough to be stranded. The charming man has shed all of that -- the particularity, the weight, the prior commitments -- until what remains is pure function. The encounter between them isn't seduction. It's a person meeting their own future and recognizing it. The desire that moves between them isn't external. It's the self being drawn toward what it is already becoming.",
-                "The charming man isn't a villain, isn't a predator in any dramatic sense, is simply what remains when everything that made genuine contact possible has been returned along with the ring. The encounter on the hillside isn't the story. It's one iteration of a loop that has no origin and no end, the charming man himself having once been the boy with the punctured bicycle, shaped by his own hillside, now passing the pattern forward through the only thing he has left -- the gravity of the blank center dressed in leather and ease.",
-                "The song's genius is structural. The repetition enacts the thesis. The charm that deadens its own meaning, the words that drain across three passes until they're just sound, the smoothness that leaves no friction for anything real to catch on -- Morrissey doesn't explain any of this, he just lets the song do what the man does. Consume itself into flatness and keep going.",
-                "Underneath it is the oldest human question the floating rock never answers -- what do you build around the wanting. This is one answer. Shed everything that complicates it, return every ring, get in every car, keep tasting because the tasting is the only thing left and stopping would mean meeting the blank center with nothing there to meet it. Not suffering. Not even loneliness. Just the mechanism still running in the empty house, moving toward the next hillside, the next briefly luminous thing to draw close and leave a little darker.",
+                "This Charming Man presents itself as a seduction and ends as something far darker – the complete portrait of a self that elected its own erasure one small choice at a time. The charming man and the boy on the hillside are not two people. They are one person at different distances from the same vanishing point. The boy still has a bicycle, a ring, and a body particular enough to be stranded. The charming man has shed all of that – the particularity, the weight, the prior commitments – until what remains is pure function. The encounter between them isn't seduction. It's a person meeting their own future and recognizing it. The desire that moves between them isn't external. It's the self being drawn toward what it is already becoming.",
+                "The charming man isn't a villain, isn't a predator in any dramatic sense, is simply what remains when everything that made genuine contact possible has been returned along with the ring. The encounter on the hillside isn't the story. It's one iteration of a loop that has no origin and no end, the charming man himself having once been the boy with the punctured bicycle, shaped by his own hillside, now passing the pattern forward through the only thing he has left – the gravity of the blank center dressed in leather and ease.",
+                "The song's genius is structural. The repetition enacts the thesis. The charm that deadens its own meaning, the words that drain across three passes until they're just sound, the smoothness that leaves no friction for anything real to catch on – Morrissey doesn't explain any of this, he just lets the song do what the man does. Consume itself into flatness and keep going.",
+                "Underneath it is the oldest human question the floating rock never answers – what do you build around the wanting. This is one answer. Shed everything that complicates it, return every ring, get in every car, keep tasting because the tasting is the only thing left and stopping would mean meeting the blank center with nothing there to meet it. Not suffering. Not even loneliness. Just the mechanism still running in the empty house, moving toward the next hillside, the next briefly luminous thing to draw close and leave a little darker.",
                 "That's what the repetition says is lost. Not named, not grieved. Just demonstrated, from outside, to everyone but him."
               ]
             }
@@ -72,7 +72,7 @@ export const musicSection = {
           id: "oh-mama",
           label: "oh mama",
           eyebrow: "Get On In It",
-          title: "Milky Chance -- Oh Mama",
+          title: "Milky Chance – Oh Mama",
           dek: "On release, idealization, and what has to be shed for love to survive.",
           video: {
             title: "music video",
@@ -129,11 +129,11 @@ export const musicSection = {
               label: "reading II",
               title: "Get On In It",
               paragraphs: [
-                "\"I think this song basically is about the moment when you start realizing that letting go would have been much better and easier. To get on in the relationship instead of holding on to something which is obviously not going anywhere anymore.\" -- Clemens Rehbein",
-                "The conventional reading stops at letting go and hears a breakup. But Clemens doesn't say leave. He says get on in. The letting go is not an exit. It is a shed -- something released inside the relationship so the relationship itself can move. What isn't going anywhere isn't the person. It's the idea.",
-                "\"Oh Mama\" is a song about idealized love as rupture. The fantasy doesn't sustain the relationship -- it is what's destroying it. The blue-eyed naivety, the love functioning as remedy, economically -- these aren't romantic images, they're an autopsy of a conception of love that was never going to survive contact with an actual person. \"As strong as the force of your fantasy\" is the diagnostic center, clinical where the rest of the song is searching.",
-                "The chorus projects forward -- when we get old, we'll know it was better letting it go, why couldn't it be easier to see. This is not nostalgia. It is two people inside something still happening, already imagining the hindsight they can't act on yet. Knowledge was never the obstacle. They essentially had it. The fantasy was simply more powerful than the knowing.",
-                "And underneath all of it, the address -- mama. Not sentimental, not incidental. The thesis. She is who taught him what love actually is, before he knew what it was supposed to look like. Before the idea of it arrived and began crowding out the experience. The one love that required no fantasy to sustain it, that simply was. He reaches toward her not for comfort but for the template -- the proof that the thing he's chasing already existed, and that he learned it before he learned to idealize it.",
+                "\"I think this song basically is about the moment when you start realizing that letting go would have been much better and easier. To get on in the relationship instead of holding on to something which is obviously not going anywhere anymore.\" – Clemens Rehbein",
+                "The conventional reading stops at letting go and hears a breakup. But Clemens doesn't say leave. He says get on in. The letting go is not an exit. It is a shed – something released inside the relationship so the relationship itself can move. What isn't going anywhere isn't the person. It's the idea.",
+                "\"Oh Mama\" is a song about idealized love as rupture. The fantasy doesn't sustain the relationship – it is what's destroying it. The blue-eyed naivety, the love functioning as remedy, economically – these aren't romantic images, they're an autopsy of a conception of love that was never going to survive contact with an actual person. \"As strong as the force of your fantasy\" is the diagnostic center, clinical where the rest of the song is searching.",
+                "The chorus projects forward – when we get old, we'll know it was better letting it go, why couldn't it be easier to see. This is not nostalgia. It is two people inside something still happening, already imagining the hindsight they can't act on yet. Knowledge was never the obstacle. They essentially had it. The fantasy was simply more powerful than the knowing.",
+                "And underneath all of it, the address – mama. Not sentimental, not incidental. The thesis. She is who taught him what love actually is, before he knew what it was supposed to look like. Before the idea of it arrived and began crowding out the experience. The one love that required no fantasy to sustain it, that simply was. He reaches toward her not for comfort but for the template – the proof that the thing he's chasing already existed, and that he learned it before he learned to idealize it.",
                 "The antidote isn't less love. It's the kind mama already gave him.",
                 "Clemens handed the reading in three words. Get on in. The song was never about leaving. It was about what you have to release to stay."
               ]
@@ -144,7 +144,7 @@ export const musicSection = {
           id: "ur-in-my-head-again",
           label: "ur in my head again",
           eyebrow: "Possessed, Not Set Free",
-          title: "Funeral -- ur in my head again",
+          title: "Funeral – ur in my head again",
           dek: "On intoxication, borrowed strength, and the self it overtakes.",
           video: {
             title: "music video",
@@ -207,7 +207,7 @@ export const musicSection = {
             "But that's just me",
             "[Outro]",
             "That's just me, that's just me, just me, that's just me",
-            "I'll-I'll --",
+            "I'll-I'll –",
             ]
           },
           analysisSeries: [
