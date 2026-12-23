@@ -109,7 +109,8 @@ function takeFromAddress() {
 
 // ── Copy link ───────────────────────────────────────────────────────────────
 // A small "copy link" sits on each writing piece (in its side card and at its
-// end), each take, film write-up and systems project. It copies
+// end), each take, film write-up, film card, creative series and systems
+// project. It copies
 // kritiquekapital.com/#<coordinate>.
 
 const linkFor = coord => SITE + "#" + coord.split("/").map(encodeURIComponent).join("/");
@@ -212,6 +213,30 @@ function decorate() {
       "reel-card-go"
     )));
   });
+
+  // film: every small card gets its own link too, at the end of its text
+  panelOf("film")?.querySelectorAll("[data-reel-group] [data-reel-card]").forEach(card => {
+    const group = card.closest("[data-reel-group]")?.dataset.reelGroup;
+    const body = card.querySelector(".reel-card-body");
+    if (!group || !card.dataset.reelCard || !body) return;
+    const coord = `film/${group}/${card.dataset.reelCard}`;
+    if (body.querySelector(":scope > .kk-copy-link")?.dataset.kkCopy === coord) return;
+    place(body, coord);
+    body.querySelector(":scope > .kk-copy-link")?.classList.add("kk-copy-link--card");
+  });
+
+  // creative: the series that's showing, under its name in the info card
+  const creative = panelOf("creative");
+  const tab = creative?.querySelector(".slideshow-series-tab.is-active");
+  const label = creative?.querySelector(".slideshow-series-label");
+  if (tab && label) {
+    const coord = `creative/${slug(tab.textContent)}`;
+    if (label.nextElementSibling?.dataset?.kkCopy !== coord) {
+      if (label.nextElementSibling?.classList.contains("kk-copy-link")) label.nextElementSibling.remove();
+      label.after(copyButton(coord));
+      label.nextElementSibling.setAttribute("aria-label", "copy a link to this series");
+    }
+  }
 
   // systems: the open project page
   const detail = panelOf("systems")?.querySelector(".systems-detail-shell.is-active");
@@ -363,9 +388,12 @@ function init() {
     if (pending) return;
     pending = requestAnimationFrame(() => { pending = 0; decorate(); });
   });
-  ["writing", "film", "systems"].forEach(section => {
+  ["writing", "film", "systems", "creative"].forEach(section => {
     const panel = panelOf(section);
-    if (panel) observer.observe(panel, { childList: true, subtree: true });
+    // creative switches series by moving a class between tabs, so watch that too
+    if (panel) observer.observe(panel, section === "creative"
+      ? { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] }
+      : { childList: true, subtree: true });
   });
   decorate();
 

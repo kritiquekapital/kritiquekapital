@@ -26,8 +26,13 @@
 // appear in its slice on the wheel, and its stars in the sky.
 
 import { creativeSection } from "./sections/creative-section.js";
-import { track }           from "./analytics.js";
+import { track, analyticsAllowed } from "./analytics.js";
 import { pieces, known, VERSION, codeOf, angleOf, readPath, skySVG } from "./sky.js";
+
+// The .oConstellations collector (a Cloudflare Worker, see the .oConstellations
+// repo's collector/worker.js). Each trail also goes there, so the weekly run can
+// draw it. Leave it empty to send trails to Umami only.
+const COLLECTOR = "https://floral-haze-1e6d.kritiquekapital.workers.dev/trail";
 
 const KEY = "kkTrail";
 const MAX = 200;
@@ -62,12 +67,20 @@ function report() {
   if (trail.length < 2) return;
   // wait a moment, so a quick run of opens sends one update, not several
   reportTimer = setTimeout(() => {
-    track("constellation", {
-      visit,
-      stops: trail.length,
-      path: trail.map(codeOf).filter(Boolean).join("."),
-      v: VERSION
-    });
+    const path = trail.map(codeOf).filter(Boolean).join(".");
+    track("constellation", { visit, stops: trail.length, path, v: VERSION });
+    // same rules as the analytics (kritiquekapital.com only, Cam's quiet
+    // switch), and nothing at all for visitors with Do Not Track on
+    const dnt = navigator.doNotTrack === "1" || window.doNotTrack === "1";
+    if (COLLECTOR && analyticsAllowed() && !dnt) {
+      fetch(COLLECTOR, {
+        method: "POST",
+        body: JSON.stringify({ visit, path: path.split(".").slice(-200).join(".") }),
+        headers: { "Content-Type": "text/plain" },
+        keepalive: true,
+        credentials: "omit"
+      }).catch(() => {});
+    }
   }, 1500);
 }
 

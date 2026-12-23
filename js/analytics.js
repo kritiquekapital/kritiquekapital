@@ -17,7 +17,7 @@ if (typeof window !== "undefined") {
   });
 }
 
-function analyticsAllowed() {
+export function analyticsAllowed() {
   if (typeof window !== "undefined" && localStorage.getItem("camPref") === "quiet") {
     return false;
   }
