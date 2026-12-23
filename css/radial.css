@@ -73,6 +73,9 @@ button {
   width: 100%;
   height: 100dvh;
   overflow: hidden;
+  /* clip, not just hide: a tap on something near the edge (the song pill when
+     it's tucked) can't slide the whole view sideways to show it */
+  overflow: clip;
   isolation: isolate;
   cursor: grab;
   touch-action: none;

@@ -1621,3 +1621,171 @@
     padding-bottom: calc(14px + 64px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* The end note: the piece's details under its last paragraph or slide. Phones
+   only; desktop shows the same details in the side card. */
+.writing-end-card {
+  display: none;
+}
+
+/* Phones: the song is a small pill in the bottom right corner (album art, then
+   play). js/renderers/writing.js bindCompanionPill tucks it into the right edge
+   while you read (.is-tucked) and moves it out of the way at the end note
+   (.is-away). Opening it still grows it into the full sheet.                  */
+@media (max-width: 760px) {
+  .section-panel.panel-writing .writing-meta-card:has(.writing-companion:not(.is-open)) {
+    left: auto;
+    right: 10px;
+    width: auto;
+    padding: 0 4px 0 0;
+    border-radius: 999px;
+    overflow: hidden;
+    transform: none;
+    transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease;
+  }
+
+  .panel-writing .writing-meta-card:has(.writing-companion:not(.is-open)) .writing-meta-inner {
+    padding: 0;
+  }
+
+  .panel-writing .writing-companion:not(.is-open) .writing-companion-bar {
+    margin: 0;
+    padding: 0;
+  }
+
+  .panel-writing .writing-meta-card .writing-companion:not(.is-open) .writing-companion-expand {
+    order: -1;
+    flex: 0 0 62px;
+    width: 62px;
+    padding: 0;
+  }
+
+  .panel-writing .writing-companion:not(.is-open) .writing-companion-bar-text,
+  .panel-writing .writing-companion:not(.is-open) .writing-companion-chevron {
+    display: none;
+  }
+
+  .panel-writing .writing-meta-card .writing-companion:not(.is-open) .writing-companion-frame {
+    top: 9px;
+    left: 8px;
+  }
+
+  /* tucked: only a thin tab of the album art shows at the right edge */
+  .section-panel.panel-writing .writing-meta-card.is-tucked:has(.writing-companion:not(.is-open)) {
+    transform: translateX(calc(100% - 12px));
+  }
+
+  .section-panel.panel-writing .writing-meta-card.is-away:has(.writing-companion:not(.is-open)) {
+    transform: translateX(calc(100% + 24px));
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* tucked while the song plays: little moving bars on the tab */
+  .section-panel.panel-writing .writing-meta-card.is-tucked:has(.writing-companion.is-playing:not(.is-open))::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    z-index: 4;
+    width: 13px;
+    height: 14px;
+    margin-top: -7px;
+    background:
+      linear-gradient(#f5f7fb, #f5f7fb) 0 100% / 3px 40% no-repeat,
+      linear-gradient(#f5f7fb, #f5f7fb) 50% 100% / 3px 85% no-repeat,
+      linear-gradient(#f5f7fb, #f5f7fb) 100% 100% / 3px 60% no-repeat;
+    filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.8));
+    animation: pill-bars 0.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes pill-bars {
+    to { background-size: 3px 95%, 3px 35%, 3px 80%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .section-panel.panel-writing .writing-meta-card:has(.writing-companion:not(.is-open)) { transition: none; }
+    .section-panel.panel-writing .writing-meta-card.is-tucked::after { animation: none; }
+  }
+
+  /* entries with no song have nothing to show in a pill: their details are in the end note */
+  .section-panel.panel-writing .writing-meta-card:has(.writing-companion.is-bare) {
+    display: none;
+  }
+
+  /* opened: the video and the note on the song; the rest is in the end note */
+  .panel-writing .writing-meta-card .writing-companion.is-open ~ .writing-meta-fields,
+  .panel-writing .writing-meta-card .writing-companion.is-open ~ .writing-meta-tags,
+  .panel-writing .writing-meta-card .writing-companion.is-open ~ .writing-meta-note,
+  .panel-writing .writing-meta-card .writing-companion.is-open ~ .writing-meta-sources {
+    display: none;
+  }
+
+  .panel-writing .writing-meta-card .writing-companion.is-open .writing-companion-frame {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+  }
+
+  .panel-writing .writing-meta-card .writing-companion.is-open .writing-companion-why {
+    grid-row: auto;
+  }
+
+  /* the end note */
+  .panel-writing .writing-end-card {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 2.4rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .panel-writing .writing-pres-track .writing-end-card {
+    margin-top: 1rem;
+    padding-inline: 8px;
+  }
+
+  .writing-end-song {
+    appearance: none;
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .writing-end-song-title {
+    font-weight: 600;
+    color: #f5fbff;
+  }
+
+  .writing-end-song-by {
+    font-size: var(--type-small);
+    color: rgba(245, 247, 251, 0.6);
+  }
+
+  .writing-end-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem 1.2rem;
+    margin: 0;
+  }
+
+  .writing-end-field,
+  .writing-end-field dd {
+    margin: 0;
+  }
+
+  .writing-end-note {
+    margin: 0;
+    font-size: var(--type-small);
+    font-style: italic;
+    line-height: 1.55;
+    color: rgba(245, 247, 251, 0.6);
+  }
+}

@@ -115,6 +115,7 @@ function renderWritingBody(entry = {}) {
             .map(item => `<div class="writing-block">${[item].flat().map(renderWritingBlock).join("")}</div>`)
             .join("")}
         </div>
+        ${renderWritingEndCard(entry)}
       </div>
     </div>
   `;
@@ -189,6 +190,7 @@ function renderTakesBody(entry = {}) {
               </section>`)
             .join("")}
         </div>
+        ${renderWritingEndCard(entry)}
       </div>
     </div>
   `;
@@ -325,6 +327,49 @@ function showEyebrow(entry, seriesLabel = "") {
   return Boolean(entry.eyebrow) && clean(entry.eyebrow) !== clean(seriesLabel);
 }
 
+// Phones: the piece's details sit under its last paragraph (or last slide) as an
+// end note, so the song pill can stay small. Desktop keeps them in the side card.
+function renderWritingEndCard(entry = {}) {
+  const media  = entry.companion?.src ? entry.companion : null;
+  const tags   = Array.isArray(entry.tags) ? entry.tags : [];
+  const fields = [
+    { label: "author",      value: entry.author      ?? null },
+    { label: "form",        value: entry.form        ?? null },
+    { label: "subject",     value: entry.subject     ?? null },
+    { label: "publication", value: entry.publication ?? null },
+    { label: "year",        value: entry.year        ?? null },
+  ].filter(f => f.value);
+  if (!fields.length && !tags.length && !entry.note && !entry.sources?.length && !media) return "";
+
+  return `
+    <footer class="writing-end-card">
+      ${media
+        ? `<button class="writing-end-song" type="button" data-open-companion>
+             <span class="writing-meta-label">companion piece</span>
+             <span class="writing-end-song-title">${escapeHTML(media.title ?? "")}</span>
+             <span class="writing-end-song-by">${escapeHTML(companionCredit(media))}</span>
+           </button>`
+        : ""}
+      ${fields.length
+        ? `<dl class="writing-end-fields">
+             ${fields
+               .map(f => `
+                 <div class="writing-end-field">
+                   <dt class="writing-meta-label">${escapeHTML(f.label)}</dt>
+                   <dd class="writing-meta-value">${escapeHTML(f.value)}</dd>
+                 </div>`)
+               .join("")}
+           </dl>`
+        : ""}
+      ${entry.note ? `<p class="writing-end-note">${escapeHTML(entry.note)}</p>` : ""}
+      ${tags.length
+        ? `<div class="writing-meta-tags">${tags.map(tag => `<span class="writing-meta-tag">${escapeHTML(tag)}</span>`).join("")}</div>`
+        : ""}
+      ${renderWritingSources(entry.sources)}
+    </footer>
+  `;
+}
+
 function renderWritingMeta(entry = {}, seriesLabel = "") {
   const tags = Array.isArray(entry.tags) ? entry.tags : [];
 
@@ -417,6 +462,7 @@ function renderPresentationBody(entry = {}) {
     <div class="writing-pres-viewer">
       <div class="writing-pres-track">
         ${slides.map((slide, index) => renderSlide(slide, index)).join("")}
+        ${renderWritingEndCard(entry)}
       </div>
 
       <button class="writing-pres-arrow writing-pres-arrow-prev" type="button" aria-label="previous slide" disabled>
@@ -628,6 +674,71 @@ function bindPresentationArrows(scope = document) {
 
 // Drives the YouTube player beside an entry: play/pause from the phone bar, expand
 // for details, and optional cues that swap the video at given paragraphs.
+// Phones: the song is a small pill in the bottom right corner. While you read
+// (about 3 seconds with no scrolling) it tucks into the screen edge, leaving a
+// thin tab of the album art; a tap on the tab or a quick flick brings it back.
+// It steps aside for good once the end note, which names the song too, is in view.
+const PILL_TUCK_MS   = 3000;
+const PILL_FLICK_PX_MS = 1.2; // scroll speed that counts as a flick
+
+function bindCompanionPill(scope = document) {
+  if (!window.matchMedia("(max-width: 760px)").matches) return;
+  const companion = scope.querySelector(".writing-companion:not(.is-bare)");
+  const card      = companion?.closest(".writing-meta-card");
+  if (!companion || !card) return;
+  const scroller  = scope.querySelector(".writing-body-scroll, .writing-pres-viewer");
+  const endCard   = scope.querySelector(".writing-end-card");
+
+  let timer = 0;
+  const isOpen = () => companion.classList.contains("is-open");
+  const tuck   = () => { if (!isOpen()) card.classList.add("is-tucked"); };
+  const show   = () => {
+    card.classList.remove("is-tucked");
+    clearTimeout(timer);
+    timer = setTimeout(tuck, PILL_TUCK_MS);
+  };
+
+  // a tap on the tucked tab brings the pill out instead of pressing what's under it
+  card.addEventListener("click", event => {
+    if (!card.classList.contains("is-tucked")) return;
+    event.preventDefault();
+    event.stopPropagation();
+    show();
+  }, true);
+
+  let lastTop = scroller?.scrollTop ?? 0, lastTime = performance.now();
+  scroller?.addEventListener("scroll", () => {
+    const now = performance.now();
+    const speed = Math.abs(scroller.scrollTop - lastTop) / Math.max(1, now - lastTime);
+    lastTop = scroller.scrollTop;
+    lastTime = now;
+    if (speed > PILL_FLICK_PX_MS) { show(); return; }
+    clearTimeout(timer);
+    timer = setTimeout(tuck, PILL_TUCK_MS);
+  }, { passive: true });
+
+  // opening keeps it out; a new song at a cue peeks it out for a moment
+  new MutationObserver(() => {
+    if (isOpen()) { clearTimeout(timer); card.classList.remove("is-tucked"); }
+    else if (companion.classList.contains("is-cue")) show();
+    else { clearTimeout(timer); timer = setTimeout(tuck, PILL_TUCK_MS); }
+  }).observe(companion, { attributes: true, attributeFilter: ["class"] });
+
+  if (endCard && scroller && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      card.classList.toggle("is-away", entry.isIntersecting && !isOpen());
+    }, { root: scroller, threshold: 0.15 }).observe(endCard);
+  }
+
+  // the end note's song line opens the player
+  scope.querySelector("[data-open-companion]")?.addEventListener("click", () => {
+    card.classList.remove("is-away", "is-tucked");
+    if (!isOpen()) companion.querySelector(".writing-companion-expand")?.click();
+  });
+
+  timer = setTimeout(tuck, PILL_TUCK_MS);
+}
+
 function bindCompanion(scope = document, companionData = null) {
   const companion = scope.querySelector(".writing-companion");
   const expandBtn = companion?.querySelector(".writing-companion-expand");
@@ -852,6 +963,7 @@ const renderEntry = (index, subIndex = 0) => {
   bindPresentationArrows(stageShell);
   bindTakes(stageShell);
   bindCompanion(stageShell, activeEntry.companion);
+  bindCompanionPill(stageShell);
   attachTabListeners();
 
   const scrollEl = stageShell.querySelector(".writing-body-scroll");
