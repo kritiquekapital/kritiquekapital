@@ -377,8 +377,9 @@ function renderWritingEndCard(entry = {}) {
             const many  = songs.length > 1;
             return `
               <div class="writing-end-songs" data-song-count="${songs.length}">
-                <button class="writing-end-song" type="button" data-open-companion>
+                <button class="writing-end-song" type="button" data-end-play aria-label="play">
                   <span class="writing-end-video" aria-hidden="true"></span>
+                  <span class="writing-end-song-play" aria-hidden="true"></span>
                   <span class="writing-meta-label">${many ? `companion piece <span class="writing-end-song-count">1 of ${songs.length}</span>` : "companion piece"}</span>
                   <span class="writing-end-song-title">${escapeHTML(media.title ?? "")}</span>
                   <span class="writing-end-song-by">${escapeHTML(companionCredit(media))}</span>
@@ -877,11 +878,18 @@ function bindCompanionPill(scope = document) {
     }
   }
 
-  // the end note's song line opens the player
-  scope.querySelector("[data-open-companion]")?.addEventListener("click", () => {
-    card.classList.remove("is-away", "is-tucked");
-    if (!isOpen()) companion.querySelector(".writing-companion-expand")?.click();
-  });
+  // the end note's song card plays and pauses, and does nothing else
+  const endPlay = scope.querySelector("[data-end-play]");
+  if (endPlay) {
+    endPlay.addEventListener("click", () => companion.querySelector(".writing-companion-play")?.click());
+    const sync = () => {
+      const on = companion.classList.contains("is-playing") && !companion.classList.contains("is-muted");
+      endPlay.classList.toggle("is-playing", on);
+      endPlay.setAttribute("aria-label", on ? "pause" : "play");
+    };
+    new MutationObserver(sync).observe(companion, { attributes: true, attributeFilter: ["class"] });
+    sync();
+  }
 
   // start when the writing section is on screen (it's built before it opens),
   // and show the song again each time the section is opened

@@ -1838,6 +1838,30 @@
     background: #000;
   }
 
+  /* play and pause on the end note's song card */
+  .writing-end-song {
+    position: relative;
+    padding-right: 3rem;
+  }
+
+  .writing-end-song > .writing-end-song-play {
+    position: absolute;
+    right: 0.95rem;
+    top: 50%;
+    width: 14px;
+    height: 16px;
+    margin-top: -8px;
+    background: #f5f7fb;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .writing-end-song.is-playing > .writing-end-song-play {
+    clip-path: none;
+    background:
+      linear-gradient(#f5f7fb, #f5f7fb) left / 35% 100% no-repeat,
+      linear-gradient(#f5f7fb, #f5f7fb) right / 35% 100% no-repeat;
+  }
+
   .writing-end-songs {
     display: grid;
     gap: 0.6rem;
