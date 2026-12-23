@@ -175,3 +175,55 @@
 
   .take-works.is-several { grid-template-columns: 1fr; }
 }
+
+/* ── Pictures inside a take ─────────────────────────────────────────────── */
+.take-figure {
+  margin: 0.4rem 0 1.4rem;
+}
+
+.take-figure img {
+  display: block;
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.take-figure-caption {
+  margin-top: 0.55rem;
+  font-size: var(--type-small, 0.85rem);
+  line-height: 1.5;
+  color: rgba(245, 247, 251, 0.55);
+  font-style: italic;
+}
+
+/* ── Link buttons in a presentation's side panel (project site, charts) ─── */
+.writing-pres-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.writing-pres-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.8rem;
+  border: 1px solid rgba(var(--accent-rgb, 143, 214, 255), 0.45);
+  border-radius: 999px;
+  font-size: var(--type-small, 0.85rem);
+  color: rgb(var(--accent-rgb, 143, 214, 255));
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.writing-pres-link:hover,
+.writing-pres-link:focus-visible {
+  background: rgba(var(--accent-rgb, 143, 214, 255), 0.12);
+}
+
+@media (max-width: 760px) {
+  .take-figure img { max-height: 320px; border-radius: 10px; }
+}
