@@ -76,8 +76,10 @@ export function travelTo(coord) {
   // a guided route (#route/<name>), the hidden route builder (#route-builder)
   // or the hidden constellation viewer (#constellation)
   const raw = String(coord ?? "").replace(/^#?\/?/, "");
-  if (/^constellation\/?$/i.test(raw)) {
-    document.dispatchEvent(new CustomEvent("kk:constellation"));
+  // (#constellation, or #constellation/<path> to open straight on one sky)
+  if (/^constellation(\/|$)/i.test(raw)) {
+    const path = raw.replace(/^constellation\/?/i, "");
+    document.dispatchEvent(new CustomEvent("kk:constellation", { detail: { path } }));
     return true;
   }
   if (/^route-builder\/?$/i.test(raw)) {

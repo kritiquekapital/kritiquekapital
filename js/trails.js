@@ -10,75 +10,28 @@
 // the site's analytics rules: kritiquekapital.com only, nothing for visitors
 // with Do Not Track on or with Cam's quiet switch set.
 //
-// Cam's hidden viewer, kritiquekapital.com/#constellation, redraws any
-// recorded path as the wheel looks on a desktop and saves it as a picture.
+// Cam's hidden sky page, kritiquekapital.com/#constellation, draws any
+// recorded path as a constellation in a night sky and saves it as a picture
+// (#constellation/<path> opens straight on one). The drawing itself lives in
+// js/sky.js, which never touches the page, so a script can draw the same sky.
 //
 // Pieces: writing pieces, film write-ups (not the small cards, so the film
 // slice stays readable), systems projects and creative series. Music sits
 // behind construction tape and resume has no pieces, so they get no ticks.
 //
-// Adding pieces to a section needs nothing here: the lists below come from the
-// section data, and each slice re-spaces its ticks. A new section (or music,
-// once it opens) needs two small things below: a line in listPieces() that
-// lists its pieces as coordinates, and a case in shownPiece() that says which
-// piece is showing. Its ticks then appear in its slice on the wheel.
+// Adding pieces to a section needs nothing here: the lists come from the
+// section data (js/sky.js), and each slice re-spaces its ticks. A new section
+// (or music, once it opens) needs a line in listPieces() in js/sky.js and a
+// case in shownPiece() below that says which piece is showing. Its ticks then
+// appear in its slice on the wheel, and its stars in the sky.
 
-import { writingSection }  from "./sections/writing-section.js";
-import { filmSection }     from "./sections/film-section.js";
-import { systemsSection }  from "./sections/systems-section.js";
 import { creativeSection } from "./sections/creative-section.js";
 import { track }           from "./analytics.js";
+import { pieces, known, VERSION, codeOf, angleOf, readPath, skySVG } from "./sky.js";
 
 const KEY = "kkTrail";
 const MAX = 200;
 const SVG = "http://www.w3.org/2000/svg";
-
-// ── every piece, in its section's order ─────────────────────────────────────
-
-const pieces = { writing: [], film: [], systems: [], creative: [] };
-
-(function listPieces() {
-  const walk = list => (list ?? []).forEach(entry => {
-    if (!entry) return;
-    if (entry.id) pieces.writing.push(`writing/${entry.id}`);
-    walk(entry.entries);
-  });
-  (writingSection.modules ?? []).forEach(module => walk(module.entries));
-
-  (filmSection.modules ?? []).forEach(module => (module.groups ?? []).forEach(group =>
-    (group.pieces ?? []).forEach(piece => pieces.film.push(`film/${group.id}/${piece.id}`))));
-
-  (systemsSection.modules ?? []).forEach(module => (module.entries ?? []).forEach(entry => {
-    if (entry.id) pieces.systems.push(`systems/${entry.id}`);
-  }));
-
-  (creativeSection.modules ?? []).forEach(module => (module.series ?? []).forEach(series => {
-    if (series.id) pieces.creative.push(`creative/${series.id}`);
-  }));
-})();
-
-const known = new Set(Object.values(pieces).flat());
-
-// A recorded path is a short code per stop, like "k3f9a.0qz1m". Each code is
-// worked out from the piece's own coordinate (writing/<id>, film/<group>/<id>
-// ...), not from its place in a list, so adding, removing or reordering pieces
-// never changes an old path. Only renaming a piece's id breaks its code, the
-// same way it breaks a share link. VERSION is just the size of each list, for
-// reference.
-const VERSION = Object.keys(pieces).map(s => `${s[0]}${pieces[s].length}`).join(".");
-
-function codeOf(coord) {
-  // FNV-1a, 32 bits, written in base 36 and kept to 5 characters
-  let h = 0x811c9dc5;
-  for (let i = 0; i < coord.length; i++) {
-    h ^= coord.charCodeAt(i);
-    h = Math.imul(h, 0x01000193) >>> 0;
-  }
-  return h.toString(36).padStart(7, "0").slice(-5);
-}
-
-const byCode = new Map([...known].map(coord => [codeOf(coord), coord]));
-const coordOf = code => byCode.get(String(code).trim().toLowerCase()) ?? null;
 
 // creative series by the label on their tab
 const seriesByLabel = new Map();
@@ -159,14 +112,13 @@ function build() {
     const slice = sliceOf(section);
     const slot = Number(slice?.dataset.slot ?? 0);
     if (!slot || !list.length) return;
-    const start = -90 + 60 * (slot - 1);
     // the ticks live inside the slice, so they move and light up with it on hover
     const group = document.createElementNS(SVG, "g");
     group.setAttribute("class", "trail-ticks");
     group.setAttribute("aria-hidden", "true");
     slice.append(group);
-    list.forEach((coord, i) => {
-      const angle = (start + 60 * (i + 0.5) / list.length) * Math.PI / 180;
+    list.forEach(coord => {
+      const angle = angleOf(coord);   // the same place as its star in the sky
       const cos = Math.cos(angle), sin = Math.sin(angle);
       const tick = document.createElementNS(SVG, "line");
       tick.setAttribute("class", "trail-tick");
@@ -202,58 +154,14 @@ function draw() {
   if (tools) tools.hidden = trail.length === 0;
 }
 
-// ── saving the constellation ────────────────────────────────────────────────
-// A picture of the wheel as it looks on a desktop, whatever screen it's saved
-// from: the six slices and their names, every tick, the lit ones in the season
-// color, and the line in the order of the visit. It's drawn fresh from the
-// wheel's own shapes, so it comes out the same on a phone.
+// ── Cam's hidden sky page: kritiquekapital.com/#constellation ───────────────
+// A full screen of night sky, not a box over the site. Paste a path from the
+// "constellation" events in Umami (like k3f9a.0qz1m) and it's drawn as stars:
+// the ring of every piece faint, the opened ones bright, joined in order.
+// #constellation/k3f9a.0qz1m opens straight on that path.
 
-const LABEL_R = 37;
-
-function constellationSVG(trail) {
-  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent-rgb").trim() || "143, 214, 255";
-  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const parts = [];
-
-  document.querySelectorAll(".radial-svg .slice-group").forEach(slice => {
-    const d = slice.querySelector(".slice-path")?.getAttribute("d");
-    if (d) parts.push(`<path d="${esc(d)}" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="0.2"/>`);
-    const slot = Number(slice.dataset.slot ?? 0);
-    const section = slice.dataset.section ?? "";
-    if (slot && section) {
-      const a = (-60 + 60 * (slot - 1)) * Math.PI / 180;   // the middle of the slice
-      const x = 50 + LABEL_R * Math.cos(a), y = 50 + LABEL_R * Math.sin(a);
-      parts.push(`<text x="${x.toFixed(2)}" y="${(y + 1.1).toFixed(2)}" text-anchor="middle" font-size="3.1" letter-spacing="0.15" fill="rgba(245,247,251,0.72)" font-family="Archivo, Helvetica, Arial, sans-serif">${esc(section)}</text>`);
-    }
-  });
-
-  marks.forEach(({ tick }, coord) => {
-    const lit = trail.includes(coord);
-    const [x1, y1, x2, y2] = ["x1", "y1", "x2", "y2"].map(k => tick.getAttribute(k));
-    parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-linecap="round" ${lit
-      ? `stroke="rgb(${accent})" stroke-width="0.45"`
-      : `stroke="rgba(245,247,251,0.18)" stroke-width="0.28"`}/>`);
-  });
-
-  const points = trail.map(coord => marks.get(coord)).filter(Boolean);
-  if (points.length > 1) {
-    parts.push(`<polyline points="${points.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ")}" fill="none" stroke="rgba(${accent},0.55)" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>`);
-  }
-  points.forEach(p => parts.push(`<circle cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="0.45" fill="rgb(${accent})"/>`));
-
-  const date = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toLowerCase();
-  const count = `${trail.length} ${trail.length === 1 ? "piece" : "pieces"}`;
-
-  return `<svg xmlns="${SVG}" viewBox="-8 -8 116 124" width="1160" height="1240">
-  <rect x="-8" y="-8" width="116" height="124" fill="#0c0d11"/>
-  <circle cx="50" cy="50" r="49" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="0.2"/>
-  ${parts.join("\n  ")}
-  <circle cx="50" cy="50" r="24.5" fill="#0c0d11" stroke="rgba(${accent},0.25)" stroke-width="0.2"/>
-  <text x="50" y="51.4" text-anchor="middle" font-size="4" font-weight="600" fill="rgb(${accent})" font-family="Archivo, Helvetica, Arial, sans-serif">[kk]_</text>
-  <text x="-2" y="110.5" font-size="2.6" letter-spacing="0.2" fill="rgba(245,247,251,0.6)" font-family="Archivo, Helvetica, Arial, sans-serif">kritiquekapital.com</text>
-  <text x="102" y="110.5" text-anchor="end" font-size="2.6" letter-spacing="0.2" fill="rgba(245,247,251,0.6)" font-family="Archivo, Helvetica, Arial, sans-serif">${esc(count)} · ${esc(date)}</text>
-</svg>`;
-}
+const accentNow = () =>
+  getComputedStyle(document.documentElement).getPropertyValue("--accent-rgb").trim() || "143, 214, 255";
 
 function download(href, name) {
   const a = document.createElement("a");
@@ -266,14 +174,14 @@ function download(href, name) {
 
 function savePicture(path, stamp = new Date().toISOString().slice(0, 10)) {
   if (!path.length) return;
-  const svgText = constellationSVG(path);
+  const svgText = skySVG(path, { accent: accentNow() });
   const svgURL = URL.createObjectURL(new Blob([svgText], { type: "image/svg+xml" }));
   const img = new Image();
   img.onload = () => {
     try {
       const canvas = document.createElement("canvas");
-      canvas.width = 1160;
-      canvas.height = 1240;
+      canvas.width = 1240;
+      canvas.height = 1320;
       canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
       canvas.toBlob(blob => {
         if (!blob) { download(svgURL, `kk-constellation-${stamp}.svg`); return; }
@@ -289,56 +197,70 @@ function savePicture(path, stamp = new Date().toISOString().slice(0, 10)) {
   img.src = svgURL;
 }
 
-// ── Cam's hidden viewer: kritiquekapital.com/#constellation ─────────────────
-// Paste a path from the "constellation" events in Umami (like k3f9a.0qz1m) to
-// see it as the wheel looks on a desktop, then save it as a picture.
+let sky = null;
 
-let viewer = null;
+function closeSky() {
+  sky?.remove();
+  sky = null;
+  document.documentElement.classList.remove("is-sky-open");
+}
 
-function openViewer() {
-  if (viewer) return;
-  viewer = document.createElement("aside");
-  viewer.className = "kk-constellation-viewer";
-  viewer.setAttribute("aria-label", "constellation viewer");
-  viewer.innerHTML = `
-    <div class="kk-cv-top">
-      <p class="kk-cv-heading">constellation viewer</p>
-      <button type="button" class="kk-cv-close">close</button>
+function openSky(startPath = "") {
+  if (sky) {
+    if (startPath) { sky.querySelector(".kk-sky-input").value = startPath; sky.dispatchEvent(new Event("kk:redraw")); }
+    return;
+  }
+  sky = document.createElement("section");
+  sky.className = "kk-sky";
+  sky.setAttribute("aria-label", "constellation");
+  sky.innerHTML = `
+    <div class="kk-sky-stage"></div>
+    <p class="kk-sky-count" aria-live="polite"></p>
+    <div class="kk-sky-bar">
+      <input class="kk-sky-input" placeholder="paste a path" spellcheck="false" autocomplete="off" aria-label="constellation path">
+      <button type="button" class="kk-sky-mine">my trail</button>
+      <button type="button" class="kk-sky-save">save picture</button>
+      <button type="button" class="kk-sky-close">close</button>
     </div>
-    <p class="kk-cv-help">Paste a path from a "constellation" event, like k3f9a.0qz1m.</p>
-    <input class="kk-cv-input" placeholder="path" spellcheck="false">
-    <p class="kk-cv-note" hidden></p>
-    <div class="kk-cv-preview"></div>
-    <div class="kk-cv-actions">
-      <button type="button" class="kk-cv-mine">show my own trail</button>
-      <button type="button" class="kk-cv-save">save picture</button>
-    </div>`;
-  document.body.append(viewer);
+    <p class="kk-sky-note" hidden></p>`;
+  document.body.append(sky);
+  document.documentElement.classList.add("is-sky-open");
 
-  const input = viewer.querySelector(".kk-cv-input");
-  const note = viewer.querySelector(".kk-cv-note");
-  const preview = viewer.querySelector(".kk-cv-preview");
+  const input = sky.querySelector(".kk-sky-input");
+  const note = sky.querySelector(".kk-sky-note");
+  const stage = sky.querySelector(".kk-sky-stage");
+  const count = sky.querySelector(".kk-sky-count");
   let path = [];
 
   const show = () => {
-    const codes = input.value.split(/[.\s,>]+/).filter(Boolean);
-    path = codes.map(coordOf).filter(Boolean);
-    const missing = codes.length - path.length;
-    note.hidden = !missing;
-    note.textContent = missing ? `${missing} of these stops don't match a piece on the site now, most likely a piece that was renamed or taken down.` : "";
-    preview.innerHTML = path.length ? constellationSVG(path) : "";
+    const read = readPath(input.value);
+    path = read.path;
+    note.hidden = !read.missing;
+    note.textContent = read.missing ? `${read.missing} of these stops don't match a piece on the site now, most likely a piece that was renamed or taken down.` : "";
+    stage.innerHTML = skySVG(path, { accent: accentNow(), mode: "page" });
+    count.textContent = path.length ? `${path.length} ${path.length === 1 ? "star" : "stars"}` : "";
   };
 
+  input.value = startPath;
   input.addEventListener("input", show);
-  viewer.querySelector(".kk-cv-mine").addEventListener("click", () => {
+  sky.addEventListener("kk:redraw", show);
+  sky.querySelector(".kk-sky-mine").addEventListener("click", () => {
     input.value = trail.map(codeOf).filter(Boolean).join(".");
     show();
   });
-  viewer.querySelector(".kk-cv-save").addEventListener("click", () => savePicture(path));
-  viewer.querySelector(".kk-cv-close").addEventListener("click", () => { viewer.remove(); viewer = null; });
+  sky.querySelector(".kk-sky-save").addEventListener("click", () => savePicture(path));
+  sky.querySelector(".kk-sky-close").addEventListener("click", closeSky);
+  show();
 }
 
-document.addEventListener("kk:constellation", openViewer);
+document.addEventListener("kk:constellation", event => openSky(event.detail?.path ?? ""));
+
+// Escape closes the sky first, before the site's own Escape (go home) runs
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || !sky) return;
+  event.stopImmediatePropagation();
+  closeSky();
+}, true);
 
 // ── noticing what's opened ──────────────────────────────────────────────────
 

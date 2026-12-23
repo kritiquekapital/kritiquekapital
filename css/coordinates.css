@@ -394,7 +394,10 @@
   stroke: rgba(var(--accent-rgb), 0.3);
 }
 
-/* "clear trail", just above the season dots; shown once there's a trail */
+/* "clear trail", shown once there's a trail. On desktop it sits just above the
+   season dots; phones don't show the dots, so there it takes their place, on
+   the same line as "© .oCam Studios". It steps aside when a section is open,
+   like the dots do. */
 .trail-tools {
   position: fixed;
   left: calc(0.7rem + env(safe-area-inset-left, 0px));
@@ -402,6 +405,24 @@
   z-index: 40;
   display: flex;
   gap: 0.2rem;
+  transition: opacity var(--ease);
+}
+
+body:has(.section-panel.is-active) .trail-tools {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .trail-tools {
+    left: calc(0.9rem + env(safe-area-inset-left, 0px));
+    bottom: max(0.55rem, calc(env(safe-area-inset-bottom, 0px) - 0.85rem));
+  }
+}
+
+.is-mobile-device .trail-tools {
+  left: calc(0.9rem + env(safe-area-inset-left, 0px));
+  bottom: max(0.55rem, calc(env(safe-area-inset-bottom, 0px) - 0.85rem));
 }
 
 .trail-tools[hidden] {
@@ -410,6 +431,7 @@
 
 .trail-save,
 .trail-clear {
+  position: relative;
   min-height: 28px;
   padding: 0 0.45rem;
   border: 0;
@@ -423,6 +445,15 @@
   transition: color 0.18s ease;
 }
 
+/* phones: just the words on the mark's line, with a bigger invisible tap area */
+@media (max-width: 760px) {
+  .trail-clear { min-height: 0; padding: 0; line-height: normal; }
+  .trail-clear::before { content: ""; position: absolute; inset: -0.7rem -0.6rem; }
+}
+
+.is-mobile-device .trail-clear { min-height: 0; padding: 0; line-height: normal; }
+.is-mobile-device .trail-clear::before { content: ""; position: absolute; inset: -0.7rem -0.6rem; }
+
 .trail-save:hover,
 .trail-save:focus-visible,
 .trail-clear:hover,
@@ -435,65 +466,152 @@
   .trail-tick { transition: none; }
 }
 
-/* Cam's hidden constellation viewer (#constellation) */
-.kk-constellation-viewer {
+/* Cam's hidden sky page (#constellation, js/trails.js + js/sky.js): a full
+   screen of night sky in place of the site, with a quiet row of buttons */
+.kk-sky {
   position: fixed;
-  top: 12px;
-  right: 12px;
-  z-index: 70;
-  width: min(420px, calc(100vw - 24px));
-  max-height: calc(100vh - 24px);
-  overflow-y: auto;
-  display: grid;
-  gap: 0.5rem;
-  padding: 0.9rem;
-  border: 1px solid rgba(var(--accent-rgb), 0.3);
-  border-radius: 16px;
-  background: rgba(12, 13, 17, 0.96);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  inset: 0;
+  z-index: 200;
+  background: #030409;
   color: #f5f7fb;
-  font-size: 0.82rem;
+  overflow: hidden;
 }
 
-.kk-cv-top { display: flex; align-items: center; justify-content: space-between; }
-.kk-cv-heading { margin: 0; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.7rem; color: rgba(var(--accent-rgb), 0.9); }
-.kk-cv-help,
-.kk-cv-note { margin: 0; color: rgba(245, 247, 251, 0.6); line-height: 1.4; }
+html.is-sky-open,
+html.is-sky-open body { overflow: hidden; }
 
-.kk-cv-input {
+.kk-sky-stage,
+.kk-sky-stage svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  box-sizing: border-box;
-  padding: 0.45rem 0.55rem;
+  height: 100%;
+  display: block;
+}
+
+.kk-sky-twinkle { animation: kk-twinkle 5s ease-in-out infinite; }
+
+@keyframes kk-twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.85; }
+}
+
+.kk-sky-count {
+  position: absolute;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: lowercase;
+  color: rgba(245, 247, 251, 0.45);
+}
+
+.kk-sky-bar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 24px));
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: 0.55;
+  transition: opacity var(--ease);
+}
+
+.kk-sky-bar:hover,
+.kk-sky-bar:focus-within { opacity: 1; }
+
+.kk-sky-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 0.7rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+  background: rgba(3, 4, 9, 0.6);
   color: #f5f7fb;
   font: inherit;
-  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
 }
 
-.kk-cv-preview svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-}
+.kk-sky-input:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.6); }
 
-.kk-cv-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
-
-.kk-cv-close,
-.kk-cv-mine,
-.kk-cv-save {
-  appearance: none;
+.kk-sky-bar button {
   min-height: 32px;
-  padding: 0.25rem 0.7rem;
-  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  padding: 0 0.6rem;
+  border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #f5f7fb;
+  color: rgba(245, 247, 251, 0.7);
   font: inherit;
-  font-size: 0.76rem;
+  font-size: 0.68rem;
+  text-transform: lowercase;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.kk-cv-save { background: rgba(var(--accent-rgb), 0.16); }
+.kk-sky-bar button:hover,
+.kk-sky-bar button:focus-visible { color: rgb(var(--accent-rgb)); outline: none; }
+
+.kk-sky-note {
+  position: absolute;
+  left: 50%;
+  bottom: calc(3.4rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(520px, calc(100vw - 32px));
+  margin: 0;
+  text-align: center;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: rgba(245, 247, 251, 0.55);
+}
+
+@media (max-width: 520px) {
+  .kk-sky-bar { flex-wrap: wrap; justify-content: center; }
+  .kk-sky-input { flex-basis: 100%; }
+  .kk-sky-note { bottom: calc(5.6rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kk-sky-twinkle { animation: none; }
+}
+
+/* ── Drift (js/drift.js) ─────────────────────────────────────────────────── */
+/* holding the photo fills a thin ring around its edge: a third of the way
+   round means "drift", the full ring means "go deep" */
+
+#centerHub {
+  -webkit-touch-callout: none;   /* no image or link menu on a long press */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.drift-ring {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(rgba(var(--accent-rgb), 0.85) calc(var(--drift, 0) * 360deg), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  transition: opacity 160ms ease;
+}
+
+#centerHub.is-drift-armed .drift-ring { opacity: 1; }
+#centerHub.is-drift-deep .drift-ring {
+  background: rgba(var(--accent-rgb), 1);
+  box-shadow: inset 0 0 18px rgba(var(--accent-rgb), 0.5);
+}
+
+.kk-drift-bar .kk-route-title { letter-spacing: 0.08em; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* no sweeping fill: the ring just appears, then brightens for deep */
+  .drift-ring { transition: none; background: rgba(var(--accent-rgb), 0.55); }
+}
