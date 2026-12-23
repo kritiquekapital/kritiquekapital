@@ -346,3 +346,62 @@
 
 /* in builder mode the copy links say what they'll do */
 .is-building-route .kk-copy-link { color: rgba(var(--accent-rgb), 0.9); }
+
+/* trails: a tick per piece on the wheel's outer edge, lit once opened, and a
+   faint line joining the lit ones in the order they were visited
+   (js/trails.js; kept only in the visitor's browser) */
+.trail-layer {
+  pointer-events: none;
+}
+
+.trail-tick {
+  stroke: rgba(245, 247, 251, 0.16);
+  stroke-width: 0.32;
+  stroke-linecap: round;
+  transition: stroke 0.4s ease, stroke-width 0.4s ease;
+}
+
+.trail-tick.is-lit {
+  stroke: rgb(var(--accent-rgb));
+  stroke-width: 0.5;
+}
+
+.trail-line {
+  fill: none;
+  stroke: rgba(var(--accent-rgb), 0.26);
+  stroke-width: 0.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.trail-clear {
+  position: fixed;
+  left: calc(0.7rem + env(safe-area-inset-left, 0px));
+  bottom: calc(0.35rem + 30px + 0.15rem + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  min-height: 28px;
+  padding: 0 0.45rem;
+  border: 0;
+  background: transparent;
+  color: rgba(245, 247, 251, 0.4);
+  font: inherit;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.trail-clear:hover,
+.trail-clear:focus-visible {
+  outline: none;
+  color: rgb(var(--accent-rgb));
+}
+
+.trail-clear[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trail-tick { transition: none; }
+}
