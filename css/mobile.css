@@ -149,3 +149,222 @@ body.is-mobile-device {
     overflow: hidden;
   }
 }
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Phones: resume, creative, music and film in the writing section's look.
+   One dark sheet running off both sides of the screen instead of boxes inside
+   boxes, thin lines between parts, small spaced-out labels, and underlined
+   text tabs in place of pills. Desktop is unchanged.
+   ─────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  /* header: the big title, with the short line beside it */
+  .section-panel.section-panel:is(.panel-resume, .panel-creative, .panel-music, .panel-film) > .panel-header {
+    margin-bottom: 0.8rem;
+  }
+
+  .section-panel:is(.panel-resume, .panel-creative, .panel-music, .panel-film) .panel-header-main {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .section-panel:is(.panel-resume, .panel-creative, .panel-music, .panel-film) .panel-title {
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+
+  .section-panel:is(.panel-creative, .panel-music, .panel-film) .panel-kicker {
+    display: block;
+    flex: 0 1 auto;
+    max-width: 26ch;
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    color: rgba(245, 247, 251, 0.52);
+    text-wrap: balance;
+  }
+
+  /* resume keeps its four links, a little smaller, so the title has room */
+  .section-panel.panel-resume .panel-header .panel-action-link {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    background: transparent;
+  }
+
+  .section-panel.panel-resume .panel-header-actions {
+    gap: 4px;
+  }
+
+  /* one flat sheet, edge to edge */
+  .section-panel:is(.panel-resume, .panel-creative) > .panel-content,
+  .section-panel.panel-music .music-feature-module,
+  .section-panel.panel-film .film-reel {
+    gap: 0;
+    border: 0;
+    border-radius: 0;
+    background: rgb(14, 18, 26);
+    box-shadow: 0 0 0 100vmax rgb(14, 18, 26);
+    clip-path: inset(0 -100vmax);
+  }
+
+  .section-panel.panel-music .music-feature-module {
+    padding-inline: 0;
+  }
+
+  .section-panel.panel-film .reel-nav,
+  .section-panel.panel-film .reel-scroll {
+    padding-inline: 0;
+  }
+
+  /* no boxes: parts sit on the sheet with a thin line between them */
+  .section-panel.panel-resume .resume-card,
+  .section-panel.panel-resume .stack-card,
+  .section-panel.panel-resume .resume-intro-card,
+  .section-panel.panel-resume .paired-stack-card,
+  .section-panel.panel-resume .resume-pill-item,
+  .section-panel.panel-creative .slideshow-module,
+  .section-panel.panel-creative .creative-stage-card,
+  .section-panel.panel-creative .creative-info-card,
+  .section-panel.panel-creative .slide-description-module,
+  .section-panel.panel-music .music-analysis-card,
+  .section-panel.panel-music .music-lyrics-card,
+  .section-panel.panel-music .music-info-card,
+  .section-panel.panel-music .music-video-card,
+  .section-panel.panel-music .music-info-card .module-inner,
+  .section-panel.panel-music .music-video-frame-shell,
+  .section-panel.panel-music :is(.music-analysis-card, .music-lyrics-card) .module-inner {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .section-panel.panel-resume .resume-layout {
+    gap: 0;
+  }
+
+  .section-panel.panel-resume .resume-card {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .section-panel.panel-resume .resume-card + .resume-card,
+  .section-panel.panel-creative .creative-info-card,
+  .section-panel.panel-creative .slide-description-module,
+  .section-panel.panel-music .music-feature-cell + .music-feature-cell {
+    border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  }
+
+  .section-panel.panel-resume .stack-card + .stack-card,
+  .section-panel.panel-resume .paired-stack-card + .paired-stack-card,
+  .section-panel.panel-resume .resume-pill-item + .resume-pill-item {
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  }
+
+  .section-panel:is(.panel-resume, .panel-creative) .module-inner,
+  .section-panel.panel-music :is(.music-analysis-card, .music-lyrics-card, .music-info-card) .module-inner {
+    padding: 1.5rem 0 1.4rem;
+  }
+
+  .section-panel.panel-resume .resume-card-main {
+    padding-top: 0.6rem;
+  }
+
+  .section-panel.panel-resume .resume-main-copy {
+    padding: 0 0 1.4rem;
+  }
+
+  .section-panel.panel-resume .stack-module-list {
+    padding: 0 0 1rem;
+  }
+
+  .section-panel.panel-resume :is(.stack-card-inner, .resume-intro-card > *, .paired-stack-card > *),
+  .section-panel.panel-resume .resume-pill-item {
+    padding-inline: 0;
+  }
+
+  .section-panel.panel-music .music-feature-cell + .music-feature-cell {
+    padding-top: 0.4rem;
+  }
+
+  .section-panel.panel-music .music-video-frame-shell {
+    padding: 0 0 1.2rem;
+  }
+
+  .section-panel.panel-music .music-video-card {
+    border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  }
+
+  .section-panel.panel-creative .slideshow-frame {
+    padding: 0 0 1rem;
+  }
+
+  .section-panel.panel-creative .slideshow-stage {
+    border-radius: 12px;
+  }
+
+  /* section names read like writing's labels */
+  .section-panel:is(.panel-resume, .panel-creative, .panel-music) .module-title,
+  .section-panel.panel-resume .resume-intro-card .stack-card-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(var(--accent-rgb), 0.85);
+  }
+
+  /* underlined text tabs in place of pills, in one row that swipes */
+  .section-panel.panel-creative .slideshow-series-switch,
+  .section-panel.panel-music .music-song-tabs,
+  .section-panel.panel-music .music-analysis-tabs,
+  .section-panel.panel-film .reel-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .section-panel.panel-creative .slideshow-series-switch::-webkit-scrollbar,
+  .section-panel.panel-music .music-song-tabs::-webkit-scrollbar,
+  .section-panel.panel-music .music-analysis-tabs::-webkit-scrollbar,
+  .section-panel.panel-film .reel-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .section-panel.panel-creative .slideshow-series-switch {
+    margin-top: 0.4rem;
+  }
+
+  .section-panel.panel-creative .slideshow-series-tab,
+  .section-panel.panel-music .music-song-tab,
+  .section-panel.panel-music .music-analysis-tab,
+  .section-panel.panel-film .reel-chip {
+    flex: 0 0 auto;
+    margin-bottom: -1px;
+    padding: 0.2rem 0 0.45rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: rgba(245, 247, 251, 0.54);
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .section-panel.panel-creative .slideshow-series-tab.is-active,
+  .section-panel.panel-music .music-song-tab.is-active,
+  .section-panel.panel-music .music-analysis-tab.is-active,
+  .section-panel.panel-film .reel-chip.is-active {
+    border-bottom-color: rgba(var(--accent-rgb), 0.72);
+    background: transparent;
+    color: #f5fbff;
+    font-weight: 600;
+  }
+}
