@@ -422,17 +422,33 @@
   }
 }
 
-/* a school's logo beside its name */
+/* a school's name and degree on the left, its logo in the space on the right */
 .panel-resume .school-head {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.panel-resume .school-name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.panel-resume .school-name .module-copy {
+  margin: 0;
 }
 
 .panel-resume .school-logo {
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
   object-fit: contain;
   border-radius: 50%;
+}
+
+/* school names keep their own capitals */
+.panel-resume .paired-stack-card .stack-card-title {
+  text-transform: none;
+  letter-spacing: 0.01em;
 }
