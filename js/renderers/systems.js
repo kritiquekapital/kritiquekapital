@@ -597,6 +597,7 @@ function bindSystemsGrid(scope = document) {
     };
 
     const showGrid = () => {
+      delete detailShell.dataset.systemsOpen;
       detailShell.classList.remove("is-active");
       gridShell.classList.remove("is-hidden");
     };
@@ -605,6 +606,7 @@ function bindSystemsGrid(scope = document) {
       const entry = entries[index];
       if (!entry) return;
 
+      detailShell.dataset.systemsOpen = entry.id ?? "";   // the copy link reads this
       detailShell.innerHTML = renderSystemsDetail(entry, entries, seriesNav(index));
       gridShell.classList.add("is-hidden");
       detailShell.classList.add("is-active");
@@ -646,6 +648,18 @@ function bindSystemsGrid(scope = document) {
           activate();
         }
       });
+    });
+
+    // a link can open a project: dispatch "systems:open" with { id }
+    moduleEl.addEventListener("systems:open", event => {
+      const index = entries.findIndex(entry => entry.id === event.detail?.id);
+      if (index < 0) return;
+      const card = gridShell.querySelector(`.systems-card[data-systems-index="${index}"]`);
+      if (card?.dataset.systemsVariant === "featured" || !card) showDetail(index, "link");
+      else if (!card.classList.contains("is-expanded")) {
+        card.click();
+        card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
     });
 
     moduleEl.dataset.systemsBound = "true";

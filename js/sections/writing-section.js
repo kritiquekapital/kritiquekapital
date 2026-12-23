@@ -757,6 +757,7 @@ export const writingSection = {
           ]
         },
         {
+          id: "myth-of-the-hero",
           type: "writing-presentation",
           group: "film & media",
           aim: "uncomplicate the obfuscated",

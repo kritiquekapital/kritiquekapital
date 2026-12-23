@@ -1,0 +1,61 @@
+/* A section under construction (see js/construction.js): its content stays as
+   a faded preview, with two bands of caution tape across it. The header and
+   its home button still work. */
+.section-panel.section-panel.is-under-construction > .panel-content {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-panel.section-panel.is-under-construction > .panel-content > :not(.construction-tape) {
+  opacity: 0.32;
+  filter: blur(1.5px) grayscale(0.5);
+  pointer-events: none;
+  user-select: none;
+}
+
+.construction-tape {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: not-allowed;
+}
+
+.construction-tape-band {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  padding: 0.5rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #111214;
+  background: #f2c230;
+  border-block: 6px solid transparent;
+  border-image: repeating-linear-gradient(135deg, #111214 0 10px, #f2c230 10px 20px) 6;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.construction-tape-band--a {
+  top: 34%;
+  transform: rotate(-7deg);
+}
+
+.construction-tape-band--b {
+  top: 52%;
+  transform: rotate(5deg);
+  opacity: 0.94;
+}
+
+@media (max-width: 760px) {
+  .construction-tape-band {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    padding: 0.4rem 0;
+  }
+}

@@ -1221,6 +1221,7 @@ const renderEntry = (index, subIndex = 0) => {
   revealActiveTabs();
   bindTabRows(tabsShell);
 
+  stageShell.dataset.writingOpen = activeEntry.id ?? "";   // the copy link reads this
   stageShell.innerHTML = renderWritingStage(activeEntry, parentEntry.label);
 
   bindPresentationArrows(stageShell);

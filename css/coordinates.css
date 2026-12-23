@@ -1,0 +1,53 @@
+/* "copy link" on each writing piece, film write-up and systems project: a
+   small faint word that copies kritiquekapital.com/#<the piece's place> */
+.kk-copy-link {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  justify-self: start;
+  min-height: 32px;
+  margin: 0.35rem 0 0;
+  padding: 0.2rem 0;
+  border: 0;
+  background: transparent;
+  color: rgba(245, 247, 251, 0.42);
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.kk-copy-link::before {
+  content: "↗";
+  margin-right: 0.4em;
+  font-size: 0.9em;
+}
+
+.kk-copy-link:hover,
+.kk-copy-link:focus-visible {
+  outline: none;
+  color: rgba(var(--accent-rgb), 0.9);
+}
+
+.kk-copy-link.is-copied {
+  color: rgb(var(--accent-rgb));
+}
+
+.kk-copy-link.is-copied::before {
+  content: "✓";
+}
+
+/* in a film write-up it sits on the meta line, beside Letterboxd */
+.reel-meta .kk-copy-link {
+  min-height: 0;
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+/* under a systems project's title */
+.systems-detail-title + .kk-copy-link {
+  margin: 0.15rem 0 0.4rem;
+}
