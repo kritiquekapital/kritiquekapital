@@ -489,6 +489,91 @@ export const creativeSection = {
           ]
         }, 
         {
+            id: "poems",
+            label: "poems",
+            cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-01.webp",
+            slides: [
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-01.webp",
+              alt: "awaits, april, poem page by .oCam: a sunset over a pond, seen through trees",
+              artist: ".oCam",
+              pieceTitle: "awaits, april",
+              size: "8.5 in x 11 in",
+              medium: "poem",
+              year: "",
+              location: "",
+              fullDescription: "",
+              // the page's words, read by screen readers and search, never shown
+              poem: "awaits, april\n\nwind’s teeth\non still water—\n\nmud cracks\nits brittle\ncode.\n\nbuds\nhold\ntheir first\nunspoken vowels.\n\nsky’s edge\ndissolves—\nsilt drinks\nthe light.\n\nthe pond\na breath\nheld\ntoo long.\n\nstones\nwhisper\nof green hunger—\nhorizon.\na throat\nchoked\non\nalmost-green."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-02.webp",
+              alt: "september, suspends, poem page by .oCam: a hazy photo with light flares and drifting specks",
+              artist: ".oCam",
+              pieceTitle: "september, suspends",
+              size: "8.5 in x 11 in",
+              medium: "poem",
+              year: "",
+              location: "",
+              fullDescription: "",
+              // the page's words, read by screen readers and search, never shown
+              poem: "september, suspends\n\ncold gnaws\nthe clock’s tongue—\nrust.\n\nher mirror\nswallows\nA silhouette.\nof dust—\nher face\nunlearned\nmist writes\nits cursive\non the sill:\nforgotten.\n\nthe phone\nrots,\nits silence\na root\n\ni tug\nuntil\nthe line\nsnaps\n\nnight gnaws\nthe edges\nof her voice\nin my throat.\n\nseptember\nunspools\ninto a season\nof small vanishings:\n\nsnow\nswallowing\nthe path\nwhere her laughter\nonce frayed\nthe dark"
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-03.webp",
+              alt: "poem 03, poem page by .oCam: a classical painting of a woman holding back Cupid and his arrow",
+              artist: ".oCam",
+              pieceTitle: "poem 03",
+              size: "8.5 in x 11 in",
+              medium: "poem",
+              year: "",
+              location: "",
+              fullDescription: "",
+              // the page's words, read by screen readers and search, never shown
+              poem: "wrapped in azul\nshe fought back the cruel,\nindiscriminate aim of\nthee\n\nthe tip wielded\na lethal dose\n\nto love,\nis to succumb\nto the mortal wound,\ninto cupid’s tomb"
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-04.webp",
+              alt: "Mousam Lake, poem page by .oCam: the outline of Mousam Lake as a blue map shape",
+              artist: ".oCam",
+              pieceTitle: "Mousam Lake",
+              size: "8.5 in x 11 in",
+              medium: "poem",
+              year: "",
+              location: "",
+              fullDescription: "",
+              // the page's words, read by screen readers and search, never shown
+              poem: "Mousam\nLake\n\nheaded north\ninto the fractured\nland of lakes—\n\ntrails, ghost towns,\nabandon.\n\n900 acres of sky\npress\ndown\ninto\ndark, deep\nwater.\n88 feet.\n\nMaine\nstill\npines\nlean, but do not speak\nof\nwho left.\n\npretending\n\nno one drowned."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-05.webp",
+              alt: "vanilla fraise, poem page by .oCam: a strawberry, a spoon and a knife on pink paper",
+              artist: ".oCam",
+              pieceTitle: "vanilla fraise",
+              size: "8.5 in x 11 in",
+              medium: "poem",
+              year: "",
+              location: "",
+              fullDescription: "",
+              // the page's words, read by screen readers and search, never shown
+              poem: "vanilla\nfraise\n\nsugar-bruised\nblush\n\nseeds cling\nto stolen\nlight—\n\nthe recipe whispers\n\nit’s lie: a blade\nslick\nwith cream\n\nwe melt\nslick and blood-sweet,\nagainst the blade’s\ncold bite."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-06.webp",
+              alt: "poem 06, poem page by .oCam: cartoon birds in jester hats, a police car, a motorcycle, a bee on books, and a stick figure at a school desk among flowers",
+              artist: ".oCam",
+              pieceTitle: "poem 06",
+              size: "8.5 in x 11 in",
+              medium: "poem",
+              year: "",
+              location: "",
+              fullDescription: "",
+              // the page's words, read by screen readers and search, never shown
+              poem: "the cruiser prowls\nthe motorcycle growls\nthe pupil rests\nthe birds jest\nthe class nests\npurple and yellow flowers\ngrow next to maths\nthe bee is late to class\nOH, NO!!\ni’m about to be\nlate back to class!!!"
+            }
+            ]
+          },
+          {
           id: "dreams-in-the-interface",
           label: "dreams in the interface",
           cover: "https://pub-REPLACE_WITH_YOUR_R2_DOMAIN/creative/loosies/cover.jpg",

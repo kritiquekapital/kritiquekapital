@@ -650,3 +650,17 @@
 @media (hover: none) {
   .slideshow-zoom { opacity: 0.9; }
 }
+
+/* words behind a designed page (the poems): off screen, still read by screen readers and search */
+.slideshow-hidden-words {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: pre-line;
+}

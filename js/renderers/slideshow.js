@@ -411,6 +411,22 @@ export function updateSlideshowUI(moduleEl) {
     if (existingMediaEl) existingMediaEl.replaceWith(nextMediaEl);
     else if (emptyEl) emptyEl.replaceWith(nextMediaEl);
     else imageShellEl.prepend(nextMediaEl);
+
+    // a designed page (like a poem) keeps its words behind the picture:
+    // hidden on screen, read by screen readers and search
+    let wordsEl = imageShellEl.querySelector(".slideshow-hidden-words");
+    if (slide.poem) {
+      if (!wordsEl) {
+        wordsEl = document.createElement("div");
+        wordsEl.className = "slideshow-hidden-words";
+        wordsEl.id = `${key}-words`.replace(/[^\w-]/g, "-");
+        imageShellEl.appendChild(wordsEl);
+      }
+      wordsEl.textContent = slide.poem;
+      nextMediaEl.setAttribute("aria-describedby", wordsEl.id);
+    } else if (wordsEl) {
+      wordsEl.remove();
+    }
   }
 
   const q = sel => moduleEl.querySelector(sel);
