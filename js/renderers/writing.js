@@ -101,8 +101,9 @@ function renderWritingBlock(part) {
 
 // ── Film cards ───────────────────────────────────────────────────────────────
 // films (optional): [{ slug, title, year, group?, piece? }] – the films an essay
-// leans on. Each card shows the poster and credit from the film section's data
-// and jumps to that film there: to its full write-up (piece) or its small card.
+// leans on. Each card is a small upright tile floated right of the summary, with
+// the poster and credit from the film section's data, and jumps to that film
+// there: to its full write-up (piece) or its small card.
 const FILM_POSTERS = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/posters";
 
 function renderFilmCards(films) {
@@ -157,10 +158,10 @@ function renderWritingBody(entry = {}) {
         ${entry.title
           ? `<h2 class="writing-body-title">${escapeHTML(entry.title)}</h2>`
           : ""}
+        ${renderFilmCards(entry.films)}
         ${entry.dek
           ? `<p class="writing-body-dek">${escapeHTML(entry.dek)}</p>`
           : ""}
-        ${renderFilmCards(entry.films)}
         <div class="writing-body-rule"></div>
         <div class="writing-body-text">
           ${paragraphs
@@ -309,7 +310,7 @@ function companionCredit(media = {}) {
 }
 
 function companionLabel(media = {}) {
-  return [media.title, media.by].filter(Boolean).join(" – ");
+  return [media.title, media.by].filter(Boolean).join(" -- ");
 }
 
 function renderWritingCompanion(entry = {}) {

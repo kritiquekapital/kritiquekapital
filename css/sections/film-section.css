@@ -2174,3 +2174,29 @@ a.reel-card-title:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.8
 @media (max-width: 760px) {
   .reel-panels-intro { font-size: 0.95rem; line-height: 1.66; }
 }
+
+/* a small card's further reading: outside pieces on the film, under its buttons */
+.reel-card-reading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.45rem;
+}
+
+.reel-card-reading-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 247, 251, 0.45);
+}
+
+.reel-card-read {
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: rgba(var(--accent-rgb), 0.9);
+  text-decoration: none;
+}
+
+.reel-card-read:hover { text-decoration: underline; }
+
+.reel-card-read span { margin-left: 0.25em; font-size: 0.7em; }

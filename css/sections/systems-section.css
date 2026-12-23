@@ -152,7 +152,7 @@
 }
 
 .panel-systems .systems-card-expand-list li::before {
-  content: "— ";
+  content: "-- ";
   color: rgba(var(--accent-rgb),  0.6);
 }
 

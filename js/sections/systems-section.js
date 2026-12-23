@@ -455,7 +455,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
           title: "ideo.cam Analytics SQL",
           thumbArt: "events",
           image: null,
-          hook: "ideo.cam is a site I designed, coded, and host myself–so when I wanted to understand how people actually interact with it, I built a SQL analytics stack too.",
+          hook: "ideo.cam is a site I designed, coded, and host myself -- so when I wanted to understand how people actually interact with it, I built a SQL analytics stack too.",
             writeupLink: {
               label: "read the full technical write-up",
               href: "#"
@@ -470,7 +470,7 @@ GROUP BY season, ev_bin, la_bin, spray_bin;`,
           takeaways: [
             "The Kiss Button is the most-used feature on the site: 71.7% of engaged visits clicked it.",
             "The Photo Gallery isn't far behind: 56.5% of engaged visits browsed the respective camera rolls.",
-            "Mobile is the best-engaging device on the site, ahead of desktop–70.9% of mobile visits took a real action.",
+            "Mobile is the best-engaging device on the site, ahead of desktop -- 70.9% of mobile visits took a real action.",
             "Instagram drives over a third of total traffic (86 of 247 visits)",
             "Bot, dev testing and spam-referral traffic isn't deleted from the model; it's identified and labeled."
           ],

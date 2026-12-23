@@ -12,7 +12,7 @@ export const resumeSection = {
       type: "resume-intro",
       profile: {
         title: "profile",
-        copy: "Operations background, investor's analytical frame, and a design sensibility that doesn't turn off. Currently building toward supply chain at UMass Boston – specifically the intersection of data, systems, and how things move."
+        copy: "Operations background, investor's analytical frame, and a design sensibility that doesn't turn off. Currently building toward supply chain at UMass Boston -- specifically the intersection of data, systems, and how things move."
       }
     },
     {
@@ -20,7 +20,7 @@ export const resumeSection = {
       title: "experience",
       items: [
         {
-          title: "bartender — mission boathouse",
+          title: "bartender -- mission boathouse",
           summary: "Worked across multiple bars and service styles in a high-volume restaurant environment, with autonomy over bar relaunch and menu execution.",
           bullets: [
             "Rotated between multiple bars across the restaurant’s three floors, adapting service style from fine dining to high-volume casual.",
@@ -30,7 +30,7 @@ export const resumeSection = {
           ]
         },
         {
-          title: "independent investor — cambustion co.",
+          title: "independent investor -- cambustion co.",
           summary: "Manage a self-directed portfolio with structured risk controls across equities, ETFs, and digital assets.",
           bullets: [
             "Achieved multiple years of five-figure annual returns.",
@@ -40,7 +40,7 @@ export const resumeSection = {
           ]
         },
         {
-          title: "head lifeguard / supervisor — coco key water resort",
+          title: "head lifeguard / supervisor -- coco key water resort",
           summary: "Led scheduling, safety enforcement, readiness, and direct emergency response for a large lifeguard team.",
           bullets: [
             "Supervised and scheduled a 15+ member lifeguard team, ensuring full coverage and smooth shift rotations.",
@@ -56,7 +56,7 @@ export const resumeSection = {
         title: "skills",
         items: [
           "Business & Operations: Inventory & Resource Management | High-Volume Operations & Team Leadership | Risk Management & Compliance | Research & Systems Analysis | Consumer & Organizational Behavior",
-          "Data & Technical: Microsoft Office Suite & Excel – Advanced | Data Visualization | Web Analytics (Umami, Google) | GitHub | HTML, CSS & JavaScript | SQL – In Progress",
+          "Data & Technical: Microsoft Office Suite & Excel -- Advanced | Data Visualization | Web Analytics (Umami, Google) | GitHub | HTML, CSS & JavaScript | SQL -- In Progress",
           "Finance & Analysis: Market & Portfolio Analysis | Financial Research | Benchmarking | Portfolio Risk Controls",
           "Design & Communication: Visual Communication & Digital Design | Adobe Creative Suite (Photoshop, Illustrator) | Photography | Technical & Analytical Writing",
       ]

@@ -362,6 +362,11 @@ function renderCard(entry, number, posters) {
         <span class="reel-card-label">${escapeHTML(entry.label ?? "")}</span>
         ${entry.line ? `<span class="reel-card-line">${escapeHTML(entry.line)}</span>` : ""}
         ${goto}
+        ${entry.reading?.length ? `
+        <span class="reel-card-reading">
+          <span class="reel-card-reading-label">further reading</span>
+          ${entry.reading.map(r => `<a class="reel-card-read" href="${escapeHTML(r.url)}" target="_blank" rel="noopener">${escapeHTML(r.label)}<span aria-hidden="true">↗</span></a>`).join("")}
+        </span>` : ""}
       </div>
     </li>`;
 }

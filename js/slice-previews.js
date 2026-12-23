@@ -120,34 +120,43 @@ function writingCells() {
 
 // pick: the skills shown on the resume slice (each must appear in the resume's skills list)
 const RESUME_SKILLS = [
-  "SQL – In Progress", "Microsoft Office Suite & Excel – Advanced", "Data Visualization",
+  "SQL -- In Progress", "Microsoft Office Suite & Excel -- Advanced", "Data Visualization",
   "Market & Portfolio Analysis", "Portfolio Risk Controls", "HTML, CSS & JavaScript",
   "Inventory & Resource Management", "Photography", "Research & Systems Analysis"
 ];
 // pick: awards shown (each must appear in certifications & awards)
 const RESUME_AWARDS = ["Dr. George A. Traicoff Scholarship", "5x Dean’s List - NSCC"];
 
+// pick: logos that always show on the resume slice, beside the school and job logos
+// (a school or job with a `logo` in the resume shows it next to its name on its own)
+const RESUME_LOGOS = [{ src: "assets/brand/kk-mark.svg", w: 9 }];
+
 function resumeCells() {
   const mods = resumeSection.modules;
   const byType = t => mods.filter(m => m.type === t);
   const listCard = title => mods.find(m => m.type === "list-card" && m.title === title)?.items ?? [];
   const allSkills = strings(byType("resume-skills")).join(" | ");
-  const cells = [];
-  const add = (text, size, tone, weight = 500) => cells.push({ kind: "text", text, size, tone, weight, w: textWidth(text, size) });
+  const units = [];                                      // a logo stays next to its name
+  const text = (t, size, tone, weight = 500) => ({ kind: "text", text: t, size, tone, weight, w: textWidth(t, size) });
+  const logo = (src, w = 6) => ({ kind: "logo", src, w });
+  const add = (...cells) => units.push(cells);
 
   for (const school of byType("education").flatMap(m => m.items ?? [])) {
-    add(school.title, 2.4, 4, 700);
-    add(clip(school.copy ?? "", 44), 1.5, 3);
+    add(...(school.logo ? [logo(school.logo)] : []), text(school.title, 2.4, 4, 700));
+    add(text(clip(school.copy ?? "", 44), 1.5, 3));
   }
-  for (const lang of listCard("languages")) add(lang, 2, 1, 600);
-  for (const award of RESUME_AWARDS.filter(a => listCard("certifications & awards").includes(a))) add(award, 1.6, 4, 600);
-  for (const skill of RESUME_SKILLS.filter(s => allSkills.includes(s))) add(skill, 1.5, 0);
-  for (const job of byType("experience").flatMap(m => m.items ?? [])) add(job.title, 1.6, 2, 600);
+  for (const mark of RESUME_LOGOS) add(logo(mark.src, mark.w));
+  for (const lang of listCard("languages")) add(text(lang, 2, 1, 600));
+  for (const award of RESUME_AWARDS.filter(a => listCard("certifications & awards").includes(a))) add(text(award, 1.6, 4, 600));
+  for (const skill of RESUME_SKILLS.filter(s => allSkills.includes(s))) add(text(skill, 1.5, 0));
+  for (const job of byType("experience").flatMap(m => m.items ?? [])) {
+    add(...(job.logo ? [logo(job.logo)] : []), text(job.title, 1.6, 2, 600));
+  }
 
   // spread the kinds out so a row isn't all one thing
   const mixed = [];
   const step = 5;
-  for (let s = 0; s < step; s++) for (let i = s; i < cells.length; i += step) mixed.push(cells[i]);
+  for (let s = 0; s < step; s++) for (let i = s; i < units.length; i += step) mixed.push(...units[i]);
   return { rowH: [6, 5, 6.5], cells: mixed };
 }
 
@@ -170,6 +179,11 @@ function drawCell(g, cell, x, y, w, h, n) {
 
   if (cell.kind === "img") {
     svgEl("image", { x, y, width: w, height: h, preserveAspectRatio: "xMidYMid slice", "data-src": cell.src, class: "sp-img" }, g);
+    return;
+  }
+  if (cell.kind === "logo") {
+    const pad = Math.min(w, h) * 0.16;                     // the whole logo shows, with a little room around it
+    svgEl("image", { x: x + pad, y: y + pad, width: w - pad * 2, height: h - pad * 2, preserveAspectRatio: "xMidYMid meet", "data-src": cell.src, class: "sp-logo" }, g);
     return;
   }
   if (cell.kind === "text") {
