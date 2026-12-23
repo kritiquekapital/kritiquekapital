@@ -153,7 +153,6 @@ END AS tier`,
           tagline: "The Defense's Parlay",
           glyph: "⚾",
           thumbArt: "parlay",
-          status: { label: "in progress", tone: "wip" },
           links: [
             { label: "code on github", href: "https://github.com/kritiquekapital/.oSimpson.sql" }
           ],

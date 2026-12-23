@@ -511,6 +511,252 @@ export const writingSection = {
           ]
         },
         {
+          group: "business",                    // placeholder group label, rename freely
+          id: "munchables-napkin-to-node",
+          label: "napkin to node",              // placeholder tab name
+          aim: "trace it from the farm to the register",
+          type: "writing-presentation",
+          eyebrow: "supply chain",
+          title: "Munchables: Napkin to Node",
+          dek: "A grab-and-go lunch kit traced from the farm to the register: who supplies what, how goods and information move, and the systems that keep a product with a few-day shelf life from going to waste.",   // placeholder line, swap freely
+          author: ".oCam",
+          form: "group project",
+          subject: "Supply chain node map, supplier table, and ERP + DBMS plan for Munchables by Munch Time",
+          year: "2026",
+          tags: ["supply chain", "node map", "suppliers", "cold chain", "erp", "dbms"],
+          // companion: maybe something to watch instead of a song, not decided
+          // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
+          note: "The Napkin to Node assignment for Computer Management, with Ana, Carla, Malaya, and Yug.",
+          slides: [
+            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-01.png", alt: "Title – Munchables, Napkin to Node, by Munch Time" },
+            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-02.png", alt: "Product Description – a grown-up grab-and-go lunch kit" },
+            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-03.png", alt: "The Node Map – every tier from raw materials to the customer, goods one way and information both ways" },
+            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-04.png", alt: "The Supplier Table – goods and services, why each is critical, and sourcing" },
+            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-05.png", alt: "The Systems – ERP and DBMS for a product that spoils in days" },
+          ]
+        },
+        imdaCapstone,
+        {
+          id: "gorongosa-elephant-action-plan",
+          label: "elephants = jobs",
+          aim: "improve human conditions first",
+          type: "writing-takes",
+          eyebrow: "conservation economics",
+          title: "Stabilizing and Increasing Elephant Populations in Gorongosa by Caring About the Humans Who Live There",
+          dek: "Gorongosa’s elephant crisis isn’t just about conservation; it’s a socioeconomic imbalance where short-term survival undermines long-term stability for both humans and wildlife.",   // a line from your text, swap freely
+          author: ".oCam",                         // add your group if you want them credited
+          form: "action plan",
+          subject: "A community-first plan against elephant poaching in Gorongosa National Park, Mozambique",
+          tags: ["conservation", "economics", "poaching", "eco-tourism", "drones", "mozambique"],
+          // companion: maybe something to watch instead of a song, not decided
+          // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
+          year: "2025",
+          note: "A think tank action plan for Biology, 2025, with revisions after feedback.",
+          sources: [
+            { text: "Economic data: Did approved ivory trade spur illegal activity? (NBER Digest)", url: "https://www.nber.org/digest/sep16/did-legal-ivory-sale-increase-smuggling-and-poaching" },
+            { text: "Conservation data: comparable conservation study, open border, plane survey (WWF, KAZA elephant survey)", url: "https://files.worldwildlife.org/wwfcmsprod/files/Publication/file/1mo57uy5sd_KAZA_Elephant_Survey_Fact_Sheet.pdf" },
+            { text: "Ex-poacher administrator opinion piece", url: "https://www.mahohboh.org/the-great-elephant-census-gec/" },
+            { text: "Poaching correlation to poverty rates (Nature Communications)", url: "https://www.nature.com/articles/s41467-019-09993-2" },
+            { text: "Ivory price inelasticity: price change ≠ poaching change (2020 study)", url: "https://alevchenko.com/Do_et_al.pdf" },
+            { text: "Elephant and tourism loss correlation (2016 study)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5097124/" },
+            { text: "Enforcement effectiveness: enforcement ≠ less poaching (Conservation Letters)", url: "https://conbio.onlinelibrary.wiley.com/doi/10.1111/conl.12618" },
+            { text: "Human behaviors: rat trial of choices as related to options and outcomes", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386559/" },
+            { text: "Poverty and poaching: where poverty is, poaching is", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6538616/" },
+            { text: "EarthRanger: free data management for conservation groups", url: "https://www.earthranger.com/" }
+          ],
+          groups: [
+            {
+              label: "the problem",
+              takes: [
+                {
+                  id: "elephant-the-problem-1",
+                  era: "1 · overview of the problem",
+                  title: "The Short",
+                  body: [
+                    `The elephant population in Gorongosa National Park has declined severely due to poaching and habitat loss, both driven largely by poverty and the illegal ivory trade. Elephants are keystone species that are vital for maintaining ecosystems through seed dispersal, water access creation, and vegetation control. Losing them leads to ecosystem collapse, carbon loss, and decreased biodiversity.`
+                  ]
+                },
+                {
+                  id: "elephant-the-problem-2",
+                  era: "1 · overview of the problem",
+                  title: "The Long",
+                  body: [
+                    `The elephant population in Gorongosa National Park continues to decline at an alarming rate, driven mainly by poaching and poverty-related pressures. Research shows that even with nearly $600 million spent annually on enforcement, poaching rates have remained largely unchanged, suggesting that militarized protection alone doesn’t work. A 2014 study found that reducing poverty and corruption near protected areas has a far greater impact on lowering poaching rates than traditional law enforcement.`,
+                    `Economically, each elephant killed represents a loss of roughly $10,000 in annual tourism revenue, weakening local economies and discouraging sustainable development. Studies on ivory price inelasticity show that poaching doesn’t even decline when ivory prices fall, meaning the problem is systemic, not just market-driven. It mirrors addiction studies, which consistently show that people and even rats turn to drugs or other types of illegal or illicit activity, like poaching, because of a lack of alternatives, not a desire for destruction. This reflects an underlying economic trap: survival depends on exploiting the very resources that could sustain the community long-term. In short, Gorongosa’s elephant crisis isn’t just about conservation; it’s a socioeconomic imbalance where short-term survival undermines long-term stability for both humans and wildlife.`
+                  ]
+                }
+              ]
+            },
+            {
+              label: "the plan",
+              takes: [
+                {
+                  id: "elephant-the-plan-1",
+                  era: "2 · our approach",
+                  body: [
+                    `Our think tank believes that protecting elephants requires improving human conditions first. Reducing poverty and creating sustainable job opportunities will make poaching less appealing and conservation more profitable. Instead of relying on law enforcement, which has proven expensive and ineffective, we will develop economic and educational programs centered around conservation, surveillance technology, and eco-tourism initiatives that generate income for local communities while safeguarding wildlife.`
+                  ]
+                },
+                {
+                  id: "elephant-the-plan-2",
+                  era: "3 · direct action plan",
+                  body: [
+                    `We will begin with a pilot program in Gorongosa National Park, targeting a specific region to test and refine our approach. The program will focus on economic empowerment, providing local communities with sustainable job opportunities tied directly to elephant conservation, such as drone surveillance, ecological monitoring, and eco-tourism operations. Alongside employment, we will implement educational programs to raise awareness about the ecological and economic importance of elephants. By combining technology, training, and community-led initiatives, the pilot aims to reduce poaching, strengthen local economies, and create a scalable model that can be expanded to other regions once proven effective.`,
+                    [
+                      `1. Select pilot site. Identify one community bordering Gorongosa with high poaching rates. Conduct baseline surveys to understand local income, attitudes toward elephants, and existing poaching pressures.`,
+                      `2. Engage stakeholders. Meet with local chiefs, elders, and community leaders to build trust and local support. Coordinate with Gorongosa park officials, wildlife authorities, and international conservation NGOs.`,
+                      `3. Education and awareness campaign. Run a grassroots campaign to show that “elephants = jobs,” emphasizing how elephant survival drives tourism and local income. Use local radio, schools, and village meetings to spread awareness. Present data showing that each elephant brings in ~$10,000 in tourism revenue, far more than one-time ivory income.`,
+                      `4. Recruitment and training. Recruit unemployed youth and former poachers to train as “rangers without guns.” Provide technical training from drone specialists and ecologists to operate drones for elephant surveillance, log and report sightings using platforms like EarthRanger, and learn ecological basics and why elephant protection benefits the land.`,
+                      `5. Procure equipment. Purchase low-cost conservation drones (e.g., DJI Mavic 3 at ~$1,000). If grants allow, upgrade to fixed-wing long-range drones (~$20,000) for extended patrols and night operations.`,
+                      `6. Launch surveillance program. Begin drone patrols over key elephant corridors. Collect population and movement data, and track possible poaching activity. Implement a community whistleblowing system offering small rewards for tip-offs about illegal activity.`,
+                      `7. Tourism development and revenue loop. As elephant populations and safety improve, develop partnerships with local lodges, food shops, guides, and artisans. Market eco-tourism and “adopt-an-elephant” campaigns internationally. Ensure a percentage of profits cycles directly back into community wages and drone program upkeep. Offer whistleblower rewards to deter activity and encourage reporting.`,
+                      `8. Monitoring and evaluation. Conduct quarterly reports on elephant sightings and population stability, the number of poaching incidents, and local employment data. Adjust or expand the program based on success metrics.`
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              label: "who's involved",
+              takes: [
+                {
+                  id: "elephant-whos-involved-1",
+                  era: "4 · affected and interested groups",
+                  body: [
+                    [
+                      `Directly affected: elephants, local communities, and Gorongosa park staff.`,
+                      `Interested parties: government officials and international conservation groups, tourism companies, and ivory consumers.`
+                    ]
+                  ]
+                },
+                {
+                  id: "elephant-whos-involved-2",
+                  era: "5 · experts and non-experts consulted",
+                  body: [
+                    [
+                      `Conservation economists (local universities, NGOs): quantify economic losses from poaching and gains from tourism.`,
+                      `Ecologists and biologists (E.O. Wilson Laboratory): teach elephant ecology and ecosystem roles.`,
+                      `Data and drone specialists (EarthRanger, Center for Wildlife Studies): train and maintain surveillance and data collection programs.`,
+                      `Community leaders (chiefs, elders, teachers): gain legitimacy and communicate with locals.`,
+                      `Former poachers (recruited locally, Ron Thomson): share insight and promote conversion to conservation.`
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              label: "outcomes and risks",
+              takes: [
+                {
+                  id: "elephant-outcomes-and-risks-1",
+                  era: "6 · expected outcomes",
+                  body: [
+                    [
+                      `For elephants: lower poaching rates due to active monitoring and economic shifts, better health outcomes for elephants in the region, improved safety and population recovery, and healthier, more balanced ecosystems.`,
+                      `For local communities: new employment in conservation, tourism, and data management, increased economic stability through sustainable revenue streams, and a stronger connection between local livelihoods and elephant protection.`
+                    ]
+                  ]
+                },
+                {
+                  id: "elephant-outcomes-and-risks-2",
+                  era: "7 · potential constraints",
+                  body: [
+                    [
+                      `Economic: high upfront costs for training and technology; dependence on grant funding.`,
+                      `Political: need for local and national government approval.`,
+                      `Cultural: resistance to outside intervention or skepticism of long-term benefits.`,
+                      `Technological: drone operation limits in poor weather; maintenance and replacement costs.`,
+                      `Time: results (tourism growth, population rise) will take years to measure.`
+                    ]
+                  ]
+                },
+                {
+                  id: "elephant-outcomes-and-risks-3",
+                  era: "8 · risks and tradeoffs",
+                  body: [
+                    [
+                      `Carrying out the plan: high short-term costs, possible resistance or corruption, a long implementation timeline, and increased surveillance costs.`,
+                      `Not carrying out the plan: continued poaching, total elephant collapse, economic stagnation, and a decline in biodiversity and tourism potential.`
+                    ]
+                  ]
+                },
+                {
+                  id: "elephant-outcomes-and-risks-4",
+                  era: "9 · long-term vision",
+                  body: [
+                    `After successful piloting, the program will expand across Mozambique, using data gathered from the Gorongosa model. The ultimate goal is to hand control to local communities, ensuring self-sustaining protection and stewardship over elephant populations without foreign dependence.`
+                  ]
+                }
+              ]
+            },
+            {
+              label: "revisions",
+              takes: [
+                {
+                  id: "elephant-revisions-1",
+                  era: "10 · revisions, adjustments, and additional proposals",
+                  title: "Addressing the Drone Range Issue",
+                  body: [
+                    `Current problem: low-tier drones like the DJI Mavic 3 Enterprise (and the Mavic 2) are shorter-range and battery-grade drones (about 15 km max flight distance and ~45-minute battery life). For a large park like Gorongosa and the aim to scale to the entire continent, this is a real constraint.`,
+                    `Proposed adjustment: multi-tier deployment is a feature, not a bug. Smaller quadcopters such as the Mavic 3 will serve for training and close-range patrols, either near local communities or to assist foot patrols and outposts. Long-range drones like the Quantum-Systems Trinity F90 or WingtraOne will cover large-area surveys, with both integrated into the EarthRanger data network. Attempts to find partnerships that showcase the ability of newer drone developments, or the addition of individuals or backers like the original issue prompter, would provide an opportunity for mutual benefit in the resolution of this issue or the proposal of more comprehensive solutions.`,
+                    [
+                      `The local-to-nationwide scalable model: we are not looking to monitor the entire continent in one day; this pilot is aimed at seeking the feasibility, effectiveness, and scalability of such a model.`,
+                      `Even if the Mavic 3 does not end up being the main surveying and surveillance tool, it will serve as a valuable introductory training tool, a quick and efficient reconnaissance assistant, and visible proof of developments in the program to the communities who may benefit from, learn from, or use it.`,
+                      `NGOs and companies like Air Shepherd provide examples of existing use cases and solutions already being employed in Africa.`
+                    ],
+                    [
+                      `Opportunities for refinement and better ground solutions: the installation of small outposts throughout the savannah could provide useful resting stations for both the humans and drones partaking in this program. Outfitting these stations with solar panels to charge batteries to be swapped in and out of drones would help with the range and battery concerns.`,
+                      `Water and food rations could replenish ground patrols that use these stations when necessary.`,
+                      `These would have to be as minimally intrusive as possible to the wildlife being protected. Conversations and research would have to happen to determine the impact these would have on local populations.`
+                    ]
+                  ]
+                },
+                {
+                  id: "elephant-revisions-2",
+                  era: "10 · revisions, adjustments, and additional proposals",
+                  title: "Expanding on Economic Sustainability",
+                  body: [
+                    `Current problem: the reliance on grants and external support provides an opportunity for expansion on the funding-feedback loop we hope to establish as part of this pilot.`,
+                    `Proposed adjustment: we aim to lean into the locally managed cooperative model. Local business partnerships with lodging, eateries, or tourism spots all provide opportunities for highly beneficial partnerships.`,
+                    [
+                      `Community shared-profit model: a collection of small fees on partnered businesses using program benefits, data, or services could be reinvested into the model to further propagate success.`,
+                      `Park entry fees, safari licensing or programs, and merchandising all provide opportunities to directly put the data and surveillance being performed and collected into a monetary output.`,
+                      `This aims to make the plan less dependent on local acceptance and more focused on offering a mutually beneficial hand to take. In line with the original thesis that lack of options leads to the outcomes we see today, we aim to offer a new option that, in time, will be one supplied and run by the community itself.`
+                    ]
+                  ]
+                },
+                {
+                  id: "elephant-revisions-3",
+                  era: "10 · revisions, adjustments, and additional proposals",
+                  title: "Training and Technology Scope Expansion",
+                  body: [
+                    `Current problem: the plan currently focuses on one type of technology and presents many technology-based solutions and employment opportunities for locals. Not all locals will be willing or able to partake in this immediately.`,
+                    `Proposed adjustment: expand the technological scope to include sensors, camera traps, and AI-based software, making the program not only future-focused but more versatile and robust in surveillance and surveying capabilities.`,
+                    [
+                      `Reducing reliance on one tool type and preparing for the future: the overreliance on drones alone would be a mistake, and it would be foolish to consider them the sole technological advancement that could assist in the field.`,
+                      `Autonomous surveillance tools, and tools that don’t require foot patrols to be closely positioned to possibly dangerous situations where they may encounter poachers or elephants, help to increase sustainability, safety, and future technological preparedness.`
+                    ],
+                    [
+                      `Wide-ranging transferable skills: include maintenance technicians, data analysts, eco-tourism guides, mechanics, drivers, and more blue-collar opportunities within the program.`,
+                      `Providing a greater range of skill sets increases the probability of greater economic prospects for the region and employability in the population.`,
+                      `More roles, more jobs. More diverse jobs, more diverse employable persons.`,
+                      `Less tech-focused roles allow for more immediate opportunities for locals and a starting point to grasp in the pursuit of more advanced roles, if they choose to do so.`
+                    ]
+                  ]
+                },
+                {
+                  id: "elephant-revisions-4",
+                  era: "10 · revisions, adjustments, and additional proposals",
+                  title: "Closing Notes",
+                  body: [
+                    `These proposed refinements hope to reinforce the program’s technological range and future-proofing, strive for local inclusivity, and support long-term sustainability. We hope this creates a model that evolves alongside both environmental and social needs, while being the spark needed to create a better path forward for all of the inhabitants of Africa.`
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           type: "writing-presentation",
           group: "film & media",
           aim: "uncomplicate the obfuscated",
@@ -783,252 +1029,6 @@ export const writingSection = {
               `Ultimately, The Pitch reveals that success in business is not determined solely by the strength of an idea, but by the conditions that allow that idea to be believed in and sustained. A pitch may be structured, compelling, and even correct, yet still fail if it cannot translate into a reality that others can inhabit or support. What emerges is a distinction between ideas that are conceptually valid and those that are functionally viable. The most effective pitches do not simply present solutions – they align those solutions with human behavior, institutional constraints, and the expectations of the people evaluating them. The idea may be right – but if it cannot be believed and lived in, it will never exist.`
             ]
           }
-          ]
-        },
-        {
-          group: "business",                    // placeholder group label, rename freely
-          id: "munchables-napkin-to-node",
-          label: "napkin to node",              // placeholder tab name
-          aim: "trace it from the farm to the register",
-          type: "writing-presentation",
-          eyebrow: "supply chain",
-          title: "Munchables: Napkin to Node",
-          dek: "A grab-and-go lunch kit traced from the farm to the register: who supplies what, how goods and information move, and the systems that keep a product with a few-day shelf life from going to waste.",   // placeholder line, swap freely
-          author: ".oCam",
-          form: "group project",
-          subject: "Supply chain node map, supplier table, and ERP + DBMS plan for Munchables by Munch Time",
-          year: "2026",
-          tags: ["supply chain", "node map", "suppliers", "cold chain", "erp", "dbms"],
-          // companion: maybe something to watch instead of a song, not decided
-          // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
-          note: "The Napkin to Node assignment for Computer Management, with Ana, Carla, Malaya, and Yug.",
-          slides: [
-            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-01.png", alt: "Title – Munchables, Napkin to Node, by Munch Time" },
-            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-02.png", alt: "Product Description – a grown-up grab-and-go lunch kit" },
-            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-03.png", alt: "The Node Map – every tier from raw materials to the customer, goods one way and information both ways" },
-            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-04.png", alt: "The Supplier Table – goods and services, why each is critical, and sourcing" },
-            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-05.png", alt: "The Systems – ERP and DBMS for a product that spoils in days" },
-          ]
-        },
-        imdaCapstone,
-        {
-          id: "gorongosa-elephant-action-plan",
-          label: "elephants = jobs",
-          aim: "improve human conditions first",
-          type: "writing-takes",
-          eyebrow: "conservation economics",
-          title: "Stabilizing and Increasing Elephant Populations in Gorongosa by Caring About the Humans Who Live There",
-          dek: "Gorongosa’s elephant crisis isn’t just about conservation; it’s a socioeconomic imbalance where short-term survival undermines long-term stability for both humans and wildlife.",   // a line from your text, swap freely
-          author: ".oCam",                         // add your group if you want them credited
-          form: "action plan",
-          subject: "A community-first plan against elephant poaching in Gorongosa National Park, Mozambique",
-          tags: ["conservation", "economics", "poaching", "eco-tourism", "drones", "mozambique"],
-          // companion: maybe something to watch instead of a song, not decided
-          // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
-          year: "2025",
-          note: "A think tank action plan for Biology, 2025, with revisions after feedback.",
-          sources: [
-            { text: "Economic data: Did approved ivory trade spur illegal activity? (NBER Digest)", url: "https://www.nber.org/digest/sep16/did-legal-ivory-sale-increase-smuggling-and-poaching" },
-            { text: "Conservation data: comparable conservation study, open border, plane survey (WWF, KAZA elephant survey)", url: "https://files.worldwildlife.org/wwfcmsprod/files/Publication/file/1mo57uy5sd_KAZA_Elephant_Survey_Fact_Sheet.pdf" },
-            { text: "Ex-poacher administrator opinion piece", url: "https://www.mahohboh.org/the-great-elephant-census-gec/" },
-            { text: "Poaching correlation to poverty rates (Nature Communications)", url: "https://www.nature.com/articles/s41467-019-09993-2" },
-            { text: "Ivory price inelasticity: price change ≠ poaching change (2020 study)", url: "https://alevchenko.com/Do_et_al.pdf" },
-            { text: "Elephant and tourism loss correlation (2016 study)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5097124/" },
-            { text: "Enforcement effectiveness: enforcement ≠ less poaching (Conservation Letters)", url: "https://conbio.onlinelibrary.wiley.com/doi/10.1111/conl.12618" },
-            { text: "Human behaviors: rat trial of choices as related to options and outcomes", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386559/" },
-            { text: "Poverty and poaching: where poverty is, poaching is", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6538616/" },
-            { text: "EarthRanger: free data management for conservation groups", url: "https://www.earthranger.com/" }
-          ],
-          groups: [
-            {
-              label: "the problem",
-              takes: [
-                {
-                  id: "elephant-the-problem-1",
-                  era: "1 · overview of the problem",
-                  title: "The Short",
-                  body: [
-                    `The elephant population in Gorongosa National Park has declined severely due to poaching and habitat loss, both driven largely by poverty and the illegal ivory trade. Elephants are keystone species that are vital for maintaining ecosystems through seed dispersal, water access creation, and vegetation control. Losing them leads to ecosystem collapse, carbon loss, and decreased biodiversity.`
-                  ]
-                },
-                {
-                  id: "elephant-the-problem-2",
-                  era: "1 · overview of the problem",
-                  title: "The Long",
-                  body: [
-                    `The elephant population in Gorongosa National Park continues to decline at an alarming rate, driven mainly by poaching and poverty-related pressures. Research shows that even with nearly $600 million spent annually on enforcement, poaching rates have remained largely unchanged, suggesting that militarized protection alone doesn’t work. A 2014 study found that reducing poverty and corruption near protected areas has a far greater impact on lowering poaching rates than traditional law enforcement.`,
-                    `Economically, each elephant killed represents a loss of roughly $10,000 in annual tourism revenue, weakening local economies and discouraging sustainable development. Studies on ivory price inelasticity show that poaching doesn’t even decline when ivory prices fall, meaning the problem is systemic, not just market-driven. It mirrors addiction studies, which consistently show that people and even rats turn to drugs or other types of illegal or illicit activity, like poaching, because of a lack of alternatives, not a desire for destruction. This reflects an underlying economic trap: survival depends on exploiting the very resources that could sustain the community long-term. In short, Gorongosa’s elephant crisis isn’t just about conservation; it’s a socioeconomic imbalance where short-term survival undermines long-term stability for both humans and wildlife.`
-                  ]
-                }
-              ]
-            },
-            {
-              label: "the plan",
-              takes: [
-                {
-                  id: "elephant-the-plan-1",
-                  era: "2 · our approach",
-                  body: [
-                    `Our think tank believes that protecting elephants requires improving human conditions first. Reducing poverty and creating sustainable job opportunities will make poaching less appealing and conservation more profitable. Instead of relying on law enforcement, which has proven expensive and ineffective, we will develop economic and educational programs centered around conservation, surveillance technology, and eco-tourism initiatives that generate income for local communities while safeguarding wildlife.`
-                  ]
-                },
-                {
-                  id: "elephant-the-plan-2",
-                  era: "3 · direct action plan",
-                  body: [
-                    `We will begin with a pilot program in Gorongosa National Park, targeting a specific region to test and refine our approach. The program will focus on economic empowerment, providing local communities with sustainable job opportunities tied directly to elephant conservation, such as drone surveillance, ecological monitoring, and eco-tourism operations. Alongside employment, we will implement educational programs to raise awareness about the ecological and economic importance of elephants. By combining technology, training, and community-led initiatives, the pilot aims to reduce poaching, strengthen local economies, and create a scalable model that can be expanded to other regions once proven effective.`,
-                    [
-                      `1. Select pilot site. Identify one community bordering Gorongosa with high poaching rates. Conduct baseline surveys to understand local income, attitudes toward elephants, and existing poaching pressures.`,
-                      `2. Engage stakeholders. Meet with local chiefs, elders, and community leaders to build trust and local support. Coordinate with Gorongosa park officials, wildlife authorities, and international conservation NGOs.`,
-                      `3. Education and awareness campaign. Run a grassroots campaign to show that “elephants = jobs,” emphasizing how elephant survival drives tourism and local income. Use local radio, schools, and village meetings to spread awareness. Present data showing that each elephant brings in ~$10,000 in tourism revenue, far more than one-time ivory income.`,
-                      `4. Recruitment and training. Recruit unemployed youth and former poachers to train as “rangers without guns.” Provide technical training from drone specialists and ecologists to operate drones for elephant surveillance, log and report sightings using platforms like EarthRanger, and learn ecological basics and why elephant protection benefits the land.`,
-                      `5. Procure equipment. Purchase low-cost conservation drones (e.g., DJI Mavic 3 at ~$1,000). If grants allow, upgrade to fixed-wing long-range drones (~$20,000) for extended patrols and night operations.`,
-                      `6. Launch surveillance program. Begin drone patrols over key elephant corridors. Collect population and movement data, and track possible poaching activity. Implement a community whistleblowing system offering small rewards for tip-offs about illegal activity.`,
-                      `7. Tourism development and revenue loop. As elephant populations and safety improve, develop partnerships with local lodges, food shops, guides, and artisans. Market eco-tourism and “adopt-an-elephant” campaigns internationally. Ensure a percentage of profits cycles directly back into community wages and drone program upkeep. Offer whistleblower rewards to deter activity and encourage reporting.`,
-                      `8. Monitoring and evaluation. Conduct quarterly reports on elephant sightings and population stability, the number of poaching incidents, and local employment data. Adjust or expand the program based on success metrics.`
-                    ]
-                  ]
-                }
-              ]
-            },
-            {
-              label: "who's involved",
-              takes: [
-                {
-                  id: "elephant-whos-involved-1",
-                  era: "4 · affected and interested groups",
-                  body: [
-                    [
-                      `Directly affected: elephants, local communities, and Gorongosa park staff.`,
-                      `Interested parties: government officials and international conservation groups, tourism companies, and ivory consumers.`
-                    ]
-                  ]
-                },
-                {
-                  id: "elephant-whos-involved-2",
-                  era: "5 · experts and non-experts consulted",
-                  body: [
-                    [
-                      `Conservation economists (local universities, NGOs): quantify economic losses from poaching and gains from tourism.`,
-                      `Ecologists and biologists (E.O. Wilson Laboratory): teach elephant ecology and ecosystem roles.`,
-                      `Data and drone specialists (EarthRanger, Center for Wildlife Studies): train and maintain surveillance and data collection programs.`,
-                      `Community leaders (chiefs, elders, teachers): gain legitimacy and communicate with locals.`,
-                      `Former poachers (recruited locally, Ron Thomson): share insight and promote conversion to conservation.`
-                    ]
-                  ]
-                }
-              ]
-            },
-            {
-              label: "outcomes and risks",
-              takes: [
-                {
-                  id: "elephant-outcomes-and-risks-1",
-                  era: "6 · expected outcomes",
-                  body: [
-                    [
-                      `For elephants: lower poaching rates due to active monitoring and economic shifts, better health outcomes for elephants in the region, improved safety and population recovery, and healthier, more balanced ecosystems.`,
-                      `For local communities: new employment in conservation, tourism, and data management, increased economic stability through sustainable revenue streams, and a stronger connection between local livelihoods and elephant protection.`
-                    ]
-                  ]
-                },
-                {
-                  id: "elephant-outcomes-and-risks-2",
-                  era: "7 · potential constraints",
-                  body: [
-                    [
-                      `Economic: high upfront costs for training and technology; dependence on grant funding.`,
-                      `Political: need for local and national government approval.`,
-                      `Cultural: resistance to outside intervention or skepticism of long-term benefits.`,
-                      `Technological: drone operation limits in poor weather; maintenance and replacement costs.`,
-                      `Time: results (tourism growth, population rise) will take years to measure.`
-                    ]
-                  ]
-                },
-                {
-                  id: "elephant-outcomes-and-risks-3",
-                  era: "8 · risks and tradeoffs",
-                  body: [
-                    [
-                      `Carrying out the plan: high short-term costs, possible resistance or corruption, a long implementation timeline, and increased surveillance costs.`,
-                      `Not carrying out the plan: continued poaching, total elephant collapse, economic stagnation, and a decline in biodiversity and tourism potential.`
-                    ]
-                  ]
-                },
-                {
-                  id: "elephant-outcomes-and-risks-4",
-                  era: "9 · long-term vision",
-                  body: [
-                    `After successful piloting, the program will expand across Mozambique, using data gathered from the Gorongosa model. The ultimate goal is to hand control to local communities, ensuring self-sustaining protection and stewardship over elephant populations without foreign dependence.`
-                  ]
-                }
-              ]
-            },
-            {
-              label: "revisions",
-              takes: [
-                {
-                  id: "elephant-revisions-1",
-                  era: "10 · revisions, adjustments, and additional proposals",
-                  title: "Addressing the Drone Range Issue",
-                  body: [
-                    `Current problem: low-tier drones like the DJI Mavic 3 Enterprise (and the Mavic 2) are shorter-range and battery-grade drones (about 15 km max flight distance and ~45-minute battery life). For a large park like Gorongosa and the aim to scale to the entire continent, this is a real constraint.`,
-                    `Proposed adjustment: multi-tier deployment is a feature, not a bug. Smaller quadcopters such as the Mavic 3 will serve for training and close-range patrols, either near local communities or to assist foot patrols and outposts. Long-range drones like the Quantum-Systems Trinity F90 or WingtraOne will cover large-area surveys, with both integrated into the EarthRanger data network. Attempts to find partnerships that showcase the ability of newer drone developments, or the addition of individuals or backers like the original issue prompter, would provide an opportunity for mutual benefit in the resolution of this issue or the proposal of more comprehensive solutions.`,
-                    [
-                      `The local-to-nationwide scalable model: we are not looking to monitor the entire continent in one day; this pilot is aimed at seeking the feasibility, effectiveness, and scalability of such a model.`,
-                      `Even if the Mavic 3 does not end up being the main surveying and surveillance tool, it will serve as a valuable introductory training tool, a quick and efficient reconnaissance assistant, and visible proof of developments in the program to the communities who may benefit from, learn from, or use it.`,
-                      `NGOs and companies like Air Shepherd provide examples of existing use cases and solutions already being employed in Africa.`
-                    ],
-                    [
-                      `Opportunities for refinement and better ground solutions: the installation of small outposts throughout the savannah could provide useful resting stations for both the humans and drones partaking in this program. Outfitting these stations with solar panels to charge batteries to be swapped in and out of drones would help with the range and battery concerns.`,
-                      `Water and food rations could replenish ground patrols that use these stations when necessary.`,
-                      `These would have to be as minimally intrusive as possible to the wildlife being protected. Conversations and research would have to happen to determine the impact these would have on local populations.`
-                    ]
-                  ]
-                },
-                {
-                  id: "elephant-revisions-2",
-                  era: "10 · revisions, adjustments, and additional proposals",
-                  title: "Expanding on Economic Sustainability",
-                  body: [
-                    `Current problem: the reliance on grants and external support provides an opportunity for expansion on the funding-feedback loop we hope to establish as part of this pilot.`,
-                    `Proposed adjustment: we aim to lean into the locally managed cooperative model. Local business partnerships with lodging, eateries, or tourism spots all provide opportunities for highly beneficial partnerships.`,
-                    [
-                      `Community shared-profit model: a collection of small fees on partnered businesses using program benefits, data, or services could be reinvested into the model to further propagate success.`,
-                      `Park entry fees, safari licensing or programs, and merchandising all provide opportunities to directly put the data and surveillance being performed and collected into a monetary output.`,
-                      `This aims to make the plan less dependent on local acceptance and more focused on offering a mutually beneficial hand to take. In line with the original thesis that lack of options leads to the outcomes we see today, we aim to offer a new option that, in time, will be one supplied and run by the community itself.`
-                    ]
-                  ]
-                },
-                {
-                  id: "elephant-revisions-3",
-                  era: "10 · revisions, adjustments, and additional proposals",
-                  title: "Training and Technology Scope Expansion",
-                  body: [
-                    `Current problem: the plan currently focuses on one type of technology and presents many technology-based solutions and employment opportunities for locals. Not all locals will be willing or able to partake in this immediately.`,
-                    `Proposed adjustment: expand the technological scope to include sensors, camera traps, and AI-based software, making the program not only future-focused but more versatile and robust in surveillance and surveying capabilities.`,
-                    [
-                      `Reducing reliance on one tool type and preparing for the future: the overreliance on drones alone would be a mistake, and it would be foolish to consider them the sole technological advancement that could assist in the field.`,
-                      `Autonomous surveillance tools, and tools that don’t require foot patrols to be closely positioned to possibly dangerous situations where they may encounter poachers or elephants, help to increase sustainability, safety, and future technological preparedness.`
-                    ],
-                    [
-                      `Wide-ranging transferable skills: include maintenance technicians, data analysts, eco-tourism guides, mechanics, drivers, and more blue-collar opportunities within the program.`,
-                      `Providing a greater range of skill sets increases the probability of greater economic prospects for the region and employability in the population.`,
-                      `More roles, more jobs. More diverse jobs, more diverse employable persons.`,
-                      `Less tech-focused roles allow for more immediate opportunities for locals and a starting point to grasp in the pursuit of more advanced roles, if they choose to do so.`
-                    ]
-                  ]
-                },
-                {
-                  id: "elephant-revisions-4",
-                  era: "10 · revisions, adjustments, and additional proposals",
-                  title: "Closing Notes",
-                  body: [
-                    `These proposed refinements hope to reinforce the program’s technological range and future-proofing, strive for local inclusivity, and support long-term sustainability. We hope this creates a model that evolves alongside both environmental and social needs, while being the spark needed to create a better path forward for all of the inhabitants of Africa.`
-                  ]
-                }
-              ]
-            }
           ]
         },
         {

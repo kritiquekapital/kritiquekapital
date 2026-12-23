@@ -120,7 +120,7 @@ function writingCells() {
 
 // pick: the skills shown on the resume slice (each must appear in the resume's skills list)
 const RESUME_SKILLS = [
-  "SQL – In Progress", "Microsoft Office Suite & Excel – Advanced", "Data Visualization",
+  "SQL", "Microsoft Office Suite & Excel – Advanced", "Data Visualization",
   "Market & Portfolio Analysis", "Portfolio Risk Controls", "HTML, CSS & JavaScript",
   "Inventory & Resource Management", "Photography", "Research & Systems Analysis"
 ];

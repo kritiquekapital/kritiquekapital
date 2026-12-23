@@ -576,7 +576,6 @@ export const creativeSection = {
           {
           id: "dreams-in-the-interface",
           label: "dreams in the interface",
-          cover: "https://pub-REPLACE_WITH_YOUR_R2_DOMAIN/creative/loosies/cover.jpg",
           slides: [
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/dreams-in-the-interface/DONTOVERTHNKSHT.png",
@@ -633,7 +632,6 @@ export const creativeSection = {
         {
           id: "emphasis",
           label: "emphasis",
-          cover: "https://pub-REPLACE_WITH_YOUR_R2_DOMAIN/creative/loosies/cover.jpg",
           slides: [
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/emphasis/despite-the-glow.jpg",
