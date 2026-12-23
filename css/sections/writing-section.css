@@ -1635,13 +1635,19 @@
 @media (max-width: 760px) {
   .section-panel.panel-writing .writing-meta-card:has(.writing-companion:not(.is-open)) {
     left: auto;
-    right: 10px;
-    width: auto;
+    /* 10px from the screen's edge (the stage itself sits a little in from it) */
+    right: calc(10px - (100vw - 100%) / 2);
+    /* set widths, not shrink-to-fit: Safari doesn't count the empty play button
+       when it sizes the pill, which cut off the play button and the title */
+    width: 128px;
     padding: 0 4px 0 0;
     border-radius: 999px;
     overflow: hidden;
     transform: none;
-    transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease;
+    transition:
+      width 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 300ms ease;
   }
 
   .panel-writing .writing-meta-card:has(.writing-companion:not(.is-open)) .writing-meta-inner {
@@ -1655,22 +1661,35 @@
 
   .panel-writing .writing-meta-card .writing-companion:not(.is-open) .writing-companion-expand {
     order: -1;
-    flex: 0 0 62px;
-    width: 62px;
-    padding: 0;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 80px;
+    padding: 0 0 0 80px;
+  }
+
+  .panel-writing .writing-meta-card .writing-companion:not(.is-open) .writing-companion-play {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
   }
 
   .panel-writing .writing-companion:not(.is-open) .writing-companion-chevron {
     display: none;
   }
 
-  /* the title and artist fold away to just the art, and unfold when it's wide */
+  /* the title and artist fade out as the pill narrows to the art, and back in as it widens */
+  .section-panel.panel-writing .writing-meta-card.is-wide:has(.writing-companion:not(.is-open)) {
+    width: calc(100vw - 20px);
+  }
+
   .panel-writing .writing-companion:not(.is-open) .writing-companion-bar-text {
-    max-width: 0;
+    flex: 1 1 0;
+    min-width: 0;
+    padding-right: 0.4rem;
     overflow: hidden;
     opacity: 0;
     white-space: nowrap;
-    transition: max-width 420ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 260ms ease;
+    transition: opacity 200ms ease;
   }
 
   .panel-writing .writing-companion:not(.is-open) .writing-companion-bar-text > * {
@@ -1679,20 +1698,17 @@
   }
 
   .panel-writing .writing-meta-card.is-wide .writing-companion:not(.is-open) .writing-companion-bar-text {
-    max-width: calc(100vw - 150px);
     opacity: 1;
-    transition: max-width 420ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease 80ms;
+    transition: opacity 300ms ease 160ms;
   }
 
-  .panel-writing .writing-meta-card.is-wide .writing-companion:not(.is-open) .writing-companion-expand {
-    flex: 0 1 auto;
-    width: auto;
-    padding: 0 0.6rem 0 62px;
-  }
-
+  /* the video fills the left end of the pill, full height, and the pill's
+     rounded end trims its corners */
   .panel-writing .writing-meta-card .writing-companion:not(.is-open) .writing-companion-frame {
-    top: 9px;
-    left: 8px;
+    top: 0;
+    left: 0;
+    border-radius: 0;
+    transform: scale(0.3);
   }
 
   /* tucked: only a thin tab of the album art shows at the right edge */
