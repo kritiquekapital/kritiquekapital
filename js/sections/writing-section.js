@@ -782,6 +782,38 @@ export const writingSection = {
           ]
         },
         {
+          group: "business",                    // placeholder group label, rename freely
+          label: "Computer Management",         // course group name, rename freely
+          aim: "map every link before you trust the chain",   // placeholder kicker line, swap freely
+          type: "writing-series",
+          entries: [
+            {
+              id: "munchables-napkin-to-node",
+              label: "i.",
+              fullLabel: "munchables",              // placeholder tab name
+              type: "writing-presentation",
+              eyebrow: "computer management",
+              title: "Munchables: Napkin to Node",
+              dek: "A grab-and-go lunch kit traced from the farm to the register: who supplies what, how goods and information move, and the systems that keep a product with a few-day shelf life from going to waste.",   // placeholder line, swap freely
+              author: ".oCam",
+              form: "group project",
+              subject: "Supply chain node map, supplier table, and ERP + DBMS plan for Munchables by Munch Time",
+              year: "2026",
+              tags: ["supply chain", "node map", "suppliers", "cold chain", "erp", "dbms"],
+              // companion: placeholder, the song is yours to pick
+              // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
+              note: "The Napkin to Node assignment for Computer Management, with Ana, Carla, Malaya, and Yug.",
+              slides: [
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-01.png", alt: "Title – Munchables, Napkin to Node, by Munch Time" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-02.png", alt: "Product Description – a grown-up grab-and-go lunch kit" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-03.png", alt: "The Node Map – every tier from raw materials to the customer, goods one way and information both ways" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-04.png", alt: "The Supplier Table – goods and services, why each is critical, and sourcing" },
+                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-05.png", alt: "The Systems – ERP and DBMS for a product that spoils in days" },
+              ]
+            },
+          ]
+        },
+        {
           group: "literature",
           id: "short-takes",
           label: "marginalia",
