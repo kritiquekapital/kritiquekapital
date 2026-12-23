@@ -1,14 +1,14 @@
 // ── Integrated Media Design capstone: Neighbors In Need ──────────────────────
-// The year-long nonprofit group redesign, built like the Architecture Journals.
-// slides: the deck (slide 17, the elevator animation, and the two PSA filming slides
-// left out) plus two Gantt charts drawn from the team's sheet, all on r2 under
-// writing/imda-capstone/. Upload that folder before committing, or set this to false.
-const SHOW_IMDA_CAPSTONE = true;
+// The year-long nonprofit group redesign from Integrated Media Design, shown as its
+// own tab under business. slides: the deck (slide 17, the elevator animation, and
+// the two PSA filming slides left out) plus two Gantt charts drawn from the team's
+// sheet, all on r2 under writing/imda-capstone/.
 
 const imdaCapstone = {
+  group: "business",                               // placeholder group label, rename freely
   id: "imda-nonprofit-redesign",
-  label: "iii.",
-  fullLabel: "neighbors in need",                  // placeholder tab name
+  label: "neighbors in need",                      // placeholder tab name
+  aim: "make trust the easiest thing to give",     // placeholder kicker line, swap freely
   type: "writing-presentation",
   eyebrow: "integrated media design",
   title: "Neighbors In Need",                     // placeholder title, yours to pick
@@ -777,40 +777,32 @@ export const writingSection = {
               `Even when the investors disagree on the viability of an idea, The Pitch often reveals more important underlying constraints. In this case, the discussion shifts toward whether social music platforms truly do not exist, a claim the investors challenge. While the objection is valid on the surface, it overlooks the more significant issue raised in the exchange: the difficulty is not the idea itself, but its execution. As the conversation suggests, [[“it needs to be a seamless experience”]] (The Pitch, Season 2, Episode 5). This reframes the problem entirely. Social music sharing does exist in various forms, but many of these startup platforms fail because they introduce friction rather than removing it. The concept is not new; what is missing is an experience that integrates naturally into existing user behavior. The idea is not being rejected because it is incorrect, but because it has not yet demonstrated how it overcomes the true barrier–ease of use, even if it is functionally superior. The success of later features such as Spotify’s “Blend” reflects this same principle in practice, even if quite ineffectively, showing that ideas only become viable when they align with how people already move through digital spaces. More than a decade later, the problem remains largely unresolved, not because the idea lacks validity, but because functional constraints continue to prevent it from operating seamlessly at scale.`,
               `Ultimately, The Pitch reveals that success in business is not determined solely by the strength of an idea, but by the conditions that allow that idea to be believed in and sustained. A pitch may be structured, compelling, and even correct, yet still fail if it cannot translate into a reality that others can inhabit or support. What emerges is a distinction between ideas that are conceptually valid and those that are functionally viable. The most effective pitches do not simply present solutions–they align those solutions with human behavior, institutional constraints, and the expectations of the people evaluating them. The idea may be right–but if it cannot be believed and lived in, it will never exist.`
             ]
-          },
-            ...(SHOW_IMDA_CAPSTONE ? [imdaCapstone] : [])
+          }
           ]
         },
+        imdaCapstone,
         {
-          group: "business",                    // placeholder group label, rename freely
-          label: "Computer Management",         // course group name, rename freely
+          id: "munchables-napkin-to-node",
+          label: "napkin to node",              // placeholder tab name
           aim: "map every link before you trust the chain",   // placeholder kicker line, swap freely
-          type: "writing-series",
-          entries: [
-            {
-              id: "munchables-napkin-to-node",
-              label: "i.",
-              fullLabel: "munchables",              // placeholder tab name
-              type: "writing-presentation",
-              eyebrow: "computer management",
-              title: "Munchables: Napkin to Node",
-              dek: "A grab-and-go lunch kit traced from the farm to the register: who supplies what, how goods and information move, and the systems that keep a product with a few-day shelf life from going to waste.",   // placeholder line, swap freely
-              author: ".oCam",
-              form: "group project",
-              subject: "Supply chain node map, supplier table, and ERP + DBMS plan for Munchables by Munch Time",
-              year: "2026",
-              tags: ["supply chain", "node map", "suppliers", "cold chain", "erp", "dbms"],
-              // companion: placeholder, the song is yours to pick
-              // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
-              note: "The Napkin to Node assignment for Computer Management, with Ana, Carla, Malaya, and Yug.",
-              slides: [
-                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-01.png", alt: "Title – Munchables, Napkin to Node, by Munch Time" },
-                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-02.png", alt: "Product Description – a grown-up grab-and-go lunch kit" },
-                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-03.png", alt: "The Node Map – every tier from raw materials to the customer, goods one way and information both ways" },
-                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-04.png", alt: "The Supplier Table – goods and services, why each is critical, and sourcing" },
-                { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-05.png", alt: "The Systems – ERP and DBMS for a product that spoils in days" },
-              ]
-            },
+          type: "writing-presentation",
+          eyebrow: "supply chain",
+          title: "Munchables: Napkin to Node",
+          dek: "A grab-and-go lunch kit traced from the farm to the register: who supplies what, how goods and information move, and the systems that keep a product with a few-day shelf life from going to waste.",   // placeholder line, swap freely
+          author: ".oCam",
+          form: "group project",
+          subject: "Supply chain node map, supplier table, and ERP + DBMS plan for Munchables by Munch Time",
+          year: "2026",
+          tags: ["supply chain", "node map", "suppliers", "cold chain", "erp", "dbms"],
+          // companion: placeholder, the song is yours to pick
+          // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
+          note: "The Napkin to Node assignment for Computer Management, with Ana, Carla, Malaya, and Yug.",
+          slides: [
+            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-01.png", alt: "Title – Munchables, Napkin to Node, by Munch Time" },
+            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-02.png", alt: "Product Description – a grown-up grab-and-go lunch kit" },
+            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-03.png", alt: "The Node Map – every tier from raw materials to the customer, goods one way and information both ways" },
+            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-04.png", alt: "The Supplier Table – goods and services, why each is critical, and sourcing" },
+            { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-05.png", alt: "The Systems – ERP and DBMS for a product that spoils in days" },
           ]
         },
         {
