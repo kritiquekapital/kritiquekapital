@@ -89,7 +89,7 @@ export const systemsSection = {
           codeSnippet: {
             label: "the market rules live in SQL",
             code:
-`– Fiery run: price at least 2x its 90-day VWAP for 5 days in a row
+`-- Fiery run: price at least 2x its 90-day VWAP for 5 days in a row
 MIN(w.price / NULLIF(w.vwap_90, 0)) OVER (PARTITION BY w.artist ORDER BY w.day
     ROWS BETWEEN 4 PRECEDING AND CURRENT ROW) >= 2 AS fiery,
 CASE
@@ -169,8 +169,8 @@ END AS tier`,
           codeSnippet: {
             label: "speed-blind expected outs",
             code:
-`– League out rate per bucket, built without Simpson
-– so he can't grade himself.
+`-- League out rate per bucket, built without Simpson
+-- so he can't grade himself.
 CREATE TABLE gb_bucket_fine AS
 SELECT season, ev_bin, la_bin, spray_bin,
        COUNT(*) AS n, AVG(is_out) AS out_rate

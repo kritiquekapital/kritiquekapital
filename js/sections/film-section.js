@@ -89,35 +89,92 @@ export const filmSection = {
           list: [
             { slug: "a-trip-to-the-moon-1902", title: "A Trip to the Moon", year: 1902, label: "The First Sci-Fi" },
             { slug: "the-cabinet-of-dr-caligari-1920", piece: "caligari" },
-            { slug: "strike-1925", title: "Strike", year: 1925, label: "Soviet Montage", line: "class crashout" },
-            { slug: "battleship-potemkin-1925", title: "Battleship Potemkin", year: 1925, label: "Soviet Montage", line: "revolution by editing" },
+            { slug: "strike-1925", title: "Strike", year: 1925, label: "Soviet Montage", line: "class crashout",
+              reading: [
+                { label: "Eisenstein, Film Form", url: "https://archive.org/details/filmformessaysin00eise" }
+              ] },
+            { slug: "battleship-potemkin-1925", title: "Battleship Potemkin", year: 1925, label: "Soviet Montage", line: "revolution by editing",
+              reading: [
+                { label: "Eisenstein, Film Form", url: "https://archive.org/details/filmformessaysin00eise" }
+              ] },
             { slug: "bed-and-sofa-1927", title: "Bed and Sofa", year: 1927, label: "LGTQommunist+" },
             { slug: "berlin-symphony-of-a-great-city-1927", title: "Berlin: Symphony of a Great City", year: 1927, label: "German City Symphony", line: "the city wakes up" },
             { slug: "the-passion-of-joan-of-arc-1928", piece: "joan-of-arc" },
             { slug: "man-with-a-movie-camera-1929", piece: "man-with-a-movie-camera" },
-            { slug: "melody-of-the-world-1929", title: "Melody of the World", year: 1929, label: "German City Symphony", line: "it’s loud" },
-            { slug: "m-1931", title: "M", year: 1931, label: "German Expressionism", line: "whistling evil" },
+            { slug: "melody-of-the-world-1929", title: "Melody of the World", year: 1929, label: "German City Symphony", line: "it’s loud",
+              reading: [
+                { label: "A Statement on the Sound-Film, in Eisenstein’s Film Form", url: "https://archive.org/details/filmformessaysin00eise" }
+              ] },
+            { slug: "m-1931", title: "M", year: 1931, label: "German Expressionism", line: "whistling evil",
+              reading: [
+                { label: "Fritz Lang, My Film M", url: "https://www.criterion.com/current/posts/1457-my-film-m-a-factual-report" }
+              ] },
             { slug: "triumph-of-the-will-1935", piece: "triumph-of-the-will" },
             { slug: "the-rules-of-the-game-1939", piece: "rules-of-the-game" },
             { slug: "bicycle-thieves-1948", piece: "bicycle-thieves" },
             { slug: "tokyo-story-1953", piece: "tokyo-story" },
             { slug: "seven-samurai-1954", title: "Seven Samurai", year: 1954, label: "Japanese Post War", line: "squad up", see: { group: "three-nations", piece: "seven-samurai" } },
-            { slug: "pather-panchali-1955", title: "Pather Panchali", year: 1955, label: "Indian Humanism", line: "childhood in the dust" },
-            { slug: "ballad-of-a-soldier-1959", title: "Ballad of a Soldier", year: 1959, label: "Soviet Post War", line: "war, briefly human" },
+            { slug: "pather-panchali-1955", title: "Pather Panchali", year: 1955, label: "Indian Humanism", line: "childhood in the dust",
+              reading: [
+                { label: "Satyajit Ray, Our Films, Their Films", url: "https://www.librarything.com/work/598614" },
+                { label: "Every Common Sight, Criterion", url: "https://www.criterion.com/current/posts/3798-the-apu-trilogy-every-common-sight" },
+                { label: "Uma Das Gupta’s performance, Criterion", url: "https://www.criterion.com/current/posts/4535-constant-compass-uma-das-gupta-in-pather-panchali" }
+              ] },
+            { slug: "ballad-of-a-soldier-1959", title: "Ballad of a Soldier", year: 1959, label: "Soviet Post War", line: "war, briefly human",
+              reading: [
+                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "Ballad of a Soldier, Criterion", url: "https://www.criterion.com/current/posts/201-ballad-of-a-soldier" }
+              ] },
             { slug: "breathless-1960", title: "Breathless", year: 1960, label: "French New Wave", line: "hot, dumb, and me" },
-            { slug: "the-turning-wind-1962", title: "The Turning Wind", year: 1962, label: "Brazilian Cinema Novo", line: "labor by the sea" },
+            { slug: "the-turning-wind-1962", title: "The Turning Wind", year: 1962, label: "Brazilian Cinema Novo", line: "labor by the sea",
+              reading: [
+                { label: "Glauber Rocha, The Aesthetics of Hunger", url: "https://internationaleonline.org/site/assets/files/73931/glauber-hunger.pdf" }
+              ] },
             { slug: "8-half-1963", title: "8½", year: 1963, label: "Italian Metafilm", line: "one big crash out" },
-            { slug: "i-am-cuba-1964", title: "I Am Cuba", year: 1964, label: "Soviet-Cuban Neorealism", line: "the og pulp fiction" },
-            { slug: "shadows-of-forgotten-ancestors-1965", title: "Shadows of Forgotten Ancestors", year: 1965, label: "Soviet-Ukrainian Avant-Garde", line: "folklore on fire", see: { group: "three-nations", piece: "shadows-of-forgotten-ancestors" } },
+            { slug: "i-am-cuba-1964", title: "I Am Cuba", year: 1964, label: "Soviet-Cuban Neorealism", line: "the og pulp fiction",
+              reading: [
+                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "The Filmmakers Who Came In from the Cold, Criterion", url: "https://www.criterion.com/current/posts/8451-i-am-cuba-the-filmmakers-who-came-in-from-the-cold" }
+              ] },
+            { slug: "shadows-of-forgotten-ancestors-1965", title: "Shadows of Forgotten Ancestors", year: 1965, label: "Soviet-Ukrainian Avant-Garde", line: "folklore on fire", see: { group: "three-nations", piece: "shadows-of-forgotten-ancestors" },
+              reading: [
+                { label: "A national Ukrainian cinema, AV Club", url: "https://www.avclub.com/cult-of-criterion-shadows-of-forgotten-ancestors-sergei-parajanov-anti-soviet-ukrainian-cinema" }
+              ] },
             { slug: "persona-1966", piece: "persona" },
-            { slug: "the-battle-of-algiers-1966", title: "The Battle of Algiers", year: 1966, label: "Italian-Algerian-Argentinian Neorealism", line: "decolonize or die" },
-            { slug: "daisies-1966", title: "Daisies", year: 1966, label: "Czech New Wave", line: "girls gone dialectical" },
-            { slug: "playtime-1967", title: "PlayTime", year: 1967, label: "French New Wave", line: "the stage is a world" },
+            { slug: "the-battle-of-algiers-1966", title: "The Battle of Algiers", year: 1966, label: "Italian-Algerian-Argentinian Neorealism", line: "decolonize or die",
+              reading: [
+                { label: "Spencer Grayson, Unveiled Yet Obscured", url: "https://journals.library.columbia.edu/index.php/TMR/article/view/891" },
+                { label: "Who dressed the urban bombers?, Oxford", url: "https://www.history.ox.ac.uk/articles/who-dressed-urban-bombers" }
+              ] },
+            { slug: "daisies-1966", title: "Daisies", year: 1966, label: "Czech New Wave", line: "girls gone dialectical",
+              reading: [
+                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "Giggling Generals; One and Two, Criterion", url: "https://www.criterion.com/current/posts/7979-daisies-giggling-generals-one-and-two" },
+                { label: "Ester Krumbachová’s unsung legacy, Criterion", url: "https://www.criterion.com/current/posts/8090-the-velvet-and-the-worms-ester-krumbachova-s-unsung-legacy" }
+              ] },
+            { slug: "playtime-1967", title: "PlayTime", year: 1967, label: "French New Wave", line: "the stage is a world",
+              reading: [
+                { label: "Jonathan Rosenbaum, Tati’s Democracy", url: "https://jonathanrosenbaum.net/2025/04/tatis-democracy/" },
+                { label: "Style of Comic Democracy, Senses of Cinema", url: "https://www.sensesofcinema.com/2017/1967/playtime/" }
+              ] },
             { slug: "weekend-1967", piece: "weekend" },
-            { slug: "memories-of-underdevelopment-1968", title: "Memories of Underdevelopment", year: 1968, label: "Cuban Modernism", line: "revolution, alienated" },
+            { slug: "memories-of-underdevelopment-1968", title: "Memories of Underdevelopment", year: 1968, label: "Cuban Modernism", line: "revolution, alienated",
+              reading: [
+                { label: "Julio García Espinosa, For an Imperfect Cinema", url: "https://www.ejumpcut.org/archive/onlinessays/JC20folder/ImperfectCinema.html" },
+                { label: "Politics and subjectivity, Observations on Film Art", url: "https://www.davidbordwell.net/blog/2019/05/19/politics-and-subjectivity-memories-of-underdevelopment-on-the-criterion-channel/" },
+                { label: "Neither for the Revolution nor Against It?, Photogénie", url: "https://photogenie.be/neither-for-the-revolution-nor-against-it-the-subtle-radicalism-of-memories-of-underdevelopment/" }
+              ] },
             { slug: "hairpin-circus-1972", title: "Hairpin Circus", year: 1972, label: "Japanese New Wave", line: "car sex", see: { group: "hairpin-circus", piece: "hairpin-film" } },
-            { slug: "touki-bouki-1973", title: "Touki Bouki", year: 1973, label: "Senegalese Modernism", line: "escape fantasy" },
-            { slug: "xala-1975", title: "Xala", year: 1975, label: "African Postcolonialism", line: "dick don’t work, empire did" },
+            { slug: "touki-bouki-1973", title: "Touki Bouki", year: 1973, label: "Senegalese Modernism", line: "escape fantasy",
+              reading: [
+                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "Word, Sound, and Power, Criterion", url: "https://www.criterion.com/current/posts/7309-touki-bouki-word-sound-and-power" },
+                { label: "Mambéty and Modernity, Criterion", url: "https://www.criterion.com/current/posts/2988-touki-bouki-mambety-and-modernity" }
+              ] },
+            { slug: "xala-1975", title: "Xala", year: 1975, label: "African Postcolonialism", line: "dick don’t work, empire did",
+              reading: [
+                { label: "Ousmane Sembène: Interviews", url: "https://www.upress.state.ms.us/Books/O/Ousmane-Sembene" }
+              ] },
             { slug: "here-and-elsewhere-1976", title: "Here and Elsewhere", year: 1976, label: "Soviet-French-Palestinian Neorealism", line: "images can lie",
               essay: { section: "writing", id: "people-are-people-essay", label: "read my essay" },
               reading: [
@@ -126,26 +183,72 @@ export const filmSection = {
                 { label: "Revolution and Cinema, Senses of Cinema", url: "https://www.sensesofcinema.com/2025/enduring-frames-cinema-solidarity-palestinian-resistance/the-impossible-temporality-of-revolution-and-cinema-in-jean-luc-godard-and-anne-marie-mievilles-ici-et-ailleurs-here-and-elsewhere-1976/" }
               ] },
             { slug: "moscow-does-not-believe-in-tears-1980", title: "Moscow Does Not Believe in Tears", year: 1980, label: "Soviet-Russian", line: "romcom with history" },
-            { slug: "sans-soleil-1983", title: "Sans Soleil", year: 1983, label: "Essay Film", line: "memory remix" },
-            { slug: "come-and-see-1985", title: "Come and See", year: 1985, label: "Soviet Surreal/Hyper-Realism Anti-War", line: "there goes childhood" },
-            { slug: "close-up-1990", title: "Close-Up", year: 1990, label: "Iranian Meta-Realism", line: "pretending as truth" },
+            { slug: "sans-soleil-1983", title: "Sans Soleil", year: 1983, label: "Essay Film", line: "memory remix",
+              reading: [
+                { label: "Chris Marker, the full narration", url: "https://www.markertext.com/sans_soleil.htm" }
+              ] },
+            { slug: "come-and-see-1985", title: "Come and See", year: 1985, label: "Soviet Surreal/Hyper-Realism Anti-War", line: "there goes childhood",
+              reading: [
+                { label: "Ales Adamovich, Khatyn", url: "https://www.goodreads.com/book/show/19188130" },
+                { label: "Ales Adamovich and literature out of fire, Criterion", url: "https://criterion.com/current/posts/7006-read-and-see-ales-adamovich-and-literature-out-of-fire" }
+              ] },
+            { slug: "close-up-1990", title: "Close-Up", year: 1990, label: "Iranian Meta-Realism", line: "pretending as truth",
+              reading: [
+                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "Prison and Escape, Criterion", url: "https://www.criterion.com/current/posts/1492-close-up-prison-and-escape" }
+              ] },
             { slug: "sonatine-1993", title: "Sonatine", year: 1993, label: "Japanese Crime", line: "beach episode for killers" },
             { slug: "burnt-by-the-sun-1994", title: "Burnt by the Sun", year: 1994, label: "Russian Historical Drama", line: "terror comes home" },
-            { slug: "chungking-express-1994", title: "Chungking Express", year: 1994, label: "Hong Kong New Wave", line: "urban yearning hours" },
-            { slug: "amores-perros-2000", title: "Amores Perros", year: 2000, label: "Mexican", line: "pulp fiction but bleeding" },
-            { slug: "yi-yi-2000", title: "Yi Yi", year: 2000, label: "Taiwanese Modernism", line: "LIFE" },
-            { slug: "in-the-mood-for-love-2000", title: "In the Mood for Love", year: 2000, label: "Hong Kong Modernism", line: "skill issue" },
-            { slug: "city-of-god-2002", title: "City of God", year: 2002, label: "Brazilian Realism", line: "kids with guns", see: { group: "three-nations", piece: "city-of-god" } },
-            { slug: "moolaade-2004", title: "Moolaadé", year: 2004, label: "African Postcolonialism", line: "no means barricade" },
+            { slug: "chungking-express-1994", title: "Chungking Express", year: 1994, label: "Hong Kong New Wave", line: "urban yearning hours",
+              reading: [
+                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "Electric Youth, Criterion", url: "https://www.criterion.com/current/posts/766-chungking-express-electric-youth" },
+                { label: "A Cantopop Dream Girl’s First Film Reverie, Criterion", url: "https://www.criterion.com/current/posts/6640-a-cantopop-dream-girl-s-first-film-reverie" }
+              ] },
+            { slug: "amores-perros-2000", title: "Amores Perros", year: 2000, label: "Mexican", line: "pulp fiction but bleeding",
+              reading: [
+                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "The Dogs That Heralded the Millennium, Criterion", url: "https://www.criterion.com/current/posts/7226-amores-perros-the-dogs-that-heralded-the-millennium" },
+                { label: "Iñárritu on his note cards, Criterion", url: "https://www.criterion.com/current/posts/7598-making-a-scene-reflections-on-my-note-card-method" }
+              ] },
+            { slug: "yi-yi-2000", title: "Yi Yi", year: 2000, label: "Taiwanese Modernism", line: "LIFE",
+              reading: [
+                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "Time and Space, Criterion", url: "https://www.criterion.com/current/posts/429-yi-yi-time-and-space" },
+                { label: "Yi Yi Around the World, Criterion", url: "https://www.criterion.com/current/posts/7405-yi-yi-around-the-world" }
+              ] },
+            { slug: "in-the-mood-for-love-2000", title: "In the Mood for Love", year: 2000, label: "Hong Kong Modernism", line: "skill issue",
+              reading: [
+                { label: "Liu Yichang, Intersection", url: "https://digital.lib.hkbu.edu.hk/hkkh/routes/detail/ids/DOL-000260" }
+              ] },
+            { slug: "city-of-god-2002", title: "City of God", year: 2002, label: "Brazilian Realism", line: "kids with guns", see: { group: "three-nations", piece: "city-of-god" },
+              reading: [
+                { label: "Paulo Lins, City of God", url: "https://groveatlantic.com/book/city-of-god/" }
+              ] },
+            { slug: "moolaade-2004", title: "Moolaadé", year: 2004, label: "African Postcolonialism", line: "no means barricade",
+              reading: [
+                { label: "Ousmane Sembène: Interviews", url: "https://www.upress.state.ms.us/Books/O/Ousmane-Sembene" }
+              ] },
             { slug: "gomorrah-2008", piece: "gomorrah" },
-            { slug: "women-without-men-2009", title: "Women Without Men", year: 2009, label: "Iranian Surrealism", line: "nails" },
-            { slug: "logistics-2011", title: "Logistics", year: 2011, label: "Swedish Postmodernism", line: "watch it, i dare you" },
+            { slug: "women-without-men-2009", title: "Women Without Men", year: 2009, label: "Iranian Surrealism", line: "nails",
+              reading: [
+                { label: "Shahrnush Parsipur, Women Without Men", url: "https://feministpress.org/books-n-z/women-without-men" },
+                { label: "Neshat interviews Parsipur, ArtReview", url: "https://artreview.com/the-interview-shirin-neshat-shahrnush-parsipur/" }
+              ] },
+            { slug: "logistics-2011", title: "Logistics", year: 2011, label: "Swedish Postmodernism", line: "watch it, i dare you",
+              reading: [
+                { label: "Marc Levinson, The Box", url: "https://press.princeton.edu/books/paperback/9780691170817/the-box" }
+              ] },
             { slug: "a-separation-2011", title: "A Separation", year: 2011, label: "Iranian Moral Drama", line: "everyone’s right, everyone’s fucked" },
             { slug: "leviathan-2014", title: "Leviathan", year: 2014, label: "Russian Crime-Drama", line: "state vs. man" },
             { slug: "the-wailing-2016", title: "The Wailing", year: 2016, label: "Korean Horror", line: "you ain’t ready" },
             { slug: "state-funeral-2019", title: "State Funeral", year: 2019, label: "Death of Stalin", line: "funeralcore", see: { group: "ukraine", piece: "war-trauma-satire" } },
             { slug: "israelism-2023", title: "Israelism", year: 2023, label: "American-Israeli", line: "unlearning zionism" },
-            { slug: "no-other-land-2024", title: "No Other Land", year: 2024, label: "Palestinian-Israeli", line: "🇵🇸" },
+            { slug: "no-other-land-2024", title: "No Other Land", year: 2024, label: "Palestinian-Israeli", line: "🇵🇸",
+              reading: [
+                { label: "Interview with Adra and Abraham, Documentary", url: "https://documentary.org/node/40577" },
+                { label: "“No Other Land” for Whom?, MUBI Notebook", url: "https://mubi.com/en/notebook/posts/no-other-land-for-whom" }
+              ] },
             { slug: "louis-theroux-the-settlers-2025", title: "Louis Theroux: The Settlers", year: 2025, label: "British Documentary", essay: { section: "writing", id: "people-are-people-essay", label: "read my essay" } },   // label is a placeholder, and a line is yours to add
             { slug: "you-can-see-everything-2026", title: "You Can See Everything", year: 2026, label: "American Documentary" },
           ],
@@ -161,6 +264,10 @@ export const filmSection = {
               line: "painted psychosis",
               still: { src: `${WC}/caligari.jpg`, alt: "Jane peers toward Dr. Caligari at his tent in The Cabinet of Dr. Caligari" },
               thesis: "All elements combine to create a feeling of unease, uncertainty, and madness.",
+              reading: [
+                { label: "Siegfried Kracauer, From Caligari to Hitler", url: "https://press.princeton.edu/isbn/9780691191348" },
+                { label: "Kracauer’s Caligari chapter, Partisan Review, 1947", url: "https://www.bu.edu/partisanreview/books/PR1947V14N2/HTML/files/assets/basic-html/page48.html" }
+              ],
               body: [
                 { label: "the still", text: [
                   "Truthfully, picking a favorite frame from this film was challenging. The entire film is a playground visually, the hand-painted, winding, and twisting houses are oft repeated stylistically throughout the film. Every piece of the stage resembles a bizarre representation of German Expressionism of the time which today could be said to give way to all of Tim Burton’s mountain of work.",
@@ -180,6 +287,9 @@ export const filmSection = {
               still: { src: `${WC}/joan-of-arc.jpg`, alt: "Joan's head is shaved in a close-up from The Passion of Joan of Arc" },
               more: [{ src: `${WC}/joan-of-arc-cross.jpg`, alt: "A skull and a cross on a bare mound of dirt in The Passion of Joan of Arc" }],
               thesis: "You are presented with many different faces of anger and disgust throughout the film but you are only presented with one face of despair; Joan’s.",
+              reading: [
+                { label: "Paul Schrader, Transcendental Style in Film", url: "https://www.ucpress.edu/books/transcendental-style-in-film/paper" }
+              ],
               body: [
                 { label: "close-ups", text: [
                   "The use of close-ups conveys more than enough information than a full frame shot of say the court would do. The focus on solely Joan’s face doesn’t let the rest of the scene distract from what she is feeling, in comparison to the case of Dr. Caligari the set does not detract from the film but it does distract. Being left alone with solely Joan’s facial expressions allows the viewer to be more intimate and feel with her rather than say for her. This intimacy created by these shots fully throws the viewer into the emotional state of every character presented. Rather than viewing from the perspective of a full shot and feeling like one is on the jury.",
@@ -205,6 +315,10 @@ export const filmSection = {
               line: "kino-eye moment",
               still: { src: `${WC}/man-with-a-movie-camera.jpg`, alt: "A movie camera on its tripod stands on its own beside a wall in Man with a Movie Camera" },
               thesis: "The true main character is faceless or better put, the faces of millions.",
+              reading: [
+                { label: "Dziga Vertov, Kinoks: A Revolution", url: "https://publish.iupress.indiana.edu/read/film-makers-on-film-making/section/c57519e7-43ba-4c87-bb49-ccb3c3caa7a3" },
+                { label: "From the notebooks of Dziga Vertov, Artforum", url: "https://www.artforum.com/features/from-the-notebooks-of-dziga-vertov-213181/" }
+              ],
               body: [
                 { label: "the city symphony", text: [
                   "City Symphony films could be considered a precursor to the modern documentary. These types of films, largely spawning in the 20s and 30s, captured fairly infantile sprawling cityscapes and the everyday machinations that made up those machines. Films such as “Berlin: Symphony of a Great City” by Walter Ruttmann showcase all the flavors of the German cityscape & life during these times whether it be school children playing in a park or pedestrians navigating the street, weaving between the new motor vehicles polluting the streetways. A certain sequence in Berlin begins with a policeman directing traffic, followed by a horse buggy, shortly followed by an automobile, quickly cutting to a fleet of buses, then a street tram before lastly a seemingly endless horde of cars begin populating the frames around the tram. This rhythmic flow of scenes and ideas is employed intentionally, showcasing the development of transportation in these cities and how each means overtook each other.",
@@ -235,6 +349,9 @@ export const filmSection = {
               line: "power as aesthetics",
               still: null,
               thesis: "It is asserted that the people have demanded, this is the will of the people, and the will of the people will triumph.",
+              reading: [
+                { label: "Susan Sontag, Fascinating Fascism", url: "https://www.nybooks.com/articles/1975/02/06/fascinating-fascism/" }
+              ],
               body: [
                 { label: "how it works as propaganda", text: [
                   "A deeply important tactic of “Triumph of the Will” is the invocation of a deep history behind the Nazi party. Combinations of Germanic folk traditions such as Bavarian garb and art with the party's messaging created a sense of belonging to the ideology of Germans. Tying the traditions of Germanic peoples to the party induces the population to feel at home with the party, to feel like this is the continuation of all the ideals and history of their lineages. To belong is to be desirable and being undesirable was deadly at this time, but to be one with the Nazi party and Hitler was to be German.",
@@ -258,9 +375,12 @@ export const filmSection = {
               line: "everyone is rotten (elegantly)",
               still: null,
               thesis: "Everyone has their motives and when examined, it does not matter the class, they ultimately look identical and just as frivolous as others.",
+              reading: [
+                { label: "André Bazin, Jean Renoir", url: "https://www.dacapopress.com/titles/andre-bazin/jean-renoir/9780306804656/" }
+              ],
               body: [
                 { label: "the ruling and working classes", text: [
-                  "Renoir does not use this film as an opportunity to smear the bourgeois and glaze the proletariat. Instead, while he makes the distinction between who is part of which class clear, their actions are nearly identical. Scenes such as the ghouls dancing, while the guests enjoy a dinner party, show the sort of directionless death march the French people were partaking in as a whole. All masquerading as grander characters than they truly were, wrapping around immoral and brutal individuals. The common folk masquerade during their stay or work mirroring the grand follies the elites have the leisure to partake in in their daily lives, secret affairs, or brutal killing in the name of fun.",
+                  "Renoir does not use this film as an opportunity to smear the bourgeois and glaze the proletariat. Instead, while he makes the distinction between who is part of which class clear, their actions are nearly identical. Scenes such as the ghouls dancing, while the guests enjoy a dinner party, show the sort of directionless death march the French people were partaking in as a whole. All masquerading as grander characters than they truly were, wrapping around immoral and brutal individuals. The common folk masquerade during their stay or work mirroring the grand follies the elites have the leisure to partake in their daily lives, secret affairs, or brutal killing in the name of fun.",
                   "The elites barely pay attention to the encroaching problems these individual desires will bring as they are all too occupied by their own, such as the commoners. In a societal sense, this leads to the needs of the workers being neglected and without the privileges the rulers enjoy, leads to death and poverty. In the face of an aggressive regime focused on reshaping the world in their image, this would later lead to the near death of France as it was known. Every participant too distracted by their own needs leads to the bigger issue encroaching on both classes to be ignored. This is not a message of the meaningless, on the contrary, the subjects are the ones pursuing meaningless goals. Renoir asserts with this work that everyone has their motives and when examined, it does not matter the class, they ultimately look identical and just as frivolous as others."
                 ] },
                 { label: "the war to come", text: [
@@ -280,6 +400,9 @@ export const filmSection = {
               line: "one bad day",
               still: null,
               thesis: "Where a fascist film shows the culmination of a nation's work in a great monument, the neo-realistic one makes a monument of the culmination of a nation's failings.",
+              reading: [
+                { label: "André Bazin, “Bicycle Thief,” in What Is Cinema? Volume II", url: "https://www.ucpress.edu/books/what-is-cinema-volume-ii/paper" }
+              ],
               body: [
                 { label: "against fascist cinema", text: [
                   "Fascist cinema is a monument of the best a nation has to offer, showcasing all its greatest achievements. It is enforcing the image of whatever the state proclaims being a good citizen entails and what those great citizens have built and how they act. This is put quite sufficiently in a paper by Brent Piepergerdes where it is stated, “Although films bearing the imprint of stracittà and strapaese presented idealized and ultimately unrealistic versions of the complexities of the Italian working classes, their existence definitely expanded the formal cinematic boundaries for addressing contemporary social issues.” (Piepergerdes, 236). Italian Neorealism challenged this new boundary, offering the raw underbelly, showcasing the true living conditions and realities that the citizens that are being preached to endure in their everyday life. Rather than the enticing cityscapes shown in city symphonies, the symphony being played here is a live and uncut one.",
@@ -298,6 +421,9 @@ export const filmSection = {
               line: "your parents will die",
               still: { src: `${WC}/tokyo-story.jpg`, alt: "The family kneels in a row at the funeral in Tokyo Story, Noriko set apart in front" },
               thesis: "The very passage of time throughout the film, life and these pillow shots are the story.",
+              reading: [
+                { label: "Paul Schrader, Transcendental Style in Film", url: "https://www.ucpress.edu/books/transcendental-style-in-film/paper" }
+              ],
               body: [
                 { label: "why the pillow shots", text: [
                   "Ozu interspersed many pillow shots throughout the film with the intention of refocusing the viewers interpretation of the story away from the literal plot. “Tokyo Story” is a film that is mundane, following the eventual breakdown of the family unit must go through as they age or loved ones die. The main plot covers the stages of life one goes through as they lose that shiny veneer of adolescence, you lose people, people become distanced whether intentional or not, time itself becomes more unkind. These stories are humanist, they are the very essence of what makes life meaningful and using pillow shots to include sentimental flashbacks of Tomi in all of her heartfelt precious moments would step away from that.",
@@ -319,6 +445,9 @@ export const filmSection = {
               line: "also me",
               still: null,
               thesis: "When the film embraces its ambiguity it reaches near brilliance.",
+              reading: [
+                { label: "Susan Sontag on Persona, Sight and Sound", url: "https://www.bfi.org.uk/sight-and-sound/features/original-triumphant-susan-sontag-persona" }
+              ],
               essay: { section: "writing", id: "persona-essay", kicker: "my psychology essay on it", title: "The Self in Another’s Silence" },
               body: [
                 { text: [
@@ -337,13 +466,16 @@ export const filmSection = {
               line: "dead is life",
               still: { src: `${WC}/weekend.jpg`, alt: "An elderly couple plays chess in the road beside stalled cars in Godard's Weekend" },
               thesis: "The entire sequence embodies the French New Wave’s anarchic and confrontational spirit while also burying it.",
+              reading: [
+                { label: "Peter Wollen on Godard and counter cinema, BFI notes", url: "https://bfi-prog-notes.github.io/laura%20mulvey%3Cbr%3Ethinking%20through%20film/2025/11/24/vent-est" }
+              ],
               body: [
                 { label: "the traffic jam", text: [
                   "A movement built on the tradition of defying and razing all existing ones is brought on its final movement by one of its pallbearers, Jean-Luc Godard. Bearing many similarities to the films that came before it while appearing almost unrecognizable to films that began the movement, Weekend (1967), brings the movement to its resting place with the proclamation; cinema is dead. One of the first trials of this apocalyptic road trip takes the form of a nearly 8-minute continuous-tracking long shot. This impossibly long, chaotic traffic jam devolves further into insanity as the roadblocks become more and more absurd. The smooth slide along the road with our vehicles of devoid meaning makes the viewer feel trapped as one of these travelers. A simple delay quickly spirals into absurdity as an elderly couple playing chess on the road appears next to a flipped car.",
                   "At the end of this road is a horrific scene of dismembered and scattered bodies littering the road, which seem to be of no concern to any party in the world. All meaning of the horror has been scraped away by the events that led to it. What would usually invoke absolute horror and command the absolute attention of all inhabitants of this world, mean little, a mere obstruction akin to the breathing pedestrians in the road. Later, Roland encounters a French rebel group who gun down a mother and her children with an MP40, carried out in the same emotionless manner as passing the traffic jam earlier. This moment does not serve any greater purpose – only as another obstacle to an undefined goal in a world where either a setback or progress is equally meaningless. The entire sequence embodies the French New Wave’s anarchic and confrontational spirit while also burying it, declaring that the movement, much like its characters, has reached an end."
                 ] },
                 { label: "existentialism", text: [
-                  "Existentialism remained one of the core principles of the French New Wave and throughout its legacy. In Weekend (1967), Godard presents a world devoid of meaning, choosing to barely inject any into itself or the characters placed in these worlds. Existentialism, a post-mortem term applied to a largely anti-philosophy, holds few concrete beliefs outside that personal freedom, personal responsibility, and deliberate choice are required in a world devoid of any of the above. What begins as a simple road trip devolves into apocalyptic absurdity with violent car crashes resulting in untolled deaths that are not even a daily occurrence but a barely escapable inconvenience. Characters' actions, or rather reactions, do not belong to any overarching sensical goal or belief. With death shrugged off or indiscriminate gunfire breaking out on a whim, nonsensical violence is perpetrated without care to consequence or reason.",
+                  "Existentialism remained one of the core principles of the French New Wave and throughout its legacy. In Weekend (1967), Godard presents a world devoid of meaning, choosing to barely inject any into itself or the characters placed in these worlds. Existentialism, a post-mortem term applied to a largely anti-philosophy, holds few concrete beliefs outside that personal freedom, personal responsibility, and deliberate choice are required in a world devoid of any of the above. What begins as a simple road trip devolves into apocalyptic absurdity with violent car crashes resulting in untold deaths that are not even a daily occurrence but a barely escapable inconvenience. Characters' actions, or rather reactions, do not belong to any overarching sensical goal or belief. With death shrugged off or indiscriminate gunfire breaking out on a whim, nonsensical violence is perpetrated without care to consequence or reason.",
                   "Our main two travelers, Corinne and Roland, encounter 2 theatrical figures while walking through the woods following a failed carjacking. One of these two caricatures, a rendition of 19th century novelist Emily Brontë, delivers a monologue based upon the sentience of a rock while then Roland and Corinne approach them violently, immediately shaking and demanding they tell them which way is their destination. While barely acknowledging the inherent dangers they present, the two caricatures carry on lackadaisically asking philosophical questions from a book while Roland circles her, commandeering a stick presumably to club her with. She goes on to proclaim poetic lines of, “Be he black or white, I demand the death of the crocodile, murderer.” which is met with a retort from Corinne, “This isn’t a novel, it’s film. A film is life.” They proceed to burn her alive. The rock monologue mocks the very search for meaning throughout the medium while Corinne's retort suggests life itself is no more meaningful than the film’s chaotic, senseless violence."
                 ] }
               ]
@@ -358,6 +490,9 @@ export const filmSection = {
               line: "italians with guns",
               still: { src: `${WC}/gomorrah.jpg`, alt: "Two young men talk in a neon-lit arcade in Gomorrah" },
               thesis: "Fictionalized but based on real struggles of real people.",
+              reading: [
+                { label: "Roberto Saviano, Gomorrah", url: "https://us.macmillan.com/books/9781250145031/gomorrah" }
+              ],
               body: [
                 { label: "the still", text: [
                   "I wanted to use a film that finds its roots in these movements spawning a half a century after the original neorealism movement. The 2008 Italian film “Gomorrah” is based around the organized crime existing in present day southern Italy. These organizations take forms of authoritarian regimes to many rural towns to this day. While these structures can provide positives to a community where another is not providing, to be frank the film does not list many from the plus column. The film does not do the classic hollywood-ification of the mafia and instead presents it in a truer, grittier way.",

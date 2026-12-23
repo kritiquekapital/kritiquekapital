@@ -7,7 +7,7 @@
 const imdaCapstone = {
   id: "imda-nonprofit-redesign",
   label: "neighbors in need",                      // placeholder tab name
-  aim: "make trust the easiest thing to give",     // placeholder kicker line, swap freely
+  aim: "make trust intuitive",
   type: "writing-presentation",
   eyebrow: "integrated media design",
   title: "Neighbors In Need",                     // placeholder title, yours to pick
@@ -22,7 +22,7 @@ const imdaCapstone = {
   subject: "A rebrand and outreach campaign for Neighbors In Need, a mobile food market serving Greater Lawrence",
   year: "2026",
   tags: ["design", "nonprofit", "branding", "web design", "project management", "gantt"],
-  // companion: placeholder, the song is yours to pick
+  // companion: maybe something to watch instead of a song, not decided
   // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
   note: "The year-long group capstone for Integrated Media Design, with Adriana, Colin, and Terrence: research, branding, a style guide, prototypes, and a production schedule.",
   slides: [
@@ -320,14 +320,14 @@ export const writingSection = {
               { quote: `“O lord, we are yours but the land is ours.”`, by: `Peasant proverb (Thompson 163)` },
               `Finally in 1861 terms of a reform plan were written in stone and were as follows; the lord kept most of his land and, in principle, gave the liberated peasants what they had traditionally farmed. In central Russia, where land was most valuable, the peasants received some 10 to 25 percent less land than they had previously tilled. The government compensated the lord for the lost services of his serfs and collected this amount from the peasants in redemption dues spread over forty-nine years (Thompson 163).`,
               `While the emancipation of serfs was by far the most impactful of Alexander II’s Great Reforms, it was only one of a few steps in reshaping Russian society. In an attempt to modernize governance and address the aging feudal system, judicial reforms followed in 1864. Alexander, a fan of Western schools of thought, replaced the judicial system with one modeled after the Western European courts, introducing independent judges, trials by jury, and public proceedings (Thompson 175). These courts while still imperfect and subject to the same failings plaguing an autocratic rule provided important foundations for future judicial reforms and finally checked the wild and unruled power of lower nobility in local matters. At the same time, the military underwent significant reform altering its conscription system closer to ones still seen today in many countries. Previously peasants were forced into service for twenty-five years – a near-certain death sentence. Under new conscription laws, all classes were included rather than just the lower classes in much reduced six-year active duty, with an additional singular year in the reserves (Thompson 182). This reform not only created a more modernized and efficient military but also produced a better-prepared and disciplined citizenry, influencing Russia’s broader societal structure. Class relations became less disjointed as military service introduced a more shared experience across different social classes, bringing with it a growing sense of national identity.`,
-              `This national identity, like much of Russian history and culture, is deeply shaped by its past. The reforms enacted over a century earlier by Alexander’s great-great-grandfather in law, Peter the Great, reshaped the tsarist role within the state, leaving a lasting imprint on both Soviet and modern Russian political structures. While still maintaining absolute control over the Russian state, Peter sought to depersonalize and remold the role of the tsar into one that centralized service to the state as a whole – a concept that remains ingrained in all Russian ideology to this day (Thompson 108). Following in the footsteps of his house, Alexander sought to complete his sweeping reforms by extending this policy through the establishment of local governance systems at the уезд (uyezd) and губерния (guberniya) levels. These institutions created in 1870 and 1864 respectively, known as the zemstvo (земство) system, allowed for limited self-governance within Russia’s vast empire. Each level had elected assemblies composed of representatives from the nobility, townspeople, and peasantry (Thompson 164). While the nobility retained significant control, these councils were tasked with managing local matters such as education, public health, infrastructure, and welfare. Although their powers were ultimately restricted under an autocratic government, their existence would provide the training grounds for future reformers and administrators. This new layer of governance, while seemingly small, was a critical step toward the decentralization of power away from the crown, the zemstvo introduced the notion of self-governance, subtly undermining the autocratic system and fostering an appetite for broader political participation – an idea that would later be radicalized by revolutionaries. The reforms of both Peter and Alexander, though designed to strengthen the state, ultimately nurtured the seeds of discontent sown throughout the centuries of serfdom – ones that would reach their full realization in the Soviet model, “where the state itself, rather than an individual ruler, became the ultimate authority” (Thompson 220).`
+              `This national identity, like much of Russian history and culture, is deeply shaped by its past. The reforms enacted over a century earlier by Alexander’s great-great-great-grandfather, Peter the Great, reshaped the tsarist role within the state, leaving a lasting imprint on both Soviet and modern Russian political structures. While still maintaining absolute control over the Russian state, Peter sought to depersonalize and remold the role of the tsar into one that centralized service to the state as a whole – a concept that remains ingrained in all Russian ideology to this day (Thompson 108). Following in the footsteps of his house, Alexander sought to complete his sweeping reforms by extending this policy through the establishment of local governance systems at the уезд (uyezd) and губерния (guberniya) levels. These institutions created in 1870 and 1864 respectively, known as the zemstvo (земство) system, allowed for limited self-governance within Russia’s vast empire. Each level had elected assemblies composed of representatives from the nobility, townspeople, and peasantry (Thompson 164). While the nobility retained significant control, these councils were tasked with managing local matters such as education, public health, infrastructure, and welfare. Although their powers were ultimately restricted under an autocratic government, their existence would provide the training grounds for future reformers and administrators. This new layer of governance, while seemingly small, was a critical step toward the decentralization of power away from the crown, the zemstvo introduced the notion of self-governance, subtly undermining the autocratic system and fostering an appetite for broader political participation – an idea that would later be radicalized by revolutionaries. The reforms of both Peter and Alexander, though designed to strengthen the state, ultimately nurtured the seeds of discontent sown throughout the centuries of serfdom – ones that would reach their full realization in the Soviet model, “where the state itself, rather than an individual ruler, became the ultimate authority” (Thompson 220).`
             ],
             [
               `Much like the mounting failings of capitalist-based societies of today, the Great Reforms of 1860 partially modernized Russian society, but they also revealed deep contradictions within the still tsarist-based system demanding the inevitability of a grander reform outside the confines of the powers attempting to reform. One of the students of the training grounds found in the zemstvos was a humble beginnings bureaucrat who later found his efforts recognized with the position as the first prime minister of the Russian Empire founded in 1905 by the name of Sergei Witte (Thompson 169). He, under the late stages of the autocratic regime, headed the efforts to complete this modernization of the Russian industries was carried out quite successfully; Subsidizations, Rapid Urbanization, and a long overdue expansive railway network sprawling the vast empire propelled the industrial capabilities of Russia to standards achieved by western and eastern nations. As Thompson points out, "New factories and workshops drew heavily on peasant labor" (169), and "later, they resided permanently in the cities" (Thompson 169). While Witte’s efforts laid the foundation for Russia’s transformation in the 20th century, he was not the one who would ultimately address the growing unrest and inequality exacerbated by his policies. That responsibility would fall to a man in exile, who, even as Witte carried out his modernization, was crafting revolutionary rhetoric that would later resonate with the masses clamoring for relief from their hardships.`,
               `As this labor force concentrated into these industrial hubs, workers began organizing and spreading revolutionary thought, giving way to the idea that workers would inevitably overthrow the capitalist system, leading to a socialist revolution (Thompson 174). These ideas found a heavy basis in Marxist theories, as Karl Marx theorized in his own country of Germany, as Russia was still working to modernize and industrialize itself to even confront these issues. The revolutionary pragma was not the work of Marx or the man in exile but the culmination of the struggle of the peasantry lasting for centuries. A growing movement of peasant socialists belonging to the Socialist Revolutionary (SR), believed that Russia could avoid the issues Marx observed by skipping capitalistic embracement and immediately establishing a socialistic governance of and by the peasantry. In contrast to Marxian thought, which saw it as a necessary step, the Socialist Revolutionary believed Russia’s agrarian society could avoid the inevitable demise of industrial capitalism, positioning the peasantry as the basis for social change (Thompson 176). These competing ideologies – Marxism and peasant socialism – would both be equal parts of the recipe for the brew stirring in the cauldron of revolutionary discontent. As Thompson notes, “The Socialist Revolutionaries, though counting heavily on the peasants, also courted workers, establishing cells at factories and workers’ settlements and enjoying considerable success” (176). A commonality in revolutionary movements, both parties while differing in modes of change understood that an uprising must occur rather than the trickle-down reforms with at least one key common idea; neither saw the other as an oppressor but rather victims of one.`
             ],
             [
-              `I am arguing that the first bargaining agreement between the Soviet Union of workers and the Russian State followed what is known as "Красное воскресенье" (Krasnoye voskresenye) or Red [Bloody] Sunday (Thompson 186). Much like a party lacking leverage at the bargaining table, the Russian Empire found itself in a position of weakness following its catastrophic defeats in the Russo-Japanese War. The Russian army endured a string of losses on land in the Far East, culminating in the naval disaster at the Straits of Tsushima, where Japanese warships decimated a major Russian fleet that had sailed from across the world from the Baltic Sea (Thompson 184). In the aftermath of these humiliating military setbacks, the Russian state, much like a weak bargaining party, was forced to address the real threat of action at home. On Bloody Sunday, Father Gapon led a crowd of peaceful working-class petitioners, including men, women, and children carrying icons and pictures of the tsar, to the imperial palace. They marched with the hopeful words:`,
+              `I am arguing that the first bargaining agreement between the Soviet Union of workers and the Russian State followed what is known as "Кровавое воскресенье" (Krovavoye voskresenye), or Bloody Sunday (Thompson 186). Much like a party lacking leverage at the bargaining table, the Russian Empire found itself in a position of weakness following its catastrophic defeats in the Russo-Japanese War. The Russian army endured a string of losses on land in the Far East, culminating in the naval disaster at the Straits of Tsushima, where Japanese warships decimated a major Russian fleet that had sailed from across the world from the Baltic Sea (Thompson 184). In the aftermath of these humiliating military setbacks, the Russian state, much like a weak bargaining party, was forced to address the real threat of action at home. On Bloody Sunday, Father Gapon led a crowd of peaceful working-class petitioners, including men, women, and children carrying icons and pictures of the tsar, to the imperial palace. They marched with the hopeful words:`,
               { quote: `“If thou wilt not respond to our plea, we shall die here on the square before thy palace.”`, by: `The petitioners, Bloody Sunday, 1905` },
               `They were met with deadly responses when soldiers fired into several columns of protesters, killing over a hundred people and wounding many more (Thompson 186). While the tsar himself was absent for this state action, the act of violence from the state exemplifies the power relation between the ruling classes and the remainder; showing that state-sanctioned enforcers of all kinds, act in line with broader power structures even in the absence of explicit orders. This dynamic is present in all forms of governance, not unique to tsarist Russia, where the implicit role of enforcement is to maintain the existing hierarchy. When state violence is employed, the legitimacy of the regime is put into question.`,
               `The state was compelled to make concessions to regain some semblance of control over an increasingly disillusioned and organized workforce. This marked the beginning of a bargaining process that would ultimately lead to the October Manifesto, signaling the first tentative agreements between the workers and the state (“Before the Revolution” 26). This necessitated concessions arbitrated by Sergei Witte and reluctantly signed into law by Tsar Nicholas II, the largely representative главный исполнительный царь (C.E.Tsar) of the state at this point. As Thompson notes, "The October Manifesto... promised the people a broadly representative legislative assembly to be called the Duma as well as full civil liberties, that is, freedom of press, assembly, and speech" (Thompson 187). While these measures were the most radical in centuries, they ultimately proved insufficient.`,
@@ -694,7 +694,7 @@ export const writingSection = {
               subject: "Neutral design, nonprofit branding, and print in a digital-first world",
               year: "2026",
               tags: ["design", "visual culture", "nonprofit", "branding", "print", "sergei parajanov"],
-              // companion: placeholder, the song is yours to pick. Fill in and uncomment:
+              // companion: maybe something to watch instead of a song, not decided
               // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
               note: "Journals 3 to 5 from Integrated Media Design, spring 2026. The pictures come from the course's group capstone, next tab over.",
               groups: [
@@ -704,7 +704,7 @@ export const writingSection = {
                     {
                       id: "imda-journal-neutral-design",
                       era: "journal 3",
-                      title: "Neutral Design",   // placeholder title, yours to pick
+                      title: "It Remembers Everything",
                       figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/three-nations/shadows-of-forgotten-ancestors.png", alt: "Still from Shadows of Forgotten Ancestors by Sergei Parajanov", caption: "Shadows of Forgotten Ancestors (Sergei Parajanov, 1965)", after: 1 },
                       body: [
                         `I usually wouldn’t work for a company that does not align with my values – nor cosign something that does not as well. When I have found myself inside structures that don’t fully reflect what I believe, I try to work from within, instilling my values where I can, within what is acceptable. I find filmmakers like Sergei Parajanov a great inspiration. Working within the Soviet state’s controls, he created masterpieces that evoked layered meanings – acceptable to the rigorous, yet loosened censors of the Khrushchev thaw, yet daringly stepping away from the dominant style of socialist realism, bringing about the poetic cinema in films like “Shadows of Forgotten Ancestors” – daringly writing a love letter to the Hutsuls (Native Ukrainians), one of many cultures dating back to Kievan Rus’, long before the Soviets or Tsarist Russia. Parajanov was labeled bisexual and traitorous, imprisoned and silenced for refusing aesthetic conformity – and this is a cost I take notice of too, because integrity in art has never been without consequence – it is nothing without it.`,
@@ -718,7 +718,7 @@ export const writingSection = {
                     {
                       id: "imda-journal-nonprofit-design",
                       era: "journal 4",
-                      title: "Nonprofit Design",   // placeholder title, yours to pick
+                      title: "Where Is This Going?",
                       figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-journals/donate-page-prototype.png", alt: "Donate page prototype with preset amounts and a one-time or monthly toggle", caption: "The donate page from our Neighbors In Need redesign", after: 3 },
                       body: [
                         `There’s a different weight to nonprofit visual design. With a product or service, design often showcases utility; it entices – if the thing works well enough or fills a real gap in the market, people might tolerate mediocre branding or even a flawed user experience. With a nonprofit, the “product” is often something much more intangible – trust, credibility, moral clarity, urgency – that powerful brands attempt to cultivate. The design isn’t just persuasive; it is integral. It communicates legitimacy. It showcases a clear path and vision. It assures people who may choose to live by it, involve themselves in it, or fund it, that their time, money, or pledges of support will be handled responsibly and continuously align with those it serves. The margin for error is minuscule; the visual layer is inseparable from the organization’s perceived integrity.`,
@@ -730,7 +730,7 @@ export const writingSection = {
                     {
                       id: "imda-journal-print-media",
                       era: "journal 5",
-                      title: "Print Media",   // placeholder title, yours to pick
+                      title: "A Bank You Can’t Walk Into",
                       figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-journals/print-flyer-qr.png", alt: "Neighbors In Need flyer with volunteer and donate links and a QR code", caption: "A print piece from our Neighbors In Need redesign, with the QR code doing the bridging", after: 2 },
                       body: [
                         [
@@ -761,7 +761,7 @@ export const writingSection = {
             subject: "The Pitch (AMC, 2012–2013), read as a performance on both sides of the table",
             year: "2026",
             tags: ["business", "pitching", "the pitch", "performance", "startups", "ux"],
-            // companion: placeholder, the song is yours to pick. Fill in and uncomment:
+            // companion: maybe something to watch instead of a song, not decided
             // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
             note: "Written for Integrated Media Design, April 2026.",
             sources: [
@@ -789,7 +789,7 @@ export const writingSection = {
           group: "business",                    // placeholder group label, rename freely
           id: "munchables-napkin-to-node",
           label: "napkin to node",              // placeholder tab name
-          aim: "map every link before you trust the chain",   // placeholder kicker line, swap freely
+          aim: "trace it from the farm to the register",
           type: "writing-presentation",
           eyebrow: "supply chain",
           title: "Munchables: Napkin to Node",
@@ -799,7 +799,7 @@ export const writingSection = {
           subject: "Supply chain node map, supplier table, and ERP + DBMS plan for Munchables by Munch Time",
           year: "2026",
           tags: ["supply chain", "node map", "suppliers", "cold chain", "erp", "dbms"],
-          // companion: placeholder, the song is yours to pick
+          // companion: maybe something to watch instead of a song, not decided
           // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
           note: "The Napkin to Node assignment for Computer Management, with Ana, Carla, Malaya, and Yug.",
           slides: [
@@ -813,8 +813,8 @@ export const writingSection = {
         imdaCapstone,
         {
           id: "gorongosa-elephant-action-plan",
-          label: "gorongosa",                       // placeholder tab name
-          aim: "fix the human problem to save the animal",   // placeholder kicker line, swap freely
+          label: "elephants = jobs",
+          aim: "improve human conditions first",
           type: "writing-takes",
           eyebrow: "conservation economics",
           title: "Stabilizing and Increasing Elephant Populations in Gorongosa by Caring About the Humans Who Live There",
@@ -823,7 +823,7 @@ export const writingSection = {
           form: "action plan",
           subject: "A community-first plan against elephant poaching in Gorongosa National Park, Mozambique",
           tags: ["conservation", "economics", "poaching", "eco-tourism", "drones", "mozambique"],
-          // companion: placeholder, the song is yours to pick. Fill in and uncomment:
+          // companion: maybe something to watch instead of a song, not decided
           // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
           year: "2025",
           note: "A think tank action plan for Biology, 2025, with revisions after feedback.",
@@ -1157,6 +1157,7 @@ export const writingSection = {
                 },
                 {
                   id: "take-black-and-tan",
+                  // song idea for this take only, not in use: “Black and Tan Fantasy”, Duke Ellington, 1927 (hAPCH-JsMV0)
                   era: "Harlem Renaissance · 1929",
                   works: [
                     { work: "Black and Tan", by: "Dudley Murphy, with Duke Ellington", form: "short film", year: "1929", link: "https://blackfilmarchive.com/Black-and-Tan" },
@@ -1323,7 +1324,7 @@ export const writingSection = {
         {
           id: "confronting-myth-essay",
           label: "confronting myth",   // placeholder tab name
-          aim: "tell the war story the audience didn't want",   // placeholder kicker line, swap freely
+          aim: "say what the legend leaves out",
           eyebrow: "literary criticism",
           title: "Confronting Myth",
           dek: "In love and war, the most honest stories are often lies.",   // a line from your text, swap freely
@@ -1332,8 +1333,14 @@ export const writingSection = {
           subject: "Tim O’Brien’s “How to Tell a True War Story,” read beside My Lai, Chris Kyle, and Pat Tillman",
           year: "2025",
           tags: ["literature", "tim o'brien", "war", "myth", "propaganda", "close reading"],
-          // companion: placeholder, the song is yours to pick. Fill in and uncomment:
-          // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
+          companion: {
+            title: "The Ballad of Ira Hayes",
+            by: "Johnny Cash",
+            year: "1964",
+            why: "Hayes was one of the Marines in the Iwo Jima photograph. The country kept the picture and lost track of the man. When country radio wouldn’t play this, Cash bought a full page in Billboard to ask where their guts were.",
+            src: "https://www.youtube.com/embed/oEwSwQtSmDQ",
+            aspectRatio: "4 / 3"
+          },
           note: "Written for Composition 101, April 2025.",
           sources: [
             { text: "Lavandera, Ed. “‘Legend’ of American Sniper Chris Kyle Looms over Murder Trial.” CNN, 25 Feb. 2015.", url: "https://www.cnn.com/2015/02/09/us/chris-kyle-american-sniper/index.html" },
@@ -1365,7 +1372,7 @@ export const writingSection = {
         {
           id: "dressed-for-the-devil-essay",
           label: "dressed for the devil",   // placeholder tab name
-          aim: "find the danger the fantasy hides",   // placeholder kicker line, swap freely
+          aim: "ask who wrote the script",
           eyebrow: "literary criticism",
           title: "Dressed for the Devil",
           dek: "The true violence, Oates suggests, is not what Arnold does – it’s what the world has already done to make Connie ready for him.",   // a line from your text, swap freely
@@ -1374,8 +1381,34 @@ export const writingSection = {
           subject: "Joyce Carol Oates’s “Where Are You Going, Where Have You Been?”",
           year: "2025",
           tags: ["literature", "joyce carol oates", "coming of age", "gender", "pop culture", "close reading"],
-          // companion: placeholder, the song is yours to pick. Fill in and uncomment:
-          // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
+          companion: {
+            title: "I Can Never Go Home Anymore",
+            by: "The Shangri-Las",
+            year: "1965",
+            why: "A top ten hit the year before Oates’s story was printed. A girl walks out on her mother over a boy, and she’s telling it from the other side, where she can’t take it back. This is what was on the radio.",
+            src: "https://www.youtube.com/embed/dYdr-MslXkw",
+            aspectRatio: "4 / 3",
+            cue: [
+              {
+                paragraph: 3,
+                title: "(You’re the) Devil in Disguise",
+                by: "Elvis Presley",
+                year: "1963",
+                why: "Elvis sings it about a girl. Arnold Friend is the one in costume.",
+                src: "https://www.youtube.com/embed/OhW6t4rEJwU",
+                aspectRatio: "16 / 9"
+              },
+              {
+                paragraph: 4,
+                title: "Sympathy for the Devil",
+                by: "The Rolling Stones",
+                year: "1968",
+                why: "The devil gets the microphone, and he has perfect manners. He introduces himself. So did Arnold.",
+                src: "https://www.youtube.com/embed/Jwtyn-L-2gQ",
+                aspectRatio: "16 / 9"
+              }
+            ]
+          },
           note: "Written for Composition 102, May 2025.",
           sources: [
             { text: "Oates, Joyce Carol. “Where Are You Going, Where Have You Been?” 1966.", url: "https://www.ndsu.edu/pubweb/~cinichol/CreativeWriting/323/WhereAreYouGoing.htm" },

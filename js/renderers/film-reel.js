@@ -242,6 +242,7 @@ function renderPiece(piece, group, number) {
               <span class="reel-more-close">show less</span>
             </button>` : ""}
         </div>
+        ${renderReading(piece.reading, "reel-piece-reading")}
       </div>
     </article>`;
 }
@@ -332,6 +333,22 @@ function renderSources(group) {
     </section>`;
 }
 
+// further reading, on a small card or under a full write-up. An item is
+// { label, url }, or { placeholder } for a gap still to fill (shown, not counted)
+function renderReading(reading = [], cls = "reel-card-reading") {
+  if (!reading.length) return "";
+  const count = reading.filter(item => item.url).length;
+  return `
+        <details class="${cls}">
+          <summary class="reel-card-reading-toggle">reading <span class="reel-card-reading-count">${count}</span></summary>
+          <div class="${cls}-list">
+            ${reading.map(item => item.url
+              ? `<a class="reel-card-read" href="${escapeHTML(item.url)}" target="_blank" rel="noopener">${escapeHTML(item.label)}<span aria-hidden="true">↗</span></a>`
+              : `<span class="reel-read-gap">${escapeHTML(item.placeholder ?? "")}</span>`).join("")}
+          </div>
+        </details>`;
+}
+
 function renderCard(entry, number, posters) {
   const goto = entry.see
     ? `<button type="button" class="reel-card-go" data-reel-goto="${escapeHTML(entry.see.group)}" data-reel-goto-piece="${escapeHTML(entry.see.piece ?? "")}">${escapeHTML(GOTO_LABEL[entry.see.group] ?? "read it")}</button>`
@@ -365,13 +382,7 @@ function renderCard(entry, number, posters) {
       ${goto || entry.reading?.length ? `
       <div class="reel-card-foot">
         ${goto}
-        ${entry.reading?.length ? `
-        <details class="reel-card-reading">
-          <summary class="reel-card-reading-toggle">reading <span class="reel-card-reading-count">${entry.reading.length}</span></summary>
-          <div class="reel-card-reading-list">
-            ${entry.reading.map(r => `<a class="reel-card-read" href="${escapeHTML(r.url)}" target="_blank" rel="noopener">${escapeHTML(r.label)}<span aria-hidden="true">↗</span></a>`).join("")}
-          </div>
-        </details>` : ""}
+        ${renderReading(entry.reading, "reel-card-reading")}
       </div>` : ""}
     </li>`;
 }
