@@ -77,7 +77,12 @@ export function renderResumeEducationCard(module) {
               item => `
               <article class="stack-card paired-stack-card">
                 <div class="stack-card-inner">
-                  <h4 class="stack-card-title">${escapeHTML(item.title)}</h4>
+                  ${item.logo
+                    ? `<div class="school-head">
+                         <img class="school-logo" src="${escapeHTML(item.logo)}" alt="" loading="lazy" decoding="async">
+                         <h4 class="stack-card-title">${escapeHTML(item.title)}</h4>
+                       </div>`
+                    : `<h4 class="stack-card-title">${escapeHTML(item.title)}</h4>`}
                   <p class="module-copy">${escapeHTML(item.copy)}</p>
                   <div class="module-subsection">
                     <h4 class="module-subtitle">${escapeHTML(item.subTitle)}</h4>

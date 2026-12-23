@@ -421,3 +421,18 @@
     font-size: 0.87rem;
   }
 }
+
+/* a school's logo beside its name */
+.panel-resume .school-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.panel-resume .school-logo {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 8px;
+}

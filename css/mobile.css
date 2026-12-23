@@ -213,9 +213,60 @@ body.is-mobile-device {
     padding-inline: 0;
   }
 
+  /* film keeps the same small margin as writing's text */
   .section-panel.panel-film .reel-nav,
   .section-panel.panel-film .reel-scroll {
-    padding-inline: 0;
+    padding-inline: 8px;
+  }
+
+  /* keep the tab row and the year line inside the screen, so both scroll
+     sideways all the way to their last item */
+  .section-panel.panel-film .reel-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-panel.panel-film .reel-nav > * {
+    min-width: 0;
+  }
+
+  /* the year line runs under every year, however far it scrolls, and the
+     last year can be scrolled fully into view */
+  .section-panel.panel-film .reel-timeline::before {
+    display: none;
+  }
+
+  .section-panel.panel-film .reel-tick::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: -0.25rem;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .section-panel.panel-film .reel-tick:last-child {
+    margin-right: 8px;
+  }
+
+  .section-panel.panel-film .reel-tick:last-child::after {
+    right: 0;
+  }
+
+  /* creative grows to fit its text and scrolls, instead of cutting it off */
+  .section-panel.panel-creative > .panel-content {
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    align-content: start;
+  }
+
+  .section-panel.panel-creative .slide-description-module {
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .section-panel.panel-creative .slide-description-module .module-inner {
+    height: auto;
   }
 
   /* no boxes: parts sit on the sheet with a thin line between them */
@@ -269,7 +320,52 @@ body.is-mobile-device {
   }
 
   .section-panel.panel-resume .resume-card-main {
-    padding-top: 0.6rem;
+    padding-top: 0.2rem;
+  }
+
+  /* resume reads tighter: less space around the lines, bigger names */
+  .section-panel.panel-resume .module-inner {
+    padding: 1.05rem 0 0.9rem;
+  }
+
+  .section-panel.panel-resume .stack-card-inner {
+    padding-block: 0.7rem;
+  }
+
+  .section-panel.panel-resume .stack-card:first-child .stack-card-inner,
+  .section-panel.panel-resume .paired-stack-card:first-child .stack-card-inner {
+    padding-top: 0.45rem;
+  }
+
+  .section-panel.panel-resume .stack-module-list {
+    padding: 0 0 0.4rem;
+  }
+
+  .section-panel.panel-resume .resume-main-copy {
+    padding-bottom: 0.9rem;
+  }
+
+  .section-panel.panel-resume .stack-card-title {
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.25;
+    color: #f5f7fb;
+  }
+
+  .section-panel.panel-resume .module-subsection {
+    margin-top: 0.6rem;
+  }
+
+  .section-panel.panel-resume .module-subtitle {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245, 247, 251, 0.5);
+  }
+
+  .section-panel.panel-resume .resume-pill-item {
+    padding-block: 0.55rem;
   }
 
   .section-panel.panel-resume .resume-main-copy {
