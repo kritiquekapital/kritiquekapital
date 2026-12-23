@@ -2075,3 +2075,63 @@
     padding-bottom: 0.65rem;
   }
 }
+
+/* phones: bigger tap areas on the tab rows, with the same look. Each tab gets
+   invisible padding that its negative margin takes back, so the row, the
+   labels and the reading area sit exactly where they did. The main tabs grow
+   into the label space above and the gap below (about 47px tall); the active
+   underline is drawn where the border used to be. The i. / ii. / iii. tabs
+   get a larger invisible box around them (about 38px tall). */
+@media (max-width: 760px) {
+  .panel-writing .writing-tabs {
+    --tap-x: 0.55rem;
+    --tap-up: 0.7rem;
+    --tap-down: 0.55rem;
+    padding-bottom: var(--tap-down);
+    margin-bottom: calc(-1 * var(--tap-down));
+  }
+
+  .panel-writing .writing-tab {
+    padding: calc(0.2rem + var(--tap-up)) var(--tap-x) calc(0.4rem + var(--tap-down));
+    margin: calc(-1 * var(--tap-up)) calc(-1 * var(--tap-x)) calc(-1 * var(--tap-down));
+    background-image: none;
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    background-size: calc(100% - 2 * var(--tap-x)) 2px;
+    background-position: var(--tap-x) calc(100% - var(--tap-down));
+  }
+
+  .panel-writing .writing-tab.is-active {
+    border-bottom-color: transparent;
+    background-image: linear-gradient(rgba(var(--accent-rgb), 0.72), rgba(var(--accent-rgb), 0.72));
+  }
+
+  .panel-writing .writing-tab[data-group]::before {
+    left: var(--tap-x);
+    bottom: calc(100% - var(--tap-up));
+  }
+
+  .panel-writing .writing-tab[data-group]:not(:first-child)::after {
+    left: calc(var(--tap-x) - 0.5 * var(--tab-gap, 1.25rem));
+    top: calc(var(--tap-up) + 6px);
+    bottom: calc(var(--tap-down) + 8px);
+  }
+
+  .panel-writing .writing-subtabs {
+    padding-top: 0.6rem;
+    margin-top: -0.3rem;
+    padding-bottom: 0.6rem;
+    margin-bottom: -0.6rem;
+    pointer-events: none;
+  }
+
+  .panel-writing .writing-subtab {
+    pointer-events: auto;
+  }
+
+  .panel-writing .writing-subtab::after {
+    content: "";
+    position: absolute;
+    inset: -0.6rem -0.22rem;
+  }
+}

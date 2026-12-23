@@ -1704,3 +1704,18 @@
   .panel-systems .systems-deck-dot.is-active { flex-basis: 26px; }
   .panel-systems .systems-deck-dot.is-active::before { width: 15px; }
 }
+
+/* phones: the arrow strips cover the whole slide, and the opening statement
+   slide keeps its words clear of them, growing taller when it needs to */
+@media (max-width: 640px) {
+  .panel-systems .systems-deck-arrows {
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .panel-systems .systems-deck-media--statement {
+    padding: 1.5rem 2.9rem;
+  }
+  .panel-systems .systems-deck-statement p {
+    font-size: 1.05rem;
+  }
+}

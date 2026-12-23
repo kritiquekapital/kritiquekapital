@@ -365,7 +365,7 @@ function startSpotlight(groups) {
     labelOf(current)?.classList.add("is-peek");
   };
 
-  setTimeout(() => { step(); setInterval(step, 3600); }, 2400);
+  setTimeout(() => { step(); setInterval(step, 2500); }, 2400);
 }
 
 export function initSlicePreviews() {
