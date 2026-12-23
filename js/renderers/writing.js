@@ -17,6 +17,7 @@ function renderWritingTabs(entries = [], activeIndex = 0) {
             role="tab"
             aria-selected="${index === activeIndex ? "true" : "false"}"
             data-writing-index="${index}"
+            ${entry.group ? `data-group="${escapeHTML(entry.group)}"` : ""}
           >
             ${escapeHTML(entry.label ?? entry.title ?? `writing ${index + 1}`)}
           </button>

@@ -73,6 +73,7 @@ export const writingSection = {
       type: "writing-feature",
       entries: [
         {
+          group: "arguments",
           label: "Globalization & Labor",
           aim: "build one argument from many sources",
           type: "writing-series",
@@ -507,6 +508,7 @@ export const writingSection = {
         },
         {
           type: "writing-presentation",
+          group: "film & media",
           aim: "uncomplicate the obfuscated",
           eyebrow: "media criticism",
           title: "The Myth of the Hero",
@@ -583,6 +585,7 @@ export const writingSection = {
           ]
         },
         {
+          group: "journals",
           label: "Architecture Journals",
           aim: "stand inside it, then ask why it was built",
           type: "writing-series",
@@ -779,6 +782,7 @@ export const writingSection = {
           ]
         },
         {
+          group: "literature",
           id: "short-takes",
           label: "marginalia",
           aim: "in passing",

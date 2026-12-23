@@ -2017,3 +2017,61 @@
     color: rgba(245, 247, 251, 0.6);
   }
 }
+
+/* The tabs come in groups (arguments, film & media, journals, literature):
+   each group's name sits as a small faint word above its first tab, in the
+   space already over the row, and a thin line marks where a group starts.
+   The row gets no wider and the reading area no shorter. */
+.panel-writing .writing-tabs {
+  padding-top: 0.95rem;
+  margin-top: -0.95rem;
+}
+
+.panel-writing .writing-tab[data-group] {
+  position: relative;
+}
+
+.panel-writing .writing-tab[data-group]::before {
+  content: attr(data-group);
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-bottom: 0.05rem;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(245, 247, 251, 0.34);
+  pointer-events: none;
+}
+
+.panel-writing .writing-tab[data-group]:not(:first-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(-0.5 * var(--tab-gap, 1.25rem));
+  top: 22%;
+  bottom: 30%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+@media (min-width: 761px) {
+  .panel-writing .writing-tabs { --tab-gap: 1.5rem; }
+}
+
+/* phones: the tab bar starts a little higher and keeps the labels inside it,
+   with the space taken from the gap above it and below the tabs, so the
+   reading area stays the same height */
+@media (max-width: 760px) {
+  .section-panel.section-panel.panel-writing > .panel-header {
+    margin-bottom: 0.5rem;
+  }
+
+  .panel-writing .writing-tabs-shell {
+    padding-top: 1.05rem;
+    padding-bottom: 0.65rem;
+  }
+}
