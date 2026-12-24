@@ -106,13 +106,15 @@ function writingCells() {
     Object.values(o).forEach(walk);
   })(writingSection);
   const cells = [];
+  // names show whole: a long title keeps the part before its colon, and a dek
+  // too long to show whole is left out rather than cut off
   [...new Set(titles)].forEach((t, i) => {
-    const text = clip(t, 34);
+    const text = t.split(":")[0].trim();
+    if (!text) return;
     cells.push({ kind: "text", text, size: 2.3, weight: 600, tone: i % 3, w: textWidth(text, 2.3) });
     const d = deks[i % Math.max(deks.length, 1)];
-    if (d && i % 2 === 0) {
-      const line = clip(d, 46);
-      cells.push({ kind: "text", text: line, size: 1.45, italic: true, tone: 3, w: textWidth(line, 1.45) });
+    if (d && i % 2 === 0 && d.length <= 60) {
+      cells.push({ kind: "text", text: d, size: 1.45, italic: true, tone: 3, w: textWidth(d, 1.45) });
     }
   });
   return { rowH: [6.5, 5.5], cells };

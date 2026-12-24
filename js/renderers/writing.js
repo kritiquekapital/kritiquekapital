@@ -1411,6 +1411,12 @@ function bindCompanion(scope = document, companionData = null) {
   }, { passive: true });
 }
 
+// one part of an entry that fails to set up (a player, a pill) is logged and
+// skipped, so the rest of the page keeps working
+function safely(setup) {
+  try { setup(); } catch (error) { console.error("writing:", error); }
+}
+
 function bindWritingTabs(scope = document) {
   scope.querySelectorAll(".writing-feature-module").forEach(moduleEl => {
     if (moduleEl.dataset.writingTabsBound === "true") return;
@@ -1455,17 +1461,18 @@ const renderEntry = (index, subIndex = 0) => {
     const row = tabsShell.querySelector(sel);
     if (row) row.scrollLeft = left;
   });
-  revealActiveTabs();
-  bindTabRows(tabsShell);
+  // the tabs answer clicks first, so nothing that fails below can leave them dead
+  attachTabListeners();
+  safely(revealActiveTabs);
+  safely(() => bindTabRows(tabsShell));
 
   stageShell.dataset.writingOpen = activeEntry.id ?? "";   // the copy link reads this
   stageShell.innerHTML = renderWritingStage(activeEntry, parentEntry.label);
 
-  bindPresentationArrows(stageShell);
-  bindTakes(stageShell);
-  bindCompanion(stageShell, activeEntry.companion);
-  bindCompanionPill(stageShell);
-  attachTabListeners();
+  safely(() => bindPresentationArrows(stageShell));
+  safely(() => bindTakes(stageShell));
+  safely(() => bindCompanion(stageShell, activeEntry.companion));
+  safely(() => bindCompanionPill(stageShell));
 
   const scrollEl = stageShell.querySelector(".writing-body-scroll");
   if (scrollEl) bindScrollDepth(scrollEl, "writing_scroll_depth", {

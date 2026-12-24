@@ -115,8 +115,9 @@
   position: relative;
 }
 
-.has-tab-arrows .writing-tabs,
-.has-tab-arrows .writing-subtabs {
+/* only the main row fades: the part row is short, and a mask would cut off the
+   names that float out beside its tabs on hover */
+.has-tab-arrows .writing-tabs {
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent 100%);
           mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent 100%);
 }
