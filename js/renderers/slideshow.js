@@ -182,7 +182,7 @@ export function renderSlideshowModule(module, keyPrefix, moduleIndex) {
                     : ""}
                 </div>
                 ${series.length > 1
-                  ? `<div class="slideshow-series-switch" role="tablist">
+                  ? `<div class="slideshow-series-switch${series.some(s => s.group) ? " has-groups" : ""}" role="tablist">
                        ${series
                          .map(
                            (s, i) => `
@@ -192,6 +192,7 @@ export function renderSlideshowModule(module, keyPrefix, moduleIndex) {
                              role="tab"
                              aria-selected="${i === 0 ? "true" : "false"}"
                              data-series-index="${i}"
+                             ${s.group ? `data-group="${escapeHTML(s.group)}"` : ""}
                            >
                              ${escapeHTML(s.label ?? `series ${i + 1}`)}
                            </button>
@@ -281,6 +282,7 @@ export function renderSlideshowModule(module, keyPrefix, moduleIndex) {
                        role="tab"
                        aria-selected="${i === 0 ? "true" : "false"}"
                        data-series-index="${i}"
+                       ${s.group ? `data-group="${escapeHTML(s.group)}"` : ""}
                      >
                        ${escapeHTML(s.label ?? `series ${i + 1}`)}
                      </button>
@@ -455,7 +457,9 @@ export function updateSlideshowUI(moduleEl) {
   const rightArrow         = q(".slideshow-arrow-right");
   const factsEl            = q(".slideshow-facts");
 
-  if (seriesLabelEl)       seriesLabelEl.textContent      = series?.label ?? "";
+  // a slide can name its own set (slide.seriesLabel), shown in place of the tab name,
+  // for a tab that holds more than one set of works
+  if (seriesLabelEl)       seriesLabelEl.textContent      = slide.seriesLabel ?? series?.label ?? "";
   if (pieceTitleEl)        pieceTitleEl.textContent       = slide.pieceTitle ?? "untitled";
   if (pieceDescriptionEl)  pieceDescriptionEl.textContent = slide.fullDescription ?? "";
   if (pieceSizeEl)         pieceSizeEl.textContent        = slide.size ?? "";

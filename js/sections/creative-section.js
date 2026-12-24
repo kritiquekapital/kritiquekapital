@@ -8,8 +8,210 @@ export const creativeSection = {
       description: "my explorations of creative authorship",
       series: [
         {
+          id: "from-the-heart",
+          label: "from the heart",
+          group: "my work",            // tab group name, rename freely
+          cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/fromtheheart.jpg",
+          slides: [
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/fromtheheart.jpg",
+              alt: "From the Heart by Cameron Greenleaf",
+              artist: ".oCam",
+              pieceTitle: "from the heart",
+              size: '11 in × 14 in',
+              medium: "mixed media",
+              year: "2024",
+              location: "USA",
+              fullDescription: "An exploration on the theory behind design."
+            }
+          ]
+        },
+        {
+          id: "failure-to-hold",
+          label: "failure to hold",
+          cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/fruit-loops-gif.GIF",
+          slides: [
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/fruit-loops-gif.GIF",
+              alt: "Fruit Loops GIF by Cameron Greenleaf",
+              artist: ".oCam",
+              pieceTitle: "loops of fruit",
+              size: "variable dimensions",
+              medium: "animated digital work",
+              year: "2026",
+              location: "USA",
+              fullDescription: "Sometimes everything accidently happens just like you thought it would."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/quandry-11.jpg",
+              alt: "Quandry by Cameron Greenleaf",
+              artist: ".oCam",
+              pieceTitle: "quandry-11",
+              size: "16 in × 12 in",
+              medium: "digital photograph",
+              year: "2026",
+              location: "USA",
+              fullDescription: "In quandry-11 color functions as a system of conflict. Orange expands as heat and density, while blue enters as signal – cool, disruptive, and resistant. Pink emerges not as balance, but as residue, a byproduct of collision and compression between opposing states. The image does not resolve into harmony; instead, it accumulates interference, where each color asserts itself through obstruction. Perception is forced to negotiate between competing signals, making color unstable – not as a palette, but as a field of ongoing disruption."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/SIG.DECAY_01.gif",
+              alt: "SIG.DECAY_01 by Cameron Greenleaf",
+              artist: ".oCam",
+              pieceTitle: "SIG.DECAY_01",
+              size: "variable dimensions",
+              medium: "animated digital work",
+              year: "2026",
+              location: "USA",
+              fullDescription: "SIG.DECAY_01 demonstrates contrast in value through a shifting field of light and dark that functions as signal loss rather than stable form. Rather than describing volume, the value changes operate as interruption, degradation, and the manufactured instability of a digital image breaking down. Light and dark act as carriers of distortion, making the image transmitted rather than observed. Value is not neutral structure, but evidence of mediation."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/industry.jpg",
+              alt: "Ever Industry by Cameron Greenleaf",
+              artist: ".oCam",
+              pieceTitle: "ever industry",
+              size: "9 1/2 in × 10 in",
+              medium: "digital photograph",
+              year: "2026",
+              location: "USA",
+              fullDescription: "ever industry demonstrates contrast in size not as measurement, but as condition. The industrial structure occupies the frame as continuous and unending, imposing itself with a cold, persistent violence that dominates the space. The sparse organic growth refuses absorption or diminishment, asserting itself without expansion or concession. What appears large or small is not determined by proportion, but by what persists within the space. Size is unstable – dominance belongs not to what is largest, but to what remains, and to what does not yield."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/heat.jpg",
+              alt: "Heat by Cameron Greenleaf",
+              artist: ".oCam",
+              pieceTitle: "heat",
+              size: "12 in × 16 in",
+              medium: "digital photograph",
+              year: "2026",
+              location: "USA",
+              fullDescription: "heat demonstrates contrast in space through the isolation of a single figure within a nearly blank white field, where space does not exist as a stable environment but only becomes legible through what is impressed onto it. His tracks remain visible, marking movement and entry, while the glow around him functions as a heat signature – a temporary inscription of life within a space that actively erases it. Presence is not inherent to the space itself, but produced through these traces. Space is defined not by what it contains, but by what manages to leave an impression before disappearing."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/afterparty.jpg",
+              alt: "Afterparty by Cameron Greenleaf",
+              artist: ".oCam",
+              pieceTitle: "afterparty",
+              size: "16 in × 12 in",
+              medium: "digital photograph",
+              year: "2026",
+              location: "USA",
+              fullDescription: "both Afterparty and Afterimage demonstrate contrast in subject matter through the staged collision of taxidermy and celebration. A dead mounted animal is given the visual codes of liveliness and social presence, creating tension between stillness and performance, object and personality. The phrase “life of the party” is implied, yet denied by the subject itself. This produces a failure of perception, where the subject oscillates between being read as animate and being recognized as inert. With inversion, that instability intensifies, pushing the image from constructed believability into visual disturbance, where the subject resists coherent interpretation altogether."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/afterimage.jpg",
+              alt: "Afterimage by Cameron Greenleaf",
+              artist: ".oCam",
+              pieceTitle: "afterimage",
+              size: "16 in × 12 in",
+              medium: "digital photograph",
+              year: "2026",
+              location: "USA",
+              fullDescription: "both Afterparty and Afterimage demonstrate contrast in subject matter through the staged collision of taxidermy and celebration. A dead mounted animal is given the visual codes of liveliness and social presence, creating tension between stillness and performance, object and personality. The phrase “life of the party” is implied, yet denied by the subject itself. This produces a failure of perception, where the subject oscillates between being read as animate and being recognized as inert. With inversion, that instability intensifies, pushing the image from constructed believability into visual disturbance, where the subject resists coherent interpretation altogether."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/surface-into-space.jpg",
+              alt: "Surface Into Space by Cameron Greenleaf",
+              artist: ".oCam",
+              pieceTitle: "surface into space",
+              size: "16 in × 12 in",
+              medium: "digital photograph",
+              year: "2026",
+              location: "USA",
+              fullDescription: "surface through space demonstrates contrast between two-dimensional and three-dimensional space where depth is not inherent, but produced through what is impressed onto the surface. Light, shadow, and edge construct the appearance of volume while remaining marks on a flat plane. This construction does not fully stabilize; the image oscillates between depth and flatness, never committing to either. What reads as space is continuously inferred, then withdrawn, exposing depth as a fragile effect rather than a condition. The image does not contain space – it performs it, and in doing so, reveals its failure to hold."
+            }
+          ]
+        },
+        {
+            id: "poems",
+            label: "poem chompsky",
+            layout: "pages",
+            pageRatio: "8.5 / 11",
+            cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-01.webp",
+            slides: [
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-01.webp",
+              alt: "awaits, april, poem page by .oCam: a sunset over a pond, seen through trees",
+              artist: ".oCam",
+              pieceTitle: "awaits, april",
+              size: "8.5 in x 11 in",
+              medium: "poem",
+              year: "2025",
+              location: "",
+              fullDescription: "my peace",
+              // the page's words, read by screen readers and search, never shown
+              poem: "awaits, april\n\nwind’s teeth\non still water –\n\nmud cracks\nits brittle\ncode.\n\nbuds\nhold\ntheir first\nunspoken vowels.\n\nsky’s edge\ndissolves –\nsilt drinks\nthe light.\n\nthe pond\na breath\nheld\ntoo long.\n\nstones\nwhisper\nof green hunger –\nhorizon.\na throat\nchoked\non\nalmost-green."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-02.webp",
+              alt: "september, suspends, poem page by .oCam: a hazy photo with light flares and drifting specks",
+              artist: ".oCam",
+              pieceTitle: "september, suspends",
+              size: "8.5 in x 11 in",
+              medium: "poem",
+              year: "2025",
+              location: "",
+              fullDescription: "my mom",
+              // the page's words, read by screen readers and search, never shown
+              poem: "september, suspends\n\ncold gnaws\nthe clock’s tongue –\nrust.\n\nher mirror\nswallows\nA silhouette.\nof dust –\nher face\nunlearned\nmist writes\nits cursive\non the sill:\nforgotten.\n\nthe phone\nrots,\nits silence\na root\n\ni tug\nuntil\nthe line\nsnaps\n\nnight gnaws\nthe edges\nof her voice\nin my throat.\n\nseptember\nunspools\ninto a season\nof small vanishings:\n\nsnow\nswallowing\nthe path\nwhere her laughter\nonce frayed\nthe dark"
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-03.webp",
+              alt: "wrapped in azul, poem page by .oCam: a classical painting of a woman holding back Cupid and his arrow",
+              artist: ".oCam",
+              pieceTitle: "wrapped in azul",
+              size: "8.5 in x 11 in",
+              medium: "poem",
+              year: "2025",
+              location: "",
+              fullDescription: "loves",
+              // the page's words, read by screen readers and search, never shown
+              poem: "wrapped in azul\nshe fought back the cruel,\nindiscriminate aim of\nthee\n\nthe tip wielded\na lethal dose\n\nto love,\nis to succumb\nto the mortal wound,\ninto cupid’s tomb"
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-04.webp",
+              alt: "Mousam Lake, poem page by .oCam: the outline of Mousam Lake as a blue map shape",
+              artist: ".oCam",
+              pieceTitle: "Mousam Lake",
+              size: "8.5 in x 11 in",
+              medium: "poem",
+              year: "2025",
+              location: "",
+              fullDescription: "deaths",
+              // the page's words, read by screen readers and search, never shown
+              poem: "Mousam\nLake\n\nheaded north\ninto the fractured\nland of lakes –\n\ntrails, ghost towns,\nabandon.\n\n900 acres of sky\npress\ndown\ninto\ndark, deep\nwater.\n88 feet.\n\nMaine\nstill\npines\nlean, but do not speak\nof\nwho left.\n\npretending\n\nno one drowned."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-05.webp",
+              alt: "vanilla fraise, poem page by .oCam: a strawberry, a spoon and a knife on pink paper",
+              artist: ".oCam",
+              pieceTitle: "vanilla fraise",
+              size: "8.5 in x 11 in",
+              medium: "poem",
+              year: "2025",
+              location: "",
+              fullDescription: "sweet",
+              // the page's words, read by screen readers and search, never shown
+              poem: "vanilla\nfraise\n\nsugar-bruised\nblush\n\nseeds cling\nto stolen\nlight –\n\nthe recipe whispers\n\nit’s lie: a blade\nslick\nwith cream\n\nwe melt\nslick and blood-sweet,\nagainst the blade’s\ncold bite."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-06.webp",
+              alt: "oh, no!!, poem page by .oCam: cartoon birds in jester hats, a police car, a motorcycle, a bee on books, and a stick figure at a school desk among flowers",
+              artist: ".oCam",
+              pieceTitle: "oh, no!!",
+              size: "8.5 in x 11 in",
+              medium: "poem",
+              year: "2025",
+              location: "",
+              fullDescription: "class",
+              // the page's words, read by screen readers and search, never shown
+              poem: "the cruiser prowls\nthe motorcycle growls\nthe pupil rests\nthe birds jest\nthe class nests\npurple and yellow flowers\ngrow next to maths\nthe bee is late to class\nOH, NO!!\ni’m about to be\nlate back to class!!!"
+            }
+            ]
+          },
+        {
           id: "visual-principles-made-visceral",
           label: "visual principles made visceral",
+          group: "class work",            // tab group name, rename freely
           cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/vpmv-01.png",
         slides: [
             {
@@ -212,112 +414,16 @@ export const creativeSection = {
             }
           ]
         },
-        
         {
-          id: "failure-to-hold",
-          label: "failure to hold",
-          cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/fruit-loops-gif.GIF",
-          slides: [
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/fruit-loops-gif.GIF",
-              alt: "Fruit Loops GIF by Cameron Greenleaf",
-              artist: ".oCam",
-              pieceTitle: "loops of fruit",
-              size: "variable dimensions",
-              medium: "animated digital work",
-              year: "2026",
-              location: "USA",
-              fullDescription: "Sometimes everything accidently happens just like you thought it would."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/quandry-11.jpg",
-              alt: "Quandry by Cameron Greenleaf",
-              artist: ".oCam",
-              pieceTitle: "quandry-11",
-              size: "16 in × 12 in",
-              medium: "digital photograph",
-              year: "2026",
-              location: "USA",
-              fullDescription: "In quandry-11 color functions as a system of conflict. Orange expands as heat and density, while blue enters as signal – cool, disruptive, and resistant. Pink emerges not as balance, but as residue, a byproduct of collision and compression between opposing states. The image does not resolve into harmony; instead, it accumulates interference, where each color asserts itself through obstruction. Perception is forced to negotiate between competing signals, making color unstable – not as a palette, but as a field of ongoing disruption."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/SIG.DECAY_01.gif",
-              alt: "SIG.DECAY_01 by Cameron Greenleaf",
-              artist: ".oCam",
-              pieceTitle: "SIG.DECAY_01",
-              size: "variable dimensions",
-              medium: "animated digital work",
-              year: "2026",
-              location: "USA",
-              fullDescription: "SIG.DECAY_01 demonstrates contrast in value through a shifting field of light and dark that functions as signal loss rather than stable form. Rather than describing volume, the value changes operate as interruption, degradation, and the manufactured instability of a digital image breaking down. Light and dark act as carriers of distortion, making the image transmitted rather than observed. Value is not neutral structure, but evidence of mediation."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/industry.jpg",
-              alt: "Ever Industry by Cameron Greenleaf",
-              artist: ".oCam",
-              pieceTitle: "ever industry",
-              size: "9 1/2 in × 10 in",
-              medium: "digital photograph",
-              year: "2026",
-              location: "USA",
-              fullDescription: "ever industry demonstrates contrast in size not as measurement, but as condition. The industrial structure occupies the frame as continuous and unending, imposing itself with a cold, persistent violence that dominates the space. The sparse organic growth refuses absorption or diminishment, asserting itself without expansion or concession. What appears large or small is not determined by proportion, but by what persists within the space. Size is unstable – dominance belongs not to what is largest, but to what remains, and to what does not yield."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/heat.jpg",
-              alt: "Heat by Cameron Greenleaf",
-              artist: ".oCam",
-              pieceTitle: "heat",
-              size: "12 in × 16 in",
-              medium: "digital photograph",
-              year: "2026",
-              location: "USA",
-              fullDescription: "heat demonstrates contrast in space through the isolation of a single figure within a nearly blank white field, where space does not exist as a stable environment but only becomes legible through what is impressed onto it. His tracks remain visible, marking movement and entry, while the glow around him functions as a heat signature – a temporary inscription of life within a space that actively erases it. Presence is not inherent to the space itself, but produced through these traces. Space is defined not by what it contains, but by what manages to leave an impression before disappearing."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/afterparty.jpg",
-              alt: "Afterparty by Cameron Greenleaf",
-              artist: ".oCam",
-              pieceTitle: "afterparty",
-              size: "16 in × 12 in",
-              medium: "digital photograph",
-              year: "2026",
-              location: "USA",
-              fullDescription: "both Afterparty and Afterimage demonstrate contrast in subject matter through the staged collision of taxidermy and celebration. A dead mounted animal is given the visual codes of liveliness and social presence, creating tension between stillness and performance, object and personality. The phrase “life of the party” is implied, yet denied by the subject itself. This produces a failure of perception, where the subject oscillates between being read as animate and being recognized as inert. With inversion, that instability intensifies, pushing the image from constructed believability into visual disturbance, where the subject resists coherent interpretation altogether."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/afterimage.jpg",
-              alt: "Afterimage by Cameron Greenleaf",
-              artist: ".oCam",
-              pieceTitle: "afterimage",
-              size: "16 in × 12 in",
-              medium: "digital photograph",
-              year: "2026",
-              location: "USA",
-              fullDescription: "both Afterparty and Afterimage demonstrate contrast in subject matter through the staged collision of taxidermy and celebration. A dead mounted animal is given the visual codes of liveliness and social presence, creating tension between stillness and performance, object and personality. The phrase “life of the party” is implied, yet denied by the subject itself. This produces a failure of perception, where the subject oscillates between being read as animate and being recognized as inert. With inversion, that instability intensifies, pushing the image from constructed believability into visual disturbance, where the subject resists coherent interpretation altogether."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/failure-to-hold/surface-into-space.jpg",
-              alt: "Surface Into Space by Cameron Greenleaf",
-              artist: ".oCam",
-              pieceTitle: "surface into space",
-              size: "16 in × 12 in",
-              medium: "digital photograph",
-              year: "2026",
-              location: "USA",
-              fullDescription: "surface through space demonstrates contrast between two-dimensional and three-dimensional space where depth is not inherent, but produced through what is impressed onto the surface. Light, shadow, and edge construct the appearance of volume while remaining marks on a flat plane. This construction does not fully stabilize; the image oscillates between depth and flatness, never committing to either. What reads as space is continuously inferred, then withdrawn, exposing depth as a fragile effect rather than a condition. The image does not contain space – it performs it, and in doing so, reveals its failure to hold."
-            }
-          ]
-        },
-
-        {
-          id: "conditions-of-symmetry",
-          label: "conditions of symmetry",
+          id: "symmetry-and-emphasis",
+          label: "where the eye lands",           // placeholder tab name, yours to pick
           cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/conditions-of-symmetry/cover.jpg",
           slides: [
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/conditions-of-symmetry/line-as-decision.jpg",
               alt: "line as decision by Cameron Greenleaf",
               artist: ".oCam",
+              seriesLabel: "symmetry",          // shown above the title in place of the tab name
               pieceTitle: "line as decision",
               size: '12 in × 16 in',
               medium: "digital photograph",
@@ -329,6 +435,7 @@ export const creativeSection = {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/conditions-of-symmetry/twice.jpg",
               alt: "twice by Cameron Greenleaf",
               artist: ".oCam",
+              seriesLabel: "symmetry",          // shown above the title in place of the tab name
               pieceTitle: "twice",
               size: '16 in × 12 in',
               medium: "digital photograph",
@@ -340,6 +447,7 @@ export const creativeSection = {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/conditions-of-symmetry/center-doesnt-hold.jpg",
               alt: "center doesn’t hold by Cameron Greenleaf",
               artist: ".oCam",
+              seriesLabel: "symmetry",          // shown above the title in place of the tab name
               pieceTitle: "center doesn’t hold",
               size: '16 in × 12 in',
               medium: "digital photograph",
@@ -348,56 +456,81 @@ export const creativeSection = {
               fullDescription: "A radial structure is present but disrupted by irregular elements that break its continuity. Symmetry remains as a framework, but fails to contain what moves through it."
             },
             {
-              src: "https://sammlung.staedelmuseum.de/images/102706/hiroshi-sugimoto-ionian-sea-santa-cesarea-i-dzf14--thumb-xl.jpg",
-              alt: "Ionian Sea, Santa Cesarea I by Hiroshi Sugimoto",
-              artist: "Hiroshi Sugimoto",
-              pieceTitle: "ionian sea, santa cesarea I",
-              size: '18 in × 22 in',
-              medium: "gelatin silver print",
-              year: "1990",
-              location: "Japan",
-              fullDescription: "The horizon divides the frame into two equal fields, establishing a strict bilateral symmetry. Like line as decision, a single structural division organizes the entire image and defines how it is perceived."
-            },
-            {
-              src: "https://pbs.twimg.com/media/D42X-uNXkAAGMJx?format=jpg&name=large",
-              alt: "Pentagon by Monir Shahroudy Farmanfarmaian",
-              artist: "Monir Shahroudy Farmanfarmaian",
-              pieceTitle: "pentagon",
-              size: "not specified",
-              medium: "mirror, glass, paint, mixed materials",
-              year: "2011",
-              location: "Iran",
-              fullDescription: "Geometric forms radiate outward from a central point, reinforcing a radial system. Like center doesn’t hold, symmetry operates as a framework, though here it remains intact and fully resolved."
-            },
-            {
-              src: "https://www.moma.org/media/W1siZiIsIjUxNzA1OCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=4fe224aea6b56acf",
-              alt: "Untitled Photogram by László Moholy-Nagy",
-              artist: "László Moholy-Nagy",
-              pieceTitle: "untitled photogram",
-              size: '9 5/16 in × 7 in',
-              medium: "photogram, gelatin silver print",
-              year: "1926",
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/where-everything-returns.jpg",
+              alt: "Where Everything Returns by Cameron Greenleaf",
+              artist: ".oCam",
+              seriesLabel: "symmetry",          // shown above the title in place of the tab name
+              pieceTitle: "where everything returns",
+              size: '16 in × 12 in',
+              medium: "digital photograph",
+              year: "2026",
               location: "USA",
-              fullDescription: "Balance emerges without symmetry through the distribution of light and dark forms. This extends the logic of twice and center doesn’t hold, showing how equilibrium can exist even when formal symmetry is absent."
+              fullDescription: "Where Everything Returns demonstrates radial symmetry as a pull toward center. The surrounding forms orbit the middle of the image, creating a sense of return, repetition, and inward gravity. Symmetry here does not feel mechanical; it emerges through natural accumulation, where petals, edges, and surrounding details organize themselves around a shared point. The image becomes a quiet system of return, where balance is produced through circular movement rather than rigid control."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/where-nothing-settles.jpg",
+              alt: "Where Nothing Settles by Cameron Greenleaf",
+              artist: ".oCam",
+              seriesLabel: "symmetry",          // shown above the title in place of the tab name
+              pieceTitle: "where nothing settles",
+              size: '12 in × 16 in',
+              medium: "digital photograph",
+              year: "2026",
+              location: "USA",
+              fullDescription: "Where Nothing Settles demonstrates asymmetry as a condition of tension. The image refuses a single center, allowing texture, mark, and surface to pull attention in multiple directions at once. Nothing appears misplaced, but nothing fully stabilizes either. Asymmetry becomes a way of holding imbalance without correcting it, making the photograph feel natural, unsettled, and structurally alive."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/ask-for-assitance.jpg",
+              alt: "Ask for Assistance by Cameron Greenleaf",
+              artist: ".oCam",
+              seriesLabel: "symmetry",          // shown above the title in place of the tab name
+              pieceTitle: "ask for assistance",
+              size: '16 in × 12 in',
+              medium: "digital photograph",
+              year: "2026",
+              location: "USA",
+              fullDescription: "Ask for Assistance demonstrates symmetry as a fragile structure. The centered composition creates order, but that order is complicated by the artificial setting and the strange presence of the skeletal figure. Symmetry does not produce calm here; instead, it makes the instability more visible. The image uses balance as a setup for unease, showing how structure can hold a scene together while also making its strangeness harder to ignore."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/emphasis/despite-the-glow.jpg",
+              alt: "despite the glow by Cameron Greenleaf",
+              seriesLabel: "emphasis",          // shown above the title in place of the tab name
+              pieceTitle: "despite the glow",
+              size: "12 in x 16 in",
+              medium: "film photograph",
+              year: "2025",
+              location: "USA",
+              fullDescription: "The emphasized subject is the flower at the center, while the other subjects are the surrounding stickers, photographs, and paper materials around them. The flower is emphasized through color, placement, and contrast, as it is the only fully saturated element while the rest of the composition is desaturated. Its central position draws the viewer’s attention immediately, while overlapping edges and push pins create subtle directional lines that guide the viewer’s eye inward."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/emphasis/PIKED.jpg",
+              alt: "signal exceeds structure by Cameron Greenleaf",
+              seriesLabel: "emphasis",          // shown above the title in place of the tab name
+              pieceTitle: "signal exceeds structure",
+              size: "16 in x 12 in",
+              medium: "digital photograph",
+              year: "2026",
+              location: "USA",
+              fullDescription: "The emphasized subject is the central origami form, while the other subjects are its reflection and the surrounding non-reflective surface. The origami is emphasized through color, contrast, and placement. Its bright pink and yellow tones stand out against the darker background, creating strong contrast. Its central placement draws the viewer’s eye immediately, while surrounding shapes and reflections act as directional lines that guide attention inward."
+            },
+            {
+              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/emphasis/gheist.jpg",
+              alt: "gheist by Cameron Greenleaf",
+              seriesLabel: "emphasis",          // shown above the title in place of the tab name
+              pieceTitle: "gheist",
+              size: "16 in x 12 in",
+              medium: "digital photograph",
+              year: "2026",
+              location: "USA",
+              fullDescription: "The emphasized subject is the LEGO Minifigure, while the other subjects are its shadow and the textured paper surface. The figure is emphasized through contrast, placement, and directional lines. The dark figure contrasts with the lighter background, making it stand out clearly. Its diagonal placement creates movement, and the shadow extends the form, acting as a directional line that aligns the viewer’s eye to the figure."
             }
           ]
         },
         {
           id: "visual-design-theory",
           label: "visual design theory",
-          cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/fromtheheart.jpg",
+          cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/the-fall.jpg",
           slides: [
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/fromtheheart.jpg",
-              alt: "From the Heart by Cameron Greenleaf",
-              artist: ".oCam",
-              pieceTitle: "from the heart",
-              size: '11 in × 14 in',
-              medium: "mixed media",
-              year: "2024",
-              location: "USA",
-              fullDescription: "An exploration on the theory behind design."
-            },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/the-fall.jpg",
               alt: "the fall by Cameron Greenleaf",
@@ -452,129 +585,9 @@ export const creativeSection = {
               year: "2026",
               location: "USA",
               fullDescription: "Fruit Loops demonstrates value through intensity, saturation, and visual weight. The bright colors create immediate energy, but the darker contours and shifting densities control how the eye moves through the composition. Value does not appear only as light and dark, but as pressure within color itself, where certain forms advance, sink, or vibrate against one another. The piece turns value into motion, using contrast to keep the surface active and unsettled."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/where-everything-returns.jpg",
-              alt: "Where Everything Returns by Cameron Greenleaf",
-              artist: ".oCam",
-              pieceTitle: "where everything returns",
-              size: '16 in × 12 in',
-              medium: "digital photograph",
-              year: "2026",
-              location: "USA",
-              fullDescription: "Where Everything Returns demonstrates radial symmetry as a pull toward center. The surrounding forms orbit the middle of the image, creating a sense of return, repetition, and inward gravity. Symmetry here does not feel mechanical; it emerges through natural accumulation, where petals, edges, and surrounding details organize themselves around a shared point. The image becomes a quiet system of return, where balance is produced through circular movement rather than rigid control."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/where-nothing-settles.jpg",
-              alt: "Where Nothing Settles by Cameron Greenleaf",
-              artist: ".oCam",
-              pieceTitle: "where nothing settles",
-              size: '12 in × 16 in',
-              medium: "digital photograph",
-              year: "2026",
-              location: "USA",
-              fullDescription: "Where Nothing Settles demonstrates asymmetry as a condition of tension. The image refuses a single center, allowing texture, mark, and surface to pull attention in multiple directions at once. Nothing appears misplaced, but nothing fully stabilizes either. Asymmetry becomes a way of holding imbalance without correcting it, making the photograph feel natural, unsettled, and structurally alive."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/ask-for-assitance.jpg",
-              alt: "Ask for Assistance by Cameron Greenleaf",
-              artist: ".oCam",
-              pieceTitle: "ask for assistance",
-              size: '16 in × 12 in',
-              medium: "digital photograph",
-              year: "2026",
-              location: "USA",
-              fullDescription: "Ask for Assistance demonstrates symmetry as a fragile structure. The centered composition creates order, but that order is complicated by the artificial setting and the strange presence of the skeletal figure. Symmetry does not produce calm here; instead, it makes the instability more visible. The image uses balance as a setup for unease, showing how structure can hold a scene together while also making its strangeness harder to ignore."
             }
           ]
-        }, 
-        {
-            id: "poems",
-            label: "poem chompsky",
-            layout: "pages",
-            pageRatio: "8.5 / 11",
-            cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-01.webp",
-            slides: [
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-01.webp",
-              alt: "awaits, april, poem page by .oCam: a sunset over a pond, seen through trees",
-              artist: ".oCam",
-              pieceTitle: "awaits, april",
-              size: "8.5 in x 11 in",
-              medium: "poem",
-              year: "2025",
-              location: "",
-              fullDescription: "my peace",
-              // the page's words, read by screen readers and search, never shown
-              poem: "awaits, april\n\nwind’s teeth\non still water –\n\nmud cracks\nits brittle\ncode.\n\nbuds\nhold\ntheir first\nunspoken vowels.\n\nsky’s edge\ndissolves –\nsilt drinks\nthe light.\n\nthe pond\na breath\nheld\ntoo long.\n\nstones\nwhisper\nof green hunger –\nhorizon.\na throat\nchoked\non\nalmost-green."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-02.webp",
-              alt: "september, suspends, poem page by .oCam: a hazy photo with light flares and drifting specks",
-              artist: ".oCam",
-              pieceTitle: "september, suspends",
-              size: "8.5 in x 11 in",
-              medium: "poem",
-              year: "2025",
-              location: "",
-              fullDescription: "my mom",
-              // the page's words, read by screen readers and search, never shown
-              poem: "september, suspends\n\ncold gnaws\nthe clock’s tongue –\nrust.\n\nher mirror\nswallows\nA silhouette.\nof dust –\nher face\nunlearned\nmist writes\nits cursive\non the sill:\nforgotten.\n\nthe phone\nrots,\nits silence\na root\n\ni tug\nuntil\nthe line\nsnaps\n\nnight gnaws\nthe edges\nof her voice\nin my throat.\n\nseptember\nunspools\ninto a season\nof small vanishings:\n\nsnow\nswallowing\nthe path\nwhere her laughter\nonce frayed\nthe dark"
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-03.webp",
-              alt: "wrapped in azul, poem page by .oCam: a classical painting of a woman holding back Cupid and his arrow",
-              artist: ".oCam",
-              pieceTitle: "wrapped in azul",
-              size: "8.5 in x 11 in",
-              medium: "poem",
-              year: "2025",
-              location: "",
-              fullDescription: "loves",
-              // the page's words, read by screen readers and search, never shown
-              poem: "wrapped in azul\nshe fought back the cruel,\nindiscriminate aim of\nthee\n\nthe tip wielded\na lethal dose\n\nto love,\nis to succumb\nto the mortal wound,\ninto cupid’s tomb"
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-04.webp",
-              alt: "Mousam Lake, poem page by .oCam: the outline of Mousam Lake as a blue map shape",
-              artist: ".oCam",
-              pieceTitle: "Mousam Lake",
-              size: "8.5 in x 11 in",
-              medium: "poem",
-              year: "2025",
-              location: "",
-              fullDescription: "deaths",
-              // the page's words, read by screen readers and search, never shown
-              poem: "Mousam\nLake\n\nheaded north\ninto the fractured\nland of lakes –\n\ntrails, ghost towns,\nabandon.\n\n900 acres of sky\npress\ndown\ninto\ndark, deep\nwater.\n88 feet.\n\nMaine\nstill\npines\nlean, but do not speak\nof\nwho left.\n\npretending\n\nno one drowned."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-05.webp",
-              alt: "vanilla fraise, poem page by .oCam: a strawberry, a spoon and a knife on pink paper",
-              artist: ".oCam",
-              pieceTitle: "vanilla fraise",
-              size: "8.5 in x 11 in",
-              medium: "poem",
-              year: "2025",
-              location: "",
-              fullDescription: "sweet",
-              // the page's words, read by screen readers and search, never shown
-              poem: "vanilla\nfraise\n\nsugar-bruised\nblush\n\nseeds cling\nto stolen\nlight –\n\nthe recipe whispers\n\nit’s lie: a blade\nslick\nwith cream\n\nwe melt\nslick and blood-sweet,\nagainst the blade’s\ncold bite."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-06.webp",
-              alt: "oh, no!!, poem page by .oCam: cartoon birds in jester hats, a police car, a motorcycle, a bee on books, and a stick figure at a school desk among flowers",
-              artist: ".oCam",
-              pieceTitle: "oh, no!!",
-              size: "8.5 in x 11 in",
-              medium: "poem",
-              year: "2025",
-              location: "",
-              fullDescription: "class",
-              // the page's words, read by screen readers and search, never shown
-              poem: "the cruiser prowls\nthe motorcycle growls\nthe pupil rests\nthe birds jest\nthe class nests\npurple and yellow flowers\ngrow next to maths\nthe bee is late to class\nOH, NO!!\ni’m about to be\nlate back to class!!!"
-            }
-            ]
-          },
+        },
           {
           id: "dreams-in-the-interface",
           label: "dreams in the interface",
@@ -628,42 +641,6 @@ export const creativeSection = {
               year: "2026",
               location: "USA",
               fullDescription: "Placeholder extended work text for loose work 01."
-            }
-          ]
-        },
-        {
-          id: "emphasis",
-          label: "emphasis",
-          slides: [
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/emphasis/despite-the-glow.jpg",
-              alt: "despite the glow by Cameron Greenleaf",
-              pieceTitle: "despite the glow",
-              size: "12 in x 16 in",
-              medium: "film photograph",
-              year: "2025",
-              location: "USA",
-              fullDescription: "Placeholder extended work text for loose work 02."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/emphasis/PIKED.jpg",
-              alt: "signal exceeds structure by Cameron Greenleaf",
-              pieceTitle: "signal exceeds structure",
-              size: "16 in x 12 in",
-              medium: "digital photograph",
-              year: "2026",
-              location: "USA",
-              fullDescription: "Placeholder extended work text for loose work 01."
-            },
-            {
-              src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/emphasis/gheist.jpg",
-              alt: "gheist by Cameron Greenleaf",
-              pieceTitle: "gheist",
-              size: "16 in x 12 in",
-              medium: "digital photograph",
-              year: "2026",
-              location: "USA",
-              fullDescription: "Placeholder extended work text for loose work 02."
             }
           ]
         }
