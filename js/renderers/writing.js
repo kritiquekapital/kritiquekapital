@@ -1,6 +1,7 @@
 import { escapeHTML }             from "../utils.js";
 import { track, bindScrollDepth } from "../analytics.js";
 import { filmInfo }               from "../data/film-info.js";
+import { filmSection }            from "../sections/film-section.js";
 
 // ── Tabs ──────────────────────────────────────────────────────────────────────
 
@@ -652,14 +653,16 @@ function renderPresentationMeta(entry = {}, seriesLabel = "") {
 
 // ── Shelf entry ───────────────────────────────────────────────────────────────
 
-// type "writing-shelf": books laid out like the world cinema cards, a cover over
-// the title, author and year, with links back to the pieces that cite each one.
-// book: { id, slug, title, by, year, line?, link?, cited: ["writing/<id>"] }
+// type "writing-shelf": books and textbooks laid out like the world cinema
+// cards (a cover over the title, author and year), readings as smaller paper
+// cards, each with links back to the pieces that cite it. A row of filters
+// picks a kind and where it's cited.
+// item: { id, kind, slug?, title, by, year?, form?, where?, line?, link?, cited }
 
-// readable names for writing places ("writing/<essay or take id>"), for the
-// shelf's "cited in" links
-const placeNames = new Map();
+// readable names for the places the shelf links to, for its "in" links
+const placeNames   = new Map();   // writing ids → title
 const placeParents = new Map();   // a take's own tab, like "marginalia"
+const placeWorks   = new Map();   // a take's id → the titles of the works it reads
 
 function rememberPlaceNames(entries = []) {
   const walk = list => (list ?? []).forEach(entry => {
@@ -669,74 +672,210 @@ function rememberPlaceNames(entries = []) {
       if (!take?.id) return;
       placeNames.set(take.id, take.title ?? take.works?.[0]?.work ?? take.id);
       placeParents.set(take.id, entry.label ?? entry.title ?? "");
+      placeWorks.set(take.id, (take.works ?? []).map(work => work?.work).filter(Boolean));
     }));
     walk(entry.entries);
   });
   walk(entries);
 }
 
-function renderShelfBook(book = {}, covers = "") {
-  const cover = covers && book.slug ? `${covers}/${book.slug}.jpg` : "";
-  const meta  = [book.by, book.year].filter(Boolean).map(escapeHTML).join(" · ");
-  const cited = (Array.isArray(book.cited) ? book.cited : []).filter(Boolean);
+// film places: film/<group> (a whole film section), film/<group>/<piece or card>
+const filmNames = new Map();
+(filmSection.modules ?? []).forEach(module => (module.groups ?? []).forEach(group => {
+  if (!group?.id) return;
+  filmNames.set(`film/${group.id}`, group.label ?? group.id);
+  (group.pieces ?? []).forEach(piece => piece?.id && filmNames.set(`film/${group.id}/${piece.id}`, piece.title ?? piece.id));
+  (group.list ?? []).forEach(card => {
+    const piece = card?.piece ? (group.pieces ?? []).find(p => p.id === card.piece) : null;
+    const title = card?.title ?? piece?.title;
+    if (card?.slug && title) filmNames.set(`film/${group.id}/${card.slug}`, title);
+  });
+}));
+
+const SHELF_KINDS = [
+  { kind: "book",     label: "books" },
+  { kind: "textbook", label: "textbooks" },
+  { kind: "reading",  label: "readings" }
+];
+const SHELF_PLACES = [
+  { place: "writing", label: "in writing" },
+  { place: "film",    label: "in film" },
+  { place: "none",    label: "not cited yet" }
+];
+
+const shelfKind = item => SHELF_KINDS.some(k => k.kind === item?.kind) ? item.kind : "book";
+const shelfPlaces = item => {
+  const places = [...new Set((Array.isArray(item?.cited) ? item.cited : [])
+    .map(coord => String(coord).split("/")[0]).filter(p => p === "writing" || p === "film"))];
+  return places.length ? places : ["none"];
+};
+
+function shelfPlaceName(coord, item) {
+  const parts = String(coord).split("/");
+  if (parts[0] === "film") return filmNames.get(parts.join("/")) ?? parts[parts.length - 1].replace(/-/g, " ");
+  const id = parts[parts.length - 1];
+  const name = placeNames.get(id) ?? id.replace(/-/g, " ");
+  // a take that reads this very work is named by its tab instead
+  const readsIt = name === item.title || (placeWorks.get(id) ?? []).includes(item.title);
+  return readsIt && placeParents.get(id) ? placeParents.get(id) : name;
+}
+
+function renderShelfCited(item) {
+  const cited = (Array.isArray(item.cited) ? item.cited : []).filter(Boolean);
+  if (!cited.length) return "";
+  const bySection = ["writing", "film"].map(section => ({
+    section,
+    coords: [...new Set(cited.filter(coord => String(coord).startsWith(`${section}/`))
+      .map(coord => [coord, shelfPlaceName(coord, item)]))]
+  })).filter(group => group.coords.length);
+  return bySection.map(group => `
+    <p class="shelf-book-cited">
+      <span class="shelf-book-cited-label">in ${group.section}</span>
+      ${[...new Map(group.coords.map(([coord, name]) => [name, coord])).entries()].map(([name, coord]) =>
+        `<button type="button" class="shelf-book-go" data-kk-travel="${escapeHTML(coord)}" title="${escapeHTML(name)}">${escapeHTML(name)}</button>`
+      ).join("")}
+    </p>`).join("");
+}
+
+function shelfItemAttrs(item) {
+  return `${item.id ? `id="${escapeHTML(item.id)}"` : ""} data-shelf-kind="${shelfKind(item)}" data-shelf-places="${shelfPlaces(item).join(" ")}"`;
+}
+
+function renderShelfBook(item = {}, covers = "") {
+  const cover = covers && item.slug ? `${covers}/${item.slug}.jpg` : "";
+  const meta  = [item.by, item.year].filter(Boolean).map(escapeHTML).join(" · ");
+  const isText = shelfKind(item) === "textbook";
+  const tag   = isText ? ["textbook", item.form].filter(Boolean).map(escapeHTML).join(" · ") : "";
   return `
-    <li class="shelf-book" ${book.id ? `id="${escapeHTML(book.id)}"` : ""}>
+    <li class="shelf-book${isText ? " shelf-book--textbook" : ""}" ${shelfItemAttrs(item)}>
       <div class="shelf-cover${cover ? "" : " is-missing"}">
         ${cover ? `<img src="${escapeHTML(cover)}" alt="" loading="lazy" decoding="async" data-shelf-cover>` : ""}
         <span class="shelf-cover-blank" aria-hidden="true">
-          <span class="shelf-cover-title">${escapeHTML(book.title ?? "")}</span>
-          <span class="shelf-cover-by">${escapeHTML(book.by ?? "")}</span>
+          <span class="shelf-cover-title">${escapeHTML(item.title ?? "")}</span>
+          <span class="shelf-cover-by">${escapeHTML(item.by ?? "")}</span>
         </span>
       </div>
       <div class="shelf-book-body">
-        <p class="shelf-book-title">${escapeHTML(book.title ?? "")}</p>
+        ${tag ? `<p class="shelf-book-tag">${tag}</p>` : ""}
+        <p class="shelf-book-title">${escapeHTML(item.title ?? "")}</p>
         ${meta ? `<p class="shelf-book-meta">${meta}</p>` : ""}
-        ${book.line ? `<p class="shelf-book-line">${escapeHTML(book.line)}</p>` : ""}
-        ${cited.length
-          ? `<p class="shelf-book-cited">
-               <span class="shelf-book-cited-label">in</span>
-               ${cited.map(coord => {
-                 const id = String(coord).split("/").pop();
-                 let name = placeNames.get(id) ?? id.replace(/-/g, " ");
-                 // a take that reads this very book is named by its tab instead
-                 if (name === book.title && placeParents.get(id)) name = placeParents.get(id);
-                 return `<button type="button" class="shelf-book-go" data-kk-travel="${escapeHTML(coord)}" title="${escapeHTML(name)}">${escapeHTML(name)}</button>`;
-               }).join("")}
-             </p>`
-          : ""}
-        ${book.link
-          ? `<a class="shelf-book-link" href="${escapeHTML(book.link)}" target="_blank" rel="noopener noreferrer">read it free ↗</a>`
+        ${item.line ? `<p class="shelf-book-line">${escapeHTML(item.line)}</p>` : ""}
+        ${renderShelfCited(item)}
+        ${item.link
+          ? `<a class="shelf-book-link" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer">read it free ↗</a>`
           : ""}
       </div>
     </li>
   `;
 }
 
+// a reading: a smaller paper card with what kind of piece it is and where it ran
+function renderShelfReading(item = {}) {
+  const meta = [item.by, item.year].filter(Boolean).map(escapeHTML).join(" · ");
+  return `
+    <li class="shelf-book shelf-reading" ${shelfItemAttrs(item)}>
+      <div class="shelf-reading-card">
+        ${item.form ? `<p class="shelf-book-tag">${escapeHTML(item.form)}</p>` : ""}
+        <p class="shelf-reading-title">${escapeHTML(item.title ?? "")}</p>
+        ${meta ? `<p class="shelf-book-meta">${meta}</p>` : ""}
+        ${item.where ? `<p class="shelf-reading-where">${escapeHTML(item.where)}</p>` : ""}
+        ${item.line ? `<p class="shelf-book-line">${escapeHTML(item.line)}</p>` : ""}
+        ${renderShelfCited(item)}
+        ${item.link
+          ? `<a class="shelf-book-link" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer">read it ↗</a>`
+          : ""}
+      </div>
+    </li>
+  `;
+}
+
+function renderShelfFilters(items = []) {
+  const kindCount  = kind  => items.filter(item => shelfKind(item) === kind).length;
+  const placeCount = place => items.filter(item => shelfPlaces(item).includes(place)).length;
+  const chip = (group, value, label, count, on) =>
+    `<button type="button" class="shelf-filter" data-shelf-filter="${group}" data-value="${value}" aria-pressed="${on}">${escapeHTML(label)}${count != null ? ` <span class="shelf-filter-count">${count}</span>` : ""}</button>`;
+  const kinds  = SHELF_KINDS.filter(k => kindCount(k.kind));
+  const places = SHELF_PLACES.filter(p => placeCount(p.place));
+  return `
+    <div class="shelf-filters">
+      ${kinds.length > 1 ? `
+        <div class="shelf-filter-row" role="group" aria-label="Show">
+          ${chip("kind", "all", "all", items.length, true)}
+          ${kinds.map(k => chip("kind", k.kind, k.label, kindCount(k.kind), false)).join("")}
+        </div>` : ""}
+      ${places.length > 1 ? `
+        <div class="shelf-filter-row" role="group" aria-label="Cited">
+          ${chip("place", "all", "anywhere", null, true)}
+          ${places.map(p => chip("place", p.place, p.label, placeCount(p.place), false)).join("")}
+        </div>` : ""}
+    </div>
+  `;
+}
+
 function renderShelfBody(entry = {}) {
-  const books = Array.isArray(entry.books) ? entry.books : [];
+  const items = Array.isArray(entry.books) ? entry.books : [];
+  const shelves = SHELF_KINDS.map(({ kind, label }) => ({ kind, label, items: items.filter(item => shelfKind(item) === kind) }))
+    .filter(shelf => shelf.items.length);
   return `
     <div class="writing-body-card writing-shelf">
       <div class="writing-body-scroll">
         ${entry.title ? `<h2 class="writing-body-title">${escapeHTML(entry.title)}</h2>` : ""}
         ${entry.dek ? `<p class="writing-body-dek">${escapeHTML(entry.dek)}</p>` : ""}
         <div class="writing-body-rule"></div>
-        <ol class="shelf-row">
-          ${books.map(book => renderShelfBook(book, entry.covers)).join("")}
-        </ol>
+        ${renderShelfFilters(items)}
+        ${shelves.map(shelf => `
+          <section class="shelf-group" data-shelf-group="${shelf.kind}">
+            ${shelves.length > 1 ? `<h3 class="shelf-group-label">${escapeHTML(shelf.label)}</h3>` : ""}
+            <ol class="shelf-row${shelf.kind === "reading" ? " shelf-row--readings" : ""}">
+              ${shelf.items.map(item => shelf.kind === "reading" ? renderShelfReading(item) : renderShelfBook(item, entry.covers)).join("")}
+            </ol>
+          </section>`).join("")}
+        <p class="shelf-empty" hidden>Nothing on the shelf fits both of those yet.</p>
         ${renderWritingEndCard(entry)}
       </div>
     </div>
   `;
 }
 
-// a cover that isn't uploaded yet shows the title on a blank cover instead
+// show only what the pressed filters ask for; a shelf left empty hides its label
+function applyShelfFilters(root) {
+  const value = group => root.querySelector(`.shelf-filter[data-shelf-filter="${group}"][aria-pressed="true"]`)?.dataset.value ?? "all";
+  const kind = value("kind"), place = value("place");
+  let shown = 0;
+  root.querySelectorAll(".shelf-group").forEach(group => {
+    let inGroup = 0;
+    group.querySelectorAll(".shelf-book").forEach(item => {
+      const fits = (kind === "all" || item.dataset.shelfKind === kind)
+        && (place === "all" || (item.dataset.shelfPlaces ?? "").split(" ").includes(place));
+      item.hidden = !fits;
+      if (fits) inGroup++;
+    });
+    group.hidden = !inGroup;
+    shown += inGroup;
+  });
+  const empty = root.querySelector(".shelf-empty");
+  if (empty) empty.hidden = shown > 0;
+}
+
 if (typeof document !== "undefined") {
+  // a cover that isn't uploaded yet shows the title on a blank cover instead
   document.addEventListener("error", event => {
     const img = event.target;
     if (img instanceof HTMLImageElement && img.hasAttribute("data-shelf-cover")) {
       img.closest(".shelf-cover")?.classList.add("is-missing");
     }
   }, true);
+
+  // the shelf's filters: one choice per row
+  document.addEventListener("click", event => {
+    const chip = event.target instanceof Element ? event.target.closest(".shelf-filter") : null;
+    const root = chip?.closest(".writing-shelf");
+    if (!chip || !root) return;
+    root.querySelectorAll(`.shelf-filter[data-shelf-filter="${chip.dataset.shelfFilter}"]`)
+      .forEach(other => other.setAttribute("aria-pressed", String(other === chip)));
+    applyShelfFilters(root);
+    track("shelf_filter", { [chip.dataset.shelfFilter]: chip.dataset.value });
+  });
 }
 
 // ── Stage (branches on entry type) ───────────────────────────────────────────
@@ -1444,6 +1583,13 @@ const attachTabListeners = () => {
       if (take) requestAnimationFrame(() => {
         const target = stageShell.querySelector(`.take[id="${CSS.escape(take)}"], .shelf-book[id="${CSS.escape(take)}"]`);
         if (!target) return;
+        // a shelf item hidden by a filter: show everything again first
+        const shelf = target.closest(".writing-shelf");
+        if (shelf && (target.hidden || target.closest(".shelf-group")?.hidden)) {
+          shelf.querySelectorAll('.shelf-filter[data-value="all"]').forEach(chip => chip.setAttribute("aria-pressed", "true"));
+          shelf.querySelectorAll('.shelf-filter:not([data-value="all"])').forEach(chip => chip.setAttribute("aria-pressed", "false"));
+          applyShelfFilters(shelf);
+        }
         const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
         const scroller = stageShell.querySelector(".writing-body-scroll");
         if (scroller && scroller.scrollHeight > scroller.clientHeight + 4 && getComputedStyle(scroller).overflowY !== "visible") {
