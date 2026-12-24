@@ -723,6 +723,10 @@
   /* the page's small copy (set in slideshow.js) shows here until the full one loads */
   background-size: cover;
   background-position: center;
+  /* each page is drawn whole on its own layer, so a phone doesn't leave the pages
+     outside the middle of the screen half drawn and dark while it scrolls */
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .slideshow-page-caption {

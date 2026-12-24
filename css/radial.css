@@ -1,6 +1,7 @@
 @import url("./sections/resume-section.css");
 
 :root {
+  color-scheme: dark;   /* dark by design, so phone browsers leave it as it is */
   --bg: #0c0d11;
   --bg-soft: #14161d;
   --surface: #11141b;
