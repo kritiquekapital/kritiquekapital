@@ -403,10 +403,18 @@ export function updateSlideshowUI(moduleEl) {
   const slide = slides[state.activeSlideIndex];
 
   const imageShellEl    = moduleEl.querySelector(".slideshow-image-shell");
-  const existingMediaEl = moduleEl.querySelector(".slideshow-media");
-  const emptyEl         = moduleEl.querySelector(".slideshow-empty");
 
-  if (imageShellEl) {
+  // a series with layout "scroll" shows every page in one vertical column
+  const isScroll = series?.layout === "scroll";
+  moduleEl.classList.toggle("is-scroll-layout", isScroll);
+  if (imageShellEl && isScroll) {
+    renderScrollPages(moduleEl, imageShellEl, series, state, key);
+  }
+
+  if (imageShellEl && !isScroll) {
+    imageShellEl.querySelector(".slideshow-scroll")?.remove();
+    const existingMediaEl = imageShellEl.querySelector(".slideshow-media");
+    const emptyEl         = imageShellEl.querySelector(".slideshow-empty");
     const nextMediaEl = createSlideshowMediaElement(slide);
     if (existingMediaEl) existingMediaEl.replaceWith(nextMediaEl);
     else if (emptyEl) emptyEl.replaceWith(nextMediaEl);
@@ -497,6 +505,90 @@ export function updateSlideshowUI(moduleEl) {
   }
 
   updateSlideDescriptionModules(document);
+}
+
+// ── Scroll layout ─────────────────────────────────────────────────────────────
+// Every page of the series stacked in one column that scrolls inside the frame.
+// The page nearest the top counts as the current one, so the counter, the info
+// card and the full-screen viewer follow the scroll. Arrows and the viewer
+// scroll the column to their page.
+
+function renderScrollPages(moduleEl, shellEl, series, state, key) {
+  const seriesId = String(series.id ?? state.activeSeriesIndex);
+  let list = shellEl.querySelector(".slideshow-scroll");
+
+  if (!list || list.dataset.series !== seriesId) {
+    shellEl
+      .querySelectorAll(".slideshow-media, .slideshow-empty, .slideshow-hidden-words, .slideshow-scroll")
+      .forEach(el => el.remove());
+
+    list = document.createElement("div");
+    list.className = "slideshow-scroll";
+    list.dataset.series = seriesId;
+    list.tabIndex = 0;
+    list.setAttribute("aria-label", `${series.label ?? "pages"}, scroll for more`);
+    if (series.pageRatio) list.style.setProperty("--page-ratio", series.pageRatio);
+
+    (series.slides ?? []).forEach((slide, index) => {
+      const pageEl = document.createElement("figure");
+      pageEl.className = "slideshow-scroll-page";
+      pageEl.dataset.index = String(index);
+
+      const img = createSlideshowMediaElement(slide);
+      img.dataset.index = String(index);
+      if (index < 2) img.loading = "eager";
+      pageEl.appendChild(img);
+
+      if (slide.poem) {
+        const wordsEl = document.createElement("div");
+        wordsEl.className = "slideshow-hidden-words";
+        wordsEl.id = `${key}-words-${index}`.replace(/[^\w-]/g, "-");
+        wordsEl.textContent = slide.poem;
+        img.setAttribute("aria-describedby", wordsEl.id);
+        pageEl.appendChild(wordsEl);
+      }
+      list.appendChild(pageEl);
+    });
+
+    shellEl.prepend(list);
+
+    let queued = false;
+    list.addEventListener("scroll", () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const at = scrollPageInView(list);
+        if (at === state.activeSlideIndex) return;
+        state.activeSlideIndex = at;
+        list.dataset.fromScroll = "true";
+        updateSlideshowUI(moduleEl);
+        delete list.dataset.fromScroll;
+      });
+    }, { passive: true });
+
+    list.scrollTop = 0;
+    if (state.activeSlideIndex) scrollToPage(list, state.activeSlideIndex, "auto");
+    return;
+  }
+
+  if (list.dataset.fromScroll !== "true") scrollToPage(list, state.activeSlideIndex, "smooth");
+}
+
+function scrollPageInView(list) {
+  const pages = [...list.querySelectorAll(".slideshow-scroll-page")];
+  const mark  = list.scrollTop + list.clientHeight * 0.35;
+  let at = 0;
+  pages.forEach((page, index) => { if (page.offsetTop <= mark) at = index; });
+  if (list.scrollTop + list.clientHeight >= list.scrollHeight - 2) at = pages.length - 1;
+  return at;
+}
+
+function scrollToPage(list, index, behavior) {
+  const page = list.querySelector(`.slideshow-scroll-page[data-index="${index}"]`);
+  if (!page) return;
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  list.scrollTo({ top: page.offsetTop - 12, behavior: reduce ? "auto" : behavior });
 }
 
 // ── UI update: poster study ───────────────────────────────────────────────────
@@ -679,6 +771,11 @@ export function initSlideshows(scope = document) {
       if (!target) return;
       if (target.closest(".slideshow-zoom") || target.matches("img.slideshow-media")) {
         event.preventDefault();
+        // in the scroll layout, open the page that was tapped
+        if (target.matches("img.slideshow-media[data-index]")) {
+          const st = getSlideshowState(moduleEl.dataset.slideshowKey);
+          if (st) st.activeSlideIndex = Number(target.dataset.index);
+        }
         openSlideshowTheatre(moduleEl);
       }
     });

@@ -491,6 +491,8 @@ export const creativeSection = {
         {
             id: "poems",
             label: "poems",
+            layout: "scroll",
+            pageRatio: "8.5 / 11",
             cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-01.webp",
             slides: [
             {
@@ -500,7 +502,7 @@ export const creativeSection = {
               pieceTitle: "awaits, april",
               size: "8.5 in x 11 in",
               medium: "poem",
-              year: "",
+              year: "2025",
               location: "",
               fullDescription: "my peace",
               // the page's words, read by screen readers and search, never shown
@@ -513,7 +515,7 @@ export const creativeSection = {
               pieceTitle: "september, suspends",
               size: "8.5 in x 11 in",
               medium: "poem",
-              year: "",
+              year: "2025",
               location: "",
               fullDescription: "my mom",
               // the page's words, read by screen readers and search, never shown
@@ -526,7 +528,7 @@ export const creativeSection = {
               pieceTitle: "poem 03",
               size: "8.5 in x 11 in",
               medium: "poem",
-              year: "",
+              year: "2025",
               location: "",
               fullDescription: "loves",
               // the page's words, read by screen readers and search, never shown
@@ -539,7 +541,7 @@ export const creativeSection = {
               pieceTitle: "Mousam Lake",
               size: "8.5 in x 11 in",
               medium: "poem",
-              year: "",
+              year: "2025",
               location: "",
               fullDescription: "deaths",
               // the page's words, read by screen readers and search, never shown
@@ -552,7 +554,7 @@ export const creativeSection = {
               pieceTitle: "vanilla fraise",
               size: "8.5 in x 11 in",
               medium: "poem",
-              year: "",
+              year: "2025",
               location: "",
               fullDescription: "sweet",
               // the page's words, read by screen readers and search, never shown
@@ -565,7 +567,7 @@ export const creativeSection = {
               pieceTitle: "poem 06",
               size: "8.5 in x 11 in",
               medium: "poem",
-              year: "",
+              year: "2025",
               location: "",
               fullDescription: "class",
               // the page's words, read by screen readers and search, never shown

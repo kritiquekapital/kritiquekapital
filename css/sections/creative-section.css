@@ -688,3 +688,62 @@
     margin-bottom: 0.85rem;
   }
 }
+
+/* scroll layout (a series with layout: "scroll", like the poems): every page in one
+   column that scrolls inside the frame; the page nearest the top is the current one */
+.slideshow-module.is-scroll-layout .slideshow-image-shell {
+  aspect-ratio: auto;
+  height: min(80vh, 980px);
+}
+
+.slideshow-scroll {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1.1rem;
+  padding: 0.75rem 0.75rem 1.5rem;
+  scroll-snap-type: y proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--accent-rgb), 0.35) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.slideshow-scroll:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.6); outline-offset: -2px; }
+
+.slideshow-scroll-page {
+  position: relative;
+  margin: 0;
+  width: min(100%, 640px);
+  scroll-snap-align: start;
+  scroll-margin-top: 12px;
+}
+
+.slideshow-scroll-page img.slideshow-media {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--page-ratio, auto);
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.slideshow-module.is-scroll-layout .slideshow-arrow { display: none; }
+
+/* desktop: a taller frame than single works get, so most of a page shows at once */
+@media (min-width: 761px) {
+  .panel-creative .creative-stage-card .slideshow-module.is-scroll-layout .slideshow-image-shell,
+  .panel-creative .slideshow-module.is-scroll-layout .creative-stage-card .slideshow-image-shell {
+    max-height: max(420px, calc(100vh - 250px));
+  }
+  .slideshow-scroll-page { width: min(100%, 560px); }
+}
+
+@media (max-width: 760px) {
+  .slideshow-module.is-scroll-layout .slideshow-image-shell { height: 74vh; }
+  .slideshow-scroll { padding: 0.5rem 0.5rem 1.2rem; gap: 0.8rem; }
+}
