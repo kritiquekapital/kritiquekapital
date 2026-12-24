@@ -862,22 +862,18 @@
   }
 }
 
-/* the other creative series (not the poems): the details sit close under the
-   viewer, and the piece's title reads a little larger */
-.panel-creative .slideshow-module:not(.is-pages-layout) .slideshow-piece-title {
-  font-size: 1.2rem;
-  line-height: 1.25;
-}
-
-@media (min-width: 761px) {
-  .panel-creative .slideshow-module:not(.is-pages-layout) .creative-slideshow-shell { gap: 0.6rem; }
-  .panel-creative .slideshow-module:not(.is-pages-layout) .creative-stage-card .module-inner { padding-bottom: 0.6rem; }
-  .panel-creative .slideshow-module:not(.is-pages-layout) .creative-stage-card .slideshow-frame { padding-bottom: 0.4rem; }
-  .panel-creative .slideshow-module:not(.is-pages-layout) .creative-info-card .module-inner { padding-top: 0.8rem; }
-}
-
+/* phones, the other creative series (not the poems): the details sit close
+   under the viewer, and the piece's title reads a little larger. Desktop keeps
+   its spacing. */
 @media (max-width: 760px) {
+  .panel-creative .slideshow-module:not(.is-pages-layout) .slideshow-piece-title {
+    font-size: 1.2rem;
+    line-height: 1.25;
+  }
+  .section-panel.panel-creative .slideshow-module:not(.is-pages-layout) .creative-slideshow-shell { gap: 0; }
   .section-panel.panel-creative .slideshow-module:not(.is-pages-layout) .slideshow-frame { padding-bottom: 0; }
-  .section-panel.panel-creative .slideshow-module:not(.is-pages-layout) .creative-stage-card .module-inner { padding-bottom: 0.4rem; }
-  .section-panel.panel-creative .slideshow-module:not(.is-pages-layout) .creative-info-card .module-inner { padding-top: 0.55rem; }
+  .section-panel.panel-creative .slideshow-module:not(.is-pages-layout) .creative-stage-card .module-inner { padding-bottom: 0; }
+  .section-panel.panel-creative .slideshow-module:not(.is-pages-layout) .creative-info-card .module-inner { padding-top: 0.7rem; }
+  /* the series name hugs the viewer, with a little more room before the work's title */
+  .section-panel.panel-creative .slideshow-module:not(.is-pages-layout) .creative-info-card .slideshow-series-label { margin-bottom: 0.4rem; }
 }
