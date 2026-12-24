@@ -10,7 +10,7 @@ export const creativeSection = {
         {
           id: "from-the-heart",
           label: "from the heart",
-          group: "my work",            // tab group name, rename freely
+          group: "my work",
           cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/fromtheheart.jpg",
           slides: [
             {
@@ -138,7 +138,6 @@ export const creativeSection = {
               year: "2025",
               location: "",
               fullDescription: "my peace",
-              // the page's words, read by screen readers and search, never shown
               poem: "awaits, april\n\nwind’s teeth\non still water –\n\nmud cracks\nits brittle\ncode.\n\nbuds\nhold\ntheir first\nunspoken vowels.\n\nsky’s edge\ndissolves –\nsilt drinks\nthe light.\n\nthe pond\na breath\nheld\ntoo long.\n\nstones\nwhisper\nof green hunger –\nhorizon.\na throat\nchoked\non\nalmost-green."
             },
             {
@@ -151,7 +150,6 @@ export const creativeSection = {
               year: "2025",
               location: "",
               fullDescription: "my mom",
-              // the page's words, read by screen readers and search, never shown
               poem: "september, suspends\n\ncold gnaws\nthe clock’s tongue –\nrust.\n\nher mirror\nswallows\nA silhouette.\nof dust –\nher face\nunlearned\nmist writes\nits cursive\non the sill:\nforgotten.\n\nthe phone\nrots,\nits silence\na root\n\ni tug\nuntil\nthe line\nsnaps\n\nnight gnaws\nthe edges\nof her voice\nin my throat.\n\nseptember\nunspools\ninto a season\nof small vanishings:\n\nsnow\nswallowing\nthe path\nwhere her laughter\nonce frayed\nthe dark"
             },
             {
@@ -164,7 +162,6 @@ export const creativeSection = {
               year: "2025",
               location: "",
               fullDescription: "loves",
-              // the page's words, read by screen readers and search, never shown
               poem: "wrapped in azul\nshe fought back the cruel,\nindiscriminate aim of\nthee\n\nthe tip wielded\na lethal dose\n\nto love,\nis to succumb\nto the mortal wound,\ninto cupid’s tomb"
             },
             {
@@ -177,7 +174,6 @@ export const creativeSection = {
               year: "2025",
               location: "",
               fullDescription: "deaths",
-              // the page's words, read by screen readers and search, never shown
               poem: "Mousam\nLake\n\nheaded north\ninto the fractured\nland of lakes –\n\ntrails, ghost towns,\nabandon.\n\n900 acres of sky\npress\ndown\ninto\ndark, deep\nwater.\n88 feet.\n\nMaine\nstill\npines\nlean, but do not speak\nof\nwho left.\n\npretending\n\nno one drowned."
             },
             {
@@ -190,7 +186,6 @@ export const creativeSection = {
               year: "2025",
               location: "",
               fullDescription: "sweet",
-              // the page's words, read by screen readers and search, never shown
               poem: "vanilla\nfraise\n\nsugar-bruised\nblush\n\nseeds cling\nto stolen\nlight –\n\nthe recipe whispers\n\nit’s lie: a blade\nslick\nwith cream\n\nwe melt\nslick and blood-sweet,\nagainst the blade’s\ncold bite."
             },
             {
@@ -203,7 +198,6 @@ export const creativeSection = {
               year: "2025",
               location: "",
               fullDescription: "class",
-              // the page's words, read by screen readers and search, never shown
               poem: "the cruiser prowls\nthe motorcycle growls\nthe pupil rests\nthe birds jest\nthe class nests\npurple and yellow flowers\ngrow next to maths\nthe bee is late to class\nOH, NO!!\ni’m about to be\nlate back to class!!!"
             }
             ]
@@ -211,7 +205,7 @@ export const creativeSection = {
         {
           id: "visual-principles-made-visceral",
           label: "visual principles made visceral",
-          group: "class work",            // tab group name, rename freely
+          group: "class work",
           cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-principles-made-visceral/vpmv-01.png",
         slides: [
             {
@@ -416,14 +410,14 @@ export const creativeSection = {
         },
         {
           id: "symmetry-and-emphasis",
-          label: "where the eye lands",           // placeholder tab name, yours to pick
+          label: "order and exceptions",
           cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/conditions-of-symmetry/cover.jpg",
           slides: [
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/conditions-of-symmetry/line-as-decision.jpg",
               alt: "line as decision by Cameron Greenleaf",
               artist: ".oCam",
-              seriesLabel: "symmetry",          // shown above the title in place of the tab name
+              seriesLabel: "symmetry",
               pieceTitle: "line as decision",
               size: '12 in × 16 in',
               medium: "digital photograph",
@@ -435,7 +429,7 @@ export const creativeSection = {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/conditions-of-symmetry/twice.jpg",
               alt: "twice by Cameron Greenleaf",
               artist: ".oCam",
-              seriesLabel: "symmetry",          // shown above the title in place of the tab name
+              seriesLabel: "symmetry",
               pieceTitle: "twice",
               size: '16 in × 12 in',
               medium: "digital photograph",
@@ -447,7 +441,7 @@ export const creativeSection = {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/conditions-of-symmetry/center-doesnt-hold.jpg",
               alt: "center doesn’t hold by Cameron Greenleaf",
               artist: ".oCam",
-              seriesLabel: "symmetry",          // shown above the title in place of the tab name
+              seriesLabel: "symmetry",
               pieceTitle: "center doesn’t hold",
               size: '16 in × 12 in',
               medium: "digital photograph",
@@ -459,7 +453,7 @@ export const creativeSection = {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/where-everything-returns.jpg",
               alt: "Where Everything Returns by Cameron Greenleaf",
               artist: ".oCam",
-              seriesLabel: "symmetry",          // shown above the title in place of the tab name
+              seriesLabel: "symmetry",
               pieceTitle: "where everything returns",
               size: '16 in × 12 in',
               medium: "digital photograph",
@@ -471,7 +465,7 @@ export const creativeSection = {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/where-nothing-settles.jpg",
               alt: "Where Nothing Settles by Cameron Greenleaf",
               artist: ".oCam",
-              seriesLabel: "symmetry",          // shown above the title in place of the tab name
+              seriesLabel: "symmetry",
               pieceTitle: "where nothing settles",
               size: '12 in × 16 in',
               medium: "digital photograph",
@@ -483,7 +477,7 @@ export const creativeSection = {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/visual-design-theory/ask-for-assitance.jpg",
               alt: "Ask for Assistance by Cameron Greenleaf",
               artist: ".oCam",
-              seriesLabel: "symmetry",          // shown above the title in place of the tab name
+              seriesLabel: "symmetry",
               pieceTitle: "ask for assistance",
               size: '16 in × 12 in',
               medium: "digital photograph",
@@ -494,18 +488,18 @@ export const creativeSection = {
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/emphasis/despite-the-glow.jpg",
               alt: "despite the glow by Cameron Greenleaf",
-              seriesLabel: "emphasis",          // shown above the title in place of the tab name
+              seriesLabel: "emphasis",
               pieceTitle: "despite the glow",
               size: "12 in x 16 in",
               medium: "film photograph",
               year: "2025",
               location: "USA",
-              fullDescription: "The emphasized subject is the flower at the center, while the other subjects are the surrounding stickers, photographs, and paper materials around them. The flower is emphasized through color, placement, and contrast, as it is the only fully saturated element while the rest of the composition is desaturated. Its central position draws the viewer’s attention immediately, while overlapping edges and push pins create subtle directional lines that guide the viewer’s eye inward."
+              fullDescription: "."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/emphasis/PIKED.jpg",
               alt: "signal exceeds structure by Cameron Greenleaf",
-              seriesLabel: "emphasis",          // shown above the title in place of the tab name
+              seriesLabel: "emphasis",
               pieceTitle: "signal exceeds structure",
               size: "16 in x 12 in",
               medium: "digital photograph",
