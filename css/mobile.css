@@ -302,7 +302,6 @@ body.is-mobile-device {
   }
 
   .section-panel.panel-resume .resume-card + .resume-card,
-  .section-panel.panel-creative .creative-info-card,
   .section-panel.panel-creative .slide-description-module,
   .section-panel.panel-music .music-feature-cell + .music-feature-cell {
     border-top: 1px solid rgba(255, 255, 255, 0.07) !important;

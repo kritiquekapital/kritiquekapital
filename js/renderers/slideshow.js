@@ -533,9 +533,15 @@ function renderPageColumn(shellEl, series, state, key) {
     const pageEl = document.createElement("figure");
     pageEl.className = "slideshow-page";
 
+    // every page loads as soon as the tab opens (a lazy page sat as a dark box
+    // until long after it scrolled into view), and its small copy shows at once
+    // underneath, so a page is never dark while the full one arrives
     const img = createSlideshowMediaElement(slide);
     img.dataset.index = String(index);
-    if (index === 0) img.loading = "eager";
+    img.loading = "eager";
+    if (index < 2) img.fetchPriority = "high";
+    const thumb = pageThumbOf(slide.src);
+    if (thumb) img.style.backgroundImage = `url("${thumb}")`;
     pageEl.appendChild(img);
 
     if (slide.poem) {
@@ -547,11 +553,14 @@ function renderPageColumn(shellEl, series, state, key) {
       pageEl.appendChild(wordsEl);
     }
 
+    // the date under each page: a slide's own date ("april 2025") if it has one, else its year
+    const date = slide.date || slide.year || "";
     const caption = document.createElement("figcaption");
     caption.className = "slideshow-page-caption";
     caption.innerHTML = `
       <p class="slideshow-page-title">${escapeHTML(slide.pieceTitle ?? "")}</p>
       ${slide.fullDescription ? `<p class="slideshow-page-line">${escapeHTML(slide.fullDescription)}</p>` : ""}
+      ${date ? `<p class="slideshow-page-date">${escapeHTML(date)}</p>` : ""}
       <p class="slideshow-page-count">${index + 1} / ${slides.length}</p>`;
     pageEl.appendChild(caption);
 
@@ -559,6 +568,14 @@ function renderPageColumn(shellEl, series, state, key) {
   });
 
   shellEl.prepend(column);
+}
+
+// the small copy of an r2 picture: creative/a/b.webp -> thumbs/creative/a/b.webp
+// (made with make-thumbs.py); pictures kept anywhere else have none
+function pageThumbOf(src = "") {
+  const r2 = "pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/";
+  if (!src.includes(r2) || src.includes(`${r2}thumbs/`)) return "";
+  return src.replace(r2, `${r2}thumbs/`).replace(/\.(png|jpe?g|webp)(\?.*)?$/i, ".webp");
 }
 
 // ── UI update: poster study ───────────────────────────────────────────────────

@@ -55,11 +55,16 @@
   font-size: 0.62rem;
 }
 
-/* in the creative info card, under the series name */
-.slideshow-series-label + .kk-copy-link {
+/* creative: at the bottom of the direction box, or at the end of a pages series */
+.kk-copy-link--creative {
   min-height: 0;
-  margin: 0.1rem 0 0.5rem;
+  margin: 0.9rem 0 0;
   padding: 0;
+}
+
+.slideshow-pages > .kk-copy-link--creative {
+  justify-self: center;
+  margin: 0;
 }
 
 /* under a systems project's title */

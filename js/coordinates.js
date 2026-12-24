@@ -225,16 +225,22 @@ function decorate() {
     body.querySelector(":scope > .kk-copy-link")?.classList.add("kk-copy-link--card");
   });
 
-  // creative: the series that's showing, under its name in the info card
+  // creative: the series that's showing, at the bottom of the direction box
+  // (a series laid out as pages, like the poems, hides that box, so there it
+  // sits at the end of the pages instead)
   const creative = panelOf("creative");
   const tab = creative?.querySelector(".slideshow-series-tab.is-active");
-  const label = creative?.querySelector(".slideshow-series-label");
-  if (tab && label) {
+  if (tab) {
     const coord = `creative/${slug(tab.textContent)}`;
-    if (label.nextElementSibling?.dataset?.kkCopy !== coord) {
-      if (label.nextElementSibling?.classList.contains("kk-copy-link")) label.nextElementSibling.remove();
-      label.after(copyButton(coord));
-      label.nextElementSibling.setAttribute("aria-label", "copy a link to this series");
+    const pages = creative.querySelector(".slideshow-pages");
+    const direction = creative.querySelector(".slide-description-module .module-inner");
+    const home = pages ?? direction;
+    if (home && home.querySelector(":scope > .kk-copy-link")?.dataset.kkCopy !== coord) {
+      creative.querySelectorAll(".kk-copy-link--creative").forEach(old => old.remove());
+      const button = copyButton(coord);
+      button.classList.add("kk-copy-link--creative");
+      button.setAttribute("aria-label", "copy a link to this series");
+      home.append(button);
     }
   }
 

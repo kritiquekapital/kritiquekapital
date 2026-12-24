@@ -720,6 +720,9 @@
   border-radius: 6px;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
   background: rgba(255, 255, 255, 0.03);
+  /* the page's small copy (set in slideshow.js) shows here until the full one loads */
+  background-size: cover;
+  background-position: center;
 }
 
 .slideshow-page-caption {
@@ -747,6 +750,14 @@
   color: rgba(245, 247, 251, 0.7);
 }
 
+.slideshow-page-date {
+  grid-column: 1;
+  margin: 0.15rem 0 0;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: rgba(245, 247, 251, 0.5);
+}
+
 .slideshow-page-count {
   grid-column: 2;
   grid-row: 1;
@@ -772,6 +783,19 @@
 /* desktop: each page sized so the whole page fits on screen at once (letter pages) */
 @media (min-width: 761px) {
   .slideshow-page { width: min(100%, 720px, calc((100vh - 170px) * 8.5 / 11)); }
+}
+
+/* wide screens: the pages step left, right, left, right, each one starting
+   beside the lower part of the page before it */
+@media (min-width: 1100px) {
+  .slideshow-module.is-pages-layout .slideshow-pages {
+    --page-w: min(44%, 720px, calc((100vh - 170px) * 8.5 / 11));
+    padding-inline: 1.5rem;
+  }
+  .slideshow-module.is-pages-layout .slideshow-page { width: var(--page-w); }
+  .slideshow-module.is-pages-layout .slideshow-page:nth-child(odd) { justify-self: start; margin-left: 4%; }
+  .slideshow-module.is-pages-layout .slideshow-page:nth-child(even) { justify-self: end; margin-right: 4%; }
+  .slideshow-module.is-pages-layout .slideshow-page + .slideshow-page { margin-top: calc(var(--page-w) * -0.7); }
 }
 
 @media (max-width: 760px) {
