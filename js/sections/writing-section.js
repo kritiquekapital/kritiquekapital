@@ -1,31 +1,24 @@
 import { bookshelf } from "./bookshelf.js";
 
-// ── Integrated Media Design capstone: Neighbors In Need ──────────────────────
-// The year-long nonprofit group redesign from Integrated Media Design, shown as its
-// own tab under business. slides: the deck (slide 17, the elevator animation, and
-// the two PSA filming slides left out) plus two Gantt charts drawn from the team's
-// sheet, all on r2 under writing/imda-capstone/.
 
 const imdaCapstone = {
   id: "imda-nonprofit-redesign",
-  label: "neighbors in need",                      // placeholder tab name
+  label: "neighbors in need",
   aim: "make trust intuitive",
   type: "writing-presentation",
   eyebrow: "integrated media design",
-  title: "Neighbors In Need",                     // placeholder title, yours to pick
-  dek: "Local Food. Local Help. Local Impact.",    // the campaign's tagline, swap freely
+  title: "Neighbors In Need",
+  dek: "Local Food. Local Help. Local Impact.",
   links: [
     { label: "project site", url: "https://sites.google.com/northshore.edu/non-profit-project/home" },
     { label: "gantt chart", url: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/gantt-tasks.png" },
     { label: "slides", url: "https://docs.google.com/presentation/d/e/2PACX-1vTy_z4Kj8KrgTiU7m6rU1l5YCMgFlcQtSlHCJS_U1uWDLM34hYiUXFFTobyetQ-2fMqwi-jAiMD9351/pub" },
   ],
-  author: ".oCam",                                 // your group is credited in the note
+  author: ".oCam",
   form: "group project",
   subject: "A rebrand and outreach campaign for Neighbors In Need, a mobile food market serving Greater Lawrence",
   year: "2026",
   tags: ["design", "nonprofit", "branding", "web design", "project management", "gantt"],
-  // companion: maybe something to watch instead of a song, not decided
-  // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
   note: "The year-long group capstone for Integrated Media Design, with Adriana, Colin, and Terrence: research, branding, a style guide, prototypes, and a production schedule.",
   slides: [
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-01.png", alt: "Title – Neighbors In Need, Serving Greater Lawrence" },
@@ -66,8 +59,6 @@ const imdaCapstone = {
   ]
 };
 
-// ── The shelf ─────────────────────────────────────────────────────────────────
-// Its list lives in js/sections/bookshelf.js: books, textbooks and readings.
 
 export const writingSection = {
   title: "writing",
@@ -281,15 +272,15 @@ export const writingSection = {
         {
           id: "seeds-of-uprising-essay",
           label: "i.",
-          fullLabel: "seeds of rebellion, sown over centuries",
+          fullLabel: "preface – seeds of rebellion, sown over centuries",
           eyebrow: "russian history",
           title: "Семена восстания, посеянные веками",
-          dek: "On how serfdom, reform, war, and revolutionary escalation made the collapse of Romanov rule and the rise of Bolshevik power historically possible.",
+          dek: "On how serfdom, half-kept reforms, and a rigged Duma wore out three centuries of Romanov rule before any party could claim the credit.",
           author: ".oCam",
           form: "essay",
-          subject: "The Great Reforms, the 1905 Revolution, the 1917 Revolutions, and the rise of Bolshevik rule",
+          subject: "Serfdom, the Great Reforms, 1905, and the fall of the Romanovs",
           year: "2025",
-          tags: ["history", "russian empire", "russian revolution", "bolsheviks", "serfdom", "close reading"],
+          tags: ["history", "russian empire", "serfdom", "great reforms", "1905", "february revolution"],
           companion: {
             title: "Приди, весна (Come, Spring)",
             by: "Kola Beldy",
@@ -299,7 +290,7 @@ export const writingSection = {
             aspectRatio: "4 / 3",
 
             cue: {
-              paragraph: 5,
+              paragraph: -1,
               title: "Вы жертвою пали (You Fell Victim)",
               by: "revolutionary funeral march",
               year: "1878",
@@ -311,51 +302,119 @@ export const writingSection = {
           note: "A historical analysis tracing the long arc from tsarist serfdom and partial reform to revolution, civil war, and early Soviet consolidation.",
           sources: [
             { text: "Davis, Lawrence H. “Russia Before the Revolution.” HIS-110: History of Russia, North Shore Community College, 2025. PowerPoint presentation." },
-            { text: "Davis, Lawrence H. “The Russian Revolution of 1917.” HIS-110: History of Russia, North Shore Community College, 2025. PowerPoint presentation." },
-            { text: "Thompson, John M. Russia and the Soviet Union: A Historical Introduction from the Kievan State to the Present. 7th ed., Westview Press, 2013." }
+            { text: "Eisenstein, Sergei, director. Battleship Potemkin. 1925." },
+            { text: "Siegelbaum, Lewis. “February Revolution.” Seventeen Moments in Soviet History." },
+            { text: "Thompson, John M. Russia and the Soviet Union: A Historical Introduction from the Kievan State to the Present. 7th ed., Westview Press, 2013." },
+            { text: "“Witte, Sergei.” Encyclopedia.com." }
           ],
           body: [
-            { quote: `“There are decades where nothing happens; and there are weeks where decades happen.”`, lead: true },
-            `For over three centuries, the Romanov dynasty maintained an iron-clad grip on an empire spanning countless ethnicities, religions, and vast territories. Yet, like many nations before it, Russia’s rebirth rose from the ashes of its old order. The collapse of one of history's most expansive empires was not the culmination of a single action or individual. Instead, one made of inter-generational tensions and failed incremental policy changes. A last-ditch attempt to salvage what was left of the bloodline’s hand over an empire ended in exile and execution in the basement of a merchant’s home. The Great Reforms of the 1860s, the Revolution of 1905, and the Russian Revolution of 1917 each played an integral role in paving the path for the rise of Bolshevik rule and the formation of the Soviet state. This forever changed the political, social, and economic landscape within Russian society. The bitter battle between reform and revolution, autocracy and modernization, did not fall with the Romanovs – it merely evolved, reshaping Russia’s future in ways that would redefine ideology, governance, and power for generations to come.`,
+            `For over three centuries, the Romanov dynasty maintained an iron-clad grip on an empire spanning countless ethnicities, religions, and vast territories. Its collapse was not the culmination of a single action or individual, but of inter-generational tensions and failed incremental reform. A last-ditch attempt to salvage what was left of the bloodline’s hand over an empire ended in exile, and then in execution in the basement of a requisitioned house. The Bolsheviks would claim that ending as their own. The ground had been worked long before them.`,
+            `It began with the land. The crown granted estates to its servitors and bound the peasants to them, gradually abolishing even the yearly fortnight around St. George’s Day when a peasant could leave for another lord (Thompson 83). Flight had once been a way out: a serf who was not recaptured within a set time went free. The state stretched that window to three years, then five, then forever (Thompson 83). Thompson describes serfdom as [[“the price paid by Russians for the sake of survival”]] (84), the cost of keeping a poor empire fed and armed among powerful enemies. The peasants were the ones who paid it, and with each generation came more of them, working smaller divisions of roughly the same land.`,
             [
-              `The tsarist rule in the centuries leading up to The Great Reforms laid the foundation for the social unrest that would coincide. An embedded dependence on serf labor was created through the binding of peasants to the land granted to servitors of the crown. This not only bound the peasants to the land but also the will of their lords as peasants were prohibited from leaving at any time as the state gradually abolished their freedom to move to another lordship during a yearly fortnight known as St. George’s Day (Thompson 83). This erosion of the peasants' freedoms did not just stop at lateral movements but the complete exiting of the system entirely. Traditionally, if a serf fled and was not recaptured within a specified time frame, they gained their freedom. However, the state intervened, extending the period for recapturing runaway serfs first to three years, then five, and eventually indefinitely (Thompson 83). These were measures meant to strengthen the workforce, but with them, sowed seeds of resentment and disillusionment in the peasantry. This system, though harsh, was justified by the belief that serfdom was essential for Russia’s survival. As Thompson explains, "Serfdom is the price paid by Russians for the sake of survival" (84). Russia, an economically struggling empire surrounded by powerful adversaries, relied on the forced labor of its peasantry to sustain its agrarian economy and military strength. The state viewed serfdom as a necessity, ensuring that the entire population contributed to the stability of the empire, even at the cost of individual freedoms. Centuries of growth in the inequality created and the very population feeling it, nearly 20 million more peasants working smaller divisions of roughly the same land to go around gave special nurture to the true seeds found in those fields (Thompson 161).`,
-              `The tsars were not oblivious to their plight though as a well-prepared prospective reformer known as Alexander II pleaded to the Moscow nobility in 1856:`,
-              { quote: `“It is better to begin to abolish serfdom from above than to wait until it begins to abolish itself from below. I ask you, gentlemen, to think over how all this can be carried out.”`, by: `Alexander II, 1856 (Thompson 162)` },
-              `The great debate over just exactly how this should be carried out took place with the peasants' stance being well known through their proverb:`,
+              `The tsars were not oblivious to their plight. In 1856, Alexander II put it to the Moscow nobility:`,
+              { quote: `“It is better to begin to abolish serfdom from above than to wait until it begins to abolish itself from below.”`, by: `Alexander II, 1856 (Thompson 162)` },
+              `The peasants had their own position, and it fit in a proverb:`,
               { quote: `“O lord, we are yours but the land is ours.”`, by: `Peasant proverb (Thompson 163)` },
-              `Finally in 1861 terms of a reform plan were written in stone and were as follows; the lord kept most of his land and, in principle, gave the liberated peasants what they had traditionally farmed. In central Russia, where land was most valuable, the peasants received some 10 to 25 percent less land than they had previously tilled. The government compensated the lord for the lost services of his serfs and collected this amount from the peasants in redemption dues spread over forty-nine years (Thompson 163).`,
-              `While the emancipation of serfs was by far the most impactful of Alexander II’s Great Reforms, it was only one of a few steps in reshaping Russian society. In an attempt to modernize governance and address the aging feudal system, judicial reforms followed in 1864. Alexander, a fan of Western schools of thought, replaced the judicial system with one modeled after the Western European courts, introducing independent judges, trials by jury, and public proceedings (Thompson 175). These courts while still imperfect and subject to the same failings plaguing an autocratic rule provided important foundations for future judicial reforms and finally checked the wild and unruled power of lower nobility in local matters. At the same time, the military underwent significant reform altering its conscription system closer to ones still seen today in many countries. Previously peasants were forced into service for twenty-five years – a near-certain death sentence. Under new conscription laws, all classes were included rather than just the lower classes in much reduced six-year active duty, with an additional singular year in the reserves (Thompson 182). This reform not only created a more modernized and efficient military but also produced a better-prepared and disciplined citizenry, influencing Russia’s broader societal structure. Class relations became less disjointed as military service introduced a more shared experience across different social classes, bringing with it a growing sense of national identity.`,
-              `This national identity, like much of Russian history and culture, is deeply shaped by its past. The reforms enacted over a century earlier by Alexander’s great-great-great-grandfather, Peter the Great, reshaped the tsarist role within the state, leaving a lasting imprint on both Soviet and modern Russian political structures. While still maintaining absolute control over the Russian state, Peter sought to depersonalize and remold the role of the tsar into one that centralized service to the state as a whole – a concept that remains ingrained in all Russian ideology to this day (Thompson 108). Following in the footsteps of his house, Alexander sought to complete his sweeping reforms by extending this policy through the establishment of local governance systems at the уезд (uyezd) and губерния (guberniya) levels. These institutions created in 1870 and 1864 respectively, known as the zemstvo (земство) system, allowed for limited self-governance within Russia’s vast empire. Each level had elected assemblies composed of representatives from the nobility, townspeople, and peasantry (Thompson 164). While the nobility retained significant control, these councils were tasked with managing local matters such as education, public health, infrastructure, and welfare. Although their powers were ultimately restricted under an autocratic government, their existence would provide the training grounds for future reformers and administrators. This new layer of governance, while seemingly small, was a critical step toward the decentralization of power away from the crown, the zemstvo introduced the notion of self-governance, subtly undermining the autocratic system and fostering an appetite for broader political participation – an idea that would later be radicalized by revolutionaries. The reforms of both Peter and Alexander, though designed to strengthen the state, ultimately nurtured the seeds of discontent sown throughout the centuries of serfdom – ones that would reach their full realization in the Soviet model, “where the state itself, rather than an individual ruler, became the ultimate authority” (Thompson 220).`
+              `The terms of 1861 answered the first half and ignored the second. The lords kept most of their land. In central Russia, where it was worth the most, the peasants received some 10 to 25 percent less than they had been farming. The government compensated the lords for the labor they had lost and billed the peasants for it, in redemption dues spread over forty-nine years (Thompson 163). Freedom came with a payment plan.`
             ],
+            `The rest of the Great Reforms followed the same pattern, generous on paper and careful about power. In 1864 came independent judges, trial by jury, and public proceedings (Thompson 175). Military service, once a twenty-five-year sentence for the lower classes, became six years of active duty owed by every class (Thompson 182). The zemstvo (земство) assemblies gave the уезд (uyezd) and губерния (guberniya) their own elected councils to run schools, public health, and roads, with nobles, townspeople, and peasants sitting in the same room (Thompson 164). The nobility kept control of them, and the crown kept control of the nobility. But a country that had been told for centuries to obey was being taught, one district at a time, to expect a say.`,
+            `Then the peasants moved to the city. Under Sergei Witte, a railway man who rose to run the empire’s finances (“Witte”), Russia laid track across a continent and built factories fast enough to be taken seriously by its rivals. Those factories “drew heavily on peasant labor” (Thompson 169), and the laborers brought their grievances with them. Two answers were waiting. The Marxists told them that capitalism would have to come first, and that the workers it created would bring it down. The Socialist Revolutionaries, the SRs, believed Russia could skip that step and build socialism straight from the village (Thompson 174–76). They disagreed on nearly everything except that reform from above had run its course.`,
             [
-              `Much like the mounting failings of capitalist-based societies of today, the Great Reforms of 1860 partially modernized Russian society, but they also revealed deep contradictions within the still tsarist-based system demanding the inevitability of a grander reform outside the confines of the powers attempting to reform. One of the students of the training grounds found in the zemstvos was a humble beginnings bureaucrat who later found his efforts recognized with the position as the first prime minister of the Russian Empire founded in 1905 by the name of Sergei Witte (Thompson 169). He, under the late stages of the autocratic regime, headed the efforts to complete this modernization of the Russian industries was carried out quite successfully; Subsidizations, Rapid Urbanization, and a long overdue expansive railway network sprawling the vast empire propelled the industrial capabilities of Russia to standards achieved by western and eastern nations. As Thompson points out, "New factories and workshops drew heavily on peasant labor" (169), and "later, they resided permanently in the cities" (Thompson 169). While Witte’s efforts laid the foundation for Russia’s transformation in the 20th century, he was not the one who would ultimately address the growing unrest and inequality exacerbated by his policies. That responsibility would fall to a man in exile, who, even as Witte carried out his modernization, was crafting revolutionary rhetoric that would later resonate with the masses clamoring for relief from their hardships.`,
-              `As this labor force concentrated into these industrial hubs, workers began organizing and spreading revolutionary thought, giving way to the idea that workers would inevitably overthrow the capitalist system, leading to a socialist revolution (Thompson 174). These ideas found a heavy basis in Marxist theories, as Karl Marx theorized in his own country of Germany, as Russia was still working to modernize and industrialize itself to even confront these issues. The revolutionary pragma was not the work of Marx or the man in exile but the culmination of the struggle of the peasantry lasting for centuries. A growing movement of peasant socialists belonging to the Socialist Revolutionary (SR), believed that Russia could avoid the issues Marx observed by skipping capitalistic embracement and immediately establishing a socialistic governance of and by the peasantry. In contrast to Marxian thought, which saw it as a necessary step, the Socialist Revolutionary believed Russia’s agrarian society could avoid the inevitable demise of industrial capitalism, positioning the peasantry as the basis for social change (Thompson 176). These competing ideologies – Marxism and peasant socialism – would both be equal parts of the recipe for the brew stirring in the cauldron of revolutionary discontent. As Thompson notes, “The Socialist Revolutionaries, though counting heavily on the peasants, also courted workers, establishing cells at factories and workers’ settlements and enjoying considerable success” (176). A commonality in revolutionary movements, both parties while differing in modes of change understood that an uprising must occur rather than the trickle-down reforms with at least one key common idea; neither saw the other as an oppressor but rather victims of one.`
-            ],
-            [
-              `I am arguing that the first bargaining agreement between the Soviet Union of workers and the Russian State followed what is known as "Кровавое воскресенье" (Krovavoye voskresenye), or Bloody Sunday (Thompson 186). Much like a party lacking leverage at the bargaining table, the Russian Empire found itself in a position of weakness following its catastrophic defeats in the Russo-Japanese War. The Russian army endured a string of losses on land in the Far East, culminating in the naval disaster at the Straits of Tsushima, where Japanese warships decimated a major Russian fleet that had sailed from across the world from the Baltic Sea (Thompson 184). In the aftermath of these humiliating military setbacks, the Russian state, much like a weak bargaining party, was forced to address the real threat of action at home. On Bloody Sunday, Father Gapon led a crowd of peaceful working-class petitioners, including men, women, and children carrying icons and pictures of the tsar, to the imperial palace. They marched with the hopeful words:`,
+              `In January 1905, with Russia losing a war to Japan, Father Gapon led a crowd of working people to the Winter Palace. They carried icons and portraits of the tsar, and a petition:`,
               { quote: `“If thou wilt not respond to our plea, we shall die here on the square before thy palace.”`, by: `The petitioners, Bloody Sunday, 1905` },
-              `They were met with deadly responses when soldiers fired into several columns of protesters, killing over a hundred people and wounding many more (Thompson 186). While the tsar himself was absent for this state action, the act of violence from the state exemplifies the power relation between the ruling classes and the remainder; showing that state-sanctioned enforcers of all kinds, act in line with broader power structures even in the absence of explicit orders. This dynamic is present in all forms of governance, not unique to tsarist Russia, where the implicit role of enforcement is to maintain the existing hierarchy. When state violence is employed, the legitimacy of the regime is put into question.`,
-              `The state was compelled to make concessions to regain some semblance of control over an increasingly disillusioned and organized workforce. This marked the beginning of a bargaining process that would ultimately lead to the October Manifesto, signaling the first tentative agreements between the workers and the state (“Before the Revolution” 26). This necessitated concessions arbitrated by Sergei Witte and reluctantly signed into law by Tsar Nicholas II, the largely representative главный исполнительный царь (C.E.Tsar) of the state at this point. As Thompson notes, "The October Manifesto... promised the people a broadly representative legislative assembly to be called the Duma as well as full civil liberties, that is, freedom of press, assembly, and speech" (Thompson 187). While these measures were the most radical in centuries, they ultimately proved insufficient.`,
-              `The following decade saw regression rather than progress, with the proletariat growing increasingly disillusioned and dead set on true revolution. Momentum was rapidly building for revolutionary forces, fueled by the failures of reform. Among them was the man in exile, Vladimir Ilych Lenin, using his time in punishment for radical ideas not as a deterrent but as an opportunity to sharpen his ideological weapons. Lenin built upon Marxian critiques of the bourgeois state, developing a revolutionary strategy that would soon take center stage in 1917. As Thompson notes, Lenin and his colleagues fiercely opposed Economism, rejecting the idea of incremental economic improvements for workers insisting it was nothing but deception (175). Instead, they insisted that only a political revolution, one that dismantled the capitalist structure entirely, could bring true liberation to the proletariat (Thompson 175). The evolution of the Duma during this time largely confirmed Lenin's theories. Rather than becoming a truly representative body, the Duma functioned as a de facto state-controlled governing body;`,
-              { quote: `“…under the revised franchise, each elector represented 250 landowners, 1,000 large urban property holders, 15,000 small property holders, 60,000 peasants, and 125,000 workers. This weighting of the elections had the desired result, as the Third Duma consisted of 270 conservative deputies, 114 Kadets, 30 leftists, and 17 nonparty deputies, giving the government a comfortable working majority.”`, by: `Thompson 191`, plain: true },
-              `Although Russia experienced economic growth between 1906 and 1914, achieving industrial growth at about 6 percent a year and enough miles of railroads being constructed to make the Russian empire second only to the United States in total trackage (Thompson 192) these gains were heavily counteracted by devastating effects of the war to begin all wars, WW1. Russia found itself fulfilling its international duties and maintaining regional interests in the Balkans at the negligence of its people. The Russian army remained intact, but by the end of the fighting in late 1917, the Russians had mobilized over fifteen million men and lost six to eight million who were killed, wounded, or taken prisoner, with perhaps another two million having deserted (Thompson 198). As Thompson observes,`,
-              { quote: `“As the real income of both workers and peasants declined, as the breakdown of transportation and distribution systems caused food and fuel shortages in the cities, people’s attitudes toward the government and the war-hardened until, finally, they simply refused to tolerate the situation any longer.”`, by: `Thompson 201`, plain: true }
+              `The tsar was not home. His soldiers fired anyway, killing over a hundred people (Thompson 186). Кровавое воскресенье (Krovavoye voskresenye), Bloody Sunday, ended the old belief that the tsar would help if only he knew. That spring the Baltic fleet, sent around the world to rescue the war, was destroyed at Tsushima (Thompson 184), and by October a general strike had stopped the country (“Witte”). What came next was the first bargaining agreement between the workers and the Russian state. A side that had lost its leverage came to the table, Witte arbitrated, and Nicholas II, the главный исполнительный царь (C.E.Tsar), reluctantly signed. The October Manifesto promised an elected Duma and freedom of press, assembly, and speech (Thompson 187). Twenty years later, the Bolsheviks would have Eisenstein film that year as their own opening act: Battleship Potemkin (1925), revolution by editing.`
+            ],
+            `The state spent the next decade taking the agreement back. By the Third Duma, one elector stood for 250 landowners, or for 60,000 peasants, or for 125,000 workers, and the government got the comfortable majority it had arranged (Thompson 191). The economy grew at about 6 percent a year (Thompson 192) and none of it bought any trust. The war to begin all wars then took what was left. Russia mobilized over fifteen million men and lost six to eight million of them killed, wounded, or captured (Thompson 198). At home the trains failed, the food and fuel stopped arriving, and people decided they were finished putting up with it (Thompson 201).`,
+            `And with the much-welcomed spring of 1917 finally came the revolution. No party planned it. It began with working women marching for bread, grew into a city on strike, and was won when the soldiers sent to stop it changed sides (Siegelbaum). Nicholas II abdicated without a protest (Thompson 205). Across the empire, tsarist authorities gave way to public committees, and soviets formed in the cities, then slowly in the towns and villages (Thompson 205). The people the Duma had counted by the hundred thousand were now electing councils of their own. Two powers stood where one had been: a Provisional Government that held the offices, and a Petrograd Soviet that held the streets. A month later, a train pulled into the capital carrying a man who meant to leave only one of them standing.`
+          ]
+        },
+        {
+          id: "all-power-to-whom-essay",
+          label: "1.",
+          fullLabel: "all power to whom?",
+          eyebrow: "soviet history",
+          title: "Вся власть кому?",
+          dek: "On how power passed from the soviets to the party that spoke in their name, and from the party to one man.",
+          author: ".oCam",
+          form: "essay",
+          subject: "The Bolsheviks, the soviets, and vanguardism from the 1903 split to Lenin’s death",
+          year: "2026",
+          tags: ["history", "russian revolution", "bolsheviks", "soviets", "kronstadt", "vanguardism"],
+          note: "Part I of a series on the Russian revolutionary tradition, tracing how the slogan “all power to the soviets” became the rule of one party, then of one man.",
+          sources: [
+            { text: "“Arsenal.” Dovzhenko Centre." },
+            { text: "Berkman, Alexander. The Bolshevik Myth, ch. 38. Boni and Liveright, 1925." },
+            { text: "“Central Committee Rejects Socialist Coalition.” Nov. 1917. Seventeen Moments in Soviet History." },
+            { text: "Davis, Lawrence H. “The Russian Revolution of 1917.” HIS-110: History of Russia, North Shore Community College, 2025. PowerPoint presentation." },
+            { text: "“Decree on the Hours of Labor.” 29 Oct. 1917. Marxists Internet Archive." },
+            { text: "Dovzhenko, Oleksandr, director. Arsenal. 1929." },
+            { text: "“General Rules.” International Workingmen’s Association, 1864. Marxists Internet Archive." },
+            { text: "“July Days,” “Kronstadt Uprising,” “Lenin’s Succession,” and “The New Woman.” Seventeen Moments in Soviet History." },
+            { text: "Kollontai, Alexandra. The Workers’ Opposition. 1921. Marxists Internet Archive." },
+            { text: "Kropotkin, Pyotr. Letter to Lenin. 4 Mar. 1920. The Anarchist Library." },
+            { text: "Lenin, Vladimir. What Is to Be Done? 1902. Marxists Internet Archive." },
+            { text: "Lenin, Vladimir. “Letter to the Congress.” 1922–23. Marxists Internet Archive." },
+            { text: "Lenin, Vladimir. “The Tasks of the Proletariat in the Present Revolution” (April Theses). 1917. Marxists Internet Archive." },
+            { text: "Loznitsa, Sergei, director. State Funeral. 2019." },
+            { text: "Luxemburg, Rosa. The Russian Revolution. 1918. Marxists Internet Archive." },
+            { text: "Marx, Karl. The Civil War in France, ch. 5. 1871. Marxists Internet Archive." },
+            { text: "“Monument to Lenin.” Evening Post, 1 Feb. 1924. Papers Past." },
+            { text: "“On Party Unity.” 16 Mar. 1921. Marxists Internet Archive." },
+            { text: "“The Petropavlovsk Resolution.” 28 Feb. 1921. Marxists Internet Archive." },
+            { text: "Russian Social-Democratic Labour Party. “Second Congress: Foreword.” 1903. Marxists Internet Archive." },
+            { text: "Siegelbaum, Lewis. “Constituent Assembly,” “February Revolution,” “First Bolshevik Decrees,” “Kornilov Affair,” “The October Revolution,” “State Security,” and “Tenth Party Congress.” Seventeen Moments in Soviet History." },
+            { text: "Siegelbaum, Lewis. “Destruction of the Non-Bolshevik Left.” Seventeen Moments in Soviet History." },
+            { text: "Stalin, Joseph. The Foundations of Leninism, ch. 8. 1924. Marxists Internet Archive." },
+            { text: "Thompson, John M. Russia and the Soviet Union. 7th ed., Westview Press, 2013." },
+            { text: "“Today in History: Oct. 31.” The Moscow Times, 31 Oct. 2013." },
+            { text: "Trotsky, Leon. Our Political Tasks. 1904. Marxists Internet Archive." },
+            { text: "Trotsky, Leon. The History of the Russian Revolution, ch. 47. 1930. Marxists Internet Archive." }
+          ],
+          body: [
+            { quote: `“…and finally the dictator substituting himself for the Central Committee.”`, by: `Leon Trotsky, 1904`, lead: true },
+            `In 1904, a twenty-four-year-old Leon Trotsky read Lenin’s plan for a party and described how it would end. The organization would stand in for the party, the Central Committee would stand in for the organization, and one man would stand in for them all (Trotsky, Tasks). The idea he was attacking is known as vanguardism: a revolution led by the few who understood it best, on behalf of the many who did not yet. The movement had not started there. The First International, in rules drafted by Karl Marx in 1864, opened by declaring that [[“the emancipation of the working classes must be conquered by the working classes themselves”]] (“General Rules”). Trotsky later disowned his pamphlet, joined the Bolsheviks, and helped lead them to power. The prediction outlived the change of heart.`,
+            `The Bolsheviks took that power in October 1917 under a slogan that was not about them: вся власть Советам (vsya vlast Sovetam), all power to the soviets. The soviets were councils elected by workers, soldiers, and peasants, and nothing in Russian history had come closer to a government its people had chosen. Over the next four years, power passed through their hands and into the party’s. The island fortress of Kronstadt, which had taken up the slogan in the first spring of the revolution, was shelled in 1921 for taking it up again.`,
+            [
+              `The man in exile built the party before he had a revolution to give it. In What Is to Be Done? (1902), Lenin argued that workers left to themselves would bargain for better wages and stop there. Revolution needed people who did nothing else:`,
+              { quote: `“Give us an organisation of revolutionaries, and we will overturn Russia.”`, by: `Vladimir Lenin, What Is to Be Done?, 1902` },
+              `The argument fit its moment. Russia had no legal parties to join and a secret police for anyone who tried – a small, disciplined underground could survive where an open one could not. But it carried a second claim inside the first: that the party understood the working class better than the working class understood itself. What began as a way to survive the tsar would become, within two decades, a way to govern.`
+            ],
+            `The Russian Social Democrats split over it at their Second Congress in 1903. Julius Martov wanted membership open to anyone who gave the party regular help; Lenin wanted it kept to those working inside one of its organizations. Martov won that vote, 28 to 23. Then seven of the delegates who had backed him walked out, Lenin carried the votes that came after, and he named his side for the occasion: большевики (bolsheviki), those of the majority (“Second Congress”). Martov’s side got меньшевики (mensheviki), those of the minority, and wore it from then on. The Bolsheviks took their name from a majority they held because others had left the room.`,
+            `When Lenin stepped off the train in April 1917, the revolution had already happened without him. Working women, strikers, and mutinous soldiers had brought down the tsar in a week, with no party at their head (Siegelbaum, “February Revolution”). The Provisional Government held the offices, the Petrograd Soviet held the streets, and most socialists expected a long stretch of liberal rule before their own turn came, as Marx’s stages seemed to require. Lenin’s April Theses refused the wait: “No support for the Provisional Government,” and all power to the soviets. The same document admits that in most of those soviets the Bolsheviks were a minority, and a small one, whose task was to explain themselves patiently until that changed (Lenin, “April Theses”).`,
+            `It changed in five months. The Provisional Government had granted equal rights, freedom of speech, legal unions, and shorter workweeks (“Revolution of 1917” 7), but it kept Russia in the war and told the peasants to wait for their land. In July, armed workers, soldiers, and sailors filled the streets of Petrograd demanding that the soviets take power, and the soviets’ own leaders refused it (“July Days”). The government blamed the Bolsheviks, and Lenin fled to Finland. In August, General Kornilov marched on the capital, and the same government needed the left it had just jailed to help stop him (Siegelbaum, “Kornilov Affair”). By September, on the promise of peace, land, and bread, the party held majorities in both the Petrograd and Moscow soviets (Siegelbaum, “October Revolution”). The workers and soldiers of both capitals had been asked, and they had answered.`,
+            `A national Congress of Soviets was due in late October, and much of the party expected it to form a coalition of all the socialist parties. Lenin wanted the government overthrown before it could meet, and on October 10 the Central Committee voted with him, 10 to 2. The takeover ran through the Military Revolutionary Committee, a body of the Petrograd Soviet, so when the delegates gathered on October 25, they were told that power had already been taken in their name (Siegelbaum, “October Revolution”). They voted for a settlement anyway. Martov proposed negotiations toward a government that all the socialist parties could recognize, and by Trotsky’s own account it passed unanimously (Trotsky, History). Then the Mensheviks and Right SRs walked out in protest at the insurrection, and Trotsky sent them off to [[“the rubbish heap of history”]] (Siegelbaum, “October Revolution”). As in 1903, the others had left the room. The government announced the next night was entirely Bolshevik.`,
+            `The coalition took a little longer to die. Left SRs, internationalist Mensheviks, and several of the Bolsheviks’ own leaders kept pressing for it, and five members of the Central Committee resigned when it was refused (Siegelbaum, “Destruction”). The refusal, drafted by Lenin, held that a purely Bolshevik government could not be given up “without betraying the slogan of Soviet power” (“Central Committee Rejects”). Eight days after the insurrection, the slogan and the party had become the same thing.`,
+            `The new government’s first decrees were ones the country had been writing for itself. Within days it had called for peace, given the land to those who worked it, and limited the working day to eight hours (Siegelbaum, “First Bolshevik Decrees”; “Hours of Labor”). The land decree was drawn from the SRs’ program and from mandates that peasant delegates had submitted that May, half a century after the proverb. By the end of December, a woman could divorce her husband without his permission or anyone else’s (“New Woman”).`,
+            `The rest of the country was asked in November. The Bolsheviks let the elections to the Constituent Assembly go ahead, and around 42 million people voted. The SRs, the party of the village, took roughly half. The Bolsheviks took about 24 percent (Siegelbaum, “Constituent Assembly”). They had the big cities and about half the soldiers, but Russia was still a country of peasants, and the peasants chose the party whose land program Lenin had borrowed. Nearly three in four ballots went to a socialist party. Fewer than one in four went to the Bolsheviks.`,
+            `Lenin replied in nineteen theses. The ballot, he noted, could not separate the Left SRs who backed October from the rest of their party. A soviet republic was in any case a higher form of democracy than an assembly, because it stood for the true interests of the working masses (Siegelbaum, “Constituent Assembly”). It was the claim of 1902 again, now with Red Guards behind it. The Assembly met once, on January 5, 1918. The guards told the delegates to go home, and the next day they kept them from coming back. A decade earlier, the tsar had weighted the vote until the Duma agreed with him. The Bolsheviks let the vote stand and locked the building.`,
+            `Ten days later, the same question was fought over in Kyiv. Workers at the Arsenal munitions factory rose for the Bolsheviks against the Central Rada, Ukraine’s own government, and the Rada’s troops put them down. Soviet history made them martyrs. The Dovzhenko Centre in Kyiv remembers it differently, as Russian workers stirred up by a party competing for power there, and not as a city in revolt (“Arsenal”). Oleksandr Dovzhenko was given the martyrdom to film, and in Arsenal (1929) he gave the state almost everything it asked for. His film opens on what the war has already taken: a mother in an empty house, a one-armed man beating his horse. It ends with Tymish, the worker hero, in front of the rifles. He says that he is a Ukrainian worker, and the bullets do not bring him down. The state only needed the second word. Dovzhenko kept both.`,
+            `The soviets themselves came next. In the spring of 1918, Mensheviks and Right SRs won elections to provincial soviets, and higher soviet bodies annulled the results. On June 14, the central executive resolved to expel both parties from the soviets altogether (Siegelbaum, “Destruction”). The Cheka, founded the previous December to fight counter-revolution and sabotage, had a charge wide enough to hold a White general and a rival socialist alike, and it shut down the other parties’ newspapers. After the head of its Petrograd branch was murdered and Lenin was shot that summer, it was let loose. More than 500 people were executed in Petrograd alone; official figures count 6,300 across twenty provinces that year, which is probably too low (Siegelbaum, “State Security”). The revolution had opened the tsar’s prisons, and within two years it was filling its own.`,
+            [
+              `The sharpest warning came from the revolution’s own side. Rosa Luxemburg, writing from a German prison in 1918, praised the Bolsheviks for daring what no other socialists had, and then turned to what they were doing with it:`,
+              { quote: `“Freedom is always and exclusively freedom for the one who thinks differently.”`, by: `Rosa Luxemburg, The Russian Revolution, 1918` },
+              `She agreed that the Constituent Assembly had been elected too early to speak for October. Her remedy was to elect another one. Right-wing paramilitaries murdered her in January 1919, before the pamphlet was ever published.`
             ],
             [
-              `And with the much-welcomed spring of 1917 finally came the revolution. Nicholas II abdicated the throne without a single protest or proclamation for the autocratic seat (Thompson 205) marking the end of the family’s multi-century residence over the Russian throne and disintegration into the ashes of a once great monarchy. Aside from the initial skirmishes between protestors and, at the time, tsar-controlled state enforcers (Thompson 203) Thompson notes that`,
-              { quote: `“tsarist authorities were replaced, usually without bloodshed, by public committees, and soviets soon formed, first in the cities and then more slowly in district towns and villages. Outside Russia, the Central Powers welcomed the revolution, thinking it might lead to an unraveling of Russian society and a collapse of Russia’s fighting capacity.”`, by: `Thompson 205`, plain: true },
-              `This was a revolution borne out of inter-generational struggles and a desire planted centuries ago in those servitor’s fields. The final spark that eventually engulfed this vast empire was no individual action or actor, sparing no hesitation. Though when the man sentenced to solitude returned to Petrograd in the ashes of the old order a month later, around him rallied the force that would shape Soviet thought for generations; the Bolsheviks.`
+              `The civil war closed over the argument. The Whites were a loose alliance of monarchists, officers, liberals, and some socialists, funded by competing foreign interests (Thompson 217). Under War Communism, the state seized grain to feed Trotsky’s Red Army, banned private trade, and ran the economy by command (Thompson 220, 222). The peasants had finally been given the land. The harvest was another matter. In March 1920, the old anarchist Pyotr Kropotkin wrote to Lenin on behalf of postal workers who could no longer feed themselves, and told him what had become of the slogan:`,
+              { quote: `“At present, it is the party committees, not the soviets, who rule in Russia.”`, by: `Pyotr Kropotkin to Lenin, March 4, 1920` },
+              `If it went on, he warned, the word socialism itself would turn into a curse, as equality had in France for forty years after the Jacobins (Kropotkin).`
             ],
+            `By the end of 1920 the Reds had all but won, and the question came back from inside the party. Alexandra Kollontai, who had sat in the first Soviet government, wrote for a faction called the Workers’ Opposition that the whole controversy came down to [[“whether we shall realize communism through workers or over their heads”]] (Kollontai). Her side wanted the economy run by the producers themselves, through their unions.`,
             [
-              `The fall of the Romanov dynasty and the Bolshevik rise to power is one of the most defining moments in Russian history. What started as a struggle for freedom and basic dignity of the peasantry and working class toppled one of Europe's longest-reigning dynasties. The events of 1917 were centuries in the making and extended far beyond solely the confines of overcoming singular will; they would shape Russia's political, social, and economic landscape forever. The Bolshevik seizing of power in October of the same year (Thompson 210) did not mark the end of this struggle but the amplification of the voices of millions silenced by autocratic rule. Occupying this power vacuum in the transitional stage was a Provisional Government that only lasted 8 short months though establishing integral liberal reforms; equal rights, freedom of speech, unionization, reduced workweeks and the liberation of Poland (“Revolution of 1917” 7).`,
-              `The struggle would only become more complex with a civil war ensuing less than six months of taking power further challenging a single-party rule that the empire had just broken free from (Thompson 215). A duel of ideals between the Red Army, founded by Leon Trotsky, and the Whites; anti-Bolshevik liberal sympathizers funded by competing foreign interests (Thompson 217). The ensuing socio-economic policy was still applied to the very same Russia, yet it was a Russia fundamentally transformed by revolution. This evolution, marked first by War Communism (1917–1921) and later the New Economic Policy (1921–1928) cemented Bolshevik, Marxist-Leninist, influence in Russian Society. War Communism, implemented during the Civil War, put a focus on control by the state, a process of collectivization and centralization out of necessity of survival (Thompson 220). Grain stocks were seized by the state to nourish the Red Army in its battle against the Whites (Thompson 220). Private enterprise, along with private trade was banned in its entirety under the command economy contrasting the later New Economic Policies allotment for limited market reforms and private enterprise (Thompson 222; “Revolution of 1917” 18).`,
-              `With an understanding that the model was unsustainable for the Soviets in the long term Lenin chose to reintroduce certain free market activities such as limited private enterprise, allowing the peasants to sell grain into the market (“Revolution of 1917” 18). These contradictions – state control under War Communism versus economic liberalization under NEP – illustrate the complexities of early Soviet governance. Liable to the very same critiques it held to the system it replaced this laid the foundation for Soviet Rule, ushering in a new era that would last for generations to come, influencing economic and social policy even today in global dominators such as the United States, China and the former Soviet Union itself.`
-            ]
+              `Weeks later, Kronstadt asked it too. The sailors of the fortress outside Petrograd had declared for all power to the soviets in May 1917 and marched for it in July (“July Days”). In the hungry winter of 1921, they met on the battleship Petropavlovsk and wrote down fifteen demands. The first began with a finding:`,
+              { quote: `“…the present soviets do not express the will of the workers and peasants…”`, by: `The Petropavlovsk Resolution, February 28, 1921` },
+              `They wanted new elections by secret ballot, free speech for workers, peasants, and the left parties, and the release of socialist prisoners. On March 1, a crowd of over 16,000 adopted the list. Their slogan was the Bolsheviks’ own from 1917 with four words added: [[“All power to the Soviets, and not the parties”]] (“Kronstadt Uprising”).`
+            ],
+            `The government called them puppets of the White Army. On March 16, the final assault went in across the ice, with hundreds of delegates from the party’s Tenth Congress among the 45,000 troops (“Kronstadt Uprising”). The same day in Moscow, that Congress ordered the “immediate dissolution, without exception, of all groups” inside the party with a platform of their own, on pain of expulsion (“On Party Unity”), and Kollontai’s pamphlet was banned along with her faction. The American anarchist Alexander Berkman, deported to Russia in 1919, kept a diary in Petrograd through the shelling. On the 17th he recorded thousands of dead in the streets of Kronstadt and prisoners still being shot. On the 18th he recorded the victors celebrating the Paris Commune, fifty years to the day, and Trotsky and Zinoviev denouncing the men who had slaughtered it (Berkman). Marx had written the Commune’s defense within days of its fall, and praised a government whose councillors were elected by universal suffrage and could be recalled at short notice (Marx). The sailors’ first demand had been new elections.`,
+            `The party gave ground on everything else. Grain seizures were replaced with a tax in kind while the fighting was still going on, and the New Economic Policy followed: peasants could sell their surplus, and small private enterprise came back (Thompson 222; “Revolution of 1917” 18). The sailors had asked for bread and a ballot. The country got the bread. Alexander II had made the same trade sixty years earlier, giving from above so that nothing could be taken from below.`,
+            `In April 1922, the party gave the job of General Secretary, the man who assigned the staff, to Joseph Stalin. The next month Lenin had the first of three strokes (“Lenin’s Succession”). By December he was dictating notes from bed. On the 24th, he warned that Stalin now had “unlimited authority concentrated in his hands.” Eleven days later, he added that the man was too coarse for the post and should be moved out of it (Lenin, “Letter to the Congress”). In between, on December 30, the Soviet Union was founded. The letter asked for a larger Central Committee, fifty or a hundred members with more workers among them, and a more patient secretary. It did not ask for an election, a second party, or a soviet that could say no. Lenin died in January 1924. That May the letter was read to a closed circle of the party, Stalin and his allies buried the matter, and he kept his post (“Lenin’s Succession”).`,
+            `The month before, Stalin had given a series of lectures on what Lenin left behind. The party, he told his students, [[“must see farther than the working class”]] (Stalin). It was the claim of 1902, now in the mouth of the General Secretary. The single party, the police above the courts, the seizure of grain, and the rule against factions had all been in place before he had an office. He turned the rule on the party’s old leaders (Siegelbaum, “Tenth Party Congress”), and Trotsky, who had backed it in 1921, was expelled in 1927. The organization had stood in for the party, and the Central Committee for the organization. One line of the old pamphlet was left.`,
+            `Lenin’s widow asked that no monuments be built to him (“Monument to Lenin”). The party embalmed him and put him in a mausoleum on Red Square. Twenty-nine years later the country lined up again, and Sergei Loznitsa’s State Funeral (2019) is cut from the footage: faces filing past, loudspeakers explaining the loss, the state in control of grief even in death. That one was Stalin’s. They laid him down beside Lenin, as if one had simply followed from the other. He stayed for eight years, until the party came at night and moved him out (“Today in History”).`
           ]
         },
         {
           id: "grown-in-blood-erased-from-earth-essay",
-          label: "ii.",
+          label: "2.",
           fullLabel: "grown in blood, erased from the land",
           eyebrow: "soviet history",
           title: "Выросшие в крови, стертые с земли",
@@ -401,7 +460,7 @@ export const writingSection = {
           },
           {
             id: "crying-at-technocracy-essay",
-            label: "iii.",
+            label: "3.",
             fullLabel: "crying at techno(cracy)",
             eyebrow: "soviet history",
             title: "Плачу на техно(кратии)",
@@ -455,7 +514,7 @@ export const writingSection = {
           },
           {
             id: "on-clearance-essay",
-            label: "iv.",
+            label: "4.",
             fullLabel: "On Clearance: One Superpower, Some Assembly Required",
             eyebrow: "soviet history",
             title: "On Clearance: One Superpower, Some Assembly Required",
@@ -516,21 +575,19 @@ export const writingSection = {
           ]
         },
         {
-          group: "business",                    // placeholder group label, rename freely
+          group: "business",
           id: "munchables-napkin-to-node",
-          label: "napkin to node",              // placeholder tab name
+          label: "napkin to node",
           aim: "trace it from the farm to the register",
           type: "writing-presentation",
           eyebrow: "supply chain",
           title: "Munchables: Napkin to Node",
-          dek: "A grab-and-go lunch kit traced from the farm to the register: who supplies what, how goods and information move, and the systems that keep a product with a few-day shelf life from going to waste.",   // placeholder line, swap freely
+          dek: "A grab-and-go lunch kit traced from the farm to the register: who supplies what, how goods and information move, and the systems that keep a product with a few-day shelf life from going to waste.",
           author: ".oCam",
           form: "group project",
           subject: "Supply chain node map, supplier table, and ERP + DBMS plan for Munchables by Munch Time",
           year: "2026",
           tags: ["supply chain", "node map", "suppliers", "cold chain", "erp", "dbms"],
-          // companion: maybe something to watch instead of a song, not decided
-          // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
           note: "The Napkin to Node assignment for Computer Management, with Ana, Carla, Malaya, and Yug.",
           slides: [
             { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/munchables/slide-01.png", alt: "Title – Munchables, Napkin to Node, by Munch Time" },
@@ -548,13 +605,11 @@ export const writingSection = {
           type: "writing-takes",
           eyebrow: "conservation economics",
           title: "Stabilizing and Increasing Elephant Populations in Gorongosa by Caring About the Humans Who Live There",
-          dek: "Gorongosa’s elephant crisis isn’t just about conservation; it’s a socioeconomic imbalance where short-term survival undermines long-term stability for both humans and wildlife.",   // a line from your text, swap freely
-          author: ".oCam",                         // add your group if you want them credited
+          dek: "Gorongosa’s elephant crisis isn’t just about conservation; it’s a socioeconomic imbalance where short-term survival undermines long-term stability for both humans and wildlife.",
+          author: ".oCam",
           form: "action plan",
           subject: "A community-first plan against elephant poaching in Gorongosa National Park, Mozambique",
           tags: ["conservation", "economics", "poaching", "eco-tourism", "drones", "mozambique"],
-          // companion: maybe something to watch instead of a song, not decided
-          // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
           year: "2025",
           note: "A think tank action plan for Biology, 2025, with revisions after feedback.",
           sources: [
@@ -929,25 +984,23 @@ export const writingSection = {
           ]
         },
         {
-          label: "Integrated Media Design",   // group name, rename freely
-          aim: "design is never neutral",     // placeholder kicker line (from Journal 3), swap freely
+          label: "Integrated Media Design",
+          aim: "design is never neutral",
           type: "writing-series",
           entries: [
             {
               id: "imda-design-journals",
               label: "i.",
-              fullLabel: "design journals",          // placeholder tab name
+              fullLabel: "design journals",
               type: "writing-takes",
               eyebrow: "integrated media design",
-              title: "Design Journals",              // placeholder, shown at the top of the tab
-              dek: "Weekly reflections from Integrated Media Design on what design carries, who it serves, and why print still matters.",   // placeholder line, swap freely
+              title: "Design Journals",
+              dek: "Weekly reflections from Integrated Media Design on what design carries, who it serves, and why print still matters.",
               author: ".oCam",
               form: "journals",
               subject: "Neutral design, nonprofit branding, and print in a digital-first world",
               year: "2026",
               tags: ["design", "visual culture", "nonprofit", "branding", "print", "sergei parajanov"],
-              // companion: maybe something to watch instead of a song, not decided
-              // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
               note: "Journals 3 to 5 from Integrated Media Design, spring 2026. The pictures come from the course's group capstone, next tab over.",
               groups: [
                 {
@@ -1004,17 +1057,15 @@ export const writingSection = {
             id: "good-ideas-fail-essay",
             label: "ii.",
             fullLabel: "good ideas fail",
-            aim: "make the idea believable",      // placeholder kicker line, swap freely
+            aim: "make the idea believable",
             eyebrow: "media & business",
             title: "Good Ideas Fail",
-            dek: "Success depends not only on the strength of an idea, but on the ability to make others believe in it.",   // a line from your text, swap freely
+            dek: "Success depends not only on the strength of an idea, but on the ability to make others believe in it.",
             author: ".oCam",
             form: "essay",
             subject: "The Pitch (AMC, 2012–2013), read as a performance on both sides of the table",
             year: "2026",
             tags: ["business", "pitching", "the pitch", "performance", "startups", "ux"],
-            // companion: maybe something to watch instead of a song, not decided
-            // companion: { title: "", by: "", year: "", why: "", src: "https://www.youtube.com/embed/VIDEO_ID", aspectRatio: "16 / 9" },
             note: "Written for Integrated Media Design, April 2026.",
             sources: [
               { text: "“The Pitch Season 1 Episode 5.” YouTube, uploaded by Observer, 10 June 2015.", url: "https://www.youtube.com/watch?v=KdTKyNqxRfM" },
@@ -1049,10 +1100,6 @@ export const writingSection = {
           subject: "American Literature II",
           year: "2026",
           note: "Short weekly responses from American Literature II, spring 2026, grouped by theme, plus a few trimmed from earlier essays.",
-          // groups: label (placeholder, rename freely) and its takes, in reading order
-          // take: era (movement · year), works (cards: work, by, form, year, link), body
-          // add  title: "..."  to a take to give it one; it shows above the work card
-          // link: paste a free copy of the work (Gutenberg, a library, etc.); empty hides the link
           groups: [
             {
               label: "language and authority",
@@ -1074,7 +1121,6 @@ export const writingSection = {
                 },
                 {
                   id: "take-sanctuary",
-                  // your own heading from the assignment: title: "Who Interprets Justice",
                   era: "Harlem Renaissance · 1930",
                   works: [
                     { work: "Sanctuary", by: "Nella Larsen", form: "short story", year: "1930", link: "https://standardebooks.org/ebooks/nella-larsen/short-fiction/text/sanctuary" },
@@ -1086,7 +1132,6 @@ export const writingSection = {
                 },
                 {
                   id: "take-bloodchild",
-                  // your own heading from the assignment: title: "Seeing Through It",
                   era: "Science Fiction · 1984",
                   works: [
                     { work: "Bloodchild", by: "Octavia E. Butler", form: "short story", year: "1984", link: "" },
@@ -1163,7 +1208,6 @@ export const writingSection = {
                 },
                 {
                   id: "take-black-and-tan",
-                  // song idea for this take only, not in use: “Black and Tan Fantasy”, Duke Ellington, 1927 (hAPCH-JsMV0)
                   era: "Harlem Renaissance · 1929",
                   works: [
                     { work: "Black and Tan", by: "Dudley Murphy, with Duke Ellington", form: "short film", year: "1929", link: "https://blackfilmarchive.com/Black-and-Tan" },
@@ -1174,7 +1218,6 @@ export const writingSection = {
                 },
                 {
                   id: "take-how-to-date",
-                  // your own heading from the assignment: title: "A Script for Everyone but Himself",
                   era: "Contemporary · 1995",
                   works: [
                     { work: "How to Date a Browngirl, Blackgirl, Whitegirl, or Halfie", by: "Junot Díaz", form: "short story", year: "1995", link: "" },
@@ -1244,7 +1287,6 @@ export const writingSection = {
                   works: [
                     { work: "The Lake", by: "Edgar Allan Poe", form: "poem", year: "1827", link: "https://poets.org/poem/lake" },
                   ],
-                  // trimmed from your Composition 102 essay (March 2025), your words with small fixes
                   body: [
                     [
                       { quote: [`“Yet that terror was not fright,`, `But a tremulous delight –”`], by: `Edgar Allan Poe, “The Lake”` },
@@ -1329,11 +1371,11 @@ export const writingSection = {
         },
         {
           id: "confronting-myth-essay",
-          label: "confronting myth",   // placeholder tab name
+          label: "confronting myth",
           aim: "say what the legend leaves out",
           eyebrow: "literary criticism",
           title: "Confronting Myth",
-          dek: "In love and war, the most honest stories are often lies.",   // a line from your text, swap freely
+          dek: "In love and war, the most honest stories are often lies.",
           author: ".oCam",
           form: "essay",
           subject: "Tim O’Brien’s “How to Tell a True War Story,” read beside My Lai, Chris Kyle, and Pat Tillman",
@@ -1377,11 +1419,11 @@ export const writingSection = {
         },
         {
           id: "dressed-for-the-devil-essay",
-          label: "dressed for the devil",   // placeholder tab name
+          label: "dressed for the devil",
           aim: "ask who wrote the script",
           eyebrow: "literary criticism",
           title: "Dressed for the Devil",
-          dek: "The true violence, Oates suggests, is not what Arnold does – it’s what the world has already done to make Connie ready for him.",   // a line from your text, swap freely
+          dek: "The true violence, Oates suggests, is not what Arnold does – it’s what the world has already done to make Connie ready for him.",
           author: ".oCam",
           form: "essay",
           subject: "Joyce Carol Oates’s “Where Are You Going, Where Have You Been?”",
