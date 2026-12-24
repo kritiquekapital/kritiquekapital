@@ -352,17 +352,17 @@ export const writingSection = {
                 paragraph: 13,
                 title: "Интернационал (The Internationale)",
                 by: "Russian version",
-                why: "Written in Paris after the Commune fell, and the Soviet anthem until 1944. It comes in as the soviets lose their say, and the party keeps singing it.",
+                why: "Written in Paris after the Commune fell, and the Soviet anthem until 1944.",
                 src: "https://www.youtube.com/embed/t8EMx7Y16Vo",
                 aspectRatio: "16 / 9"
               },
               {
                 paragraph: 20,
-                title: "Symphony No. 12, IV. Dawn of Humanity",
+                title: "SSymphony No. 12, The Year 1917",
                 by: "Dmitri Shostakovich",
                 year: "1961",
-                why: "Dedicated to Lenin’s memory and titled The Year 1917. Its last movement promises a dawn, and it comes in as the party hands the staff to Stalin.",
-                src: "https://www.youtube.com/embed/cnH0kmb54XI",
+                why: "DShostakovich joined the party in 1960 and gave it this a year later: a symphony for Lenin with a finale called Dawn of Humanity. It sounds like what he was asked to say.",
+                src: "https://www.youtube.com/embed/srh97TbXN8A",
                 aspectRatio: "16 / 9"
               }
             ]
