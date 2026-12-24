@@ -1,7 +1,85 @@
 /* ── The shelf (writing tab, type "writing-shelf") ───────────────────────────
-   Books laid out like the world cinema cards: a cover standing on a shelf
-   line, with the title, author, year and the pieces that cite it underneath.
-   Title and rule reuse the writing classes. */
+   Books and textbooks laid out like the world cinema cards: a cover standing
+   on a shelf line, with the title, author, year and the pieces that cite it
+   underneath. Readings are smaller paper cards. Filters on top pick a kind and
+   where it's cited. Title and rule reuse the writing classes. */
+
+/* filters: two rows of chips, one choice each */
+.shelf-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.2rem 0 1.3rem;
+}
+
+.shelf-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.shelf-filter {
+  appearance: none;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid rgba(245, 247, 251, 0.14);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(245, 247, 251, 0.62);
+  font: inherit;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.shelf-filter:hover,
+.shelf-filter:focus-visible {
+  outline: none;
+  color: rgba(245, 247, 251, 0.9);
+  border-color: rgba(var(--accent-rgb), 0.55);
+}
+
+.shelf-filter[aria-pressed="true"] {
+  color: rgb(var(--accent-rgb));
+  border-color: rgba(var(--accent-rgb), 0.75);
+  background: rgba(var(--accent-rgb), 0.1);
+}
+
+.shelf-filter-count {
+  margin-left: 0.15rem;
+  color: rgba(245, 247, 251, 0.38);
+  font-variant-numeric: tabular-nums;
+}
+
+.shelf-filter[aria-pressed="true"] .shelf-filter-count {
+  color: rgba(var(--accent-rgb), 0.7);
+}
+
+/* one shelf per kind, with a small label over it */
+.shelf-group + .shelf-group {
+  margin-top: 2.2rem;
+}
+
+.shelf-group-label {
+  margin: 0 0 0.9rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: rgba(245, 247, 251, 0.45);
+}
+
+.shelf-group[hidden],
+.shelf-book[hidden] {
+  display: none;
+}
+
+.shelf-empty {
+  margin: 1rem 0;
+  font-size: 0.76rem;
+  color: rgba(245, 247, 251, 0.5);
+}
 
 .shelf-row {
   list-style: none;
@@ -116,6 +194,15 @@
   color: rgba(245, 247, 251, 0.92);
 }
 
+/* a small line over the title: "textbook · 7th edition", or a reading's form */
+.shelf-book-tag {
+  margin: 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  color: rgba(var(--accent-rgb), 0.75);
+}
+
 .shelf-book-meta {
   margin: 0;
   font-size: 0.68rem;
@@ -181,8 +268,59 @@
   color: rgb(var(--accent-rgb));
 }
 
+/* textbooks: the blank cover gets a plainer, school-issue look */
+.shelf-book--textbook .shelf-cover-blank {
+  background:
+    linear-gradient(180deg, transparent 0 72%, rgba(var(--accent-rgb), 0.22) 72% 76%, transparent 76%),
+    linear-gradient(160deg, #1b1f27, #11141a 70%);
+}
+
+/* readings: smaller paper cards, wider than a cover, in their own grid */
+.shelf-row--readings {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.8rem;
+}
+
+.shelf-reading-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.75rem 0.85rem 0.8rem;
+  border-radius: 3px 8px 8px 3px;
+  border-left: 2px solid rgba(var(--accent-rgb), 0.45);
+  background: linear-gradient(170deg, rgba(241, 236, 225, 0.06), rgba(241, 236, 225, 0.02));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.shelf-reading:hover .shelf-reading-card,
+.shelf-reading:focus-within .shelf-reading-card {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.25);
+}
+
+.shelf-reading-title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 0.86rem;
+  line-height: 1.25;
+  color: rgba(245, 247, 251, 0.92);
+}
+
+.shelf-reading-where {
+  margin: 0;
+  font-size: 0.66rem;
+  color: rgba(245, 247, 251, 0.45);
+}
+
 /* a book that a link or drift landed on lights up briefly */
 .shelf-book.is-found .shelf-cover {
+  animation: shelf-found 1.8s ease;
+}
+
+.shelf-reading.is-found .shelf-reading-card {
   animation: shelf-found 1.8s ease;
 }
 
@@ -196,10 +334,19 @@
     grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
     gap: 1.6rem 0.9rem;
   }
+
+  .shelf-row--readings {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shelf-cover { transition: none; }
+  .shelf-cover,
+  .shelf-reading-card { transition: none; }
+  .shelf-reading:hover .shelf-reading-card,
+  .shelf-reading:focus-within .shelf-reading-card { transform: none; }
+  .shelf-reading.is-found .shelf-reading-card { animation: none; box-shadow: inset 0 0 0 2px rgba(var(--accent-rgb), 0.8); }
   .shelf-book:hover .shelf-cover,
   .shelf-book:focus-within .shelf-cover { transform: none; }
   .shelf-book.is-found .shelf-cover { animation: none; box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.8); }
