@@ -491,7 +491,7 @@ export const creativeSection = {
         {
             id: "poems",
             label: "poem chompsky",
-            layout: "scroll",
+            layout: "pages",
             pageRatio: "8.5 / 11",
             cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-01.webp",
             slides: [

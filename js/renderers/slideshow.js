@@ -404,15 +404,17 @@ export function updateSlideshowUI(moduleEl) {
 
   const imageShellEl    = moduleEl.querySelector(".slideshow-image-shell");
 
-  // a series with layout "scroll" shows every page in one vertical column
-  const isScroll = series?.layout === "scroll";
-  moduleEl.classList.toggle("is-scroll-layout", isScroll);
-  if (imageShellEl && isScroll) {
-    renderScrollPages(moduleEl, imageShellEl, series, state, key);
+  // a series with layout "pages" shows every page full size, one under another,
+  // each with its title and line beneath it; the section itself scrolls
+  const isPages = series?.layout === "pages";
+  moduleEl.classList.toggle("is-pages-layout", isPages);
+  moduleEl.closest(".panel-content")?.classList.toggle("has-pages-layout", isPages);
+  if (imageShellEl && isPages) {
+    renderPageColumn(imageShellEl, series, state, key);
   }
 
-  if (imageShellEl && !isScroll) {
-    imageShellEl.querySelector(".slideshow-scroll")?.remove();
+  if (imageShellEl && !isPages) {
+    imageShellEl.querySelector(".slideshow-pages")?.remove();
     const existingMediaEl = imageShellEl.querySelector(".slideshow-media");
     const emptyEl         = imageShellEl.querySelector(".slideshow-empty");
     const nextMediaEl = createSlideshowMediaElement(slide);
@@ -507,88 +509,56 @@ export function updateSlideshowUI(moduleEl) {
   updateSlideDescriptionModules(document);
 }
 
-// ── Scroll layout ─────────────────────────────────────────────────────────────
-// Every page of the series stacked in one column that scrolls inside the frame.
-// The page nearest the top counts as the current one, so the counter, the info
-// card and the full-screen viewer follow the scroll. Arrows and the viewer
-// scroll the column to their page.
+// ── Pages layout ──────────────────────────────────────────────────────────────
+// Every page of the series full size in one column, like a printed booklet,
+// with the page's title and line under it. Nothing scrolls inside the frame:
+// the section scrolls as usual. A tap on a page opens it in the viewer.
 
-function renderScrollPages(moduleEl, shellEl, series, state, key) {
+function renderPageColumn(shellEl, series, state, key) {
   const seriesId = String(series.id ?? state.activeSeriesIndex);
-  let list = shellEl.querySelector(".slideshow-scroll");
+  const current  = shellEl.querySelector(".slideshow-pages");
+  if (current && current.dataset.series === seriesId) return;
 
-  if (!list || list.dataset.series !== seriesId) {
-    shellEl
-      .querySelectorAll(".slideshow-media, .slideshow-empty, .slideshow-hidden-words, .slideshow-scroll")
-      .forEach(el => el.remove());
+  shellEl
+    .querySelectorAll(".slideshow-media, .slideshow-empty, .slideshow-hidden-words, .slideshow-pages")
+    .forEach(el => el.remove());
 
-    list = document.createElement("div");
-    list.className = "slideshow-scroll";
-    list.dataset.series = seriesId;
-    list.tabIndex = 0;
-    list.setAttribute("aria-label", `${series.label ?? "pages"}, scroll for more`);
-    if (series.pageRatio) list.style.setProperty("--page-ratio", series.pageRatio);
+  const column = document.createElement("div");
+  column.className = "slideshow-pages";
+  column.dataset.series = seriesId;
+  if (series.pageRatio) column.style.setProperty("--page-ratio", series.pageRatio);
 
-    (series.slides ?? []).forEach((slide, index) => {
-      const pageEl = document.createElement("figure");
-      pageEl.className = "slideshow-scroll-page";
-      pageEl.dataset.index = String(index);
+  const slides = series.slides ?? [];
+  slides.forEach((slide, index) => {
+    const pageEl = document.createElement("figure");
+    pageEl.className = "slideshow-page";
 
-      const img = createSlideshowMediaElement(slide);
-      img.dataset.index = String(index);
-      if (index < 2) img.loading = "eager";
-      pageEl.appendChild(img);
+    const img = createSlideshowMediaElement(slide);
+    img.dataset.index = String(index);
+    if (index === 0) img.loading = "eager";
+    pageEl.appendChild(img);
 
-      if (slide.poem) {
-        const wordsEl = document.createElement("div");
-        wordsEl.className = "slideshow-hidden-words";
-        wordsEl.id = `${key}-words-${index}`.replace(/[^\w-]/g, "-");
-        wordsEl.textContent = slide.poem;
-        img.setAttribute("aria-describedby", wordsEl.id);
-        pageEl.appendChild(wordsEl);
-      }
-      list.appendChild(pageEl);
-    });
+    if (slide.poem) {
+      const wordsEl = document.createElement("div");
+      wordsEl.className = "slideshow-hidden-words";
+      wordsEl.id = `${key}-words-${index}`.replace(/[^\w-]/g, "-");
+      wordsEl.textContent = slide.poem;
+      img.setAttribute("aria-describedby", wordsEl.id);
+      pageEl.appendChild(wordsEl);
+    }
 
-    shellEl.prepend(list);
+    const caption = document.createElement("figcaption");
+    caption.className = "slideshow-page-caption";
+    caption.innerHTML = `
+      <p class="slideshow-page-title">${escapeHTML(slide.pieceTitle ?? "")}</p>
+      ${slide.fullDescription ? `<p class="slideshow-page-line">${escapeHTML(slide.fullDescription)}</p>` : ""}
+      <p class="slideshow-page-count">${index + 1} / ${slides.length}</p>`;
+    pageEl.appendChild(caption);
 
-    let queued = false;
-    list.addEventListener("scroll", () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => {
-        queued = false;
-        const at = scrollPageInView(list);
-        if (at === state.activeSlideIndex) return;
-        state.activeSlideIndex = at;
-        list.dataset.fromScroll = "true";
-        updateSlideshowUI(moduleEl);
-        delete list.dataset.fromScroll;
-      });
-    }, { passive: true });
+    column.appendChild(pageEl);
+  });
 
-    list.scrollTop = 0;
-    if (state.activeSlideIndex) scrollToPage(list, state.activeSlideIndex, "auto");
-    return;
-  }
-
-  if (list.dataset.fromScroll !== "true") scrollToPage(list, state.activeSlideIndex, "smooth");
-}
-
-function scrollPageInView(list) {
-  const pages = [...list.querySelectorAll(".slideshow-scroll-page")];
-  const mark  = list.scrollTop + list.clientHeight * 0.35;
-  let at = 0;
-  pages.forEach((page, index) => { if (page.offsetTop <= mark) at = index; });
-  if (list.scrollTop + list.clientHeight >= list.scrollHeight - 2) at = pages.length - 1;
-  return at;
-}
-
-function scrollToPage(list, index, behavior) {
-  const page = list.querySelector(`.slideshow-scroll-page[data-index="${index}"]`);
-  if (!page) return;
-  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  list.scrollTo({ top: page.offsetTop - 12, behavior: reduce ? "auto" : behavior });
+  shellEl.prepend(column);
 }
 
 // ── UI update: poster study ───────────────────────────────────────────────────
@@ -771,7 +741,7 @@ export function initSlideshows(scope = document) {
       if (!target) return;
       if (target.closest(".slideshow-zoom") || target.matches("img.slideshow-media")) {
         event.preventDefault();
-        // in the scroll layout, open the page that was tapped
+        // in the pages layout, open the page that was tapped
         if (target.matches("img.slideshow-media[data-index]")) {
           const st = getSlideshowState(moduleEl.dataset.slideshowKey);
           if (st) st.activeSlideIndex = Number(target.dataset.index);
