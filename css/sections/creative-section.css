@@ -843,3 +843,21 @@
 @media (max-width: 760px) {
   .slideshow-pages { gap: 2rem; padding: 0.6rem 0.5rem 1.4rem; }
 }
+
+/* phones and tablets: no dark backing and no rounded clip behind the pages.
+   iPhones can draw that nearly black backing on top of whatever isn't on a layer
+   of its own, which dimmed the pages and then their info. With nothing dark
+   behind them, there is nothing left to dim them. */
+@media (max-width: 760px), (pointer: coarse) {
+  .slideshow-module.is-pages-layout .slideshow-stage,
+  .panel-creative .slideshow-module.is-pages-layout .slideshow-stage {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .slideshow-module.is-pages-layout .slideshow-image-shell,
+  .panel-creative .slideshow-module.is-pages-layout .slideshow-image-shell {
+    background: transparent;
+  }
+}
