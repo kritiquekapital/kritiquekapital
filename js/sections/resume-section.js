@@ -69,7 +69,7 @@ export const resumeSection = {
           title: "UMass Boston",
           logo: "assets/logos/umass-boston.svg",
           copy: "B.S., Supply Chain Management & Finance",
-          honors: "Double Major",
+          honors: "Double Major  ·  GPA 3.94",
           subTitle: "coursework",
           subCopy: "Financial Management | Computer and Information Systems | Professional Communication & Critical Analysis | Globalization & Labor | Architecture, Design & Society | Theory of Finance | Investments | Managing Organizations | Business Environment & Public Policy | Managerial Decision Making"
         },
