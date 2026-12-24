@@ -267,6 +267,7 @@ const names = new Map();
     if (entry.id) names.set(`writing/${entry.id}`, entry.fullLabel ?? entry.title ?? entry.label ?? entry.works?.[0]?.work);
     walkWriting(entry.entries);
     (entry.groups ?? []).forEach(group => walkWriting(group.takes));
+    walkWriting(entry.books);   // books on the shelf
   });
   (writingSection.modules ?? []).forEach(module => walkWriting(module.entries));
 

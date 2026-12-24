@@ -64,6 +64,50 @@ const imdaCapstone = {
   ]
 };
 
+// ── The shelf: books the essays lean on ──────────────────────────────────────
+// Its own tab under "shelf", laid out like the world cinema cards: a cover, the
+// title, author and year, and the pieces on this site that cite it. Drift can
+// land on a single book.
+// book: { id, slug, title, by, year, line?, link?, cited: [coordinates] }
+//   slug   names the cover file, <covers>/<slug>.jpg (make-covers.py makes them);
+//          until a cover is uploaded, the card shows the title on a blank cover
+//   line   one line from you, shown under the book (empty hides it)
+//   link   a free copy, if there is one (empty hides it)
+//   cited  where it's cited: writing/<essay id> or writing/<take id>
+
+const SHELF_COVERS = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/covers";
+
+const bookshelf = {
+  group: "shelf",
+  id: "bookshelf",
+  label: "bookshelf",
+  aim: "what the essays stand on",
+  type: "writing-shelf",
+  title: "The Shelf",
+  author: ".oCam",
+  form: "reading",
+  note: "The books my essays lean on, each linked to the pieces that cite it, plus a few others. Textbooks left out.",
+  covers: SHELF_COVERS,
+  books: [
+    { id: "book-huckleberry-finn", slug: "huckleberry-finn", title: "Adventures of Huckleberry Finn", by: "Mark Twain", year: "1884", line: "", link: "https://www.gutenberg.org/ebooks/76", cited: ["writing/real-pint-down-deeper-essay", "writing/take-it-dont-seem-natural"] },
+    { id: "book-winesburg-ohio", slug: "winesburg-ohio", title: "Winesburg, Ohio", by: "Sherwood Anderson", year: "1919", line: "", link: "https://www.gutenberg.org/ebooks/416", cited: ["writing/take-hands", "writing/take-book-of-the-grotesque"] },
+    { id: "book-things-they-carried", slug: "things-they-carried", title: "The Things They Carried", by: "Tim O’Brien", year: "1990", line: "", link: "", cited: ["writing/confronting-myth-essay"] },
+    { id: "book-bloodlands", slug: "bloodlands", title: "Bloodlands", by: "Timothy Snyder", year: "2010", line: "", link: "", cited: ["writing/grown-in-blood-erased-from-earth-essay"] },
+    { id: "book-technofeudalism", slug: "technofeudalism", title: "Technofeudalism", by: "Yanis Varoufakis", year: "2023", line: "", link: "", cited: ["writing/turk-in-the-machine-essay"] },
+    { id: "book-planet-of-slums", slug: "planet-of-slums", title: "Planet of Slums", by: "Mike Davis", year: "2006", line: "", link: "", cited: ["writing/dont-you-want-to-leave-yet-essay", "writing/people-are-people-essay"] },
+    { id: "book-golden-gulag", slug: "golden-gulag", title: "Golden Gulag", by: "Ruth Wilson Gilmore", year: "2007", line: "", link: "", cited: ["writing/people-are-people-essay"] },
+    { id: "book-condition-of-the-working-class", slug: "condition-of-the-working-class", title: "The Condition of the Working Class in England", by: "Friedrich Engels", year: "1845", line: "", link: "https://www.marxists.org/archive/marx/works/1845/condition-working-class/", cited: ["writing/dont-you-want-to-leave-yet-essay", "writing/people-are-people-essay"] },
+    { id: "book-capitalism-age-of-globalization", slug: "capitalism-age-of-globalization", title: "Capitalism in the Age of Globalization", by: "Samir Amin", year: "1997", line: "", link: "", cited: ["writing/turk-in-the-machine-essay", "writing/dont-you-want-to-leave-yet-essay"] },
+    { id: "book-presentation-of-self", slug: "presentation-of-self", title: "The Presentation of Self in Everyday Life", by: "Erving Goffman", year: "1959", line: "", link: "", cited: ["writing/persona-essay"] },
+    // on the shelf, not cited in an essay yet (Cam, Dec 24)
+    { id: "book-on-anarchism", slug: "on-anarchism", title: "On Anarchism", by: "Noam Chomsky", year: "2013", line: "", link: "", cited: [] },
+    { id: "book-profit-over-people", slug: "profit-over-people", title: "Profit Over People", by: "Noam Chomsky", year: "1999", line: "", link: "", cited: [] },
+    { id: "book-manufacturing-consent", slug: "manufacturing-consent", title: "Manufacturing Consent", by: "Edward S. Herman and Noam Chomsky", year: "1988", line: "", link: "", cited: [] },
+    { id: "book-uprising", slug: "uprising", title: "Uprising", by: "Margaret Peterson Haddix", year: "2007", line: "", link: "", cited: [] },
+    { id: "book-narrow-corridor", slug: "narrow-corridor", title: "The Narrow Corridor", by: "Daron Acemoglu and James A. Robinson", year: "2019", line: "", link: "", cited: [] }
+  ]
+};
+
 export const writingSection = {
   title: "writing",
   kicker: "close reading, applied to anything worth arguing about.",
@@ -1423,7 +1467,8 @@ export const writingSection = {
             `Arnold Friend is not merely a man – he is a symbol made flesh: the devil, the patriarch, and the seductive lie of culture all rolled into one. Loosely based on Charles Schmid, the “Pied Piper of Tucson,” a serial killer who lured teenage girls with charisma, music, and a carefully crafted image, Arnold is Oates’s answer to the question: what happens when cultural fantasy turns predatory? Like Schmid, Arnold fits himself to the scripture of coolness to disarm – he shows up in a gold convertible, mimics the slang of teenage boys, and speaks in half-lyrics: “‘I’m your lover. You don’t know what that is but you will’” (Oates 1966). His entire aesthetic – “tight faded jeans stuffed into black, scuffed boots, a belt that pulled his waist in... and a white pull-over shirt that was a little soiled and showed the hard small muscles of his arms and shoulders” (Oates 1966) – feels pulled straight from rock’n’roll posters and teen magazines, as Connie notes, “which was the way all of them dressed” (Oates 1966). But the illusion soon fractures. His boots are stuffed: “Evidently his feet did not go all the way down” (Oates 1966). His knowledge of Connie is impossibly specific, almost omniscient. In these details, Arnold echoes not only folkloric images of the devil, but the version embedded in American pop culture – where music and masculinity blur into something dangerous. In songs like Elvis Presley’s “Devil in Disguise” (1963), the line between lover and predator collapses: “You look like an angel... but I got wise.” Arnold is that lyric made literal – sweet-talking, alluring, and deadly. Freud’s influence lingers as well: Arnold functions as both fantasy and threat, a distorted father-lover figure that returns Connie’s desire in the most terrifying, literal form. He doesn’t just mirror her performance – he completes it. In this way, Arnold Friend is not an aberration, but the dark consequence of a culture that teaches girls how to be wanted without ever teaching them what it means to be seen.`,
             `Connie’s surrender at the end of the story is not simply a moment of fear – it is a devastating submission to the roles she has been rehearsing all along. As she steps “out to him,” the language of the story turns dreamlike, suggesting a loss not just of control, but of self (Oates 1966). In that moment, she is no longer the girl at the drive-in, nor the daughter sparring with her mother – she becomes what the world has prepared her to be: a silent, compliant object of desire. Through Arnold Friend, Oates shows how seductive myths – of love, freedom, and feminine power – are often traps, laid by a culture that disguises danger as attention and compliance as maturity. The horror of “Where Are You Going, Where Have You Been?” lies not in Arnold’s arrival, but in how easily he fits into the fantasy. The true violence, Oates suggests, is not what Arnold does – it’s what the world has already done to make Connie ready for him. And perhaps worst of all, that same world still dares to ask for sympathy – for the devil.`
           ]
-        }
+        },
+        bookshelf
       ]
     }    
   ]

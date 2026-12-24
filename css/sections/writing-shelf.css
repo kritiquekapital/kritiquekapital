@@ -1,0 +1,206 @@
+/* ── The shelf (writing tab, type "writing-shelf") ───────────────────────────
+   Books laid out like the world cinema cards: a cover standing on a shelf
+   line, with the title, author, year and the pieces that cite it underneath.
+   Title and rule reuse the writing classes. */
+
+.shelf-row {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 1.9rem 1.1rem;
+}
+
+.shelf-book {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+}
+
+/* the cover: shaped a little like a book, spine side squarer */
+.shelf-cover {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 2px 6px 6px 2px;
+  overflow: hidden;
+  background: #07080b;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.shelf-book:hover .shelf-cover,
+.shelf-book:focus-within .shelf-cover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 14px 24px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(var(--accent-rgb), 0.25);
+}
+
+.shelf-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* no cover yet: the title and author on a plain cloth cover with a spine line */
+.shelf-cover-blank {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.6rem 0.7rem 0.9rem;
+  background:
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.35) 0 3px, rgba(0, 0, 0, 0.35) 3px 6px, transparent 6px),
+    linear-gradient(160deg, #161a22, #0b0d12 70%);
+  text-align: left;
+  opacity: 0;
+}
+
+.shelf-cover.is-missing img { display: none; }
+
+.shelf-cover.is-missing .shelf-cover-blank { opacity: 1; }
+
+.shelf-cover-title {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  color: rgba(241, 236, 225, 0.88);
+  overflow-wrap: anywhere;
+}
+
+.shelf-cover-by {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: rgba(241, 236, 225, 0.5);
+}
+
+/* the shelf line under each row of covers: each book's piece reaches across
+   the gap, so a row reads as one shelf */
+.shelf-book-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  margin-top: 0.85rem;
+  padding-top: 0.55rem;
+}
+
+.shelf-book-body::before {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  left: -0.6rem;
+  right: -0.6rem;
+  height: 3px;
+  border-radius: 1px;
+  background: linear-gradient(rgba(245, 247, 251, 0.12), rgba(245, 247, 251, 0.03));
+  pointer-events: none;
+}
+
+.shelf-book-title {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: rgba(245, 247, 251, 0.92);
+}
+
+.shelf-book-meta {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  color: rgba(245, 247, 251, 0.5);
+}
+
+.shelf-book-line {
+  margin: 0.15rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: rgba(245, 247, 251, 0.72);
+}
+
+.shelf-book-cited {
+  margin: 0.3rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.35rem;
+  font-size: 0.66rem;
+}
+
+.shelf-book-cited-label {
+  color: rgba(245, 247, 251, 0.4);
+}
+
+.shelf-book-go {
+  appearance: none;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted rgba(var(--accent-rgb), 0.45);
+  background: transparent;
+  color: rgba(245, 247, 251, 0.75);
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.shelf-book-go:hover,
+.shelf-book-go:focus-visible {
+  outline: none;
+  color: rgb(var(--accent-rgb));
+  border-bottom-color: rgba(var(--accent-rgb), 0.9);
+}
+
+.shelf-book-link {
+  margin-top: 0.2rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: rgba(var(--accent-rgb), 0.8);
+  text-decoration: none;
+}
+
+.shelf-book-link:hover,
+.shelf-book-link:focus-visible {
+  outline: none;
+  color: rgb(var(--accent-rgb));
+}
+
+/* a book that a link or drift landed on lights up briefly */
+.shelf-book.is-found .shelf-cover {
+  animation: shelf-found 1.8s ease;
+}
+
+@keyframes shelf-found {
+  0%   { box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.9), 0 8px 18px rgba(0, 0, 0, 0.45); }
+  100% { box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0), 0 8px 18px rgba(0, 0, 0, 0.45); }
+}
+
+@media (max-width: 640px) {
+  .shelf-row {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 1.6rem 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf-cover { transition: none; }
+  .shelf-book:hover .shelf-cover,
+  .shelf-book:focus-within .shelf-cover { transform: none; }
+  .shelf-book.is-found .shelf-cover { animation: none; box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.8); }
+}

@@ -369,6 +369,11 @@
     order: 1;
   }
 
+  /* projects sit right under the profile (same order, later in the page) */
+  .panel-resume .resume-card-projects {
+    order: 1;
+  }
+
   .panel-resume .resume-card-education {
     order: 2;
   }
@@ -487,4 +492,17 @@
     width: 36px;
     height: 36px;
   }
+}
+
+/* projects: one line each, the name in the card's title weight, the tools faint */
+.panel-resume .resume-project-name {
+  font-weight: 600;
+}
+
+.panel-resume .resume-project-stack {
+  display: inline-block;
+  margin-left: 0.3em;
+  font-size: 0.86em;
+  letter-spacing: 0.02em;
+  color: rgba(245, 247, 251, 0.45);
 }

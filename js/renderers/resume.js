@@ -78,6 +78,32 @@ export function renderResumeWorkCard(module) {
   `;
 }
 
+// projects: one line each, the name opens the project's page in systems
+export function renderResumeProjectsCard(module) {
+  if (!module?.items?.length) return "";
+  return `
+    <section class="resume-card resume-card-projects">
+      <div class="module-inner">
+        <h3 class="module-title">${escapeHTML(module.title ?? "projects")}</h3>
+        <div class="resume-pill-list resume-project-list">
+          ${module.items
+            .map(item => `
+              <div class="resume-pill-item resume-project">
+                <span>
+                  ${item.id
+                    ? `<button type="button" class="resume-link resume-project-name" data-kk-travel="systems/${escapeHTML(item.id)}">${escapeHTML(item.name)}</button>`
+                    : `<strong class="resume-project-name">${escapeHTML(item.name)}</strong>`}
+                  – ${escapeHTML(item.line)}${item.stack ? ` <span class="resume-project-stack">${escapeHTML(item.stack)}</span>` : ""}
+                </span>
+              </div>
+            `)
+            .join("")}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 export function renderResumeEducationCard(module) {
   return `
     <section class="resume-card resume-card-education">
@@ -134,6 +160,8 @@ export function renderResumeListCard(module, className) {
 // ── Panel builder ─────────────────────────────────────────────────────────────
 
 export function buildResumePanel(panel, data, section) {
+  // the projects card is found by its type, so it can sit anywhere in the data
+  const projectsModule = data.modules.find(m => m.type === "resume-projects");
   const [
     introModule,
     workModule,
@@ -142,7 +170,7 @@ export function buildResumePanel(panel, data, section) {
     languagesModule,
     certsAwardsModule,
     interestsModule
-  ] = data.modules;
+  ] = data.modules.filter(m => m !== projectsModule);
 
   panel.innerHTML = `
     <header class="panel-header">
@@ -161,6 +189,8 @@ export function buildResumePanel(panel, data, section) {
         <section class="resume-card resume-card-main">
           ${renderResumeIntroModule(introModule)}
         </section>
+
+        ${renderResumeProjectsCard(projectsModule)}
 
         ${renderResumeSkillsCard(skillsModule)}
 

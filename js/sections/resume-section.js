@@ -16,6 +16,18 @@ export const resumeSection = {
       }
     },
     {
+      // one line per project, so it scans fast; each name opens its page in
+      // systems (the id is the project's id in systems-section.js)
+      type: "resume-projects",
+      title: "projects",
+      items: [
+        { id: "rotation", name: ".oRotation", line: "Spotify listening history modeled as a stock market: artists as tickers, genres as index funds", stack: "DuckDB SQL, JavaScript" },
+        { id: "chandler-simpson-parlay", name: ".oSimpson.sql", line: "Tested whether elite speed turns weak contact into value, using every 2025–26 regular-season pitch", stack: "SQL, Python, Statcast" },
+        { id: "music-library-pipeline", name: ".oPipeline", line: "DJ library tooling that downloads, cleans, tags and sorts tracks to match Serato crates", stack: "Python, PowerShell" },
+        { id: "ideocam-pipeline", name: "ideo.cam Analytics", line: "A SQL analytics stack for a site I designed, coded and host myself", stack: "SQL" }
+      ]
+    },
+    {
       type: "experience",
       title: "experience",
       items: [

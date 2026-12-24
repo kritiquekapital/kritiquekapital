@@ -6,7 +6,7 @@
 // - hold about half a second: you land on a main piece (a writing piece, a film
 //   write-up, a systems project or a creative series)
 // - keep holding past about a second: you land on a deep cut (one Marginalia
-//   take, one design journal, or a small world cinema card)
+//   take, one design journal, a small world cinema card or a book on the shelf)
 // - it favors pieces this visitor hasn't opened yet (it reads the trail)
 // - "drift again" follows a thread from where you landed, or picks a new spot
 //   if that piece has no thread
@@ -36,6 +36,7 @@ const main = [], deep = [];
     (entry.groups ?? []).forEach(group => (group.takes ?? []).forEach(take => {
       if (take?.id) deep.push(`writing/${take.id}`);
     }));
+    (entry.books ?? []).forEach(book => { if (book?.id) deep.push(`writing/${book.id}`); });
     walk(entry.entries);
   });
   (writingSection.modules ?? []).forEach(module => walk(module.entries));

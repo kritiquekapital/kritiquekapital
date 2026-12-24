@@ -650,6 +650,95 @@ function renderPresentationMeta(entry = {}, seriesLabel = "") {
   `;
 }
 
+// ── Shelf entry ───────────────────────────────────────────────────────────────
+
+// type "writing-shelf": books laid out like the world cinema cards, a cover over
+// the title, author and year, with links back to the pieces that cite each one.
+// book: { id, slug, title, by, year, line?, link?, cited: ["writing/<id>"] }
+
+// readable names for writing places ("writing/<essay or take id>"), for the
+// shelf's "cited in" links
+const placeNames = new Map();
+const placeParents = new Map();   // a take's own tab, like "marginalia"
+
+function rememberPlaceNames(entries = []) {
+  const walk = list => (list ?? []).forEach(entry => {
+    if (!entry) return;
+    if (entry.id) placeNames.set(entry.id, entry.fullLabel ?? entry.title ?? entry.label ?? entry.id);
+    (entry.groups ?? []).forEach(group => (group.takes ?? []).forEach(take => {
+      if (!take?.id) return;
+      placeNames.set(take.id, take.title ?? take.works?.[0]?.work ?? take.id);
+      placeParents.set(take.id, entry.label ?? entry.title ?? "");
+    }));
+    walk(entry.entries);
+  });
+  walk(entries);
+}
+
+function renderShelfBook(book = {}, covers = "") {
+  const cover = covers && book.slug ? `${covers}/${book.slug}.jpg` : "";
+  const meta  = [book.by, book.year].filter(Boolean).map(escapeHTML).join(" · ");
+  const cited = (Array.isArray(book.cited) ? book.cited : []).filter(Boolean);
+  return `
+    <li class="shelf-book" ${book.id ? `id="${escapeHTML(book.id)}"` : ""}>
+      <div class="shelf-cover${cover ? "" : " is-missing"}">
+        ${cover ? `<img src="${escapeHTML(cover)}" alt="" loading="lazy" decoding="async" data-shelf-cover>` : ""}
+        <span class="shelf-cover-blank" aria-hidden="true">
+          <span class="shelf-cover-title">${escapeHTML(book.title ?? "")}</span>
+          <span class="shelf-cover-by">${escapeHTML(book.by ?? "")}</span>
+        </span>
+      </div>
+      <div class="shelf-book-body">
+        <p class="shelf-book-title">${escapeHTML(book.title ?? "")}</p>
+        ${meta ? `<p class="shelf-book-meta">${meta}</p>` : ""}
+        ${book.line ? `<p class="shelf-book-line">${escapeHTML(book.line)}</p>` : ""}
+        ${cited.length
+          ? `<p class="shelf-book-cited">
+               <span class="shelf-book-cited-label">in</span>
+               ${cited.map(coord => {
+                 const id = String(coord).split("/").pop();
+                 let name = placeNames.get(id) ?? id.replace(/-/g, " ");
+                 // a take that reads this very book is named by its tab instead
+                 if (name === book.title && placeParents.get(id)) name = placeParents.get(id);
+                 return `<button type="button" class="shelf-book-go" data-kk-travel="${escapeHTML(coord)}" title="${escapeHTML(name)}">${escapeHTML(name)}</button>`;
+               }).join("")}
+             </p>`
+          : ""}
+        ${book.link
+          ? `<a class="shelf-book-link" href="${escapeHTML(book.link)}" target="_blank" rel="noopener noreferrer">read it free ↗</a>`
+          : ""}
+      </div>
+    </li>
+  `;
+}
+
+function renderShelfBody(entry = {}) {
+  const books = Array.isArray(entry.books) ? entry.books : [];
+  return `
+    <div class="writing-body-card writing-shelf">
+      <div class="writing-body-scroll">
+        ${entry.title ? `<h2 class="writing-body-title">${escapeHTML(entry.title)}</h2>` : ""}
+        ${entry.dek ? `<p class="writing-body-dek">${escapeHTML(entry.dek)}</p>` : ""}
+        <div class="writing-body-rule"></div>
+        <ol class="shelf-row">
+          ${books.map(book => renderShelfBook(book, entry.covers)).join("")}
+        </ol>
+        ${renderWritingEndCard(entry)}
+      </div>
+    </div>
+  `;
+}
+
+// a cover that isn't uploaded yet shows the title on a blank cover instead
+if (typeof document !== "undefined") {
+  document.addEventListener("error", event => {
+    const img = event.target;
+    if (img instanceof HTMLImageElement && img.hasAttribute("data-shelf-cover")) {
+      img.closest(".shelf-cover")?.classList.add("is-missing");
+    }
+  }, true);
+}
+
 // ── Stage (branches on entry type) ───────────────────────────────────────────
 
 function renderWritingStage(entry = {}, seriesLabel = "") {
@@ -658,6 +747,15 @@ function renderWritingStage(entry = {}, seriesLabel = "") {
       <div class="writing-stage writing-stage--presentation">
         ${renderPresentationBody(entry)}
         ${renderPresentationMeta(entry, seriesLabel)}
+      </div>
+    `;
+  }
+
+  if (entry.type === "writing-shelf") {
+    return `
+      <div class="writing-stage writing-stage--shelf">
+        ${renderShelfBody(entry)}
+        ${renderWritingMeta(entry, seriesLabel)}
       </div>
     `;
   }
@@ -1329,7 +1427,8 @@ const attachTabListeners = () => {
       const id = event.detail?.id;
       if (!id) return;
       let found = null, take = null;
-      const hasTake = piece => (piece?.groups ?? []).some(group => (group.takes ?? []).some(t => t.id === id));
+      const hasTake = piece => (piece?.groups ?? []).some(group => (group.takes ?? []).some(t => t.id === id))
+        || (piece?.books ?? []).some(book => book.id === id);   // a book on the shelf
       entries.forEach((entry, i) => {
         if (entry.id === id) found = [i, 0];
         else if (!found && hasTake(entry)) { found = [i, 0]; take = id; }
@@ -1341,9 +1440,9 @@ const attachTabListeners = () => {
       if (!found) return;
       renderEntry(...found); // also brings the opened tab into view
 
-      // one take (a marginalia take, a journal): scroll to it and light it up
+      // one take (a marginalia take, a journal) or a book: scroll to it and light it up
       if (take) requestAnimationFrame(() => {
-        const target = stageShell.querySelector(`.take[id="${CSS.escape(take)}"]`);
+        const target = stageShell.querySelector(`.take[id="${CSS.escape(take)}"], .shelf-book[id="${CSS.escape(take)}"]`);
         if (!target) return;
         const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
         const scroller = stageShell.querySelector(".writing-body-scroll");
@@ -1369,6 +1468,7 @@ export function renderWritingFeatureModule(module) {
   const entries = Array.isArray(module.entries) && module.entries.length
     ? module.entries
     : [];
+  rememberPlaceNames(entries);
 
   queueMicrotask(() => bindWritingTabs(document));
 
