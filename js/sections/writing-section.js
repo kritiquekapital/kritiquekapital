@@ -272,7 +272,7 @@ export const writingSection = {
         {
           id: "seeds-of-uprising-essay",
           label: "i.",
-          fullLabel: "preface – seeds of rebellion, sown over centuries",
+          fullLabel: "seeds of rebellion, sown over centuries",
           eyebrow: "russian history",
           title: "Семена восстания, посеянные веками",
           dek: "On how serfdom, half-kept reforms, and a rigged Duma wore out three centuries of Romanov rule before any party could claim the credit.",
@@ -340,6 +340,33 @@ export const writingSection = {
           subject: "The Bolsheviks, the soviets, and vanguardism from the 1903 split to Lenin’s death",
           year: "2026",
           tags: ["history", "russian revolution", "bolsheviks", "soviets", "kronstadt", "vanguardism"],
+          companion: {
+            title: "Яблочко (Little Apple)",
+            by: "sailors’ song of the civil war",
+            why: "The song the Red sailors danced to in the civil war, Kronstadt’s among them. It was dance music for the men who took up all power to the soviets, twice.",
+            src: "https://www.youtube.com/embed/c1quLek9vCA",
+            aspectRatio: "16 / 9",
+
+            cue: [
+              {
+                paragraph: 13,
+                title: "Интернационал (The Internationale)",
+                by: "Russian version",
+                why: "Written in Paris after the Commune fell, and the Soviet anthem until 1944. It comes in as the soviets lose their say, and the party keeps singing it.",
+                src: "https://www.youtube.com/embed/t8EMx7Y16Vo",
+                aspectRatio: "16 / 9"
+              },
+              {
+                paragraph: 20,
+                title: "Symphony No. 12, IV. Dawn of Humanity",
+                by: "Dmitri Shostakovich",
+                year: "1961",
+                why: "Dedicated to Lenin’s memory and titled The Year 1917. Its last movement promises a dawn, and it comes in as the party hands the staff to Stalin.",
+                src: "https://www.youtube.com/embed/cnH0kmb54XI",
+                aspectRatio: "16 / 9"
+              }
+            ]
+          },
           note: "Part I of a series on the Russian revolutionary tradition, tracing how the slogan “all power to the soviets” became the rule of one party, then of one man.",
           sources: [
             { text: "“Arsenal.” Dovzhenko Centre." },
