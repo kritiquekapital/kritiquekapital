@@ -1,3 +1,5 @@
+import { bookshelf } from "./bookshelf.js";
+
 // ── Integrated Media Design capstone: Neighbors In Need ──────────────────────
 // The year-long nonprofit group redesign from Integrated Media Design, shown as its
 // own tab under business. slides: the deck (slide 17, the elevator animation, and
@@ -63,6 +65,9 @@ const imdaCapstone = {
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-34.png", alt: "Works Cited" }
   ]
 };
+
+// ── The shelf ─────────────────────────────────────────────────────────────────
+// Its list lives in js/sections/bookshelf.js: books, textbooks and readings.
 
 export const writingSection = {
   title: "writing",
@@ -924,215 +929,6 @@ export const writingSection = {
           ]
         },
         {
-          label: "Visual Design Theory",   // tab name, rename freely
-          type: "writing-series",
-          entries: [
-            {
-              id: "vdt-surrealism-nus",
-              label: "i.",
-              fullLabel: "surrealism",             // placeholder tab name
-              type: "writing-takes",
-              eyebrow: "visual design theory",
-              title: "Surrealism",                // placeholder, shown at the top of the tab
-              author: ".oCam",
-              form: "journal",
-              subject: "Samir Rafi‘, Nus (Nudes), 1945, read element by element",
-              year: "2026",
-              tags: ["design", "surrealism", "samir rafi", "egyptian art", "painting"],
-              note: "Written for Visual Design Theory, 2026.",
-              groups: [
-                {
-                  label: "",
-                  takes: [
-                      {
-                        id: "vdt-nus-line",
-                        era: "line",
-                        title: "How did the artist use the element of line in the piece?",
-                        works: [{ work: "Nus (Nudes)", by: "Samir Rafi‘", form: "oil on canvas", year: "1945" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/samir-rafi-nus.webp", alt: "Nus (Nudes) by Samir Rafi‘", caption: "Samir Rafi‘, Nus (Nudes), 1945", after: 0 },
-                        body: [
-                          `Samir uses line to create a persistent directional conflict that keeps the composition visually restless. The dominant lines of the central figure’s cascading hair pull the eye sharply downward, a heavy, gravitational force that anchors the foreground. But the bare, skeletal tree in the mid ground stabilizes this to a degree – but not fully. Then the water, flowing hills, and brushed sky all create a sense of encircling unease – the landscape itself in motion, wrapping the chaos in something equally unsettled. Even the figures all surrounding the center nest all twist, raise, and generate and amplify the tension outward, so that no edge of the canvas offers stillness or resolution.`
-                        ]
-                      },
-                      {
-                        id: "vdt-nus-shape",
-                        era: "shape",
-                        title: "How is shape used?",
-                        body: [
-                          `Samir's use of shape hinges on a tension between the familiar and the grotesque. Every form is technically organic – bodies, hair, roots, water – shapes drawn from the natural world. But pushed just far enough that recognition curdles into unease. Limbs are too long, figures merge where they shouldn't, masses grow too dense. The shapes borrow the language of nature and then distort it, making the composition feel less like fantasy and more like something corrupted – almost right, which is far more unsettling than anything fully foreign could be.`
-                        ]
-                      },
-                      {
-                        id: "vdt-nus-space",
-                        era: "space",
-                        title: "How is space used?",
-                        body: [
-                          `Space in the composition mirrors that same unease. The foreground is claustrophobic with all it’s forms all compressed into the same plane with almost no room to exist separately. But the background opens into a calm, flat landscape that feels like a different world entirely. The contrast doesn't offer relief so much as it deepens the entrapment – order and openness exist, just unreachably far away. Space here isn't neutral; it's used to make the foreground feel suffocating by reminding you that stillness is possible. Just not here.`,
-                          `Through shape and space, Samir constructs a world that feels perpetually wrong; restless, corrupted, and inescapable.`
-                        ]
-                      },
-                      {
-                        id: "vdt-nus-emphasis",
-                        era: "emphasis",
-                        title: "Did the artist emphasize anything?",
-                        body: [
-                          `Yes. The central figure is the undeniable focal point. The sheer mass of the cascading auburn hair dominates the composition by scale alone, positioned dead center and occupying more visual real estate than anything else. The warm, saturated orange-red of the hair pops against the cooler, darker tones of the water, sky, and surrounding figures, creating a color contrast that pulls the eye there first and holds it. Everything else – the background figures, the trees, the sky – reads as secondary, all existing to serve the center, framing and amplifying it rather than competing with it.`
-                        ]
-                      },
-                      {
-                        id: "vdt-nus-repetition",
-                        era: "repetition",
-                        title: "Is there repetition, pattern or rhythm in the piece?",
-                        body: [
-                          `The repetition of grasping, upward-reaching forms reinforces the directional conflict already established through line – the same desperate gesture echoed in limbs, roots, and branches keeps tension from feeling isolated to any one area. The recurring organic line and dark-light-dark rhythm front to back mirror both the grotesque familiarity of the shapes and the spatial compression of the foreground – the same corrupted language operating at every level. When something unsettling appears once, it reads as a detail. But when it repeats across line, shape, space, and gesture, it stops being a moment and becomes the entire atmosphere. Repetition is used to ensure the viewer can't find a neutral corner to stand in. The wrongness just the central figure – it's the roots, the sky, the distant figures, the rhythm of light and dark. It is the whole world of the painting.`
-                        ]
-                      },
-                      {
-                        id: "vdt-nus-surrealism",
-                        era: "surrealism",
-                        title: "What aspects of Surrealism are shown in the piece?",
-                        body: [
-                          `The piece operates squarely within Surrealist logic – not Surrealism as aesthetic, but as worldview. The imagery feels pulled from somewhere subconscious rather than consciously designed; horns, cascading hair, grasping figures, dead water, bodies that won't stay separate from the landscape. These are archetypal rather than invented, drawing on the Freudian idea that the subconscious speaks in symbols the conscious mind didn't choose. The scene follows dream logic – internally consistent, emotionally coherent, but resistant to rational explanation. And the uncanny runs through every formal decision: forms familiar enough to recognize, distorted just enough to feel wrong. Surrealism's central move is collapsing the boundary between the known and the threatening, and Samir does exactly that – not through shock or abstraction, but through quiet corruption of the natural world until it no longer feels safe to inhabit.`
-                        ]
-                      },
-                      {
-                        id: "vdt-nus-meaning",
-                        era: "meaning",
-                        title: "What is the content or meaning of the piece in your opinion?",
-                        body: [
-                          `The painting reads as a vision of a world mid-collapse. Life and death not as opposites but tangled in the same moment. The background makes this explicit: figures fighting, bodies laid out, a cannon, a landscape simultaneously fertile and decaying. The central figure is neither fully alive nor fully dead – ancient, overwhelming, something that predates the violence and will outlast it. The war isn't the subject so much as the context – less about the event of violence and more about what a world looks like after it becomes normal, when the living and the dead share the same plane and the landscape has absorbed the trauma. The title, Nudes, carries this further – stripped of clothing, of culture, of identity, what remains isn't humanity in any dignified sense but something more primitive and exposed. Forms that twist and grasp without will or individuality, reduced to bare existence. And yet in the lower corner, almost hidden, the owl sits as the only patch of living green in the entire composition. Everything else uses Surrealism to distort and unnerve. This corner it is the one detail that suggests something persists, that life continues beyond the collapse surrounding it.`
-                        ]
-                      }
-                  ]
-                }
-              ]
-            },
-            {
-              id: "vdt-balance",
-              label: "ii.",
-              fullLabel: "balance",             // placeholder tab name
-              type: "writing-takes",
-              eyebrow: "visual design theory",
-              title: "Balance",                // placeholder, shown at the top of the tab
-              author: ".oCam",
-              form: "journal",
-              subject: "Symmetrical, radial and asymmetrical balance in three works",
-              year: "2026",
-              tags: ["design", "balance", "symmetry", "photography", "sugimoto", "moholy-nagy"],
-              note: "Written for Visual Design Theory, 2026. My own symmetry photographs are in creative, under class work.",
-              groups: [
-                {
-                  label: "",
-                  takes: [
-                      {
-                        id: "vdt-balance-symmetrical",
-                        era: "symmetrical",
-                        works: [{ work: "Ionian Sea, Santa Cesarea I", by: "Hiroshi Sugimoto", form: "photograph, gelatin silver print", year: "1990" }],
-                        figure: { src: "https://sammlung.staedelmuseum.de/images/102706/hiroshi-sugimoto-ionian-sea-santa-cesarea-i-dzf14--thumb-xl.jpg", alt: "Ionian Sea, Santa Cesarea I by Hiroshi Sugimoto", caption: "Hiroshi Sugimoto, Ionian Sea, Santa Cesarea I, 1990", after: 0 },
-                        body: [
-                          `Sugimoto divides the frame with the ocean and sky perfectly along the horizon, creating a symmetrical balance between the two halves. By removing color and reducing the scene to tonal differences, the photograph emphasizes the natural equilibrium between sea and sky.`
-                        ]
-                      },
-                      {
-                        id: "vdt-balance-radial",
-                        era: "radial",
-                        works: [{ work: "Pentagon", by: "Monir Shahroudy Farmanfarmaian", form: "mirror, glass, paint, glitter, wood, plastic laminate, white Plexiglass, tile adhesive", year: "2011" }],
-                        figure: { src: "https://pbs.twimg.com/media/D42X-uNXkAAGMJx?format=jpg&name=large", alt: "Pentagon by Monir Shahroudy Farmanfarmaian", caption: "Monir Shahroudy Farmanfarmaian, Pentagon, 2011", after: 0 },
-                        body: [
-                          `Monir creates a dazzling geometric pattern that radiates outward from a central point. The mirrored panels and angular shapes direct the viewer’s eye toward the center while expanding outward, reinforcing the radial structure of the composition, a visual approach frequently seen in traditional Islamic geometric art.`
-                        ]
-                      },
-                      {
-                        id: "vdt-balance-asymmetrical",
-                        era: "asymmetrical",
-                        works: [{ work: "Untitled", by: "László Moholy-Nagy", form: "photograph, photogram, vintage gelatin silver print", year: "1939" }],
-                        figure: { src: "https://www.moma.org/media/W1siZiIsIjUxNzA1OCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=4fe224aea6b56acf", alt: "Untitled by László Moholy-Nagy", caption: "László Moholy-Nagy, Untitled, 1939", after: 0 },
-                        body: [
-                          `Moholy-Nagy layers many shapes and lines into the composition, creating an image that resembles an abstract painting. Although the elements are not symmetrical, the arrangement of light and dark forms creates a sense of balance through contrast and visual weight.`
-                        ]
-                      }
-                  ]
-                }
-              ]
-            },
-            {
-              id: "vdt-contrast",
-              label: "iii.",
-              fullLabel: "contrast",             // placeholder tab name
-              type: "writing-takes",
-              eyebrow: "visual design theory",
-              title: "Contrast",                // placeholder, shown at the top of the tab
-              author: ".oCam",
-              form: "journal",
-              subject: "Six kinds of contrast, each in one work",
-              year: "2026",
-              tags: ["design", "contrast", "picasso", "degas", "photography", "printmaking"],
-              note: "Written for Visual Design Theory, 2026. My own contrast pieces are in creative, in failure to hold.",
-              groups: [
-                {
-                  label: "",
-                  takes: [
-                      {
-                        id: "vdt-contrast-color",
-                        era: "color",
-                        works: [{ work: "Bacchanal with Black Bull", by: "Pablo Picasso", form: "color linocut", year: "1959" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/picasso-bacchanal-black-bull.webp", alt: "Bacchanal with Black Bull by Pablo Picasso", caption: "Pablo Picasso, Bacchanal with Black Bull, 1959", after: 0 },
-                        body: [
-                          `This artwork demonstrates contrast in color through a palette so reduced it reads as almost childlike – until the deliberate exceptions surface. One figure's color schema is entirely inverted from the others, the pond stops where logic would continue it, a single loop breaks the cloud. The simplicity is a framework for precision, and the small choices carry more weight for how little surrounds them.`
-                        ]
-                      },
-                      {
-                        id: "vdt-contrast-value",
-                        era: "value",
-                        works: [{ work: "Chair in Janacek's House", by: "Josef Sudek", form: "photograph, gelatin silver print", year: "1948" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/sudek-chair-janaceks-house.webp", alt: "Chair in Janacek's House by Josef Sudek", caption: "Josef Sudek, Chair in Janacek's House, 1948", after: 0 },
-                        body: [
-                          `This photograph demonstrates contrast in value through entirely natural light – sunlight through a lace curtain layering shadow and texture across the interior, from the brightest window passages to the deepest recesses of the room. Nothing is constructed; the value range arrives on its own.`
-                        ]
-                      },
-                      {
-                        id: "vdt-contrast-size",
-                        era: "size",
-                        works: [{ work: "Battleship Potemkin", by: "Anton Lavinsky", form: "lithograph poster", year: "1925" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/lavinsky-battleship-potemkin.webp", alt: "Battleship Potemkin by Anton Lavinsky", caption: "Anton Lavinsky, Battleship Potemkin, 1925", after: 0 },
-                        body: [
-                          `This classic Soviet Poster demonstrates contrast in size through the exaggerated scale of the battleship compared to the much smaller human figures. The large ship dominates the composition, emphasizing its power and importance in a way that reflects the visual language of Soviet propaganda.`
-                        ]
-                      },
-                      {
-                        id: "vdt-contrast-space",
-                        era: "space",
-                        works: [{ work: "The Ballet Master", by: "Edgar Degas", form: "monotype in black ink heightened and corrected with white chalk or wash on laid paper", year: "1876" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/degas-ballet-master.webp", alt: "The Ballet Master by Edgar Degas", caption: "Edgar Degas, The Ballet Master, 1876", after: 0 },
-                        body: [
-                          `This artwork demonstrates contrast in space through the tension between what is rendered and what is withheld. The dark background doesn't recede – it participates, leaving enough of the figures for the eye to complete them. Where intricate detail would close the image down, the negative space opens it, generating expressiveness that precision rarely achieves.`
-                        ]
-                      },
-                      {
-                        id: "vdt-contrast-subject-matter",
-                        era: "subject matter",
-                        works: [{ work: "Elixir", by: "Yousuf Karsh", form: "photograph, gelatin silver print", year: "1938" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/karsh-elixir.webp", alt: "Elixir by Yousuf Karsh", caption: "Yousuf Karsh, Elixir, 1938", after: 0 },
-                        body: [
-                          `This photograph demonstrates contrast in subject matter through the pairing of human figures and a glass vessel that would not naturally coexist. It contrasts the animate with the inanimate, yet photography grants both equal presence and credibility. The result feels closer to animation or movie magic than documentation, as though the medium is being used against its own nature.`
-                        ]
-                      },
-                      {
-                        id: "vdt-contrast-2d-vs-3d",
-                        era: "2D vs 3D",
-                        works: [{ work: "Trompe-l'Oeil Still Life with a Flower Garland and a Curtain", by: "Adriaen van der Spelt", form: "oil on panel", year: "1658" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/van-der-spelt-trompe-loeil.webp", alt: "Trompe-l'Oeil Still Life with a Flower Garland and a Curtain by Adriaen van der Spelt", caption: "Adriaen van der Spelt, Trompe-l'Oeil Still Life with a Flower Garland and a Curtain, 1658", after: 0 },
-                        body: [
-                          `This painting demonstrates contrast between two and three dimensions through a curtain that appears to hang in front of it. The rod, the fabric weight, the satin sheen – all rendered flat, yet convincing enough to reach for. What looks like a window into three-dimensional space is pretending to have depth, and the curtain meant to reveal it is no more real than what it hides.`
-                        ]
-                      }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
           label: "Integrated Media Design",   // group name, rename freely
           aim: "design is never neutral",     // placeholder kicker line (from Journal 3), swap freely
           type: "writing-series",
@@ -1632,7 +1428,8 @@ export const writingSection = {
             `Arnold Friend is not merely a man – he is a symbol made flesh: the devil, the patriarch, and the seductive lie of culture all rolled into one. Loosely based on Charles Schmid, the “Pied Piper of Tucson,” a serial killer who lured teenage girls with charisma, music, and a carefully crafted image, Arnold is Oates’s answer to the question: what happens when cultural fantasy turns predatory? Like Schmid, Arnold fits himself to the scripture of coolness to disarm – he shows up in a gold convertible, mimics the slang of teenage boys, and speaks in half-lyrics: “‘I’m your lover. You don’t know what that is but you will’” (Oates 1966). His entire aesthetic – “tight faded jeans stuffed into black, scuffed boots, a belt that pulled his waist in... and a white pull-over shirt that was a little soiled and showed the hard small muscles of his arms and shoulders” (Oates 1966) – feels pulled straight from rock’n’roll posters and teen magazines, as Connie notes, “which was the way all of them dressed” (Oates 1966). But the illusion soon fractures. His boots are stuffed: “Evidently his feet did not go all the way down” (Oates 1966). His knowledge of Connie is impossibly specific, almost omniscient. In these details, Arnold echoes not only folkloric images of the devil, but the version embedded in American pop culture – where music and masculinity blur into something dangerous. In songs like Elvis Presley’s “Devil in Disguise” (1963), the line between lover and predator collapses: “You look like an angel... but I got wise.” Arnold is that lyric made literal – sweet-talking, alluring, and deadly. Freud’s influence lingers as well: Arnold functions as both fantasy and threat, a distorted father-lover figure that returns Connie’s desire in the most terrifying, literal form. He doesn’t just mirror her performance – he completes it. In this way, Arnold Friend is not an aberration, but the dark consequence of a culture that teaches girls how to be wanted without ever teaching them what it means to be seen.`,
             `Connie’s surrender at the end of the story is not simply a moment of fear – it is a devastating submission to the roles she has been rehearsing all along. As she steps “out to him,” the language of the story turns dreamlike, suggesting a loss not just of control, but of self (Oates 1966). In that moment, she is no longer the girl at the drive-in, nor the daughter sparring with her mother – she becomes what the world has prepared her to be: a silent, compliant object of desire. Through Arnold Friend, Oates shows how seductive myths – of love, freedom, and feminine power – are often traps, laid by a culture that disguises danger as attention and compliance as maturity. The horror of “Where Are You Going, Where Have You Been?” lies not in Arnold’s arrival, but in how easily he fits into the fantasy. The true violence, Oates suggests, is not what Arnold does – it’s what the world has already done to make Connie ready for him. And perhaps worst of all, that same world still dares to ask for sympathy – for the devil.`
           ]
-        }
+        },
+        bookshelf
       ]
     }    
   ]
