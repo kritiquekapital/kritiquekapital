@@ -490,7 +490,7 @@ export const creativeSection = {
         }, 
         {
             id: "poems",
-            label: "poems",
+            label: "poem chompsky",
             layout: "scroll",
             pageRatio: "8.5 / 11",
             cover: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-01.webp",
@@ -523,9 +523,9 @@ export const creativeSection = {
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-03.webp",
-              alt: "poem 03, poem page by .oCam: a classical painting of a woman holding back Cupid and his arrow",
+              alt: "wrapped in azul, poem page by .oCam: a classical painting of a woman holding back Cupid and his arrow",
               artist: ".oCam",
-              pieceTitle: "poem 03",
+              pieceTitle: "wrapped in azul",
               size: "8.5 in x 11 in",
               medium: "poem",
               year: "2025",
@@ -562,9 +562,9 @@ export const creativeSection = {
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/poems/poem-06.webp",
-              alt: "poem 06, poem page by .oCam: cartoon birds in jester hats, a police car, a motorcycle, a bee on books, and a stick figure at a school desk among flowers",
+              alt: "oh, no!!, poem page by .oCam: cartoon birds in jester hats, a police car, a motorcycle, a bee on books, and a stick figure at a school desk among flowers",
               artist: ".oCam",
-              pieceTitle: "poem 06",
+              pieceTitle: "oh, no!!",
               size: "8.5 in x 11 in",
               medium: "poem",
               year: "2025",
