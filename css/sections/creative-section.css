@@ -723,8 +723,12 @@
   /* the page's small copy (set in slideshow.js) shows here until the full one loads */
   background-size: cover;
   background-position: center;
-  /* each page is drawn whole on its own layer, so a phone doesn't leave the pages
-     outside the middle of the screen half drawn and dark while it scrolls */
+}
+
+/* each page and its info are drawn whole on one layer of their own, so a phone
+   doesn't leave pages away from the middle of the screen half drawn and dark
+   while it scrolls (a layer on the picture alone hid the info on iPhones) */
+.slideshow-page {
   transform: translateZ(0);
   backface-visibility: hidden;
 }
@@ -790,16 +794,50 @@
 }
 
 /* wide screens: the pages step left, right, left, right, each one starting
-   beside the lower part of the page before it */
+   beside the lower part of the page before it. Each page's info sits beside
+   its top, on the inner side: right of a left page, left of a right page.
+   A page is sized so the whole of it fits on screen, and narrow enough that
+   its info never runs into the page across from it (cqw = the column's width). */
 @media (min-width: 1100px) {
   .slideshow-module.is-pages-layout .slideshow-pages {
-    --page-w: min(44%, 720px, calc((100vh - 170px) * 8.5 / 11));
+    --info-w: 200px;
+    --page-w: min(720px, calc((100vh - 210px) * 8.5 / 11), calc((88cqw - var(--info-w) - 1.5rem) / 2));
+    container-type: inline-size;
     padding-inline: 1.5rem;
   }
-  .slideshow-module.is-pages-layout .slideshow-page { width: var(--page-w); }
-  .slideshow-module.is-pages-layout .slideshow-page:nth-child(odd) { justify-self: start; margin-left: 4%; }
-  .slideshow-module.is-pages-layout .slideshow-page:nth-child(even) { justify-self: end; margin-right: 4%; }
+  .slideshow-module.is-pages-layout .slideshow-page {
+    display: grid;
+    grid-template-columns: var(--page-w) var(--info-w);
+    column-gap: 1.5rem;
+    align-items: start;
+    width: auto;
+  }
+  .slideshow-module.is-pages-layout .slideshow-page:nth-child(odd) { justify-self: start; margin-left: 2cqw; }
+  .slideshow-module.is-pages-layout .slideshow-page:nth-child(even) {
+    justify-self: end;
+    margin-right: 2cqw;
+    grid-template-columns: var(--info-w) var(--page-w);
+  }
   .slideshow-module.is-pages-layout .slideshow-page + .slideshow-page { margin-top: calc(var(--page-w) * -0.7); }
+
+  .slideshow-module.is-pages-layout .slideshow-page img.slideshow-media { grid-column: 1; grid-row: 1; }
+  .slideshow-module.is-pages-layout .slideshow-page:nth-child(even) img.slideshow-media { grid-column: 2; }
+
+  /* beside the page the info is one stack: title, line, date, then the count */
+  .slideshow-module.is-pages-layout .slideshow-page-caption {
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.2rem 0 0;
+  }
+  .slideshow-module.is-pages-layout .slideshow-page:nth-child(odd) .slideshow-page-caption { grid-column: 2; }
+  .slideshow-module.is-pages-layout .slideshow-page:nth-child(even) .slideshow-page-caption {
+    grid-column: 1;
+    align-items: flex-end;
+    text-align: right;
+  }
+  .slideshow-module.is-pages-layout .slideshow-page-count { order: 4; margin-top: 0.4rem; }
 }
 
 @media (max-width: 760px) {
