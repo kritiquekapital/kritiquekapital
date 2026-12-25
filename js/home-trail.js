@@ -1,28 +1,25 @@
-// ── Home trail: the walk drawn around the wheel, on phones ─────────────────
-// On a phone the wheel leaves empty space above and below it. Here the
-// visitor's own trail fills it, drawn in the season the site is showing
-// (js/sky.js trailSVG: winter sky, autumn web, spring grow, summer pulse).
+// ── Home trail: the walk drawn around the wheel ─────────────────────────────
+// The wheel leaves empty space around it: above and below on a phone, left
+// and right on a computer. Here the visitor's own trail fills it, drawn in
+// the season the site is showing (js/sky.js trailSVG: winter sky, autumn web,
+// spring grow, summer pulse).
 // Tapping the photo changes the season (js/radial.js, js/season.js), and the
 // drawing changes with it.
 //
-// Pieces keep their order around the circle (spreadAngleOf), not bunched into
-// their slices like the wheel's ticks, gathered into the space above and
-// below the wheel so nothing is squeezed against the sides of the screen.
-// Lines and rings that reach past the sides just run off the screen.
+// It is the same walk the sky page and sky.kk draw around the full circle,
+// folded into the free space (see draw() below), so nothing is squeezed.
 //
-// One line sits under the wheel: "hold to drift" until the visitor has opened
-// something, then "back to <the last piece>", which travels there the same way
+// On phones, one line sits under the wheel: "hold to drift" until the
+// visitor has opened something, then "back to <the last piece>", which travels there the same way
 // a link does (the camera moves; it counts as a pick on the trail).
 // Before anything is on the trail (a first visit, or after "clear trail")
 // nothing is drawn: the trail only comes in once a piece is logged.
-//
-// Desktop is unchanged: none of this shows above 760px wide.
+// The line is phones only (css/coordinates.css).
 
 import { trailSVG, seasonFrom } from "./sky.js";
 import { travelTo, nameOf }     from "./coordinates.js";
 
 const SVG = "http://www.w3.org/2000/svg";
-const phone = matchMedia("(max-width: 760px)");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
 const camera = document.getElementById("spaceCamera");
@@ -53,7 +50,6 @@ function seasonNow() {
 
 function draw() {
   if (!svg) return;
-  if (!phone.matches) { svg.replaceChildren(); drawn = ""; return; }
 
   const W = window.innerWidth, H = window.innerHeight;
   const wheel = radial.getBoundingClientRect().width / 2;
@@ -63,7 +59,7 @@ function draw() {
     if (!drawn) return;
     drawn = "";
     const old = [...svg.querySelectorAll(".home-trail-layer:not(.is-leaving)")];
-    if (reduce.matches) { svg.replaceChildren(); return; }
+    if (reduce.matches) { old.forEach(g => g.remove()); return; }
     old.forEach(g => { g.classList.add("is-leaving"); setTimeout(() => g.remove(), 600); });
     return;
   }
@@ -77,26 +73,37 @@ function draw() {
   svg.setAttribute("width", W);
   svg.setAttribute("height", H);
 
+  // The same walk as on the sky page, folded: each half of the circle gathers
+  // into a fan on its own side of the wheel, where the screen has room. A tall
+  // screen (a phone) gets fans above and below; a wide one gets them left and
+  // right. The circle reaches into that room, its other sides run off the
+  // screen, and the fans are narrow enough that every piece stays on screen.
+  const sideways = W > H;
+  const long = sideways ? W / 2 - 30 : H / 2 - 48;    // reach into the free space
+  const short = sideways ? H / 2 - 30 : W / 2 - 18;   // how far a piece may sit to the side
+  const outer = Math.max(long, short, wheel + 40);
+  const fan = Math.max(22, Math.min(50, Math.asin(Math.min(1, short / outer)) * 180 / Math.PI));
+
   const motion = !reduce.matches;
-  // a circle reaching into the empty space above and below the wheel; its sides
-  // run off the screen, so the pieces gather in two fans, above and below,
-  // narrow enough that every piece stays on screen
-  const outer = Math.max(W / 2 - 14, H / 2 - 48);
-  const fan = Math.max(22, Math.min(50, Math.asin(Math.min(1, (W / 2 - 18) / outer)) * 180 / Math.PI));
   const markup = trailSVG(walk.trail, {
     season,
     cx: 0,
     cy: 0,
     inner: wheel + 8,              // starts just outside the wheel
     outer,
-    unit: Math.min(1.1, Math.max(0.82, W / 390)),
+    unit: Math.min(1.1, Math.max(0.82, Math.min(W, H) / 390)),
     fan,
+    sideways,
     straight: true,                // winter's lines run straight (behind the wheel)
     motion
   });
 
+  // the wheel is see-through, so the drawing leaves its circle empty
+  svg.querySelector("#kkHomeTrailHole")?.setAttribute("r", (wheel + 1).toFixed(1));
+
   const layer = document.createElementNS(SVG, "g");
   layer.setAttribute("class", "home-trail-layer");
+  layer.setAttribute("mask", "url(#kkHomeTrailMask)");
   layer.innerHTML = markup;
 
   // the old drawing fades out as the new one fades in (no fade with reduced motion)
@@ -110,7 +117,8 @@ function draw() {
       setTimeout(() => g.remove(), 600);
     });
   } else {
-    svg.replaceChildren(layer);
+    old.forEach(g => g.remove());
+    svg.append(layer);
   }
 }
 
@@ -146,6 +154,8 @@ function writeLine() {
 
 if (svg && under) {
   svg.setAttribute("class", "home-trail");
+  svg.innerHTML = `<defs><mask id="kkHomeTrailMask" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="10000" height="10000">`
+    + `<rect x="-5000" y="-5000" width="10000" height="10000" fill="#fff"/><circle id="kkHomeTrailHole" cx="0" cy="0" r="0" fill="#000"/></mask></defs>`;
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
   camera.insertBefore(svg, radial);   // behind the wheel
@@ -172,7 +182,6 @@ if (svg && under) {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(draw, 150);
   });
-  phone.addEventListener?.("change", draw);
   reduce.addEventListener?.("change", draw);
 
   // the wheel's size comes from CSS, which can settle a moment after load

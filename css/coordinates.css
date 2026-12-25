@@ -519,46 +519,38 @@ body:has(.section-panel.is-active) .trail-tools {
   .trail-tick { transition: none; }
 }
 
-/* Phones: the trail drawn around the wheel, in the season's look, and one
-   line under the wheel ("hold to drift", then "back to <last piece>").
-   js/home-trail.js. Desktop never shows either. */
-.home-trail,
+/* The trail drawn around the wheel, in the season's look (js/home-trail.js):
+   above and below on phones, left and right on computers. Phones also get
+   one line under the wheel ("hold to drift", then "back to <last piece>"). */
+.home-trail {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;                /* behind the wheel */
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity var(--ease);
+}
+
+body:has(.section-panel.is-active) .home-trail {
+  opacity: 0;
+}
+
+.home-trail-layer {
+  transition: opacity 520ms ease;
+}
+
+.home-trail-layer.is-arriving,
+.home-trail-layer.is-leaving {
+  opacity: 0;
+}
+
 .home-trail-line {
   display: none;
 }
 
 @media (max-width: 760px) {
-  .home-trail {
-    display: block;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 1;              /* behind the wheel */
-    overflow: visible;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    transition: opacity var(--ease);
-  }
-
-  body:has(.section-panel.is-active) .home-trail {
-    opacity: 0;
-  }
-
-  /* the wheel's see-through base made solid (the same color it already
-     shows over the page), so the trail passes behind the wheel, not through it */
-  .home-trail ~ .radial .radial-ring-base {
-    fill: #101115;
-  }
-
-  .home-trail-layer {
-    transition: opacity 520ms ease;
-  }
-
-  .home-trail-layer.is-arriving,
-  .home-trail-layer.is-leaving {
-    opacity: 0;
-  }
-
   .home-trail-line {
     display: flex;
     justify-content: center;

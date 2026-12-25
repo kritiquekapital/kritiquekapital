@@ -334,7 +334,7 @@ function spring(S, P, con, touch, opts, rand) {
     // where the stems meet: halfway between the two pieces (in fans, halfway
     // round the full circle, then folded, so the bloom stays in a fan)
     const a0 = P[i - 1].a0, half = (a0 + turn(a0, P[i].a0) / 2 + 360) % 360;
-    const m = S.pt(opts.fan ? fanned(half, opts.fan) : a + d / 2, 262);
+    const m = S.pt(opts.fan ? opts.fold(half) : a + d / 2, 262);
     const w = Math.hypot(m[0] - S.cx, m[1] - S.cy) || 1;
     const ux = (m[0] - S.cx) / w, uy = (m[1] - S.cy) / w;
     [tips[i - 1], tips[i]].forEach(({ tip: [x, y], dir: [dx, dy] }) => {
@@ -415,17 +415,23 @@ const MOTION_STYLE = `<style>@media (prefers-reduced-motion: no-preference){.kk-
 //   fan      gather the pieces into two fans, above and below, each this many
 //            degrees either side of straight up and down (the phone home page
 //            sets it so every piece fits the screen's width)
+//   sideways with fan: the fans sit left and right instead (wide screens)
 //   straight true to join winter's stars with straight lines only (on the
 //            phone home page a line that crosses the middle passes behind the wheel)
 export function trailSVG(path, options = {}) {
   const season = seasonFrom(options.season);
-  const angleOf = options.fan ? coord => fanned(spreadAngleOf(coord), options.fan) : spreadAngleOf;
+  // fans above and below, or (sideways) left and right; each half of the
+  // circle folds into the fan on its own side
+  const fold = !options.fan ? a => a
+    : options.sideways ? a => (fanned((a + 270) % 360, options.fan) + 90) % 360
+    : a => fanned(a, options.fan);
+  const angleOf = coord => fold(spreadAngleOf(coord));
   const P = (path ?? []).filter(c => ringIndex.has(c)).map(coord => ({ coord, a: angleOf(coord), a0: spreadAngleOf(coord) }));
   const list = P.map(p => p.coord);
   const con = new Set(connectionsIn(list));
   const touch = i => con.has(i) || con.has(i + 1);
   const rand = seeded(`${options.seed ?? list.map(codeOf).join(".")}|${season}`);
-  const body = DRAW[season](stage(options), P, con, touch, { ...options, angleOf }, rand);
+  const body = DRAW[season](stage(options), P, con, touch, { ...options, angleOf, fold }, rand);
   return `<g class="kk-trail kk-trail-${season}" data-season="${season}">${options.motion ? MOTION_STYLE : ""}${body}</g>`;
 }
 
