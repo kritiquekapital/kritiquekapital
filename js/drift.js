@@ -14,7 +14,7 @@
 // Pieces come from the section data, so new ones join the drift by themselves.
 // Music sits behind construction tape, so drift skips it for now.
 
-import { travelTo, nameOf }  from "./coordinates.js";
+import { travelTo, nameOf, samePlace } from "./coordinates.js";
 import { threads }           from "./data/threads.js";
 import { writingSection }    from "./sections/writing-section.js";
 import { filmSection }       from "./sections/film-section.js";
@@ -78,8 +78,9 @@ function threadFrom(coord) {
   const next = [];
   threads.forEach(t => {
     if (!t) return;
-    if (t.a === coord) next.push(t.b);
-    else if (t.b === coord && !t.oneWay) next.push(t.a);
+    // (samePlace: a thread can name a creative series or piece either way)
+    if (samePlace(t.a, coord)) next.push(t.b);
+    else if (samePlace(t.b, coord) && !t.oneWay) next.push(t.a);
   });
   const ok = next.filter(c => !c.startsWith("music/"));
   const fresh = ok.filter(c => !seen.has(c));

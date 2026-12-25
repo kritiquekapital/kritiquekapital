@@ -2,6 +2,9 @@
 // A coordinate is "section/piece", like "writing/turk-in-the-machine-essay",
 // "film/ukraine/ukrainian-trilogy" or "systems/chandler-simpson-parlay".
 // A section alone ("music") just opens that section.
+// Creative goes down to one piece: "creative/failure-to-hold/quandry-11" opens
+// that series on that piece. A series alone ("creative/failure-to-hold") still
+// opens on its first piece, as before.
 //
 // kritiquekapital.com/#writing/turk-in-the-machine-essay loads the wheel first,
 // then the camera travels to the piece. The address bar goes back to plain
@@ -19,6 +22,8 @@ import { writingSection } from "./sections/writing-section.js";
 import { filmSection }    from "./sections/film-section.js";
 import { systemsSection } from "./sections/systems-section.js";
 import { creativeSection } from "./sections/creative-section.js";
+import { getSlideshowState, getSeriesForState, updateSlideshowUI, switchSlideshowSeries }
+  from "./renderers/slideshow.js";
 
 const SITE = "https://kritiquekapital.com/";
 const SECTIONS = ["writing", "film", "systems", "music", "creative", "resume"];
@@ -37,6 +42,64 @@ function parse(coord) {
 }
 
 const panelOf = section => document.querySelector(`.section-panel[data-section="${section}"]`);
+
+// ── Creative: series and the pieces in them ─────────────────────────────────
+// A series is named by the words on its tab ("failure-to-hold"); its id in
+// js/sections/creative-section.js works too ("poems" or "poem-chompsky"), and
+// so does the name of a set inside a tab ("emphasis", from a slide's
+// seriesLabel), which opens that tab on the set's first piece.
+// A piece is named by its title ("quandry-11", "sig-decay-01"). A slide can
+// carry its own `id` to keep its link the same if its title ever changes; two
+// pieces with the same title get -2, -3. A piece's number ("3") works as well.
+
+const creativeSets = [];
+(creativeSection.modules ?? []).forEach(module => (module.series ?? []).forEach(series => {
+  if (!series || typeof series !== "object") return;
+  const used = new Map();
+  const ids = (series.slides ?? []).map((slide, i) => {
+    let id = slug(slide?.id ?? slide?.pieceTitle) || String(i + 1);
+    const n = (used.get(id) ?? 0) + 1;
+    used.set(id, n);
+    if (n > 1) id = `${id}-${n}`;
+    return id;
+  });
+  creativeSets.push({ series, key: slug(series.label) || slug(series.id), ids });
+}));
+
+const setOfSeries = series => creativeSets.find(set => set.series === series || (series?.id && set.series.id === series.id));
+
+// creative/<set>[/<piece>] -> { set, index, coord } (index is null for a series
+// alone); null when the series isn't on the site
+function findCreative([setName, pieceName] = []) {
+  const name = slug(setName);
+  if (!name) return null;
+  let start = null;
+  let set = creativeSets.find(s => s.key === name) ?? creativeSets.find(s => slug(s.series.id) === name);
+  if (!set) {
+    // a set inside a tab, named by its slides' seriesLabel
+    for (const s of creativeSets) {
+      const i = (s.series.slides ?? []).findIndex(slide => slug(slide?.seriesLabel) === name);
+      if (i >= 0) { set = s; start = i; break; }
+    }
+  }
+  if (!set) return null;
+  let index = start;
+  if (pieceName != null && pieceName !== "") {
+    const piece = slug(pieceName);
+    let i = set.ids.indexOf(piece);
+    if (i < 0 && /^\d+$/.test(piece) && Number(piece) >= 1 && Number(piece) <= set.ids.length) i = Number(piece) - 1;
+    if (i < 0) return { set, index, coord: creativeCoord(set, index), missing: true };
+    index = i;
+  }
+  return { set, index, coord: creativeCoord(set, index) };
+}
+
+// the link for a series, or for one piece in it (a series of one piece is
+// just the series)
+function creativeCoord(set, index = null) {
+  if (index == null || set.ids.length < 2) return `creative/${set.key}`;
+  return `creative/${set.key}/${set.ids[index]}`;
+}
 
 // each section knows how to open one of its pieces; unknown ids do nothing,
 // so the reader is left in the section
@@ -64,13 +127,47 @@ const openPiece = {
       ?.dispatchEvent(new CustomEvent("systems:open", { detail: { id } }));
   },
 
-  creative([series]) {
-    if (!series) return;
-    const tab = [...(panelOf("creative")?.querySelectorAll(".slideshow-series-tab") ?? [])]
-      .find(t => slug(t.textContent) === slug(series));
-    tab?.click();
+  creative(rest) {
+    const found = findCreative(rest);
+    if (!found) return;
+    const panel = panelOf("creative");
+    for (const moduleEl of panel?.querySelectorAll(".slideshow-module") ?? []) {
+      const state = getSlideshowState(moduleEl.dataset.slideshowKey);
+      const at = state?.series?.findIndex(s => s === found.set.series || (s?.id && s.id === found.set.series.id)) ?? -1;
+      if (at < 0) continue;
+      // pressing the tab for them, as before (the trail counts it as a pick)
+      const tab = moduleEl.querySelector(`.slideshow-series-tab[data-series-index="${at}"]`);
+      if (tab) tab.click();
+      else switchSlideshowSeries(moduleEl, at);
+      if (found.index != null) showCreativePiece(moduleEl, state, found.index);
+      return;
+    }
   }
 };
+
+// one piece of the open series: the slideshow turns to it, or in a series laid
+// out as pages (the poems) the section glides down to that page
+function showCreativePiece(moduleEl, state, index) {
+  const series = getSeriesForState(state);
+  if (!series?.slides?.[index]) return;
+  if (series.layout !== "pages") {
+    if (state.activeSlideIndex !== index) {
+      state.activeSlideIndex = index;
+      updateSlideshowUI(moduleEl);
+    }
+    return;
+  }
+  const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  // wait for the section to finish arriving, then travel down to the page
+  setTimeout(() => {
+    const page = moduleEl.querySelector(`.slideshow-page img[data-index="${index}"]`)?.closest(".slideshow-page");
+    if (!page) return;
+    if (index > 0) page.scrollIntoView({ block: "start", behavior: smooth });
+    page.classList.remove("is-found");
+    void page.offsetWidth;
+    page.classList.add("is-found");
+  }, 220);
+}
 
 export function travelTo(coord) {
   // a guided route (#route/<name>), the hidden route builder (#route-builder)
@@ -109,8 +206,8 @@ function takeFromAddress() {
 
 // ── Copy link ───────────────────────────────────────────────────────────────
 // A small "copy link" sits on each writing piece (in its side card and at its
-// end), each take, film write-up, film card, creative series and systems
-// project. It copies
+// end), each take, film write-up, film card, creative piece (or poem page)
+// and systems project. It copies
 // kritiquekapital.com/#<coordinate>.
 
 const linkFor = coord => SITE + "#" + coord.split("/").map(encodeURIComponent).join("/");
@@ -225,24 +322,58 @@ function decorate() {
     body.querySelector(":scope > .kk-copy-link")?.classList.add("kk-copy-link--card");
   });
 
-  // creative: the series that's showing, at the bottom of the direction box
-  // (a series laid out as pages, like the poems, hides that box, so there it
-  // sits at the end of the pages instead)
+  // creative: the piece that's showing, at the bottom of the direction box,
+  // with any threads under it. A series laid out as pages (the poems) hides
+  // that box, so there each page carries its own link in its caption, and the
+  // series' link sits at the end of the pages.
   const creative = panelOf("creative");
-  const tab = creative?.querySelector(".slideshow-series-tab.is-active");
-  if (tab) {
-    const coord = `creative/${slug(tab.textContent)}`;
-    const pages = creative.querySelector(".slideshow-pages");
-    const direction = creative.querySelector(".slide-description-module .module-inner");
-    const home = pages ?? direction;
-    if (home && home.querySelector(":scope > .kk-copy-link")?.dataset.kkCopy !== coord) {
-      creative.querySelectorAll(".kk-copy-link--creative").forEach(old => old.remove());
-      const button = copyButton(coord);
-      button.classList.add("kk-copy-link--creative");
-      button.setAttribute("aria-label", "copy a link to this series");
-      home.append(button);
+  creative?.querySelectorAll(".slideshow-module").forEach(moduleEl => {
+    const key = moduleEl.dataset.slideshowKey;
+    const state = getSlideshowState(key);
+    const set = setOfSeries(getSeriesForState(state));
+    if (!set) return;
+    const pages = moduleEl.querySelector(".slideshow-pages");
+    const direction = creative.querySelector(`.slide-description-module[data-linked-slideshow-key="${CSS.escape(key)}"] .module-inner`);
+
+    if (pages) {
+      direction?.querySelectorAll(":scope > .kk-copy-link, :scope > .kk-threads").forEach(old => old.remove());
+      // the series, at the end of the pages
+      const coord = creativeCoord(set);
+      if (pages.querySelector(":scope > .kk-copy-link")?.dataset.kkCopy !== coord) {
+        pages.querySelectorAll(":scope > .kk-copy-link").forEach(old => old.remove());
+        const button = copyButton(coord);
+        button.classList.add("kk-copy-link--creative");
+        button.setAttribute("aria-label", "copy a link to this series");
+        pages.append(button);
+      }
+      // and each page
+      pages.querySelectorAll(".slideshow-page").forEach(page => {
+        const index = Number(page.querySelector("img[data-index]")?.dataset.index);
+        const caption = page.querySelector(".slideshow-page-caption");
+        if (!caption || !Number.isInteger(index)) return;
+        const pageCoord = creativeCoord(set, index);
+        if (caption.querySelector(":scope > .kk-copy-link")?.dataset.kkCopy === pageCoord) return;
+        caption.querySelectorAll(":scope > .kk-copy-link, :scope > .kk-threads").forEach(old => old.remove());
+        const button = copyButton(pageCoord);
+        button.classList.add("kk-copy-link--page");
+        caption.append(button);
+        const block = creativeThreads(set, index);
+        if (block) caption.append(block);
+      });
+      return;
     }
-  }
+
+    if (!direction) return;
+    const index = state.activeSlideIndex ?? 0;
+    const coord = creativeCoord(set, index);
+    if (direction.querySelector(":scope > .kk-copy-link")?.dataset.kkCopy === coord) return;
+    direction.querySelectorAll(":scope > .kk-copy-link, :scope > .kk-threads").forEach(old => old.remove());
+    const button = copyButton(coord);
+    button.classList.add("kk-copy-link--creative");
+    direction.append(button);
+    const block = creativeThreads(set, index);
+    if (block) direction.append(block);
+  });
 
   // systems: the open project page
   const detail = panelOf("systems")?.querySelector(".systems-detail-shell.is-active");
@@ -257,7 +388,19 @@ function decorate() {
 // ── Threads ─────────────────────────────────────────────────────────────────
 // The pairs live in js/data/threads.js. Each end gets a link to the other.
 
-const normalize = coord => parse(coord) ? [parse(coord).section, ...parse(coord).rest].join("/") : "";
+function normalize(coord) {
+  const place = parse(coord);
+  if (!place) return "";
+  if (place.section === "creative" && place.rest.length) {
+    const found = findCreative(place.rest);
+    if (found && !found.missing) return found.coord;
+  }
+  return [place.section, ...place.rest].join("/");
+}
+
+// two ways of writing the same place ("creative/poems" and
+// "creative/poem-chompsky", say) count as one
+export const samePlace = (a, b) => Boolean(normalize(a)) && normalize(a) === normalize(b);
 
 // a readable name for any place, from the section data
 const names = new Map();
@@ -284,14 +427,12 @@ const names = new Map();
     if (entry.id) names.set(`systems/${entry.id}`, entry.title);
   }));
 
-  // creative series: anything in the creative data with an id and a label
-  const walkCreative = node => {
-    if (Array.isArray(node)) return node.forEach(walkCreative);
-    if (!node || typeof node !== "object") return;
-    if (node.id && node.label) names.set(`creative/${slug(node.label)}`, node.label);
-    Object.values(node).forEach(walkCreative);
-  };
-  walkCreative(creativeSection.modules);
+  // creative: each series by its tab's words, and each piece by its title
+  creativeSets.forEach(set => {
+    names.set(creativeCoord(set), set.series.label ?? set.key);
+    if (set.ids.length > 1) (set.series.slides ?? []).forEach((slide, i) =>
+      names.set(creativeCoord(set, i), slide?.pieceTitle ?? set.ids[i].replace(/-/g, " ")));
+  });
 })();
 
 // is this a real place? A section alone always is; a piece has to exist
@@ -299,7 +440,10 @@ export function placeExists(coord) {
   const place = parse(coord);
   if (!place) return false;
   if (!place.rest.length) return true;
-  if (place.section === "creative") return names.has(`creative/${slug(place.rest[0])}`);
+  if (place.section === "creative") {
+    const found = findCreative(place.rest);
+    return Boolean(found && !found.missing);
+  }
   if (place.section === "film" && place.rest.length === 1) {
     return (filmSection.modules ?? []).some(m => (m.groups ?? []).some(g => g.id === place.rest[0]));
   }
@@ -311,11 +455,10 @@ function nameOfPlace(coord) {
   const place = parse(coord);
   if (!place) return "";
   if (!place.rest.length) return place.section;
-  return names.get(place.section === "creative" ? `creative/${slug(place.rest[0])}` : normalize(coord))
-    ?? place.rest[place.rest.length - 1].replace(/-/g, " ");
+  return names.get(normalize(coord)) ?? place.rest[place.rest.length - 1].replace(/-/g, " ");
 }
 
-const nameOf = (coord, given) => given ?? names.get(coord) ?? coord.split("/").pop().replace(/-/g, " ");
+const nameOf = (coord, given) => given ?? names.get(normalize(coord)) ?? coord.split("/").pop().replace(/-/g, " ");
 
 const SECTION_WORD = { writing: "in writing", film: "in film", systems: "in systems", creative: "in creative", music: "in music" };
 
@@ -347,6 +490,24 @@ function threadButton(link, extraClass = "") {
 
 function threadBlock(coord) {
   const links = threadsFrom(coord);
+  if (!links.length) return null;
+  const block = document.createElement("div");
+  block.className = "kk-threads";
+  const label = document.createElement("p");
+  label.className = "kk-threads-label";
+  label.textContent = "threads";
+  const row = document.createElement("div");
+  row.className = "kk-threads-row";
+  links.forEach(link => row.append(threadButton(link)));
+  block.append(label, row);
+  return block;
+}
+
+// a creative piece shows its own threads and its series' threads
+function creativeThreads(set, index) {
+  const seen = new Set();
+  const links = [...threadsFrom(creativeCoord(set, index)), ...threadsFrom(creativeCoord(set))]
+    .filter(link => !seen.has(normalize(link.to)) && seen.add(normalize(link.to)));
   if (!links.length) return null;
   const block = document.createElement("div");
   block.className = "kk-threads";
