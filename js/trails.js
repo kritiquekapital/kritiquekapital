@@ -316,6 +316,18 @@ document.addEventListener("keydown", event => {
 }, true);
 
 // ── noticing what's opened ──────────────────────────────────────────────────
+// Only what a visitor chose goes on the trail.
+//   - A piece they picked counts right away: a tab, a project card, a film's
+//     year or poster, or anything that travels there (a link, a thread, drift,
+//     a route, the bookshelf).
+//   - The piece a section happens to open on (the first essay, the first
+//     creative series, the first film) counts only once they scroll in it or
+//     press something in it.
+//   - A film write-up reached by scrolling counts after about 3 seconds on
+//     screen. Films the reel scrolls past on its own, on the way to a picked
+//     one, never count.
+//   - Nothing counts while the site is traveling (the camera moving to a
+//     section, or the reel scrolling to a film).
 
 const panelOf = section => document.querySelector(`.section-panel[data-section="${section}"]`);
 const isOpen = section => panelOf(section)?.classList.contains("is-active");
@@ -339,36 +351,233 @@ function shownPiece(section) {
   return null;
 }
 
+// traveling: the camera takes 760ms to reach a section; the reel's own
+// scroll to a film runs until it settles
+const CAMERA = 900;
+const FILM_DWELL = 3000;
+const PICK_WINDOW = 4000;   // a pick waits this long for its piece to show
+const INPUT_WINDOW = 1500;  // a change this soon after a press in the section was the press's doing
+let travelUntil = 0;
+const traveling = () => Date.now() < travelUntil;
+const travelFor = ms => { travelUntil = Math.max(travelUntil, Date.now() + ms); };
+
+// the part of each section that is the piece itself (not its tabs)
+function inPiece(section, target) {
+  if (section === "writing") return Boolean(target.closest(".writing-stage-shell"));
+  if (section === "creative") return Boolean(target.closest(".panel-content")) && !target.closest(".slideshow-heading");
+  return false;
+}
+
+const picks = {};       // section -> { matches(piece), at }
+const lastPress = {};   // section -> time of the visitor's last press inside it
+const lastShown = {};   // section -> the piece showing at the last look
+
+function pick(section, matches) {
+  picks[section] = { matches, at: Date.now() };
+  // the piece may already be showing, so nothing changes to say so
+  [60, 450, 1100].forEach(ms => setTimeout(() => check(section), ms));
+}
+
+function check(section) {
+  if (!isOpen(section)) { lastShown[section] = null; return; }
+  const piece = shownPiece(section);
+  if (!piece) return;
+  const now = Date.now();
+  const picked = picks[section];
+  const fresh = picked && now - picked.at < PICK_WINDOW && picked.matches(piece);
+  const changed = piece !== lastShown[section];
+  lastShown[section] = piece;
+  if (fresh) {
+    picks[section] = null;
+    record(piece);
+    return;
+  }
+  if (!changed) return;
+  // systems only shows a project once one is picked
+  if (section === "systems" || now - (lastPress[section] ?? 0) < INPUT_WINDOW) record(piece);
+  // otherwise it's the piece the section opened on: it waits to be looked at
+}
+
+// the visitor themselves pressing, scrolling or typing
+const SCROLL_KEYS = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "]);
+
+function visitorInput(event) {
+  if (!event.isTrusted) return;
+  const target = event.target instanceof Element ? event.target : null;
+  const panel = target?.closest(".section-panel.is-active");
+  let section = panel?.dataset.section;
+  // keys with nothing focused scroll whatever section is open
+  if (!section && event.type === "keydown" && SCROLL_KEYS.has(event.key)) {
+    section = ["film", "writing", "creative"].find(isOpen);
+  }
+  if (!section) return;
+  const press = event.type === "pointerdown" || event.type === "keydown";
+  if (press) lastPress[section] = Date.now();
+  if (traveling()) return;
+
+  if (section === "film") {
+    // scrolling: a wheel, a swipe, a key, or grabbing the reel's scrollbar
+    if (!press || event.type === "keydown" || target?.classList.contains("reel-scroll")) {
+      filmScrolled = true;
+      filmLook();
+    }
+    // pressing something in a write-up counts it
+    const piece = event.type === "pointerdown" ? target.closest("[data-reel-group] [data-reel-piece]") : null;
+    const group = piece?.closest("[data-reel-group]")?.dataset.reelGroup;
+    if (group) record(`film/${group}/${piece.dataset.reelPiece}`);
+    return;
+  }
+  if ((section === "writing" || section === "creative") && target && inPiece(section, target)) {
+    record(shownPiece(section));
+  }
+}
+
+// a scroll inside the open piece (an essay's own scroller, say) counts too;
+// scrolls the site makes itself happen while it's traveling or right after a pick
+function pieceScrolled(event) {
+  const target = event.target instanceof Element ? event.target : null;
+  const section = target?.closest(".section-panel.is-active")?.dataset.section;
+  if (!section || traveling()) return;
+  if (section === "writing" && target.closest(".writing-stage-shell")) record(shownPiece("writing"));
+}
+
+// ── film: picks, and write-ups reached by scrolling ─────────────────────────
+
+let filmScrolled = false;           // has the visitor scrolled since the last travel?
+const filmSeen = new Map();         // piece element -> on screen enough?
+const filmTimers = new Map();       // piece element -> dwell timer
+
+function filmCoord(piece) {
+  const group = piece.closest("[data-reel-group]")?.dataset.reelGroup;
+  return group ? `film/${group}/${piece.dataset.reelPiece}` : null;
+}
+
+function filmTravel(ms = CAMERA) {
+  travelFor(ms);
+  filmScrolled = false;
+  filmTimers.forEach(clearTimeout);
+  filmTimers.clear();
+}
+
+// start (or stop) the 3-second clock on each write-up
+function filmLook() {
+  filmSeen.forEach((enough, piece) => {
+    const ok = enough && filmScrolled && !traveling() && isOpen("film");
+    if (ok && !filmTimers.has(piece)) {
+      filmTimers.set(piece, setTimeout(() => {
+        filmTimers.delete(piece);
+        if (filmSeen.get(piece) && filmScrolled && !traveling() && isOpen("film")) record(filmCoord(piece));
+      }, FILM_DWELL));
+    } else if (!ok && filmTimers.has(piece)) {
+      clearTimeout(filmTimers.get(piece));
+      filmTimers.delete(piece);
+    }
+  });
+}
+
+function watchFilm() {
+  const filmPanel = panelOf("film");
+  if (!filmPanel) return;
+
+  // a write-up is on screen enough once it fills at least half the screen (or
+  // most of it shows, for a short one). The viewport is the root, so this
+  // works whether the reel or the page is the thing that scrolls.
+  if ("IntersectionObserver" in window) {
+    const seen = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const enough = entry.isIntersecting &&
+          (entry.intersectionRatio >= 0.6 || entry.intersectionRect.height >= window.innerHeight * 0.5);
+        filmSeen.set(entry.target, enough);
+      });
+      filmLook();
+    }, { threshold: [0, 0.2, 0.4, 0.6, 0.8] });
+    filmPanel.querySelectorAll("[data-reel-group] [data-reel-piece]").forEach(piece => seen.observe(piece));
+  }
+
+  // picks inside the reel: a year on the timeline, or a link to a film
+  document.addEventListener("click", event => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target?.closest(".film-reel")) return;
+    const tick = target.closest("[data-reel-jump]");
+    const go = target.closest("[data-reel-goto]");
+    const chip = target.closest("[data-reel-chip]");
+    if (!tick && !go && !chip) return;
+    filmTravel(1200);
+    if (tick) {
+      const piece = filmPanel.querySelector(`[data-reel-group]:not([hidden]) [data-reel-piece="${CSS.escape(tick.dataset.reelJump)}"]`);
+      if (piece) record(filmCoord(piece));
+    } else if (go?.dataset.reelGotoPiece) {
+      record(`film/${go.dataset.reelGoto}/${go.dataset.reelGotoPiece}`);
+    }
+  }, true);
+
+  // a link, thread or drift sending someone to a film
+  document.addEventListener("film:goto", event => {
+    const { group = "world-cinema", piece } = event.detail ?? {};
+    filmTravel(1200);
+    if (piece) record(`film/${group}/${piece}`);
+  }, true);
+
+  // the reel's own smooth scroll: still traveling until it settles
+  document.addEventListener("scroll", event => {
+    const scroller = event.target instanceof Element ? event.target : null;
+    if (!scroller?.classList?.contains("reel-scroll")) return;
+    if (traveling()) travelFor(250);
+    else filmLook();
+  }, true);
+}
+
 function watch() {
   ["writing", "systems", "creative"].forEach(section => {
     const panel = panelOf(section);
     if (!panel) return;
-    const check = () => { if (isOpen(section)) record(shownPiece(section)); };
-    new MutationObserver(check).observe(panel, {
+    new MutationObserver(() => check(section)).observe(panel, {
       attributes: true,
       subtree: true,
       attributeFilter: ["class", "data-writing-open", "data-systems-open"]
     });
   });
 
-  // film: a write-up counts once it has filled at least half the screen (or
-  // most of it has been seen, for a short one). The viewport is the root, so
-  // this works whether the reel or the page is the thing that scrolls.
-  const filmPanel = panelOf("film");
-  if (filmPanel && "IntersectionObserver" in window) {
-    const seen = new IntersectionObserver(entries => {
-      if (!isOpen("film")) return;
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const enough = entry.intersectionRatio >= 0.6 || entry.intersectionRect.height >= window.innerHeight * 0.5;
-        if (!enough) return;
-        const piece = entry.target;
-        const group = piece.closest("[data-reel-group]")?.dataset.reelGroup;
-        if (group) record(`film/${group}/${piece.dataset.reelPiece}`);
-      });
-    }, { threshold: [0.2, 0.4, 0.6, 0.8] });
-    filmPanel.querySelectorAll("[data-reel-group] [data-reel-piece]").forEach(piece => seen.observe(piece));
-  }
+  // the camera moving to a section
+  const wasOpen = new Map();
+  document.querySelectorAll(".section-panel[data-section]").forEach(panel => {
+    wasOpen.set(panel, panel.classList.contains("is-active"));
+    new MutationObserver(() => {
+      const open = panel.classList.contains("is-active");
+      if (open && !wasOpen.get(panel)) {
+        if (panel.dataset.section === "film") filmTravel(CAMERA); else travelFor(CAMERA);
+        setTimeout(filmLook, CAMERA + 50);
+      }
+      wasOpen.set(panel, open);
+    }).observe(panel, { attributes: true, attributeFilter: ["class"] });
+  });
+
+  // picks that travel: links, threads, drift, routes, the bookshelf, and a
+  // film's "read my essay". These events don't bubble, so listen on the way down.
+  // A take or a book opens the essay that holds it, so that essay counts.
+  document.addEventListener("writing:open", event => {
+    const id = String(event.detail?.id ?? "");
+    if (!id) return;
+    pick("writing", piece => piece === `writing/${id}` ||
+      Boolean(panelOf("writing")?.querySelector(`.writing-stage-shell [id="${CSS.escape(id)}"]`)));
+  }, true);
+  document.addEventListener("systems:open", event => {
+    const id = String(event.detail?.id ?? "");
+    if (id) pick("systems", piece => piece === `systems/${id}`);
+  }, true);
+  // a creative series tab, pressed or pressed for them by a link
+  document.addEventListener("click", event => {
+    const tab = event.target instanceof Element ? event.target.closest(".slideshow-series-tab") : null;
+    if (!tab || !panelOf("creative")?.contains(tab)) return;
+    const id = seriesByLabel.get(tab.textContent.trim().toLowerCase());
+    if (id) pick("creative", piece => piece === `creative/${id}`);
+  }, true);
+
+  ["pointerdown", "keydown", "wheel", "touchmove"].forEach(type =>
+    document.addEventListener(type, visitorInput, { capture: true, passive: true }));
+  document.addEventListener("scroll", pieceScrolled, { capture: true, passive: true });
+
+  watchFilm();
 }
 
 build();
