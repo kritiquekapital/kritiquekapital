@@ -101,6 +101,16 @@ function creativeCoord(set, index = null) {
   return `creative/${set.key}/${set.ids[index]}`;
 }
 
+// every creative series with the link to each of its pieces (drift lands on
+// single pieces through this, so its links match the copy links). A series of
+// one piece has no piece links, only its series.
+export function creativePieces() {
+  return creativeSets.map(set => ({
+    series: set.series.id,
+    pieces: set.ids.length > 1 ? set.ids.map((_, i) => creativeCoord(set, i)) : []
+  }));
+}
+
 // each section knows how to open one of its pieces; unknown ids do nothing,
 // so the reader is left in the section
 const openPiece = {
