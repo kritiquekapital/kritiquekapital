@@ -14,12 +14,20 @@
 // pieces never changes an old path. Renaming a piece's id breaks its code, the
 // same way it breaks a share link.
 //
+// The same walk can be drawn four ways, one per season (trailSVG, below):
+// winter sky, autumn web, spring grow and summer pulse. In all four, which
+// piece it is sets the angle, and when it was opened in the walk sets how far
+// from the center it sits, so no two walks draw alike. Two pieces opened back
+// to back that are a pair in js/data/threads.js are a connection, and each
+// season lights it up in its own way.
+//
 // A new section needs one line in listPieces() and its slot in SLOTS.
 
 import { writingSection }  from "./sections/writing-section.js";
 import { filmSection }     from "./sections/film-section.js";
 import { systemsSection }  from "./sections/systems-section.js";
 import { creativeSection } from "./sections/creative-section.js";
+import { threads }         from "./data/threads.js";
 
 // where each section sits on the wheel (index.html, data-slot), clockwise from
 // the top right; music and resume have no pieces yet
@@ -92,9 +100,56 @@ export function pointOf(coord, r = 45.6) {
   return a === null ? null : { x: 50 + r * Math.cos(a), y: 50 + r * Math.sin(a) };
 }
 
-// ── the sky ─────────────────────────────────────────────────────────────────
+// ── the four seasons ────────────────────────────────────────────────────────
+// The season drawings spread every piece evenly around the whole circle, in
+// the wheel's order (systems, creative, film, writing), instead of bunching
+// them into their slices the way the wheel's ticks do. Angles here are in
+// degrees, 0 at the top, going clockwise.
 
-// a small seeded random, so the same path always gets the same sky
+export const SEASON_ORDER = ["winter", "autumn", "spring", "summer"];
+
+export const SEASONS = {
+  winter: { look: "sky",   hex: "#8fd6ff", rgb: "143, 214, 255" },
+  autumn: { look: "web",   hex: "#efc488", rgb: "239, 196, 136" },
+  spring: { look: "grow",  hex: "#8edfc0", rgb: "142, 223, 192" },
+  summer: { look: "pulse", hex: "#fcb3cf", rgb: "252, 179, 207" },
+};
+
+const RING = Object.keys(SLOTS).sort((a, b) => SLOTS[a] - SLOTS[b]).flatMap(s => pieces[s] ?? []);
+const ringIndex = new Map(RING.map((coord, i) => [coord, i]));
+
+export function spreadAngleOf(coord) {
+  const i = ringIndex.get(coord);
+  return i === undefined ? null : 360 * (i + 0.5) / RING.length;
+}
+
+// a season from its name, or from its color ("143, 214, 255"); winter otherwise
+export function seasonFrom(value) {
+  if (SEASONS[value]) return value;
+  const rgb = String(value ?? "").replace(/\s+/g, "");
+  return Object.keys(SEASONS).find(s => SEASONS[s].rgb.replace(/\s+/g, "") === rgb) ?? "winter";
+}
+
+// ── connections ─────────────────────────────────────────────────────────────
+// A thread can name a single creative piece while the trail keeps its set
+// (creative/<set>), so a coordinate also matches anything inside it.
+
+const within = (coord, other) => coord === other || other.startsWith(coord + "/") || coord.startsWith(other + "/");
+
+export function isPair(a, b) {
+  if (!a || !b || a === b) return false;
+  return threads.some(t => (within(a, t.a) && within(b, t.b)) || (within(a, t.b) && within(b, t.a)));
+}
+
+// the stops (1 to n-1) where the piece before and this one are a pair
+export function connectionsIn(path) {
+  const found = [];
+  for (let i = 1; i < (path ?? []).length; i++) if (isPair(path[i - 1], path[i])) found.push(i);
+  return found;
+}
+
+// ── a small seeded random, so the same walk always gets the same picture ────
+
 function seeded(text) {
   let s = 0x9e3779b9;
   for (let i = 0; i < text.length; i++) s = Math.imul(s ^ text.charCodeAt(i), 0x85ebca6b) >>> 0;
@@ -109,23 +164,275 @@ function seeded(text) {
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const f = n => n.toFixed(2);
+const g = n => String(Math.round(n * 100) / 100);   // short numbers for long paths
+
+// ── drawing one walk in one season ──────────────────────────────────────────
+// Every size below is in "sketch units": the drawing is laid out on a circle
+// 262 units across from the center to the outer edge (Cam's season sketch),
+// then fitted between `inner` and `outer`. With inner at 0 it fills a disc;
+// with inner at the wheel's edge it grows around the wheel instead.
+
+function stage({ cx = 50, cy = 50, inner = 0, outer = 46, unit } = {}) {
+  const span = outer - inner;
+  const u = unit ?? outer / 262;                 // how big a line or dot is
+  const rad = R => inner + (R / 262) * span;     // sketch distance -> real distance
+  const pt = (a, R) => {
+    const t = (a - 90) * Math.PI / 180, r = rad(R);
+    return [cx + r * Math.cos(t), cy + r * Math.sin(t)];
+  };
+  return { cx, cy, inner, outer, u, rad, pt };
+}
+
+const line = (pts, color, op, w) =>
+  `<polyline fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="${color}" stroke-opacity="${op}" stroke-width="${g(w)}" points="${pts.map(([x, y]) => `${g(x)},${g(y)}`).join(" ")}"/>`;
+
+const dot = ([x, y], r, color, halo = true, extra = "") =>
+  (halo ? `<circle cx="${g(x)}" cy="${g(y)}" r="${g(r * 2.5)}" fill="${color}" fill-opacity="0.14"/>` : "")
+  + `<circle cx="${g(x)}" cy="${g(y)}" r="${g(r)}" fill="${color}"${extra}/>`;
+
+// the shorter way round from angle a to angle b, as a signed step
+const turn = (a, b) => ((b - a + 540) % 360) - 180;
+
+// when a piece was opened, as 0 (first) to 1 (last); a walk of one sits halfway
+const when = (i, n) => n === 1 ? 0.5 : i / (n - 1);
+
+// a line that travels round the circle from (a, R1) to (a + d, R2), so it
+// curves around the middle instead of cutting across it
+function arc(S, a, R1, d, R2) {
+  const steps = Math.max(2, Math.ceil(Math.abs(d) / 3));
+  const pts = [];
+  for (let j = 0; j <= steps; j++) { const t = j / steps; pts.push(S.pt(a + d * t, R1 + (R2 - R1) * t)); }
+  return pts;
+}
+
+// a straight line between two stars, unless it would cut across the middle;
+// then it curves round instead
+function link(S, a1, R1, a2, R2) {
+  const d = turn(a1, a2);
+  const [x1, y1] = S.pt(a1, R1), [x2, y2] = S.pt(a2, R2);
+  const dx = x2 - x1, dy = y2 - y1, len2 = dx * dx + dy * dy || 1;
+  const t = Math.max(0, Math.min(1, ((S.cx - x1) * dx + (S.cy - y1) * dy) / len2));
+  const gap = Math.hypot(x1 + dx * t - S.cx, y1 + dy * t - S.cy);
+  return gap >= S.rad(118) ? [[x1, y1], [x2, y2]] : arc(S, a1, R1, d, R2);
+}
+
+// Winter, sky: every piece is a faint star on the ring; the walk's stars sit
+// inside it, further out the later they were opened, joined in order.
+function winter(S, P, con, touch, opts) {
+  const c = SEASONS.winter.hex;
+  const R = i => 150 + 96 * when(i, P.length);
+  const out = [];
+  if (opts.ring !== false) {
+    const used = new Set(P.map(p => p.coord));
+    RING.forEach((coord, k) => { if (!used.has(coord)) out.push(dot(S.pt(spreadAngleOf(coord), 246), 1.4 * S.u, "#6d7f90", false)); });
+  }
+  for (let i = 1; i < P.length; i++) {
+    const hit = con.has(i);
+    out.push(line(link(S, P[i - 1].a, R(i - 1), P[i].a, R(i)), c, hit ? 0.95 : 0.45, (hit ? 2.4 : 1.1) * S.u));
+  }
+  P.forEach((p, i) => {
+    const xy = S.pt(p.a, R(i));
+    out.push(dot(xy, (i === 0 ? 4.8 : 4) * S.u, c));
+    if (touch(i)) out.push(flare(xy, S.u, c, opts));
+  });
+  return out.join("");
+}
+
+// winter's connection: the two stars flare
+function flare([x, y], u, c, opts) {
+  const glint = opts.motion ? ` class="kk-trail-glint"` : "";
+  if (opts.flare === "burst") {
+    const ray = (len, deg, w, op) => {
+      const t = deg * Math.PI / 180, dx = Math.cos(t) * len * u, dy = Math.sin(t) * len * u;
+      return `<line x1="${g(x - dx)}" y1="${g(y - dy)}" x2="${g(x + dx)}" y2="${g(y + dy)}" stroke="${c}" stroke-opacity="${op}" stroke-width="${g(w * u)}" stroke-linecap="round"/>`;
+    };
+    return `<g${glint}><circle cx="${g(x)}" cy="${g(y)}" r="${g(14 * u)}" fill="${c}" fill-opacity="0.2"/>`
+      + ray(36, 0, 1.4, 0.95) + ray(36, 90, 1.4, 0.95) + ray(15, 45, 1.1, 0.75) + ray(15, 135, 1.1, 0.75)
+      + `<circle cx="${g(x)}" cy="${g(y)}" r="${g(3.6 * u)}" fill="#fff"/></g>`;
+  }
+  // the sketch's four-point sparkle
+  const q = 17 * u, k = 1.6 * u;
+  return `<g${glint}><path d="M${g(x)} ${g(y - q)}Q${g(x + k)} ${g(y - k)} ${g(x + q)} ${g(y)}Q${g(x + k)} ${g(y + k)} ${g(x)} ${g(y + q)}Q${g(x - k)} ${g(y + k)} ${g(x - q)} ${g(y)}Q${g(x - k)} ${g(y - k)} ${g(x)} ${g(y - q)}Z" fill="${c}"/>`
+    + `<circle cx="${g(x)}" cy="${g(y)}" r="${g(3.4 * u)}" fill="#fff"/></g>`;
+}
+
+// Autumn, web: a spoke for each piece, and a strand from the last piece's
+// spoke to this one, a little further out each time. A connection catches dew.
+function autumn(S, P, con, touch, opts, rand) {
+  const c = SEASONS.autumn.hex;
+  const n = P.length;
+  const R = i => 44 + 210 * when(i, n);
+  const used = new Set(P.map(p => p.a));
+  const spokes = [...new Set([...used, ...RING.filter((_, k) => k % 4 === 0).map(spreadAngleOf)])].sort((a, b) => a - b);
+  const out = [];
+  spokes.forEach(a => out.push(line([S.pt(a, 0), S.pt(a, 274)], c, used.has(a) ? 0.4 : 0.13, S.u)));
+  for (let i = 1; i < n; i++) {
+    const a = P[i - 1].a, d = turn(a, P[i].a);
+    if (d === 0) continue;
+    // the spokes the strand crosses on its way, so it sags a little between them
+    const lo = Math.min(a, a + d) + 0.1, hi = Math.max(a, a + d) - 0.1;
+    const between = [];
+    spokes.forEach(s => [-360, 0, 360].forEach(k => { if (s + k > lo && s + k < hi) between.push(s + k); }));
+    between.sort((x, y) => d < 0 ? y - x : x - y);
+    const stops = [a, ...between, a + d];
+    const pts = [];
+    for (let j = 0; j + 1 < stops.length; j++) {
+      const s0 = stops[j], s1 = stops[j + 1];
+      for (let m = 0; m <= 8; m++) {
+        if (j && !m) continue;
+        const t = m / 8, x = s0 + (s1 - s0) * t, frac = (x - a) / d;
+        const r = R(i - 1) + (R(i) - R(i - 1)) * frac;
+        pts.push(S.pt(x, r * (1 - Math.min(0.12, Math.abs(s1 - s0) / 190) * Math.sin(Math.PI * t))));
+      }
+    }
+    const hit = con.has(i);
+    out.push(line(pts, c, hit ? 1 : 0.6, (hit ? 2 : 1.4) * S.u));
+    if (hit) {   // dew along the strand
+      let run = 0;
+      for (let j = 1; j < pts.length; j++) {
+        run += Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]) / S.u;
+        if (run > 9) { out.push(dot(pts[j], [1.9, 2.5, 3.2][Math.floor(rand() * 3)] * S.u, c, false)); run = 0; }
+      }
+    }
+  }
+  P.forEach((p, i) => out.push(dot(S.pt(p.a, R(i)), (touch(i) ? 5.4 : 3.2) * S.u, c)));
+  return out.join("");
+}
+
+// Spring, grow: a stem for each piece, the later ones longer. A connection's
+// two stems reach out, meet and bloom.
+function spring(S, P, con, touch, opts, rand) {
+  const c = SEASONS.spring.hex;
+  const n = P.length;
+  const out = [], tips = [];
+  const leaf = (xy, deg) => `<path d="M0 0Q7-6 14 0Q7 6 0 0Z" fill="${c}" fill-opacity="0.5" transform="translate(${g(xy[0])} ${g(xy[1])}) rotate(${Math.round(deg)}) scale(${g(S.u)})"/>`;
+  const flip = rand() < 0.5 ? 1 : -1;   // which way the first stem leans
+  P.forEach((p, i) => {
+    const R = 120 + 115 * when(i, n);
+    const k = ringIndex.get(p.coord) ?? 0;
+    const sway = flip * (i % 2 ? -1 : 1) * (5 + (k * 7) % 6);
+    const s = [];
+    for (let j = 0; j <= 24; j++) s.push(S.pt(p.a + sway * Math.sin(Math.PI * 1.5 * j / 24) * (j / 24), 6 + R * j / 24));
+    tips.push({ tip: s[24], dir: [s[24][0] - s[21][0], s[24][1] - s[21][1]] });
+    out.push(line(s, c, 0.6, 1.7 * S.u));
+    [11, 17].forEach(j => {
+      const [x, y] = s[j], [u2, z] = s[j + 1];
+      out.push(leaf(s[j], Math.atan2(z - y, u2 - x) * 180 / Math.PI + ((j + i) % 2 ? 48 : -48)));
+    });
+    if (!touch(i)) out.push(dot(s[24], 4.2 * S.u, c));
+  });
+  con.forEach(i => {
+    const a = P[i - 1].a, d = turn(a, P[i].a);
+    const m = S.pt(a + d / 2, 262);
+    const w = Math.hypot(m[0] - S.cx, m[1] - S.cy) || 1;
+    const ux = (m[0] - S.cx) / w, uy = (m[1] - S.cy) / w;
+    [tips[i - 1], tips[i]].forEach(({ tip: [x, y], dir: [dx, dy] }) => {
+      const q = Math.hypot(dx, dy) || 1, z = Math.hypot(x - m[0], y - m[1]) * 0.42;
+      out.push(`<path d="M${g(x)} ${g(y)}C${g(x + dx / q * z)} ${g(y + dy / q * z)} ${g(m[0] - ux * z * 0.3)} ${g(m[1] - uy * z * 0.3)} ${g(m[0])} ${g(m[1])}" fill="none" stroke="${c}" stroke-opacity="0.85" stroke-width="${g(1.8 * S.u)}" stroke-linecap="round"/>`);
+    });
+    const petals = [0, 60, 120, 180, 240, 300].map(t => `<ellipse cy="-12" rx="6.4" ry="11" fill="${c}" fill-opacity="0.95" transform="rotate(${t})"/>`).join("");
+    out.push(`<g${opts.motion ? ` class="kk-trail-glint"` : ""} transform="translate(${g(m[0])} ${g(m[1])}) scale(${g(S.u)})">${petals}<circle r="5" fill="#070b17"/></g>`);
+  });
+  return out.join("");
+}
+
+// Summer, pulse: a ring for each piece, further out the later it was opened,
+// that wobbles at that piece's angle (and a little at the one before it).
+// A connection doubles the ring.
+function summer(S, P, con, touch, opts) {
+  const c = SEASONS.summer.hex;
+  const n = P.length;
+  const out = [];
+  // the ring's wobble at angle x, for a ring at sketch distance R
+  const bump = (x, R, centers) => centers.reduce((e, [cen, amp]) => {
+    if (cen === null) return e;
+    const d = turn(cen, x) * R / 150;
+    return e + amp * Math.exp(-((d / 13) ** 2)) * Math.cos(d / 2.3);
+  }, 0);
+  P.forEach((p, i) => {
+    const R = 66 + 186 * when(i, n);
+    const centers = [[p.a, 15], [i ? P[i - 1].a : null, 7]];
+    // fine steps near the wobbles, coarse ones elsewhere
+    const near = 40 * 150 / R;
+    const xs = [];
+    for (let x = 0; x < 360; ) {
+      xs.push(x);
+      const close = centers.some(([cen]) => cen !== null && Math.abs(turn(cen, x)) < near);
+      x += close ? 0.6 : 4;
+    }
+    xs.push(360);
+    const ring = off => xs.map(x => S.pt(x, R + bump(x, R, centers) + off(x)));
+    const hit = con.has(i);
+    out.push(line(ring(() => 0), c, hit ? 1 : 0.5, (hit ? 2.3 : 1.2) * S.u));
+    if (hit) {
+      const extra = opts.motion ? ` class="kk-trail-glint"` : "";
+      if (opts.double === "ripple") {
+        // the second ring spreads away from the first where the two pieces met
+        const mid = p.a + turn(p.a, P[i - 1].a) / 2;
+        const spread = x => 3 + 18 * Math.exp(-((turn(mid, x) / 45) ** 2));
+        out.push(`<g${extra}>${line(ring(spread), c, 0.75, 1.6 * S.u)}</g>`);
+      } else {
+        out.push(`<g${extra}>${line(ring(() => 5.5), c, 1, 2.3 * S.u)}</g>`);
+      }
+    }
+  });
+  if (S.inner === 0) {
+    const [x, y] = [S.cx, S.cy];
+    out.push(`<circle cx="${g(x)}" cy="${g(y)}" r="${g(38 * S.u)}" fill="${c}" fill-opacity="0.16" stroke="${c}" stroke-width="${g(S.u)}"/><circle cx="${g(x)}" cy="${g(y)}" r="${g(5 * S.u)}" fill="#070b17" stroke="${c}" stroke-width="${g(S.u)}"/>`);
+  }
+  return out.join("");
+}
+
+const DRAW = { winter, autumn, spring, summer };
+
+// a soft glint on connections, only for people who haven't asked for less motion
+const MOTION_STYLE = `<style>@media (prefers-reduced-motion: no-preference){.kk-trail-glint{animation:kk-trail-glint 3.2s ease-in-out infinite}}@keyframes kk-trail-glint{0%,100%{opacity:1}50%{opacity:.62}}</style>`;
+
+// trailSVG(path, options): one walk in one season, as an SVG group (<g>) to
+// put inside an <svg> of your own. Nothing here touches the page.
+//   path     a list of coordinates, in the order opened
+//   season   "winter", "autumn", "spring" or "summer" (or a season's color)
+//   cx, cy   the center (defaults 50, 50)
+//   inner    where the drawing starts, out from the center (0 = the middle)
+//   outer    how far out it reaches (the ring, in winter)
+//   unit     how big lines and dots are, per sketch unit (default outer / 262)
+//   seed     anything that tells walks apart (a trail's id); defaults to the path
+//   flare    winter's connection: "sparkle" (default) or "burst"
+//   double   summer's connection: "parallel" (default) or "ripple"
+//   motion   true to let connections glint (never with reduced motion)
+//   ring     false to leave out winter's faint star for every piece
+export function trailSVG(path, options = {}) {
+  const season = seasonFrom(options.season);
+  const P = (path ?? []).filter(c => ringIndex.has(c)).map(coord => ({ coord, a: spreadAngleOf(coord) }));
+  const list = P.map(p => p.coord);
+  const con = new Set(connectionsIn(list));
+  const touch = i => con.has(i) || con.has(i + 1);
+  const rand = seeded(`${options.seed ?? list.map(codeOf).join(".")}|${season}`);
+  const body = DRAW[season](stage(options), P, con, touch, options, rand);
+  return `<g class="kk-trail kk-trail-${season}" data-season="${season}">${options.motion ? MOTION_STYLE : ""}${body}</g>`;
+}
+
+// ── the sky: a whole picture ────────────────────────────────────────────────
 
 // skySVG(path, options)
 //   path     a list of coordinates (readPath(text).path), in the order opened
+//   season   which drawing; if left out, the season whose color `accent` is
 //   accent   the season color as "r, g, b" (defaults to winter ice blue)
 //   mode     "picture" (square, with a caption, for saving) or "page" (fills
 //            the screen behind the viewer's own buttons; field stars twinkle)
 //   date     the caption's date (defaults to today)
-export function skySVG(path, { accent = "143, 214, 255", mode = "picture", date = new Date() } = {}) {
+//   seed, flare, double: passed on to trailSVG
+export function skySVG(path, { season, accent = "143, 214, 255", mode = "picture", date = new Date(), seed, flare, double } = {}) {
   const page = mode === "page";
+  const which = seasonFrom(season ?? accent);
   const list = (path ?? []).filter(c => known.has(c));
-  const rand = seeded(list.map(codeOf).join(".") || "kk");
+  const rand = seeded(String(seed ?? (list.map(codeOf).join(".") || "kk")));
 
   // the page's sky reaches well past the ring, so it fills a wide or tall screen
   const [vx, vy, vw, vh] = page ? [-60, -60, 220, 220] : [-12, -12, 124, 132];
   const parts = [];
 
-  // far-off stars, scattered at random but the same for the same path
+  // far-off stars, scattered at random but the same for the same walk
   const fieldCount = page ? 420 : 170;
   for (let i = 0; i < fieldCount; i++) {
     const x = vx + rand() * vw, y = vy + rand() * vh;
@@ -138,28 +445,13 @@ export function skySVG(path, { accent = "143, 214, 255", mode = "picture", date 
       : ""}/>`);
   }
 
-  // the ring: every piece on the site as a dim star, where its notch would be
-  known.forEach(coord => {
-    if (list.includes(coord)) return;
-    const p = pointOf(coord);
-    if (p) parts.push(`<circle cx="${f(p.x)}" cy="${f(p.y)}" r="0.2" fill="#dfe8ff" opacity="0.32"/>`);
-  });
-
-  // the constellation: lines first, in the order opened, then the bright stars
-  const points = list.map(c => pointOf(c)).filter(Boolean);
-  if (points.length > 1) {
-    parts.push(`<polyline points="${points.map(p => `${f(p.x)},${f(p.y)}`).join(" ")}" fill="none" stroke="rgba(${accent},0.55)" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>`);
-  }
-  points.forEach((p, i) => {
-    const r = i === 0 ? 0.75 : 0.6;   // where the trail began burns a little bigger
-    parts.push(`<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${r * 4}" fill="url(#kkGlow)"/>`);
-    parts.push(`<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${r}" fill="#fff"/>`);
-  });
+  parts.push(trailSVG(list, { season: which, cx: 50, cy: 50, inner: 0, outer: 46, seed, flare, double, motion: page }));
 
   let caption = "";
   if (!page) {
     const day = date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toLowerCase();
-    const count = `${list.length} ${list.length === 1 ? "star" : "stars"}`;
+    const word = which === "winter" ? "star" : "piece";
+    const count = `${list.length} ${word}${list.length === 1 ? "" : "s"}`;
     const font = `font-family="Archivo, Helvetica, Arial, sans-serif" font-size="2.5" letter-spacing="0.25" fill="rgba(245,247,251,0.5)"`;
     caption = `
   <text x="-6" y="114" ${font}>kritiquekapital.com</text>
@@ -168,17 +460,13 @@ export function skySVG(path, { accent = "143, 214, 255", mode = "picture", date 
 
   const size = page ? "" : ` width="1240" height="1320"`;
   const fit = page ? ` preserveAspectRatio="xMidYMid slice"` : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx} ${vy} ${vw} ${vh}"${size}${fit} role="img" aria-label="${esc(`a constellation of ${list.length} stars`)}">
+  const label = `${list.length} ${list.length === 1 ? "piece" : "pieces"} drawn as ${which}'s ${SEASONS[which].look}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx} ${vy} ${vw} ${vh}"${size}${fit} role="img" aria-label="${esc(label)}">
   <defs>
     <radialGradient id="kkNight" cx="50%" cy="45%" r="75%">
       <stop offset="0" stop-color="#0d1730"/>
       <stop offset="0.55" stop-color="#070b17"/>
       <stop offset="1" stop-color="#030409"/>
-    </radialGradient>
-    <radialGradient id="kkGlow">
-      <stop offset="0" stop-color="rgb(${accent})" stop-opacity="0.75"/>
-      <stop offset="0.35" stop-color="rgb(${accent})" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="rgb(${accent})" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="url(#kkNight)"/>
