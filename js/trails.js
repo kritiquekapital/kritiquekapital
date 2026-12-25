@@ -39,6 +39,7 @@ const COLLECTOR = "https://floral-haze-1e6d.kritiquekapital.workers.dev/trail";
 
 const KEY = "kkTrail";
 const ID_KEY = "kkTrailId";
+const LAST_KEY = "kkTrailLast";
 const MAX = 200;
 const SVG = "http://www.w3.org/2000/svg";
 
@@ -62,6 +63,15 @@ function save() {
 }
 
 let trail = load();
+
+// The last piece picked, even one already on the trail (opening it again
+// doesn't add it twice, but it is where the visitor was last). The phone home
+// page offers "back to" it (js/home-trail.js).
+let last = (() => {
+  try { const saved = localStorage.getItem(LAST_KEY); return known.has(saved) ? saved : null; } catch { return null; }
+})();
+if (last && !trail.includes(last)) last = null;
+if (!last) last = trail[trail.length - 1] ?? null;
 
 // The trail's own id: random, tied to no one, kept with the trail and wiped by
 // "clear trail". A walk is only ever replaced by a longer one with the same id.
@@ -123,7 +133,12 @@ function report() {
 }
 
 function record(coord) {
-  if (!coord || !known.has(coord) || trail.includes(coord)) return;
+  if (!coord || !known.has(coord)) return;
+  if (coord !== last) {
+    last = coord;
+    try { localStorage.setItem(LAST_KEY, coord); } catch { /* private mode */ }
+  }
+  if (trail.includes(coord)) { draw(); return; }
   trail.push(coord);
   save();
   draw();
@@ -133,8 +148,9 @@ function record(coord) {
 function clear() {
   clearTimeout(reportTimer);
   trail = [];
+  last = null;
   trailId = null;   // the next walk gets a new id
-  try { localStorage.removeItem(KEY); localStorage.removeItem(ID_KEY); } catch { /* nothing to remove */ }
+  try { localStorage.removeItem(KEY); localStorage.removeItem(ID_KEY); localStorage.removeItem(LAST_KEY); } catch { /* nothing to remove */ }
   draw();
 }
 
@@ -205,7 +221,12 @@ function draw() {
   const points = trail.map(coord => marks.get(coord)).filter(Boolean);
   line?.setAttribute("points", points.length > 1 ? points.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ") : "");
   if (tools) tools.hidden = trail.length === 0;
+  // anything else that shows the trail (the phone home page) redraws from this
+  document.dispatchEvent(new CustomEvent("kk:trail", { detail: { trail: trail.slice(), last } }));
 }
+
+// for anything that loads after this file and wants the trail as it is now
+window.kkTrail = { now: () => ({ trail: trail.slice(), last }) };
 
 // ── Cam's hidden sky page: kritiquekapital.com/#constellation ───────────────
 // A full screen of night sky, not a box over the site. Paste a path from the

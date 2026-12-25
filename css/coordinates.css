@@ -519,6 +519,103 @@ body:has(.section-panel.is-active) .trail-tools {
   .trail-tick { transition: none; }
 }
 
+/* Phones: the trail drawn around the wheel, in the season's look, and one
+   line under the wheel ("hold to drift", then "back to <last piece>").
+   js/home-trail.js. Desktop never shows either. */
+.home-trail,
+.home-trail-line {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .home-trail {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;              /* behind the wheel */
+    overflow: visible;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: opacity var(--ease);
+  }
+
+  body:has(.section-panel.is-active) .home-trail {
+    opacity: 0;
+  }
+
+  /* the wheel's see-through base made solid (the same color it already
+     shows over the page), so the trail passes behind the wheel, not through it */
+  .home-trail ~ .radial .radial-ring-base {
+    fill: #101115;
+  }
+
+  .home-trail-layer {
+    transition: opacity 520ms ease;
+  }
+
+  .home-trail-layer.is-arriving,
+  .home-trail-layer.is-leaving {
+    opacity: 0;
+  }
+
+  .home-trail-line {
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 12px);
+    z-index: 3;
+    width: max-content;
+    max-width: 88vw;
+    transform: translateX(-50%);
+  }
+
+  /* the page's own color behind the words, so the trail passes behind them */
+  .home-trail-hint,
+  .home-trail-back {
+    display: block;
+    max-width: 88vw;
+    padding: 0.3rem 0.8rem;
+    border: 0;
+    border-radius: 999px;
+    background: #0c0d11;
+    color: rgb(var(--accent-rgb));
+    font: inherit;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .home-trail-hint {
+    opacity: 0.7;
+  }
+
+  .home-trail-back {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .home-trail-back:focus-visible {
+    outline: 1px solid rgba(var(--accent-rgb), 0.7);
+    outline-offset: 2px;
+  }
+
+  .home-trail-back:active {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-trail,
+  .home-trail-layer { transition: none; }
+}
+
 /* Cam's hidden sky page (#constellation, js/trails.js + js/sky.js): a full
    screen of night sky in place of the site, with a quiet row of buttons */
 .kk-sky {

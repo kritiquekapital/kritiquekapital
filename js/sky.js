@@ -130,6 +130,14 @@ export function seasonFrom(value) {
   return Object.keys(SEASONS).find(s => SEASONS[s].rgb.replace(/\s+/g, "") === rgb) ?? "winter";
 }
 
+// The whole circle folded into two fans, one above and one below, each `half`
+// degrees either side of straight up or down. Pieces keep their order.
+export function fanned(a, half) {
+  if (a < 90) return a * half / 90;
+  if (a < 270) return 180 + (a - 180) * half / 90;
+  return 360 - (360 - a) * half / 90;
+}
+
 // ── connections ─────────────────────────────────────────────────────────────
 // A thread can name a single creative piece while the trail keeps its set
 // (creative/<set>), so a coordinate also matches anything inside it.
@@ -207,13 +215,13 @@ function arc(S, a, R1, d, R2) {
 
 // a straight line between two stars, unless it would cut across the middle;
 // then it curves round instead
-function link(S, a1, R1, a2, R2) {
+function link(S, a1, R1, a2, R2, straight = false) {
   const d = turn(a1, a2);
   const [x1, y1] = S.pt(a1, R1), [x2, y2] = S.pt(a2, R2);
   const dx = x2 - x1, dy = y2 - y1, len2 = dx * dx + dy * dy || 1;
   const t = Math.max(0, Math.min(1, ((S.cx - x1) * dx + (S.cy - y1) * dy) / len2));
   const gap = Math.hypot(x1 + dx * t - S.cx, y1 + dy * t - S.cy);
-  return gap >= S.rad(118) ? [[x1, y1], [x2, y2]] : arc(S, a1, R1, d, R2);
+  return straight || gap >= S.rad(118) ? [[x1, y1], [x2, y2]] : arc(S, a1, R1, d, R2);
 }
 
 // Winter, sky: every piece is a faint star on the ring; the walk's stars sit
@@ -224,11 +232,11 @@ function winter(S, P, con, touch, opts) {
   const out = [];
   if (opts.ring !== false) {
     const used = new Set(P.map(p => p.coord));
-    RING.forEach((coord, k) => { if (!used.has(coord)) out.push(dot(S.pt(spreadAngleOf(coord), 246), 1.4 * S.u, "#6d7f90", false)); });
+    RING.forEach((coord, k) => { if (!used.has(coord)) out.push(dot(S.pt(opts.angleOf(coord), 246), 1.4 * S.u, "#6d7f90", false)); });
   }
   for (let i = 1; i < P.length; i++) {
     const hit = con.has(i);
-    out.push(line(link(S, P[i - 1].a, R(i - 1), P[i].a, R(i)), c, hit ? 0.95 : 0.45, (hit ? 2.4 : 1.1) * S.u));
+    out.push(line(link(S, P[i - 1].a, R(i - 1), P[i].a, R(i), opts.straight), c, hit ? 0.95 : 0.45, (hit ? 2.4 : 1.1) * S.u));
   }
   P.forEach((p, i) => {
     const xy = S.pt(p.a, R(i));
@@ -263,7 +271,7 @@ function autumn(S, P, con, touch, opts, rand) {
   const n = P.length;
   const R = i => 44 + 210 * when(i, n);
   const used = new Set(P.map(p => p.a));
-  const spokes = [...new Set([...used, ...RING.filter((_, k) => k % 4 === 0).map(spreadAngleOf)])].sort((a, b) => a - b);
+  const spokes = [...new Set([...used, ...RING.filter((_, k) => k % 4 === 0).map(opts.angleOf)])].sort((a, b) => a - b);
   const out = [];
   spokes.forEach(a => out.push(line([S.pt(a, 0), S.pt(a, 274)], c, used.has(a) ? 0.4 : 0.13, S.u)));
   for (let i = 1; i < n; i++) {
@@ -323,7 +331,10 @@ function spring(S, P, con, touch, opts, rand) {
   });
   con.forEach(i => {
     const a = P[i - 1].a, d = turn(a, P[i].a);
-    const m = S.pt(a + d / 2, 262);
+    // where the stems meet: halfway between the two pieces (in fans, halfway
+    // round the full circle, then folded, so the bloom stays in a fan)
+    const a0 = P[i - 1].a0, half = (a0 + turn(a0, P[i].a0) / 2 + 360) % 360;
+    const m = S.pt(opts.fan ? fanned(half, opts.fan) : a + d / 2, 262);
     const w = Math.hypot(m[0] - S.cx, m[1] - S.cy) || 1;
     const ux = (m[0] - S.cx) / w, uy = (m[1] - S.cy) / w;
     [tips[i - 1], tips[i]].forEach(({ tip: [x, y], dir: [dx, dy] }) => {
@@ -401,14 +412,20 @@ const MOTION_STYLE = `<style>@media (prefers-reduced-motion: no-preference){.kk-
 //   double   summer's connection: "parallel" (default) or "ripple"
 //   motion   true to let connections glint (never with reduced motion)
 //   ring     false to leave out winter's faint star for every piece
+//   fan      gather the pieces into two fans, above and below, each this many
+//            degrees either side of straight up and down (the phone home page
+//            sets it so every piece fits the screen's width)
+//   straight true to join winter's stars with straight lines only (on the
+//            phone home page a line that crosses the middle passes behind the wheel)
 export function trailSVG(path, options = {}) {
   const season = seasonFrom(options.season);
-  const P = (path ?? []).filter(c => ringIndex.has(c)).map(coord => ({ coord, a: spreadAngleOf(coord) }));
+  const angleOf = options.fan ? coord => fanned(spreadAngleOf(coord), options.fan) : spreadAngleOf;
+  const P = (path ?? []).filter(c => ringIndex.has(c)).map(coord => ({ coord, a: angleOf(coord), a0: spreadAngleOf(coord) }));
   const list = P.map(p => p.coord);
   const con = new Set(connectionsIn(list));
   const touch = i => con.has(i) || con.has(i + 1);
   const rand = seeded(`${options.seed ?? list.map(codeOf).join(".")}|${season}`);
-  const body = DRAW[season](stage(options), P, con, touch, options, rand);
+  const body = DRAW[season](stage(options), P, con, touch, { ...options, angleOf }, rand);
   return `<g class="kk-trail kk-trail-${season}" data-season="${season}">${options.motion ? MOTION_STYLE : ""}${body}</g>`;
 }
 
