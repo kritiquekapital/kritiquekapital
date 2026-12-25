@@ -646,6 +646,7 @@ function renderPresentationMeta(entry = {}, seriesLabel = "") {
                <p class="writing-meta-note-text">${escapeHTML(entry.note)}</p>
              </div>`
           : ""}
+        ${renderWritingSources(entry.sources)}
       </div>
     </aside>
   `;

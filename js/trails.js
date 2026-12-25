@@ -4,11 +4,14 @@
 // and a faint line joins the lit ticks in the order they were visited.
 //
 // The trail is kept in the visitor's own browser (localStorage, like the
-// season choice), and "clear trail" by the season dots wipes it. Once a trail
-// has at least two stops, the site records it for Cam through the same Umami
-// analytics as the rest of the site (event "constellation"), so it follows
-// the site's analytics rules: kritiquekapital.com only, nothing for visitors
-// with Do Not Track on or with Cam's quiet switch set.
+// season choice), and "clear trail" by the season dots wipes it. Each trail
+// has its own random id, kept beside it in the browser and wiped with it, so
+// the collector can tell one visitor's walk from another's even when they
+// match. From the first stop on, the site records the trail for Cam, with its
+// id and the season it was walked in, through the same Umami analytics as the
+// rest of the site (event "constellation"), so it follows the site's
+// analytics rules: kritiquekapital.com only, nothing for visitors with Do Not
+// Track on or with Cam's quiet switch set.
 //
 // Cam's hidden sky page, kritiquekapital.com/#constellation, draws any
 // recorded path as a constellation in a night sky and saves it as a picture
@@ -35,6 +38,7 @@ import { pieces, known, VERSION, codeOf, angleOf, readPath, skySVG } from "./sky
 const COLLECTOR = "https://floral-haze-1e6d.kritiquekapital.workers.dev/trail";
 
 const KEY = "kkTrail";
+const ID_KEY = "kkTrailId";
 const MAX = 200;
 const SVG = "http://www.w3.org/2000/svg";
 
@@ -59,23 +63,57 @@ function save() {
 
 let trail = load();
 
+// The trail's own id: random, tied to no one, kept with the trail and wiped by
+// "clear trail". A walk is only ever replaced by a longer one with the same id.
+const ID = /^[a-z0-9]{12}$/;
+let trailId = null;
+
+function newId() {
+  const bytes = new Uint8Array(12);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, b => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+}
+
+function idOf() {
+  if (trailId) return trailId;
+  try { const saved = localStorage.getItem(ID_KEY); if (saved && ID.test(saved)) trailId = saved; } catch { /* private mode */ }
+  if (!trailId) {
+    trailId = newId();
+    try { localStorage.setItem(ID_KEY, trailId); } catch { /* private mode: the id lasts this visit */ }
+  }
+  return trailId;
+}
+
+// The season the walk was made in, by the time of year (the same rule as
+// js/season.js). Sent with every update, so a walk ends up with the season it
+// ended in.
+function seasonNow(d = new Date()) {
+  const m = d.getMonth();   // 0 = January
+  if (m === 11 || m <= 1) return "winter";
+  if (m <= 4) return "spring";
+  if (m <= 7) return "summer";
+  return "autumn";
+}
+
 const visit = Math.random().toString(36).slice(2, 10);   // groups one visit's updates
 let reportTimer = 0;
 
 function report() {
   clearTimeout(reportTimer);
-  if (trail.length < 2) return;
+  if (trail.length < 1) return;
   // wait a moment, so a quick run of opens sends one update, not several
   reportTimer = setTimeout(() => {
     const path = trail.map(codeOf).filter(Boolean).join(".");
-    track("constellation", { visit, stops: trail.length, path, v: VERSION });
+    if (!path) return;
+    const id = idOf(), season = seasonNow();
+    track("constellation", { id, visit, stops: trail.length, path, season, v: VERSION });
     // same rules as the analytics (kritiquekapital.com only, Cam's quiet
     // switch), and nothing at all for visitors with Do Not Track on
     const dnt = navigator.doNotTrack === "1" || window.doNotTrack === "1";
     if (COLLECTOR && analyticsAllowed() && !dnt) {
       fetch(COLLECTOR, {
         method: "POST",
-        body: JSON.stringify({ visit, path: path.split(".").slice(-200).join(".") }),
+        body: JSON.stringify({ id, visit, season, path: path.split(".").slice(-200).join(".") }),
         headers: { "Content-Type": "text/plain" },
         keepalive: true,
         credentials: "omit"
@@ -93,8 +131,10 @@ function record(coord) {
 }
 
 function clear() {
+  clearTimeout(reportTimer);
   trail = [];
-  try { localStorage.removeItem(KEY); } catch { /* nothing to remove */ }
+  trailId = null;   // the next walk gets a new id
+  try { localStorage.removeItem(KEY); localStorage.removeItem(ID_KEY); } catch { /* nothing to remove */ }
   draw();
 }
 

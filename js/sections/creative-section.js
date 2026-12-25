@@ -492,9 +492,9 @@ export const creativeSection = {
               pieceTitle: "despite the glow",
               size: "12 in x 16 in",
               medium: "film photograph",
-              year: "2025",
+              year: "2024",
               location: "USA",
-              fullDescription: "."
+              fullDescription: "The emphasized subject is the white llama’s head, peeking out from behind a black llama and looking straight into the lens. The black llama stands side-on across the frame, so its dark body makes the white face stand out even more. Fall light turns everything around them orange, but the eye still lands on the face at the center, despite the glow."
             },
             {
               src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/creative/emphasis/PIKED.jpg",

@@ -358,10 +358,10 @@ export const writingSection = {
               },
               {
                 paragraph: 20,
-                title: "SSymphony No. 12, The Year 1917",
+                title: "Symphony No. 12, The Year 1917",
                 by: "Dmitri Shostakovich",
                 year: "1961",
-                why: "DShostakovich joined the party in 1960 and gave it this a year later: a symphony for Lenin with a finale called Dawn of Humanity. It sounds like what he was asked to say.",
+                why: "Shostakovich joined the party in 1960 and gave it this a year later: a symphony for Lenin with a finale called Dawn of Humanity. It sounds like what he was asked to say.",
                 src: "https://www.youtube.com/embed/srh97TbXN8A",
                 aspectRatio: "16 / 9"
               }
@@ -638,7 +638,15 @@ export const writingSection = {
           subject: "A community-first plan against elephant poaching in Gorongosa National Park, Mozambique",
           tags: ["conservation", "economics", "poaching", "eco-tourism", "drones", "mozambique"],
           year: "2025",
-          note: "A think tank action plan for Biology, 2025, with revisions after feedback.",
+          companion: {
+            title: "Our Gorongosa",
+            by: "James Byrne",
+            year: "2019",
+            why: "The full documentary, an hour long. Dominique Gonçalves runs the park’s elephant ecology project, and most of what she shows you is people: health care, farming, girls in school.",
+            src: "https://www.youtube.com/embed/BrsgYqn_v1o",
+            aspectRatio: "16 / 9"
+          },
+          note: "A think tank action plan for Biology, 2025, with Cole. Revised after feedback.",
           sources: [
             { text: "Economic data: Did approved ivory trade spur illegal activity? (NBER Digest)", url: "https://www.nber.org/digest/sep16/did-legal-ivory-sale-increase-smuggling-and-poaching" },
             { text: "Conservation data: comparable conservation study, open border, plane survey (WWF, KAZA elephant survey)", url: "https://files.worldwildlife.org/wwfcmsprod/files/Publication/file/1mo57uy5sd_KAZA_Elephant_Survey_Fact_Sheet.pdf" },
@@ -836,7 +844,7 @@ export const writingSection = {
                   era: "10 · revisions, adjustments, and additional proposals",
                   title: "Closing Notes",
                   body: [
-                    `These proposed refinements hope to reinforce the program’s technological range and future-proofing, strive for local inclusivity, and support long-term sustainability. We hope this creates a model that evolves alongside both environmental and social needs, while being the spark needed to create a better path forward for all of the inhabitants of Africa.`
+                    `These proposed refinements hope to reinforce the program’s technological range and future-proofing, strive for local inclusivity, and support long-term sustainability. We hope this creates a model that evolves alongside both environmental and social needs, while being the spark needed to create a better path forward for the people and elephants of Gorongosa.`
                   ]
                 }
               ]
@@ -865,6 +873,13 @@ export const writingSection = {
             aspectRatio: "4 / 3"
           },
           note: "A slide-based critical reading built on Foster's framework for literary violence.",
+          sources: [
+            { text: "Foster, Thomas C. “…More Than It’s Gonna Hurt You: Concerning Violence.” How to Read Literature Like a Professor, ch. 11." },
+            { text: "Invincible. Created by Robert Kirkman, season 1, Amazon Prime Video, 2021." },
+            { text: "“Omni-Man vs. The Guardians of the Globe.” YouTube, uploaded by Prime Video.", url: "https://www.youtube.com/watch?v=o0TlCQC_ljw" },
+            { text: "“The Train Scene (Invincible).” YouTube, uploaded by Everything Super.", url: "https://www.youtube.com/watch?v=QtboCS9BvtA" },
+            { text: "“‘Think Mark THINK’ | Invincible Season 1.” YouTube, uploaded by K⁷.", url: "https://www.youtube.com/watch?v=DYzd71fUkMo" }
+          ],
           slides: [
             { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/the-myth-of-the-hero/myth-01.png?v=3", alt: "Title – The Myth of the Hero" },
             { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/the-myth-of-the-hero/myth-02.png", alt: "Background – Omni-Man, Mark, Viltrumites" },
@@ -951,6 +966,9 @@ export const writingSection = {
                 aspectRatio: "16 / 9"
               },
               note: "Site Visit Journal #1 for ART 230, built from on-site photographs and labeled sketches.",
+              sources: [
+                { text: "Greenleaf, Cameron. Site visit photographs, sketches, and class notes. ART 230, University of Massachusetts Boston, 2026." }
+              ],
               slides: [
                 { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-01.png", alt: "Title – Islamic Society of Boston Cultural Center" },
                 { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/isbcc-site-visit/isbcc-02.png", alt: "Overview – Islamic Forms in Boston Brick, labeled front sketch" },
@@ -991,6 +1009,9 @@ export const writingSection = {
                 aspectRatio: "4 / 3"
               },
               note: "Site Visit Journal #2 for ART 230, built from on-site photographs and labeled sketches.",
+              sources: [
+                { text: "Greenleaf, Cameron. Site visit photographs, sketches, and class notes. ART 230, University of Massachusetts Boston, 2026." }
+              ],
               slides: [
                 { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/carpenter-center-site-visit/carpenter-01.png", alt: "Title – The Carpenter Center for the Visual Arts" },
                 { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/carpenter-center-site-visit/carpenter-02.png", alt: "Overview – International Brutal Modernism, labeled sketch" },
@@ -1008,6 +1029,215 @@ export const writingSection = {
                 { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/carpenter-center-site-visit/carpenter-14.png", alt: "Final Thoughts – A Long Exhale" },
               ]
             },
+          ]
+        },
+        {
+          label: "Visual Design Theory",   // tab name, rename freely
+          type: "writing-series",
+          entries: [
+            {
+              id: "vdt-surrealism-nus",
+              label: "i.",
+              fullLabel: "surrealism",             // placeholder tab name
+              type: "writing-takes",
+              eyebrow: "visual design theory",
+              title: "Surrealism",                // placeholder, shown at the top of the tab
+              author: ".oCam",
+              form: "journal",
+              subject: "Samir Rafi‘, Nus (Nudes), 1945, read element by element",
+              year: "2026",
+              tags: ["design", "surrealism", "samir rafi", "egyptian art", "painting"],
+              note: "Written for Visual Design Theory, 2026.",
+              groups: [
+                {
+                  label: "",
+                  takes: [
+                      {
+                        id: "vdt-nus-line",
+                        era: "line",
+                        title: "How did the artist use the element of line in the piece?",
+                        works: [{ work: "Nus (Nudes)", by: "Samir Rafi‘", form: "oil on canvas", year: "1945" }],
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/samir-rafi-nus.webp", alt: "Nus (Nudes) by Samir Rafi‘", caption: "Samir Rafi‘, Nus (Nudes), 1945", after: 0 },
+                        body: [
+                          `Samir uses line to create a persistent directional conflict that keeps the composition visually restless. The dominant lines of the central figure’s cascading hair pull the eye sharply downward, a heavy, gravitational force that anchors the foreground. But the bare, skeletal tree in the mid ground stabilizes this to a degree – but not fully. Then the water, flowing hills, and brushed sky all create a sense of encircling unease – the landscape itself in motion, wrapping the chaos in something equally unsettled. Even the figures all surrounding the center nest all twist, raise, and generate and amplify the tension outward, so that no edge of the canvas offers stillness or resolution.`
+                        ]
+                      },
+                      {
+                        id: "vdt-nus-shape",
+                        era: "shape",
+                        title: "How is shape used?",
+                        body: [
+                          `Samir's use of shape hinges on a tension between the familiar and the grotesque. Every form is technically organic – bodies, hair, roots, water – shapes drawn from the natural world. But pushed just far enough that recognition curdles into unease. Limbs are too long, figures merge where they shouldn't, masses grow too dense. The shapes borrow the language of nature and then distort it, making the composition feel less like fantasy and more like something corrupted – almost right, which is far more unsettling than anything fully foreign could be.`
+                        ]
+                      },
+                      {
+                        id: "vdt-nus-space",
+                        era: "space",
+                        title: "How is space used?",
+                        body: [
+                          `Space in the composition mirrors that same unease. The foreground is claustrophobic with all its forms compressed into the same plane with almost no room to exist separately. But the background opens into a calm, flat landscape that feels like a different world entirely. The contrast doesn't offer relief so much as it deepens the entrapment – order and openness exist, just unreachably far away. Space here isn't neutral; it's used to make the foreground feel suffocating by reminding you that stillness is possible. Just not here.`,
+                          `Through shape and space, Samir constructs a world that feels perpetually wrong; restless, corrupted, and inescapable.`
+                        ]
+                      },
+                      {
+                        id: "vdt-nus-emphasis",
+                        era: "emphasis",
+                        title: "Did the artist emphasize anything?",
+                        body: [
+                          `Yes. The central figure is the undeniable focal point. The sheer mass of the cascading auburn hair dominates the composition by scale alone, positioned dead center and occupying more visual real estate than anything else. The warm, saturated orange-red of the hair pops against the cooler, darker tones of the water, sky, and surrounding figures, creating a color contrast that pulls the eye there first and holds it. Everything else – the background figures, the trees, the sky – reads as secondary, all existing to serve the center, framing and amplifying it rather than competing with it.`
+                        ]
+                      },
+                      {
+                        id: "vdt-nus-repetition",
+                        era: "repetition",
+                        title: "Is there repetition, pattern or rhythm in the piece?",
+                        body: [
+                          `The repetition of grasping, upward-reaching forms reinforces the directional conflict already established through line – the same desperate gesture echoed in limbs, roots, and branches keeps tension from feeling isolated to any one area. The recurring organic line and dark-light-dark rhythm front to back mirror both the grotesque familiarity of the shapes and the spatial compression of the foreground – the same corrupted language operating at every level. When something unsettling appears once, it reads as a detail. But when it repeats across line, shape, space, and gesture, it stops being a moment and becomes the entire atmosphere. Repetition is used to ensure the viewer can't find a neutral corner to stand in. The wrongness isn't just the central figure – it's the roots, the sky, the distant figures, the rhythm of light and dark. It is the whole world of the painting.`
+                        ]
+                      },
+                      {
+                        id: "vdt-nus-surrealism",
+                        era: "surrealism",
+                        title: "What aspects of Surrealism are shown in the piece?",
+                        body: [
+                          `The piece operates squarely within Surrealist logic – not Surrealism as aesthetic, but as worldview. The imagery feels pulled from somewhere subconscious rather than consciously designed; horns, cascading hair, grasping figures, dead water, bodies that won't stay separate from the landscape. These are archetypal rather than invented, drawing on the Freudian idea that the subconscious speaks in symbols the conscious mind didn't choose. The scene follows dream logic – internally consistent, emotionally coherent, but resistant to rational explanation. And the uncanny runs through every formal decision: forms familiar enough to recognize, distorted just enough to feel wrong. Surrealism's central move is collapsing the boundary between the known and the threatening, and Samir does exactly that – not through shock or abstraction, but through quiet corruption of the natural world until it no longer feels safe to inhabit.`
+                        ]
+                      },
+                      {
+                        id: "vdt-nus-meaning",
+                        era: "meaning",
+                        title: "What is the content or meaning of the piece in your opinion?",
+                        body: [
+                          `The painting reads as a vision of a world mid-collapse. Life and death not as opposites but tangled in the same moment. The background makes this explicit: figures fighting, bodies laid out, a cannon, a landscape simultaneously fertile and decaying. The central figure is neither fully alive nor fully dead – ancient, overwhelming, something that predates the violence and will outlast it. The war isn't the subject so much as the context – less about the event of violence and more about what a world looks like after it becomes normal, when the living and the dead share the same plane and the landscape has absorbed the trauma. The title, Nudes, carries this further – stripped of clothing, of culture, of identity, what remains isn't humanity in any dignified sense but something more primitive and exposed. Forms that twist and grasp without will or individuality, reduced to bare existence. And yet in the lower corner, almost hidden, the owl sits as the only patch of living green in the entire composition. Everything else uses Surrealism to distort and unnerve. This corner is the one detail that suggests something persists, that life continues beyond the collapse surrounding it.`
+                        ]
+                      }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "vdt-balance",
+              label: "ii.",
+              fullLabel: "balance",             // placeholder tab name
+              type: "writing-takes",
+              eyebrow: "visual design theory",
+              title: "Balance",                // placeholder, shown at the top of the tab
+              author: ".oCam",
+              form: "journal",
+              subject: "Symmetrical, radial and asymmetrical balance in three works",
+              year: "2026",
+              tags: ["design", "balance", "symmetry", "photography", "sugimoto", "moholy-nagy"],
+              note: "Written for Visual Design Theory, 2026. My own symmetry photographs are in creative, under class work.",
+              groups: [
+                {
+                  label: "",
+                  takes: [
+                      {
+                        id: "vdt-balance-symmetrical",
+                        era: "symmetrical",
+                        works: [{ work: "Ionian Sea, Santa Cesarea I", by: "Hiroshi Sugimoto", form: "photograph, gelatin silver print", year: "1990" }],
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/sugimoto-ionian-sea.jpg", alt: "Ionian Sea, Santa Cesarea I by Hiroshi Sugimoto", caption: "Hiroshi Sugimoto, Ionian Sea, Santa Cesarea I, 1990", after: 0 },
+                        body: [
+                          `Sugimoto divides the frame with the ocean and sky perfectly along the horizon, creating a symmetrical balance between the two halves. By removing color and reducing the scene to tonal differences, the photograph emphasizes the natural equilibrium between sea and sky.`
+                        ]
+                      },
+                      {
+                        id: "vdt-balance-radial",
+                        era: "radial",
+                        works: [{ work: "Pentagon", by: "Monir Shahroudy Farmanfarmaian", form: "mirror, glass, paint, glitter, wood, plastic laminate, white Plexiglass, tile adhesive", year: "2011" }],
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/farmanfarmaian-pentagon.jpg", alt: "Pentagon by Monir Shahroudy Farmanfarmaian", caption: "Monir Shahroudy Farmanfarmaian, Pentagon, 2011", after: 0 },
+                        body: [
+                          `Monir creates a dazzling geometric pattern that radiates outward from a central point. The mirrored panels and angular shapes direct the viewer’s eye toward the center while expanding outward, reinforcing the radial structure of the composition, a visual approach frequently seen in traditional Islamic geometric art.`
+                        ]
+                      },
+                      {
+                        id: "vdt-balance-asymmetrical",
+                        era: "asymmetrical",
+                        works: [{ work: "Untitled", by: "László Moholy-Nagy", form: "photograph, photogram, vintage gelatin silver print", year: "1939" }],
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/moholy-nagy-untitled.jpg", alt: "Untitled by László Moholy-Nagy", caption: "László Moholy-Nagy, Untitled, 1939", after: 0 },
+                        body: [
+                          `Moholy-Nagy layers many shapes and lines into the composition, creating an image that resembles an abstract painting. Although the elements are not symmetrical, the arrangement of light and dark forms creates a sense of balance through contrast and visual weight.`
+                        ]
+                      }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "vdt-contrast",
+              label: "iii.",
+              fullLabel: "contrast",             // placeholder tab name
+              type: "writing-takes",
+              eyebrow: "visual design theory",
+              title: "Contrast",                // placeholder, shown at the top of the tab
+              author: ".oCam",
+              form: "journal",
+              subject: "Six kinds of contrast, each in one work",
+              year: "2026",
+              tags: ["design", "contrast", "picasso", "degas", "photography", "printmaking"],
+              note: "Written for Visual Design Theory, 2026. My own contrast pieces are in creative, in failure to hold.",
+              groups: [
+                {
+                  label: "",
+                  takes: [
+                      {
+                        id: "vdt-contrast-color",
+                        era: "color",
+                        works: [{ work: "Bacchanal with Black Bull", by: "Pablo Picasso", form: "color linocut", year: "1959" }],
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/picasso-bacchanal-black-bull.webp", alt: "Bacchanal with Black Bull by Pablo Picasso", caption: "Pablo Picasso, Bacchanal with Black Bull, 1959", after: 0 },
+                        body: [
+                          `This artwork demonstrates contrast in color through a palette so reduced it reads as almost childlike – until the deliberate exceptions surface. One figure's color schema is entirely inverted from the others, the pond stops where logic would continue it, a single loop breaks the cloud. The simplicity is a framework for precision, and the small choices carry more weight for how little surrounds them.`
+                        ]
+                      },
+                      {
+                        id: "vdt-contrast-value",
+                        era: "value",
+                        works: [{ work: "Chair in Janacek's House", by: "Josef Sudek", form: "photograph, gelatin silver print", year: "1948" }],
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/sudek-chair-janaceks-house.webp", alt: "Chair in Janacek's House by Josef Sudek", caption: "Josef Sudek, Chair in Janacek's House, 1948", after: 0 },
+                        body: [
+                          `This photograph demonstrates contrast in value through entirely natural light – sunlight through a lace curtain layering shadow and texture across the interior, from the brightest window passages to the deepest recesses of the room. Nothing is constructed; the value range arrives on its own.`
+                        ]
+                      },
+                      {
+                        id: "vdt-contrast-size",
+                        era: "size",
+                        works: [{ work: "Battleship Potemkin", by: "Anton Lavinsky", form: "lithograph poster", year: "1925" }],
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/lavinsky-battleship-potemkin.webp", alt: "Battleship Potemkin by Anton Lavinsky", caption: "Anton Lavinsky, Battleship Potemkin, 1925", after: 0 },
+                        body: [
+                          `This classic Soviet Poster demonstrates contrast in size through the exaggerated scale of the battleship compared to the much smaller human figures. The large ship dominates the composition, emphasizing its power and importance in a way that reflects the visual language of Soviet propaganda.`
+                        ]
+                      },
+                      {
+                        id: "vdt-contrast-space",
+                        era: "space",
+                        works: [{ work: "The Ballet Master", by: "Edgar Degas", form: "monotype in black ink heightened and corrected with white chalk or wash on laid paper", year: "1876" }],
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/degas-ballet-master.webp", alt: "The Ballet Master by Edgar Degas", caption: "Edgar Degas, The Ballet Master, 1876", after: 0 },
+                        body: [
+                          `This artwork demonstrates contrast in space through the tension between what is rendered and what is withheld. The dark background doesn't recede – it participates, leaving enough of the figures for the eye to complete them. Where intricate detail would close the image down, the negative space opens it, generating expressiveness that precision rarely achieves.`
+                        ]
+                      },
+                      {
+                        id: "vdt-contrast-subject-matter",
+                        era: "subject matter",
+                        works: [{ work: "Elixir", by: "Yousuf Karsh", form: "photograph, gelatin silver print", year: "1938" }],
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/karsh-elixir.webp", alt: "Elixir by Yousuf Karsh", caption: "Yousuf Karsh, Elixir, 1938", after: 0 },
+                        body: [
+                          `This photograph demonstrates contrast in subject matter through the pairing of human figures and a glass vessel that would not naturally coexist. It contrasts the animate with the inanimate, yet photography grants both equal presence and credibility. The result feels closer to animation or movie magic than documentation, as though the medium is being used against its own nature.`
+                        ]
+                      },
+                      {
+                        id: "vdt-contrast-2d-vs-3d",
+                        era: "2D vs 3D",
+                        works: [{ work: "Trompe-l'Oeil Still Life with a Flower Garland and a Curtain", by: "Adriaen van der Spelt", form: "oil on panel", year: "1658" }],
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/van-der-spelt-trompe-loeil.webp", alt: "Trompe-l'Oeil Still Life with a Flower Garland and a Curtain by Adriaen van der Spelt", caption: "Adriaen van der Spelt, Trompe-l'Oeil Still Life with a Flower Garland and a Curtain, 1658", after: 0 },
+                        body: [
+                          `This painting demonstrates contrast between two and three dimensions through a curtain that appears to hang in front of it. The rod, the fabric weight, the satin sheen – all rendered flat, yet convincing enough to reach for. What looks like a window into three-dimensional space is pretending to have depth, and the curtain meant to reveal it is no more real than what it hides.`
+                        ]
+                      }
+                  ]
+                }
+              ]
+            }
           ]
         },
         {
@@ -1349,6 +1579,9 @@ export const writingSection = {
           aspectRatio: "4 / 3"
         },
         note: "On Jim’s critique of Solomon, the politics of dialect, and the exposure of authority as something protected rather than earned.",
+        sources: [
+          { text: "Twain, Mark. Adventures of Huckleberry Finn. 1884. LoudLit.org.", url: "http://www.loudlit.org/works/hfinn.htm" }
+        ],
           body: [
             { quote: [
               { speaker: `Jim`, text: `“...De ’spute warn’t ’bout a half a chile, de ’spute was ’bout a whole chile; en de man dat think he kin settle a ’spute ’bout a whole chile wid a half a chile doan’ know enough to come in out’n de rain. Doan’ talk to me ’bout Sollermun, Huck, I knows him by de back.”` },
@@ -1383,6 +1616,10 @@ export const writingSection = {
             aspectRatio: "16 / 9"
           },
           note: "A comparative essay on repetition, divided selfhood, and self-erasure across pop song and modernist poetry.",
+          sources: [
+            { text: "Eliot, T. S. “The Love Song of J. Alfred Prufrock.” Prufrock and Other Observations, The Egoist Ltd., 1917.", url: "https://www.poetryfoundation.org/poetrymagazine/poems/44212/the-love-song-of-j-alfred-prufrock" },
+            { text: "The Smiths. “This Charming Man.” Written by Morrissey and Johnny Marr, 1983. Genius.", url: "https://genius.com/The-smiths-this-charming-man-lyrics" }
+          ],
           body: [
             `The Smiths’ 1983 song “This Charming Man” and T. S. Eliot’s 1917 poem “The Love Song of J. Alfred Prufrock” are two culturally distant works that explore the erasure of the self differently. What distinguishes them is not subject matter but depth of completion. Prufrock is a man in the middle of disappearing, still conscious enough to document it. The charming man has finished. Reading these two texts comparatively makes that distinction legible in a way neither work can achieve alone – the song illuminates what the poem is still on its way to becoming, and the poem reveals what the song has already lost.`,
             `"This Charming Man" presents itself as a seduction and ends as something far darker – the complete portrait of a self that elected its own erasure one small choice at a time. The charming man and the boy on the hillside are not two people. They are one person at different distances from the same vanishing point, and they function like the "you and I" in Prufrock: two positions within the same divided self. The boy still has a bicycle, a ring, a body particular enough to be stranded – [[“punctured bicycle on a hillside desolate.”]] (Morrissey and Marr line 1) He asks [[“will nature make a man of me yet?”]] (Morrissey and Marr lines 2) and in doing so reveals he is still oriented toward becoming. The charming man has stopped asking. He has shed the particularity, the weight, the prior commitments, returned the ring along with everything that made genuine contact possible, until what remains is pure function. The encounter between them isn't seduction. It's a person meeting their own future and recognizing it. The desire that moves between them isn't external. It's the self being drawn toward what it is already becoming.`,
