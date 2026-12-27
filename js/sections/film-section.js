@@ -400,7 +400,13 @@ export const filmSection = {
               year: 1948,
               movement: "Italian Neorealism",
               line: "one bad day",
-              still: null,
+              still: { src: `${STILLS}/bicycle-bike.jpg`, alt: "Antonio paces an empty street near an unattended bicycle in Bicycle Thieves" },
+              more: [
+                { src: `${STILLS}/bicycle-pawnshop.jpg`, alt: "Maria and Antonio at the pawnshop window, her hand on the money, in Bicycle Thieves" },
+                { src: `${STILLS}/bicycle-poster.jpg`, alt: "Antonio smooths a movie poster onto a wall in Bicycle Thieves" },
+                { src: `${STILLS}/bicycle-crowd.jpg`, alt: "Men crowd around Antonio in the street in Bicycle Thieves" },
+                { src: `${STILLS}/bicycle-curb.jpg`, alt: "Bruno looks up at his father as they sit on the curb in Bicycle Thieves" }
+              ],
               thesis: "Where a fascist film shows the culmination of a nation's work in a great monument, the neo-realistic one makes a monument of the culmination of a nation's failings.",
               reading: [
                 { label: "André Bazin, “Bicycle Thief,” in What Is Cinema? Volume II", url: "https://www.ucpress.edu/books/what-is-cinema-volume-ii/paper" }
