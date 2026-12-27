@@ -1,27 +1,4 @@
 // ── Sky: a trail drawn as a constellation ───────────────────────────────────
-// Every piece on the site has a fixed place on a ring, the same place as its
-// tick on the wheel's edge. Here the wheel itself is gone: the ring of ticks
-// becomes a ring of faint stars in a night sky, the pieces a visitor opened
-// burn bright, and lines join them in the order they were opened.
-//
-// This file never touches the page (no document, no window), so the same code
-// draws the sky on the site (js/trails.js, #constellation) and in a script
-// that runs on its own, like one that turns every recorded path into a
-// picture automatically. Feed skySVG() a path and it hands back an SVG.
-//
-// Paths are short codes, one per stop, joined by dots (k3f9a.0qz1m). Each code
-// comes from the piece's own coordinate, so adding, removing or reordering
-// pieces never changes an old path. Renaming a piece's id breaks its code, the
-// same way it breaks a share link.
-//
-// The same walk can be drawn four ways, one per season (trailSVG, below):
-// winter sky, autumn leaves, spring grow and summer fireflies. In all four, which
-// piece it is sets the angle, and when it was opened in the walk sets how far
-// from the center it sits, so no two walks draw alike. Two pieces opened back
-// to back that are a pair in js/data/threads.js are a connection, and each
-// season lights it up in its own way.
-//
-// A new section needs one line in listPieces() and its slot in SLOTS.
 
 import { writingSection }  from "./sections/writing-section.js";
 import { filmSection }     from "./sections/film-section.js";
