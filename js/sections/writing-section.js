@@ -11,7 +11,7 @@ const imdaCapstone = {
   dek: "Local Food. Local Help. Local Impact.",
   links: [
     { label: "project site", url: "https://sites.google.com/northshore.edu/non-profit-project/home" },
-    { label: "brochure", url: "https://online.fliphtml5.com/ideoCam/NINBrochure/" },
+    { label: "brochure", url: "#writing/imda-journal-print-media" },
     { label: "gantt chart", url: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/gantt-tasks.png" },
     { label: "slides", url: "https://docs.google.com/presentation/d/e/2PACX-1vTy_z4Kj8KrgTiU7m6rU1l5YCMgFlcQtSlHCJS_U1uWDLM34hYiUXFFTobyetQ-2fMqwi-jAiMD9351/pub" },
   ],
@@ -1458,6 +1458,16 @@ export const writingSection = {
                   ],
                   body: [
                     `“Perchance the one that ever guided him” turns the star in “The Lynching” into a symbol of failed guidance and cruel distance. Instead of offering protection or hope, the “bright and solitary star” hangs above the burned and hanging body as a silent witness, making the victim seem even more abandoned. McKay takes an image usually tied to direction, faith, or divine order and makes it painfully passive. That same effect appears earlier when he writes, “His spirit in smoke ascended to high heaven,” using religious imagery to elevate the victim even as the world below remains brutal and unchanged. The real horror of the poem is not only the murder itself, but the way the society around it has absorbed that violence so completely. By the end, when children “danced round the dreadful thing in fiendish glee,” the poem shows that the corruption has already passed into the next generation. The star, then, becomes a symbol of how distant any moral order feels from the reality of racial terror.`,
+                  ]
+                },
+                {
+                  id: "take-i-am-not-your-negro",
+                  era: "Contemporary · 2016",
+                  works: [
+                    { work: "I Am Not Your Negro", by: "Raoul Peck, from James Baldwin", form: "documentary", year: "2016", link: "" },
+                  ],
+                  body: [
+                    `In I Am Not Your Negro, James Baldwin says “the root of the white man’s hatred is terror,” a terror of a figure that lives only in his mind. African Americans were called lazy as they built this country. They were called property as they were counted as three-fifths of a person. They were told “separate but equal.” All paradoxical beliefs. Baldwin calls white a metaphor for power; I would add privilege and purity. Whiteness does not fear blackness, it fears itself. It fears its own lacking, the possibility it won’t be able to hold its power, its privilege, its purity over the supposed “lesser.” That fear decides who gets to want freedom. The white man who demands liberty or death is labeled a patriot, a freedom fighter, an American, while his black counterpart is labeled a traitor, a thug, or, during the Red Scare, a communist. If freedom is a just cause, then why can the black man not fight for his own? We act out in disgust as if we don’t recognize the face we see, the face of a people who were either silent or violent, and it doesn’t matter which, as they work in tandem. “Nothing can be changed until it is faced,” Baldwin says. Until then we can only make empty promises of change. We must first face our own dissonance.`
                   ]
                 },
                 {

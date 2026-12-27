@@ -230,6 +230,14 @@ export const filmSection = {
                 { label: "Electric Youth, Criterion", url: "https://www.criterion.com/current/posts/766-chungking-express-electric-youth" },
                 { label: "A Cantopop Dream Girl’s First Film Reverie, Criterion", url: "https://www.criterion.com/current/posts/6640-a-cantopop-dream-girl-s-first-film-reverie" }
               ] },
+            { slug: "three-kings-1999", title: "Three Kings", year: 1999, label: "American Gulf War Satire", line: "heist movie grows a conscience",
+              reading: [
+                { label: "John Carlos Rowe, Culture, US Imperialism, and Globalization, American Literary History", url: "https://muse.jhu.edu/article/173068/pdf" }
+              ] },
+            { slug: "zapatista-1999", title: "Zapatista", year: 1999, label: "American Documentary", line: "all my homies hate nafta",
+              reading: [
+                { label: "Subcomandante Marcos and the EZLN, Shadows of Tender Fury", url: "https://monthlyreview.org/books/pb9185" }
+              ] },
             { slug: "amores-perros-2000", title: "Amores Perros", year: 2000, label: "Mexican", line: "pulp fiction but bleeding",
               reading: [
                 { label: "Violent excess and vague liberalism, WSWS", url: "https://www.wsws.org/en/articles/2001/07/amor-j11.html" },
@@ -288,6 +296,10 @@ export const filmSection = {
                 { label: "“No Other Land” for Whom?, MUBI Notebook", url: "https://mubi.com/en/notebook/posts/no-other-land-for-whom" }
               ] },
             { slug: "louis-theroux-the-settlers-2025", title: "Louis Theroux: The Settlers", year: 2025, label: "British Documentary", essay: { section: "writing", id: "people-are-people-essay", label: "read my essay" } },   // label is a placeholder, and a line is yours to add
+            { slug: "favela-government-2025", title: "Favela Government", year: 2025, label: "British Documentary",
+              reading: [
+                { label: "Watch it, Away Days, YouTube", url: "https://www.youtube.com/watch?v=M7kVBXlEax4" }
+              ] },
             { slug: "you-can-see-everything-2026", title: "You Can See Everything", year: 2026, label: "American Documentary" },
           ],
           pieces: [
@@ -398,7 +410,7 @@ export const filmSection = {
                   "Lastly, a line in Hitler’s speech at the evening rally truly conveys an overarching strategy of fascist media; “The State does not order us [to attend]! We order the State! We created the state!”. The proclamation that we, the Germanic people, have ordered and created the Nazi state. The manufacturing of consent for the people bypasses any claim of a rogue state or unjust rule. It is asserted that the people have demanded, this is the will of the people, and the will of the people will triumph."
                 ] },
                 { label: "the frame I left out", text: [
-                  "Triumph of the Will is a pure display of German power and might. This still conveys the depths to which nazi ideology reached during this period. The party's constituents fill the streets, leaving not a single piece of street visible to the eye. Some members even hang from windows or near street level to view the parade. Nazi paraphernalia adorns every single conceivable crevice and flagstaff. It seems as if every single participant has their own flag, waving their own support for the ideology. The angle of the still shooting down a long view of the street gives an eternal feel to the street and the Nazis adorning it.",
+                  "Triumph of the Will is a pure display of German power and might. The still I had in mind conveys the depths to which nazi ideology reached during this period. The party's constituents fill the streets, leaving not a single piece of street visible to the eye. Some members even hang from windows or near street level to view the parade. Nazi paraphernalia adorns every single conceivable crevice and flagstaff. It seems as if every single participant has their own flag, waving their own support for the ideology. The angle of the still shooting down a long view of the street gives an eternal feel to the street and the Nazis adorning it.",
                   "I chose a frame that did not include the leader or high-ranking officials because while they were central to the party and this film's messaging, the grander message being conveyed is the masses becoming so enamored with the idea being pitched about their future. A wholly encapsulating ideology revering the rebirth of a nation, waiting with great anticipation on the sermons of the almost biblical figure that would lead them. I’d compare this scene to giving the same feeling as seeing the Pope peer over his balcony into a sea of believers, ready to accept the will of the church they all hold so dearly."
                 ] }
               ]
