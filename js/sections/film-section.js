@@ -230,6 +230,14 @@ export const filmSection = {
                 { label: "Electric Youth, Criterion", url: "https://www.criterion.com/current/posts/766-chungking-express-electric-youth" },
                 { label: "A Cantopop Dream Girl’s First Film Reverie, Criterion", url: "https://www.criterion.com/current/posts/6640-a-cantopop-dream-girl-s-first-film-reverie" }
               ] },
+            { slug: "three-kings-1999", title: "Three Kings", year: 1999, label: "American Gulf War Satire",
+              reading: [
+                { label: "John Carlos Rowe, Culture, US Imperialism, and Globalization, American Literary History", url: "https://muse.jhu.edu/article/173068/pdf" }
+              ] },
+            { slug: "zapatista-1999", title: "Zapatista", year: 1999, label: "American Documentary",
+              reading: [
+                { label: "Subcomandante Marcos and the EZLN, Shadows of Tender Fury", url: "https://monthlyreview.org/books/pb9185" }
+              ] },
             { slug: "amores-perros-2000", title: "Amores Perros", year: 2000, label: "Mexican", line: "pulp fiction but bleeding",
               reading: [
                 { label: "Violent excess and vague liberalism, WSWS", url: "https://www.wsws.org/en/articles/2001/07/amor-j11.html" },

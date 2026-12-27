@@ -36,6 +36,8 @@ export const filmInfo = {
   "come-and-see-1985": { tmdb: 25237, director: ["Elem Klimov"], country: ["Soviet Union"] },
   "sonatine-1993": { tmdb: 7500, director: ["Takeshi Kitano"], country: ["Japan"] },
   "burnt-by-the-sun-1994": { tmdb: 50797, director: ["Nikita Mikhalkov"], country: ["Russia", "France"] },
+  "three-kings-1999": { tmdb: 6415, director: ["David O. Russell"], country: ["United States"] },
+  "zapatista-1999": { tmdb: 145592, director: ["Benjamin Eichert", "Rick Rowley", "Ståle Sandberg"], country: ["United States", "Mexico"] },
   "amores-perros-2000": { tmdb: 55, director: ["Alejandro G. Iñárritu"], country: ["Mexico"] },
   "city-of-god-2002": { tmdb: 598, director: ["Fernando Meirelles", "Kátia Lund"], country: ["Brazil", "France", "Germany"] },
   "gomorrah-2008": { tmdb: 8882, director: ["Matteo Garrone"], country: ["Italy"] },
