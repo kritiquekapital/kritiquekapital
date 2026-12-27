@@ -238,6 +238,80 @@
   border: 0;
 }
 
+/* ── A picture that stays put while its takes scroll under it ───────────── */
+.panel-writing .writing-takes:has(.takes-pin) .writing-body-scroll {
+  --pin-height: min(36vh, 340px);
+  padding-top: 0;
+}
+
+.writing-takes:has(.takes-pin) .writing-body-title {
+  margin-top: 1.6rem;
+}
+
+.writing-takes:has(.takes-pin) .take {
+  scroll-margin-top: calc(var(--pin-height) + 5rem);
+}
+
+.takes-pin {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin: 0 -2.4rem 1.4rem;
+  padding: 0.9rem 2.4rem 0.7rem;
+  background: rgb(14, 17, 25);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.14);
+}
+
+.takes-pin-open {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.takes-pin-open:focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb), 0.7);
+  outline-offset: 4px;
+}
+
+.takes-pin img {
+  display: block;
+  max-width: 100%;
+  height: var(--pin-height);
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.takes-pin-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.15rem 0.7rem;
+  margin-top: 0.5rem;
+  font-size: var(--type-small, 0.85rem);
+  color: rgba(245, 247, 251, 0.55);
+}
+
+.takes-pin-caption em {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  color: rgba(245, 247, 251, 0.9);
+}
+
+@media (max-width: 760px) {
+  .takes-pin {
+    margin: 0 -1rem 1.2rem;
+    padding: 0.6rem 1rem 0.5rem;
+  }
+
+  .panel-writing .writing-takes:has(.takes-pin) .writing-body-scroll { --pin-height: 30vh; }
+}
+
 /* ── Link buttons in a presentation's side panel (project site, charts) ─── */
 .writing-pres-links {
   display: flex;
