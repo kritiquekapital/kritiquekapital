@@ -199,6 +199,19 @@
   font-style: italic;
 }
 
+.take-figure-caption.is-work {
+  text-align: center;
+  font-style: normal;
+}
+
+.take-figure-title {
+  display: block;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: rgba(245, 247, 251, 0.9);
+}
+
 .take-figure img[hidden] { display: none; }
 
 .take-flip {
