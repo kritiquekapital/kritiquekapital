@@ -205,6 +205,7 @@ function renderTakeFigure(figure = {}) {
     <figure class="take-figure">
       <img src="${escapeHTML(figure.src)}" alt="${escapeHTML(figure.alt ?? "")}" loading="lazy" decoding="async">
       ${figure.caption ? `<figcaption class="take-figure-caption">${escapeHTML(figure.caption)}</figcaption>` : ""}
+      ${figure.flipbook ? `<button class="writing-pres-link take-flip" type="button" data-take-flip="${escapeHTML(figure.flipbook)}" data-take-flip-title="${escapeHTML(figure.flipbookTitle ?? "Flipbook")}">flip through it</button>` : ""}
     </figure>
   `;
 }
@@ -289,6 +290,34 @@ function bindTakes(scope = document) {
         target.scrollIntoView({ block: "start", behavior: smooth });
       }
       track("writing_takes_jump", { group: Number(chip.dataset.takesJump) });
+    });
+  });
+
+  card.querySelectorAll("[data-take-flip]").forEach(button => {
+    button.addEventListener("click", () => {
+      const figure = button.closest(".take-figure");
+      const picture = figure?.querySelector("img");
+      if (!picture) return;
+
+      const open = figure.querySelector(".take-flip-frame");
+      if (open) {
+        open.remove();
+        picture.hidden = false;
+        button.textContent = "flip through it";
+        return;
+      }
+
+      const box = document.createElement("div");
+      box.className = "take-flip-frame";
+      const frame = document.createElement("iframe");
+      frame.src = button.dataset.takeFlip;
+      frame.title = button.dataset.takeFlipTitle;
+      frame.allowFullscreen = true;
+      box.append(frame);
+      picture.before(box);
+      picture.hidden = true;
+      button.textContent = "back to the picture";
+      track("writing_take_flipbook", { take: button.closest(".take")?.id ?? "" });
     });
   });
 
