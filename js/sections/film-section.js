@@ -375,7 +375,14 @@ export const filmSection = {
               year: 1939,
               movement: "French Humanism",
               line: "everyone is rotten (elegantly)",
-              still: null,
+              still: { src: `${STILLS}/rules-mirror.jpg`, alt: "Lisette the maid stands over Christine at her dressing table, reflected in the mirror, in The Rules of the Game" },
+              more: [
+                { src: `${STILLS}/rules-field.jpg`, alt: "The poacher and the marquis talk closely in a field as the gamekeepers walk off in The Rules of the Game" },
+                { src: `${STILLS}/rules-kitchen.jpg`, alt: "Two cooks at work over steaming pots in the chateau kitchen in The Rules of the Game" },
+                { src: `${STILLS}/rules-hunt.jpg`, alt: "Two women wait behind a blind with a shotgun during the hunt in The Rules of the Game" },
+                { src: `${STILLS}/rules-party.jpg`, alt: "Servants and guests in evening dress tangle together in the salon in The Rules of the Game" },
+                { src: `${STILLS}/rules-terrace.jpg`, alt: "Christine and Octave outside in the dark in The Rules of the Game" }
+              ],
               thesis: "Everyone has their motives and when examined, it does not matter the class, they ultimately look identical and just as frivolous as others.",
               reading: [
                 { label: "André Bazin, Jean Renoir", url: "https://www.dacapopress.com/titles/andre-bazin/jean-renoir/9780306804656/" }
