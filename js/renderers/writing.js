@@ -199,12 +199,15 @@ function renderTakeWork(work = {}) {
   `;
 }
 
-function renderTakeFigure(figure = {}) {
+function renderTakeFigure(figure = {}, work = null) {
   if (!figure.src) return "";
+  const caption = work
+    ? `<span class="take-figure-title">${escapeHTML(work.work)}</span>${[work.by, work.form, work.year].filter(Boolean).map(escapeHTML).join(" · ")}`
+    : figure.caption ? escapeHTML(figure.caption) : "";
   return `
     <figure class="take-figure">
       <img src="${escapeHTML(figure.src)}" alt="${escapeHTML(figure.alt ?? "")}" loading="lazy" decoding="async">
-      ${figure.caption ? `<figcaption class="take-figure-caption">${escapeHTML(figure.caption)}</figcaption>` : ""}
+      ${caption ? `<figcaption class="take-figure-caption${work ? " is-work" : ""}">${caption}</figcaption>` : ""}
       ${figure.flipbook ? `<button class="writing-pres-link take-flip" type="button" data-take-flip="${escapeHTML(figure.flipbook)}" data-take-flip-title="${escapeHTML(figure.flipbookTitle ?? "Flipbook")}">flip through it</button>` : ""}
     </figure>
   `;
@@ -215,18 +218,19 @@ function renderTake(take = {}) {
   const body  = Array.isArray(take.body) ? take.body : [];
   const figure   = take.figure?.src ? take.figure : null;
   const figureAt = Number.isInteger(take.figure?.after) ? take.figure.after : 1;
+  const shown    = figure && works.length === 1 && !works[0].link && figure.caption?.includes(works[0].work) ? works[0] : null;
 
   return `
     <article class="take" ${take.id ? `id="${escapeHTML(take.id)}"` : ""}>
       ${take.era ? `<p class="take-era">${escapeHTML(take.era)}</p>` : ""}
       ${take.title ? `<h4 class="take-title">${escapeHTML(take.title)}</h4>` : ""}
-      ${works.length
+      ${works.length && !shown
         ? `<div class="take-works${works.length > 1 ? " is-several" : ""}">${works.map(renderTakeWork).join("")}</div>`
         : ""}
       ${body.map((item, i) => `
-        ${figure && i === figureAt ? renderTakeFigure(figure) : ""}
+        ${figure && i === figureAt ? renderTakeFigure(figure, shown) : ""}
         <div class="writing-block">${[item].flat().map(renderWritingBlock).join("")}</div>`).join("")}
-      ${figure && figureAt >= body.length ? renderTakeFigure(figure) : ""}
+      ${figure && figureAt >= body.length ? renderTakeFigure(figure, shown) : ""}
     </article>
   `;
 }
