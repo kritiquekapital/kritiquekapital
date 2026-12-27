@@ -240,6 +240,7 @@ function winter(S, P, con, touch, opts) {
   }
   P.forEach((p, i) => {
     const xy = S.pt(p.a, R(i));
+    if (opts.stars) opts.stars[i] = xy;
     out.push(dot(xy, (i === 0 ? 4.8 : 4) * S.u, c));
     if (touch(i)) out.push(flare(xy, S.u, c, opts));
   });
@@ -303,7 +304,11 @@ function autumn(S, P, con, touch, opts, rand) {
       }
     }
   }
-  P.forEach((p, i) => out.push(dot(S.pt(p.a, R(i)), (touch(i) ? 5.4 : 3.2) * S.u, c)));
+  P.forEach((p, i) => {
+    const xy = S.pt(p.a, R(i));
+    if (opts.stars) opts.stars[i] = xy;
+    out.push(dot(xy, (touch(i) ? 5.4 : 3.2) * S.u, c));
+  });
   return out.join("");
 }
 
@@ -322,6 +327,7 @@ function spring(S, P, con, touch, opts, rand) {
     const s = [];
     for (let j = 0; j <= 24; j++) s.push(S.pt(p.a + sway * Math.sin(Math.PI * 1.5 * j / 24) * (j / 24), 6 + R * j / 24));
     tips.push({ tip: s[24], dir: [s[24][0] - s[21][0], s[24][1] - s[21][1]] });
+    if (opts.stars) opts.stars[i] = s[24];
     out.push(line(s, c, 0.6, 1.7 * S.u));
     [11, 17].forEach(j => {
       const [x, y] = s[j], [u2, z] = s[j + 1];
@@ -373,6 +379,7 @@ function summer(S, P, con, touch, opts) {
     }
     xs.push(360);
     const ring = off => xs.map(x => S.pt(x, R + bump(x, R, centers) + off(x)));
+    if (opts.stars) opts.stars[i] = S.pt(p.a, R + bump(p.a, R, centers));
     const hit = con.has(i);
     out.push(line(ring(() => 0), c, hit ? 1 : 0.5, (hit ? 2.3 : 1.2) * S.u));
     if (hit) {
@@ -418,6 +425,9 @@ const MOTION_STYLE = `<style>@media (prefers-reduced-motion: no-preference){.kk-
 //   sideways with fan: the fans sit left and right instead (wide screens)
 //   straight true to join winter's stars with straight lines only (on the
 //            phone home page a line that crosses the middle passes behind the wheel)
+//   stars    an empty list to fill with where each piece of the walk lands
+//            ([x, y], in the walk's order), so a page can put a name on each
+//            (sky.kk does); it changes nothing in the drawing
 export function trailSVG(path, options = {}) {
   const season = seasonFrom(options.season);
   // fans above and below, or (sideways) left and right; each half of the

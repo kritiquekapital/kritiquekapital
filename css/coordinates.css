@@ -603,6 +603,73 @@ body:has(.section-panel.is-active) .home-trail {
   }
 }
 
+/* Once something is logged, "back to <last piece>" leaves the wheel and sits
+   bottom left with "clear trail": clear trail one line up, back to on the
+   line of "© .oCam Studios". Phones only, like the line under the wheel.
+   Neither can be selected or highlighted like text. */
+.trail-tools {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.trail-tools .home-trail-back {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .trail-tools:has(.home-trail-back) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .trail-tools .home-trail-back {
+    position: relative;
+    display: block;
+    max-width: calc(100vw - 1.8rem - 8.5rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: rgba(var(--accent-rgb), 0.85);
+    font: inherit;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    line-height: normal;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+  }
+
+  .trail-tools .home-trail-back span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* bigger tap areas that don't overlap each other */
+  .trail-tools:has(.home-trail-back) .trail-clear::before,
+  .trail-tools .home-trail-back::before {
+    content: "";
+    position: absolute;
+    inset: -0.35rem -0.6rem;
+  }
+
+  .trail-tools .home-trail-back:hover,
+  .trail-tools .home-trail-back:focus-visible {
+    color: rgb(var(--accent-rgb));
+  }
+
+  .trail-tools .home-trail-back:active {
+    opacity: 0.7;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-trail,
   .home-trail-layer { transition: none; }
