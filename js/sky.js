@@ -236,12 +236,19 @@ function winter(S, P, con, touch, opts) {
   }
   for (let i = 1; i < P.length; i++) {
     const hit = con.has(i);
-    out.push(line(link(S, P[i - 1].a, R(i - 1), P[i].a, R(i), opts.straight), c, hit ? 0.95 : 0.45, (hit ? 2.4 : 1.1) * S.u));
+    const pts = link(S, P[i - 1].a, R(i - 1), P[i].a, R(i), opts.straight);
+    // short lines stand out and long ones fade back, so a long walk still
+    // reads as constellations and not as a tangle
+    const [p, q] = [pts[0], pts[pts.length - 1]];
+    const far = Math.min(1, Math.hypot(q[0] - p[0], q[1] - p[1]) / (2 * S.rad(246)));
+    const fade = Math.max(0, Math.min(1, (P.length - 6) / 10));
+    const op = 0.5 + fade * (0.2 - 0.52 * Math.sqrt(far));
+    out.push(line(pts, c, hit ? 0.95 : g(op), (hit ? 2.4 : 1.2) * S.u));
   }
   P.forEach((p, i) => {
     const xy = S.pt(p.a, R(i));
     if (opts.stars) opts.stars[i] = xy;
-    out.push(dot(xy, (i === 0 ? 4.8 : 4) * S.u, c));
+    out.push(dot(xy, (i === 0 ? 5 : 2.9 + seeded(p.coord)() * 1.7) * S.u, c));
     if (touch(i)) out.push(flare(xy, S.u, c, opts));
   });
   return out.join("");
@@ -312,28 +319,41 @@ function autumn(S, P, con, touch, opts, rand) {
   return out.join("");
 }
 
-// Spring, grow: a stem for each piece, the later ones longer. A connection's
-// two stems reach out, meet and bloom.
-function spring(S, P, con, touch, opts, rand) {
+// Spring, grow: a stem for each piece, taller the later it was opened, though
+// no two grow alike: each has its own height, lean, and leaves, big and small,
+// wherever they came in. A
+// connection's two stems reach out, meet and bloom.
+function spring(S, P, con, touch, opts) {
   const c = SEASONS.spring.hex;
   const n = P.length;
   const out = [], tips = [];
-  const leaf = (xy, deg) => `<path d="M0 0Q7-6 14 0Q7 6 0 0Z" fill="${c}" fill-opacity="0.5" transform="translate(${g(xy[0])} ${g(xy[1])}) rotate(${Math.round(deg)}) scale(${g(S.u)})"/>`;
-  const flip = rand() < 0.5 ? 1 : -1;   // which way the first stem leans
+  const leaf = (xy, deg, size) => `<path d="M0 0Q7-6 14 0Q7 6 0 0Z" fill="${c}" fill-opacity="0.5" transform="translate(${g(xy[0])} ${g(xy[1])}) rotate(${Math.round(deg)}) scale(${g(S.u * size)})"/>`;
   P.forEach((p, i) => {
-    const R = 120 + 115 * when(i, n);
-    const k = opts.index.get(p.coord) ?? 0;
-    const sway = flip * (i % 2 ? -1 : 1) * (5 + (k * 7) % 6);
+    const own = seeded(`${p.coord}|${P[0].coord}|grow`);
+    const R = Math.max(touch(i) ? 150 : 46, Math.min(238, 78 + 118 * when(i, n) + (own() - 0.5) * 104));
+    const crowded = P.some(q => q !== p && Math.abs(turn(q.a, p.a)) < 7);
+    const lean = own() < 0.5 ? -1 : 1;
+    const sway = lean * (2.5 + own() * 7.5) * Math.min(1, R / 130) * (crowded ? 0.6 : 1);
+    const bends = 1.1 + own() * 0.8;
+    const steps = 30;
     const s = [];
-    for (let j = 0; j <= 24; j++) s.push(S.pt(p.a + sway * Math.sin(Math.PI * 1.5 * j / 24) * (j / 24), 6 + R * j / 24));
-    tips.push({ tip: s[24], dir: [s[24][0] - s[21][0], s[24][1] - s[21][1]] });
-    if (opts.stars) opts.stars[i] = s[24];
-    out.push(line(s, c, 0.6, 1.7 * S.u));
-    [11, 17].forEach(j => {
+    for (let j = 0; j <= steps; j++) s.push(S.pt(p.a + sway * Math.sin(Math.PI * bends * j / steps) * (j / steps), 6 + R * j / steps));
+    const tip = s[steps];
+    tips.push({ tip, dir: [tip[0] - s[steps - 3][0], tip[1] - s[steps - 3][1]] });
+    if (opts.stars) opts.stars[i] = tip;
+    out.push(line(s, c, 0.6, (1.3 + 0.6 * R / 238) * S.u));
+    // more leaves on a taller stem, never at the same heights twice
+    const leaves = Math.max(1, Math.round(R / 62 + own() * 1.2 - 0.4));
+    let side = own() < 0.5 ? 1 : -1;
+    for (let m = 0; m < leaves; m++) {
+      const t = 0.2 + 0.66 * (m + 0.15 + own() * 0.7) / leaves;
+      const j = Math.min(steps - 2, Math.max(2, Math.round(t * steps)));
       const [x, y] = s[j], [u2, z] = s[j + 1];
-      out.push(leaf(s[j], Math.atan2(z - y, u2 - x) * 180 / Math.PI + ((j + i) % 2 ? 48 : -48)));
-    });
-    if (!touch(i)) out.push(dot(s[24], 4.2 * S.u, c));
+      const size = (1.35 - 0.6 * t) * (0.75 + own() * 0.5);   // bigger low down, smaller near the tip
+      out.push(leaf(s[j], Math.atan2(z - y, u2 - x) * 180 / Math.PI + side * (34 + own() * 30), size));
+      side = -side;
+    }
+    if (!touch(i)) out.push(dot(tip, (3.2 + own() * 1.7) * S.u, c));
   });
   con.forEach(i => {
     const a = P[i - 1].a, d = turn(a, P[i].a);
@@ -353,50 +373,56 @@ function spring(S, P, con, touch, opts, rand) {
   return out.join("");
 }
 
-// Summer, pulse: a ring for each piece, further out the later it was opened,
-// that wobbles at that piece's angle (and a little at the one before it).
-// A connection doubles the ring.
+// Summer, pulse: a sun around the wheel. Every piece is a short tick; opening
+// one sends out a ray, longer the later it was opened, some straight and some
+// wavering like heat. A connection arcs from the tip of one ray to the other.
 function summer(S, P, con, touch, opts) {
   const c = SEASONS.summer.hex;
   const n = P.length;
   const out = [];
-  // the ring's wobble at angle x, for a ring at sketch distance R
-  const bump = (x, R, centers) => centers.reduce((e, [cen, amp]) => {
-    if (cen === null) return e;
-    const d = turn(cen, x) * R / 150;
-    return e + amp * Math.exp(-((d / 13) ** 2)) * Math.cos(d / 2.3);
-  }, 0);
+  const base = S.inner ? 16 : 62;
+  const high = i => (S.inner ? 72 : 58) + (S.inner ? 166 : 134) * when(i, n);
+  const wide = px => px * S.u / S.rad(base) * 180 / Math.PI;   // a width at the rim, as an angle
+  const used = new Set(P.map(p => p.coord));
+  opts.order.forEach(coord => {
+    if (used.has(coord)) return;
+    const a = opts.angleOf(coord);
+    out.push(line([S.pt(a, base), S.pt(a, base + 9)], c, 0.24, 1.3 * S.u));
+  });
   P.forEach((p, i) => {
-    const R = 66 + 186 * when(i, n);
-    const centers = [[p.a, 15], [i ? P[i - 1].a : null, 7]];
-    // fine steps near the wobbles, coarse ones elsewhere
-    const near = 40 * 150 / R;
-    const xs = [];
-    for (let x = 0; x < 360; ) {
-      xs.push(x);
-      const close = centers.some(([cen]) => cen !== null && Math.abs(turn(cen, x)) < near);
-      x += close ? 0.6 : 4;
+    const own = seeded(`${p.coord}|sun`);
+    const h = high(i), hit = touch(i);
+    const half = wide(hit ? 4.6 : 3.5);
+    const waver = own() < 0.5 ? 0 : (own() < 0.5 ? -1 : 1) * wide(4.4);
+    const steps = waver ? 26 : 1;
+    const left = [], right = [];
+    for (let j = 0; j <= steps; j++) {
+      const t = j / steps, r = base + h * t;
+      const mid = p.a + waver * Math.sin(Math.PI * 2 * t * (h > 150 ? 1.5 : 1)) * (1 - t * 0.45);
+      const w = half * (1 - t) * S.rad(base) / S.rad(r);
+      left.push(S.pt(mid - w, r));
+      right.unshift(S.pt(mid + w, r));
     }
-    xs.push(360);
-    const ring = off => xs.map(x => S.pt(x, R + bump(x, R, centers) + off(x)));
-    if (opts.stars) opts.stars[i] = S.pt(p.a, R + bump(p.a, R, centers));
-    const hit = con.has(i);
-    out.push(line(ring(() => 0), c, hit ? 1 : 0.5, (hit ? 2.3 : 1.2) * S.u));
-    if (hit) {
-      const extra = opts.motion ? ` class="kk-trail-glint"` : "";
-      if (opts.double === "ripple") {
-        // the second ring spreads away from the first where the two pieces met
-        const mid = p.a + turn(p.a, P[i - 1].a) / 2;
-        const spread = x => 3 + 18 * Math.exp(-((turn(mid, x) / 45) ** 2));
-        out.push(`<g${extra}>${line(ring(spread), c, 0.75, 1.6 * S.u)}</g>`);
-      } else {
-        out.push(`<g${extra}>${line(ring(() => 5.5), c, 1, 2.3 * S.u)}</g>`);
-      }
-    }
+    const d = [...left, ...right].map(([x, y]) => `${g(x)} ${g(y)}`).join("L");
+    out.push(`<path d="M${d}Z" fill="${c}" fill-opacity="${hit ? 1 : 0.78}" stroke="${c}" stroke-opacity="${hit ? 1 : 0.78}" stroke-width="${g(0.8 * S.u)}" stroke-linejoin="round"/>`);
+    const end = S.pt(p.a, base + h);
+    if (opts.stars) opts.stars[i] = end;
+    if (hit) out.push(dot(end, 4.4 * S.u, c));
+  });
+  con.forEach(i => {
+    const a = P[i - 1].a, d = turn(a, P[i].a);
+    const r1 = base + high(i - 1), r2 = base + high(i);
+    const lift = 10 + Math.min(22, Math.abs(d) * 0.4);
+    const steps = Math.max(18, Math.ceil(Math.abs(d) / 3));
+    const bow = off => Array.from({ length: steps + 1 }, (_, j) => {
+      const t = j / steps, up = Math.sin(Math.PI * t);
+      return S.pt(a + d * t, r1 + (r2 - r1) * t + (lift + off) * up);
+    });
+    out.push(`<g${opts.motion ? ` class="kk-trail-glint"` : ""}>${line(bow(0), c, 1, 2 * S.u)}${line(bow(opts.double === "ripple" ? 16 : 8), c, 0.6, 1.3 * S.u)}</g>`);
   });
   if (S.inner === 0) {
     const [x, y] = [S.cx, S.cy];
-    out.push(`<circle cx="${g(x)}" cy="${g(y)}" r="${g(38 * S.u)}" fill="${c}" fill-opacity="0.16" stroke="${c}" stroke-width="${g(S.u)}"/><circle cx="${g(x)}" cy="${g(y)}" r="${g(5 * S.u)}" fill="#070b17" stroke="${c}" stroke-width="${g(S.u)}"/>`);
+    out.push(`<circle cx="${g(x)}" cy="${g(y)}" r="${g(46 * S.u)}" fill="${c}" fill-opacity="0.16" stroke="${c}" stroke-width="${g(1.4 * S.u)}"/>`);
   }
   return out.join("");
 }
@@ -416,13 +442,14 @@ const MOTION_STYLE = `<style>@media (prefers-reduced-motion: no-preference){.kk-
 //   unit     how big lines and dots are, per sketch unit (default outer / 262)
 //   seed     anything that tells walks apart (a trail's id); defaults to the path
 //   flare    winter's connection: "sparkle" (default) or "burst"
-//   double   summer's connection: "parallel" (default) or "ripple"
+//   double   summer's connection, two arcs: "parallel" (default) or "ripple"
+//            (the second swings wider)
 //   motion   true to let connections glint (never with reduced motion)
 //   ring     false to leave out winter's faint star for every piece
 //   fan      gather the pieces into two fans, above and below, each this many
-//            degrees either side of straight up and down (the phone home page
-//            sets it so every piece fits the screen's width)
-//   sideways with fan: the fans sit left and right instead (wide screens)
+//            degrees either side of straight up and down
+//   sideways with fan: the fans sit left and right instead (the home page
+//            on wide screens, so every piece fits)
 //   straight true to join winter's stars with straight lines only (on the
 //            phone home page a line that crosses the middle passes behind the wheel)
 //   stars    an empty list to fill with where each piece of the walk lands

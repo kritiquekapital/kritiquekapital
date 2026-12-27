@@ -1,13 +1,13 @@
 // ── Home trail: the walk drawn around the wheel ─────────────────────────────
-// The wheel leaves empty space around it: above and below on a phone, left
-// and right on a computer. Here the visitor's own trail fills it, drawn in
+// The wheel leaves empty space around it. Here the visitor's own trail fills it, drawn in
 // the season the site is showing (js/sky.js trailSVG: winter sky, autumn web,
 // spring grow, summer pulse).
 // Tapping the photo changes the season (js/radial.js, js/season.js), and the
 // drawing changes with it.
 //
-// It is the same walk the sky page and sky.kk draw around the full circle,
-// folded into the free space (see draw() below), so nothing is squeezed.
+// It is the same walk the sky page and sky.kk draw. On a phone it runs past
+// the screen's sides, and a drag shows more; on a computer it folds into the
+// space left and right of the wheel (see draw() below).
 //
 // On phones, one line sits under the wheel, "hold to drift", until the
 // visitor has opened something. Then "back to <the last piece>" takes over,
@@ -76,16 +76,15 @@ function draw() {
   svg.setAttribute("width", W);
   svg.setAttribute("height", H);
 
-  // The same walk as on the sky page, folded: each half of the circle gathers
-  // into a fan on its own side of the wheel, where the screen has room. A tall
-  // screen (a phone) gets fans above and below; a wide one gets them left and
-  // right. The circle reaches into that room, its other sides run off the
-  // screen, and the fans are narrow enough that every piece stays on screen.
+  // The same walk as on the sky page, opened up around the wheel. On a tall
+  // screen (a phone) it runs past the left and right edges: a drag brings the
+  // rest into view before it springs back (js/radial.js). A wide screen folds
+  // it into two fans, left and right, where there's room for every piece.
   const sideways = W > H;
-  const long = sideways ? W / 2 - 30 : H / 2 - 48;    // reach into the free space
-  const short = sideways ? H / 2 - 30 : W / 2 - 18;   // how far a piece may sit to the side
-  const outer = Math.max(long, short, wheel + 40);
-  const fan = Math.max(22, Math.min(50, Math.asin(Math.min(1, short / outer)) * 180 / Math.PI));
+  const outer = Math.max(wheel + 40, sideways ? W / 2 - 30 : Math.min(H / 2 - 48, W / 2 + 160));
+  const fan = sideways
+    ? Math.max(22, Math.min(50, Math.asin(Math.min(1, (H / 2 - 30) / outer)) * 180 / Math.PI))
+    : 0;
 
   const motion = !reduce.matches;
   const markup = trailSVG(walk.trail, {
