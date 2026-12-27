@@ -1154,7 +1154,7 @@ export const writingSection = {
                         id: "vdt-balance-asymmetrical",
                         era: "asymmetrical",
                         works: [{ work: "Untitled", by: "László Moholy-Nagy", form: "photograph, photogram, vintage gelatin silver print", year: "1939" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/moholy-nagy-untitled.jpg", alt: "Untitled by László Moholy-Nagy", caption: "László Moholy-Nagy, Untitled, 1939", after: 0 },
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/moholy-nagy-untitled-01.jpg", alt: "Untitled by László Moholy-Nagy", caption: "László Moholy-Nagy, Untitled, 1939", after: 0 },
                         body: [
                           `Moholy-Nagy layers many shapes and lines into the composition, creating an image that resembles an abstract painting. Although the elements are not symmetrical, the arrangement of light and dark forms creates a sense of balance through contrast and visual weight.`
                         ]
@@ -1201,10 +1201,10 @@ export const writingSection = {
                       {
                         id: "vdt-contrast-size",
                         era: "size",
-                        works: [{ work: "Battleship Potemkin", by: "Anton Lavinsky", form: "lithograph poster", year: "1925" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/lavinsky-battleship-potemkin.webp", alt: "Battleship Potemkin by Anton Lavinsky", caption: "Anton Lavinsky, Battleship Potemkin, 1925", after: 0 },
+                        works: [{ work: "Battleship Potemkin", by: "Anton Lavinsky", form: "lithograph poster", year: "1926" }],
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/lavinsky-battleship-potemkin.webp", alt: "Battleship Potemkin by Anton Lavinsky", caption: "Anton Lavinsky, Battleship Potemkin, 1926", after: 0 },
                         body: [
-                          `This classic Soviet Poster demonstrates contrast in size through the exaggerated scale of the battleship compared to the much smaller human figures. The large ship dominates the composition, emphasizing its power and importance in a way that reflects the visual language of Soviet propaganda.`
+                          `This classic Soviet Poster demonstrates contrast in size through the exaggerated scale of the sailor compared to the battleship behind him. His head alone outsizes the gun turret, and the two barrels frame him and push him forward. The ship that should dominate becomes the backdrop, placing the power in the man rather than the machine in a way that reflects the visual language of Soviet propaganda.`
                         ]
                       },
                       {
