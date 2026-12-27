@@ -1,7 +1,7 @@
 // ── Home trail: the walk drawn around the wheel ─────────────────────────────
 // The wheel leaves empty space around it. Here the visitor's own trail fills it, drawn in
-// the season the site is showing (js/sky.js trailSVG: winter sky, autumn web,
-// spring grow, summer pulse).
+// the season the site is showing (js/sky.js trailSVG: winter sky, autumn
+// leaves, spring grow, summer fireflies).
 // Tapping the photo changes the season (js/radial.js, js/season.js), and the
 // drawing changes with it.
 //
@@ -96,6 +96,7 @@ function draw() {
     unit: Math.min(1.1, Math.max(0.82, Math.min(W, H) / 390)),
     fan,
     sideways,
+    reach: H / 2 - 48,             // connections stay on screen, top to bottom
     straight: true,                // winter's lines run straight (behind the wheel)
     motion
   });
