@@ -4,20 +4,6 @@ const ANALYTICS_ENABLED_HOSTS = new Set([
   "kritiquekapital.github.io",
 ]);
 
-let _seqBuf = [];
-const _seqTarget = ["k", "i", "s", "s", "k", "i", "s", "s", "1", "2", "3"];
-
-if (typeof window !== "undefined") {
-  window.addEventListener("keydown", (e) => {
-    _seqBuf.push(e.key.toLowerCase());
-    if (_seqBuf.length > _seqTarget.length) _seqBuf.shift();
-    if (_seqBuf.join("") === _seqTarget.join("")) {
-      localStorage.setItem("camPref", "quiet");
-      localStorage.setItem("umami.disabled", "1");
-    }
-  });
-}
-
 export function analyticsAllowed() {
   if (typeof window !== "undefined" && localStorage.getItem("camPref") === "quiet") {
     return false;

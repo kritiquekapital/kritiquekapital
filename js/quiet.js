@@ -1,6 +1,7 @@
 (() => {
   const ON = "1c0r0axs2q3";
   const OFF = "29ju5kjz451";
+  const RESET = "1";
 
   function scramble(text) {
     let a = 0xdeadbeef, b = 0x41c6ce57;
@@ -51,6 +52,12 @@
     return true;
   }
 
+  try {
+    if (localStorage.getItem("quietReset") !== RESET) {
+      if (localStorage.getItem("camPref") === "quiet") setQuiet(false);
+      localStorage.setItem("quietReset", RESET);
+    }
+  } catch {}
   try { if (localStorage.getItem("camPref") === "quiet") localStorage.setItem("umami.disabled", "1"); } catch {}
   readAddress();
   window.addEventListener("hashchange", event => {
