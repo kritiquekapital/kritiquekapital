@@ -1461,6 +1461,16 @@ export const writingSection = {
                   ]
                 },
                 {
+                  id: "take-i-am-not-your-negro",
+                  era: "Contemporary · 2016",
+                  works: [
+                    { work: "I Am Not Your Negro", by: "Raoul Peck, from James Baldwin", form: "documentary", year: "2016", link: "" },
+                  ],
+                  body: [
+                    `In I Am Not Your Negro, James Baldwin says “the root of the white man’s hatred is terror,” a terror of a figure that lives only in his mind. African Americans were called lazy as they built this country. They were called property as they were counted as three-fifths of a person. They were told “separate but equal.” All paradoxical beliefs. Baldwin calls white a metaphor for power; I would add privilege and purity. Whiteness does not fear blackness, it fears itself. It fears its own lacking, the possibility it won’t be able to hold its power, its privilege, its purity over the supposed “lesser.” That fear decides who gets to want freedom. The white man who demands liberty or death is labeled a patriot, a freedom fighter, an American, while his black counterpart is labeled a traitor, a thug, or, during the Red Scare, a communist. If freedom is a just cause, then why can the black man not fight for his own? We act out in disgust as if we don’t recognize the face we see, the face of a people who were either silent or violent, and it doesn’t matter which, as they work in tandem. “Nothing can be changed until it is faced,” Baldwin says. Until then we can only make empty promises of change. We must first face our own dissonance.`
+                  ]
+                },
+                {
                   id: "take-black-and-tan",
                   era: "Harlem Renaissance · 1929",
                   works: [
