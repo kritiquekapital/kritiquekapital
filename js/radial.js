@@ -450,6 +450,7 @@ function bindPageLeave() {
 function resetView(forget = true) {
   const current = getActive;
   if (current) trackClose(current);
+  window.getSelection?.()?.removeAllRanges();
 
   setActiveSection(null);
   updateCenterLabel();

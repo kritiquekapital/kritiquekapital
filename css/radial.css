@@ -1161,3 +1161,20 @@ body:has(.section-panel.is-active) .season-picker { opacity: 0; pointer-events: 
 /* on phones the photo in the center changes the season, so the dots step aside */
 @media (max-width: 760px) { .season-picker { display: none; } }
 .is-mobile-device .season-picker { display: none; }
+
+body:not(:has(.section-panel.is-active)),
+.radial,
+.radial *,
+.home-trail,
+.home-trail *,
+.season-picker,
+.season-picker * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
