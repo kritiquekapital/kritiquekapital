@@ -100,21 +100,38 @@
   .slideshow-page.is-found img.slideshow-media { animation: none; }
 }
 
-/* under a systems project's title */
-.systems-detail-title + .kk-copy-link {
-  margin: 0.15rem 0 0.4rem;
-}
-
-/* the copy link again at the very end of a writing piece */
-.kk-copy-link--end {
+/* at the right end of a title's own line */
+.kk-title-line {
   display: flex;
-  margin: 1.6rem 0 0;
-  padding-top: 0.9rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
 }
 
-/* a take's own copy link and threads, under its words */
+.kk-title-line > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.kk-title-line > .kk-copy-link {
+  position: relative;
+  flex: none;
+  align-self: baseline;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+/* a bigger tap area that takes no room */
+.kk-title-line > .kk-copy-link::after {
+  content: "";
+  position: absolute;
+  inset: -0.8rem 0 -0.8rem -0.6rem;
+}
+
+/* a take's threads, under its words */
 .kk-take-tools {
   display: flex;
   flex-wrap: wrap;

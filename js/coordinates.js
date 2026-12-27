@@ -216,9 +216,9 @@ function takeFromAddress() {
 }
 
 // ── Copy link ───────────────────────────────────────────────────────────────
-// A small "copy link" sits on each writing piece (in its side card and at its
-// end), each take, film write-up, film card, creative piece (or poem page)
-// and systems project. It copies
+// A small "copy link" sits on each writing piece, take, creative piece and
+// systems project (at the right end of the title's line), and on each film
+// write-up, film card and poem page. It copies
 // kritiquekapital.com/#<coordinate>.
 
 const linkFor = coord => SITE + "#" + coord.split("/").map(encodeURIComponent).join("/");
@@ -256,37 +256,48 @@ function place(container, coord, where = "append") {
   where === "after" ? container.after(button) : container.append(button);
 }
 
+// the link at the right end of a title's own line, so it takes no space of its own
+function onTitleLine(title, coord) {
+  if (!title || !coord) return;
+  let line = title.parentElement;
+  if (!line.classList.contains("kk-title-line")) {
+    line = document.createElement("div");
+    line.className = "kk-title-line";
+    title.replaceWith(line);
+    line.append(title);
+  }
+  place(line, coord);
+}
+
 function decorate() {
   // writing: the open piece (its id is set on the stage when it renders)
   const stage = panelOf("writing")?.querySelector(".writing-stage-shell");
   const writingId = stage?.dataset.writingOpen;
   const inner = stage?.querySelector(".writing-meta-inner");
-  if (inner && writingId && !inner.querySelector(`.kk-copy-link[data-kk-copy="writing/${CSS.escape(writingId)}"]`)) {
+  const scroll = stage?.querySelector(".writing-body-scroll");
+  const bodyTitle = scroll?.querySelector(".writing-body-title");
+  if (writingId && inner && inner.dataset.kkFor !== writingId) {
+    inner.dataset.kkFor = writingId;
     inner.querySelectorAll(".kk-copy-link, .kk-threads").forEach(old => old.remove());
     const fields = inner.querySelector(".writing-meta-fields");
-    const button = copyButton(`writing/${writingId}`);
-    fields ? fields.after(button) : inner.append(button);
+    const put = node => (fields ? fields.after(node) : inner.append(node));
     const block = threadBlock(`writing/${writingId}`);
-    if (block) button.after(block);
+    if (block) put(block);
+    if (!bodyTitle) put(copyButton(`writing/${writingId}`));
   }
-  // and again at the very end of the piece, for when you finish reading
-  const scroll = stage?.querySelector(".writing-body-scroll");
-  if (scroll && writingId) {
-    const last = scroll.lastElementChild;
-    if (!(last?.classList.contains("kk-copy-link") && last.dataset.kkCopy === `writing/${writingId}`)) {
-      scroll.querySelectorAll(":scope > .kk-copy-link").forEach(old => old.remove());
-      const end = copyButton(`writing/${writingId}`);
-      end.classList.add("kk-copy-link--end");
-      scroll.append(end);
-    }
-  }
+  if (writingId) onTitleLine(bodyTitle, `writing/${writingId}`);
   // takes (marginalia, journals) each have their own place
   stage?.querySelectorAll(".take[id]").forEach(take => {
-    if (take.querySelector(":scope > .kk-take-tools")) return;
+    if (take.dataset.kkFor === take.id) return;
+    take.dataset.kkFor = take.id;
+    const coord = `writing/${take.id}`;
+    const title = take.querySelector(":scope > .take-title") ?? take.querySelector(":scope > .take-era");
+    if (title) onTitleLine(title, coord);
+    const block = threadBlock(coord);
+    if (title && !block) return;
     const tools = document.createElement("div");
     tools.className = "kk-take-tools";
-    tools.append(copyButton(`writing/${take.id}`));
-    const block = threadBlock(`writing/${take.id}`);
+    if (!title) tools.append(copyButton(coord));
     if (block) tools.append(block);
     take.append(tools);
   });
@@ -333,7 +344,7 @@ function decorate() {
     body.querySelector(":scope > .kk-copy-link")?.classList.add("kk-copy-link--card");
   });
 
-  // creative: the piece that's showing, at the bottom of the direction box,
+  // creative: the piece that's showing, on the direction box's title line,
   // with any threads under it. A series laid out as pages (the poems) hides
   // that box, so there each page carries its own link in its caption, and the
   // series' link sits at the end of the pages.
@@ -347,7 +358,7 @@ function decorate() {
     const direction = creative.querySelector(`.slide-description-module[data-linked-slideshow-key="${CSS.escape(key)}"] .module-inner`);
 
     if (pages) {
-      direction?.querySelectorAll(":scope > .kk-copy-link, :scope > .kk-threads").forEach(old => old.remove());
+      direction?.querySelectorAll(".kk-copy-link, :scope > .kk-threads").forEach(old => old.remove());
       // the series, at the end of the pages
       const coord = creativeCoord(set);
       if (pages.querySelector(":scope > .kk-copy-link")?.dataset.kkCopy !== coord) {
@@ -377,11 +388,15 @@ function decorate() {
     if (!direction) return;
     const index = state.activeSlideIndex ?? 0;
     const coord = creativeCoord(set, index);
-    if (direction.querySelector(":scope > .kk-copy-link")?.dataset.kkCopy === coord) return;
-    direction.querySelectorAll(":scope > .kk-copy-link, :scope > .kk-threads").forEach(old => old.remove());
-    const button = copyButton(coord);
-    button.classList.add("kk-copy-link--creative");
-    direction.append(button);
+    if (direction.querySelector(".kk-copy-link")?.dataset.kkCopy === coord) return;
+    direction.querySelectorAll(".kk-copy-link, :scope > .kk-threads").forEach(old => old.remove());
+    const heading = direction.querySelector(".module-title");
+    if (heading) onTitleLine(heading, coord);
+    else {
+      const button = copyButton(coord);
+      button.classList.add("kk-copy-link--creative");
+      direction.append(button);
+    }
     const block = creativeThreads(set, index);
     if (block) direction.append(block);
   });
@@ -390,10 +405,7 @@ function decorate() {
   const detail = panelOf("systems")?.querySelector(".systems-detail-shell.is-active");
   const systemsId = detail?.dataset.systemsOpen;
   const title = detail?.querySelector(".systems-detail-title");
-  if (title && systemsId && title.nextElementSibling?.dataset?.kkCopy !== `systems/${systemsId}`) {
-    if (title.nextElementSibling?.classList.contains("kk-copy-link")) title.nextElementSibling.remove();
-    title.after(copyButton(`systems/${systemsId}`));
-  }
+  if (title && systemsId) onTitleLine(title, `systems/${systemsId}`);
 }
 
 // ── Threads ─────────────────────────────────────────────────────────────────
