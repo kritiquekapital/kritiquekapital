@@ -1061,7 +1061,7 @@ export const writingSection = {
                         era: "line",
                         title: "How did the artist use the element of line in the piece?",
                         works: [{ work: "Nus (Nudes)", by: "Samir Rafi‘", form: "oil on canvas", year: "1945" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/samir-rafi-nus.webp", alt: "Nus (Nudes) by Samir Rafi‘", caption: "Samir Rafi‘, Nus (Nudes), 1945", after: 0 },
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/samir-rafi-nus.jpg", alt: "Nus (Nudes) by Samir Rafi‘", caption: "Samir Rafi‘, Nus (Nudes), 1945", after: 0 },
                         body: [
                           `Samir uses line to create a persistent directional conflict that keeps the composition visually restless. The dominant lines of the central figure’s cascading hair pull the eye sharply downward, a heavy, gravitational force that anchors the foreground. But the bare, skeletal tree in the mid ground stabilizes this to a degree – but not fully. Then the water, flowing hills, and brushed sky all create a sense of encircling unease – the landscape itself in motion, wrapping the chaos in something equally unsettled. Even the figures all surrounding the center nest all twist, raise, and generate and amplify the tension outward, so that no edge of the canvas offers stillness or resolution.`
                         ]
@@ -1188,7 +1188,7 @@ export const writingSection = {
                         id: "vdt-contrast-color",
                         era: "color",
                         works: [{ work: "Bacchanal with Black Bull", by: "Pablo Picasso", form: "color linocut", year: "1959" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/picasso-bacchanal-black-bull.webp", alt: "Bacchanal with Black Bull by Pablo Picasso", caption: "Pablo Picasso, Bacchanal with Black Bull, 1959", after: 0 },
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/picasso-bacchanal-black-bull.jpg", alt: "Bacchanal with Black Bull by Pablo Picasso", caption: "Pablo Picasso, Bacchanal with Black Bull, 1959", after: 0 },
                         body: [
                           `This artwork demonstrates contrast in color through a palette so reduced it reads as almost childlike – until the deliberate exceptions surface. One figure's color schema is entirely inverted from the others, the pond stops where logic would continue it, a single loop breaks the cloud. The simplicity is a framework for precision, and the small choices carry more weight for how little surrounds them.`
                         ]
@@ -1197,7 +1197,7 @@ export const writingSection = {
                         id: "vdt-contrast-value",
                         era: "value",
                         works: [{ work: "Chair in Janacek's House", by: "Josef Sudek", form: "photograph, gelatin silver print", year: "1948" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/sudek-chair-janaceks-house.webp", alt: "Chair in Janacek's House by Josef Sudek", caption: "Josef Sudek, Chair in Janacek's House, 1948", after: 0 },
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/sudek-chair-janaceks-house.jpg", alt: "Chair in Janacek's House by Josef Sudek", caption: "Josef Sudek, Chair in Janacek's House, 1948", after: 0 },
                         body: [
                           `This photograph demonstrates contrast in value through entirely natural light – sunlight through a lace curtain layering shadow and texture across the interior, from the brightest window passages to the deepest recesses of the room. Nothing is constructed; the value range arrives on its own.`
                         ]
@@ -1206,7 +1206,7 @@ export const writingSection = {
                         id: "vdt-contrast-size",
                         era: "size",
                         works: [{ work: "Battleship Potemkin", by: "Anton Lavinsky", form: "lithograph poster", year: "1926" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/lavinsky-battleship-potemkin.webp", alt: "Battleship Potemkin by Anton Lavinsky", caption: "Anton Lavinsky, Battleship Potemkin, 1926", after: 0 },
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/lavinsky-battleship-potemkin.jpg", alt: "Battleship Potemkin by Anton Lavinsky", caption: "Anton Lavinsky, Battleship Potemkin, 1926", after: 0 },
                         body: [
                           `This classic Soviet Poster demonstrates contrast in size through the exaggerated scale of the sailor compared to the battleship behind him. His head alone outsizes the gun turret, and the two barrels frame him and push him forward. The ship that should dominate becomes the backdrop, placing the power in the man rather than the machine in a way that reflects the visual language of Soviet propaganda.`
                         ]
@@ -1215,7 +1215,7 @@ export const writingSection = {
                         id: "vdt-contrast-space",
                         era: "space",
                         works: [{ work: "The Ballet Master", by: "Edgar Degas", form: "monotype in black ink heightened and corrected with white chalk or wash on laid paper", year: "1876" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/degas-ballet-master.webp", alt: "The Ballet Master by Edgar Degas", caption: "Edgar Degas, The Ballet Master, 1876", after: 0 },
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/degas-ballet-master.jpg", alt: "The Ballet Master by Edgar Degas", caption: "Edgar Degas, The Ballet Master, 1876", after: 0 },
                         body: [
                           `This artwork demonstrates contrast in space through the tension between what is rendered and what is withheld. The dark background doesn't recede – it participates, leaving enough of the figures for the eye to complete them. Where intricate detail would close the image down, the negative space opens it, generating expressiveness that precision rarely achieves.`
                         ]
@@ -1224,7 +1224,7 @@ export const writingSection = {
                         id: "vdt-contrast-subject-matter",
                         era: "subject matter",
                         works: [{ work: "Elixir", by: "Yousuf Karsh", form: "photograph, gelatin silver print", year: "1938" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/karsh-elixir.webp", alt: "Elixir by Yousuf Karsh", caption: "Yousuf Karsh, Elixir, 1938", after: 0 },
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/karsh-elixir.jpg", alt: "Elixir by Yousuf Karsh", caption: "Yousuf Karsh, Elixir, 1938", after: 0 },
                         body: [
                           `This photograph demonstrates contrast in subject matter through the pairing of human figures and a glass vessel that would not naturally coexist. It contrasts the animate with the inanimate, yet photography grants both equal presence and credibility. The result feels closer to animation or movie magic than documentation, as though the medium is being used against its own nature.`
                         ]
@@ -1233,7 +1233,7 @@ export const writingSection = {
                         id: "vdt-contrast-2d-vs-3d",
                         era: "2D vs 3D",
                         works: [{ work: "Trompe-l'Oeil Still Life with a Flower Garland and a Curtain", by: "Adriaen van der Spelt", form: "oil on panel", year: "1658" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/van-der-spelt-trompe-loeil.webp", alt: "Trompe-l'Oeil Still Life with a Flower Garland and a Curtain by Adriaen van der Spelt", caption: "Adriaen van der Spelt, Trompe-l'Oeil Still Life with a Flower Garland and a Curtain, 1658", after: 0 },
+                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/van-der-spelt-trompe-loeil.jpg", alt: "Trompe-l'Oeil Still Life with a Flower Garland and a Curtain by Adriaen van der Spelt", caption: "Adriaen van der Spelt, Trompe-l'Oeil Still Life with a Flower Garland and a Curtain, 1658", after: 0 },
                         body: [
                           `This painting demonstrates contrast between two and three dimensions through a curtain that appears to hang in front of it. The rod, the fabric weight, the satin sheen – all rendered flat, yet convincing enough to reach for. What looks like a window into three-dimensional space is pretending to have depth, and the curtain meant to reveal it is no more real than what it hides.`
                         ]
