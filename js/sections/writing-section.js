@@ -1052,6 +1052,7 @@ export const writingSection = {
               year: "2026",
               tags: ["design", "surrealism", "samir rafi", "egyptian art", "painting"],
               note: "Written for Visual Design Theory, 2026.",
+              pinned: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/samir-rafi-nus.jpg", alt: "Nus (Nudes) by Samir Rafi‘", work: "Nus (Nudes)", by: "Samir Rafi‘", form: "oil on canvas", year: "1945" },
               groups: [
                 {
                   label: "",
@@ -1060,8 +1061,6 @@ export const writingSection = {
                         id: "vdt-nus-line",
                         era: "line",
                         title: "How did the artist use the element of line in the piece?",
-                        works: [{ work: "Nus (Nudes)", by: "Samir Rafi‘", form: "oil on canvas", year: "1945" }],
-                        figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/visual-design-theory/samir-rafi-nus.jpg", alt: "Nus (Nudes) by Samir Rafi‘", caption: "Samir Rafi‘, Nus (Nudes), 1945", after: 0 },
                         body: [
                           `Samir uses line to create a persistent directional conflict that keeps the composition visually restless. The dominant lines of the central figure’s cascading hair pull the eye sharply downward, a heavy, gravitational force that anchors the foreground. But the bare, skeletal tree in the mid ground stabilizes this to a degree – but not fully. Then the water, flowing hills, and brushed sky all create a sense of encircling unease – the landscape itself in motion, wrapping the chaos in something equally unsettled. Even the figures all surrounding the center nest all twist, raise, and generate and amplify the tension outward, so that no edge of the canvas offers stillness or resolution.`
                         ]

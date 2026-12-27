@@ -123,7 +123,7 @@ export const filmSection = {
               ] },
             { slug: "ballad-of-a-soldier-1959", title: "Ballad of a Soldier", year: 1959, label: "Soviet Post War", line: "war, briefly human",
               reading: [
-                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "Julia Levin on the Thaw, Senses of Cinema", url: "https://www.sensesofcinema.com/2017/soviet-cinema/ballad-of-a-soldier/" },
                 { label: "Ballad of a Soldier, Criterion", url: "https://www.criterion.com/current/posts/201-ballad-of-a-soldier" }
               ] },
             { slug: "breathless-1960", title: "Breathless", year: 1960, label: "French New Wave", line: "hot, dumb, and me" },
@@ -134,7 +134,9 @@ export const filmSection = {
             { slug: "8-half-1963", title: "8½", year: 1963, label: "Italian Metafilm", line: "one big crash out" },
             { slug: "i-am-cuba-1964", title: "I Am Cuba", year: 1964, label: "Soviet-Cuban Neorealism", line: "the og pulp fiction",
               reading: [
-                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "Blake Scott, I Am Cuba, for Sale, Not Even Past", url: "https://notevenpast.org/i-am-cuba-sale/" },
+                { label: "The Siberian Mammoth, a documentary on the making of it, Criterion Channel", url: "https://www.criterionchannel.com/i-am-cuba/videos/the-siberian-mammoth" },
+                { label: "Fidel Castro, History Will Absolve Me", url: "https://www.marxists.org/history/cuba/archive/castro/1953/10/16.htm" },
                 { label: "The Filmmakers Who Came In from the Cold, Criterion", url: "https://www.criterion.com/current/posts/8451-i-am-cuba-the-filmmakers-who-came-in-from-the-cold" }
               ] },
             { slug: "shadows-of-forgotten-ancestors-1965", title: "Shadows of Forgotten Ancestors", year: 1965, label: "Soviet-Ukrainian Avant-Garde", line: "folklore on fire", see: { group: "three-nations", piece: "shadows-of-forgotten-ancestors" },
@@ -149,7 +151,7 @@ export const filmSection = {
               ] },
             { slug: "daisies-1966", title: "Daisies", year: 1966, label: "Czech New Wave", line: "girls gone dialectical",
               reading: [
-                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "Feminism, Destruction and Joy in Daisies, EEFB", url: "https://eefb.org/retrospectives/feminism-destruction-and-joy-in-daisies/" },
                 { label: "Giggling Generals; One and Two, Criterion", url: "https://www.criterion.com/current/posts/7979-daisies-giggling-generals-one-and-two" },
                 { label: "Ester Krumbachová’s unsung legacy, Criterion", url: "https://www.criterion.com/current/posts/8090-the-velvet-and-the-worms-ester-krumbachova-s-unsung-legacy" }
               ] },
@@ -168,7 +170,7 @@ export const filmSection = {
             { slug: "hairpin-circus-1972", title: "Hairpin Circus", year: 1972, label: "Japanese New Wave", line: "car sex", see: { group: "hairpin-circus", piece: "hairpin-film" } },
             { slug: "touki-bouki-1973", title: "Touki Bouki", year: 1973, label: "Senegalese Modernism", line: "escape fantasy",
               reading: [
-                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "Postcolonial Re-imaginings, PopMatters", url: "https://www.popmatters.com/djibril-diop-mambty-touki-boukihayden-church-2648621797.html" },
                 { label: "Word, Sound, and Power, Criterion", url: "https://www.criterion.com/current/posts/7309-touki-bouki-word-sound-and-power" },
                 { label: "Mambéty and Modernity, Criterion", url: "https://www.criterion.com/current/posts/2988-touki-bouki-mambety-and-modernity" }
               ] },
@@ -195,26 +197,26 @@ export const filmSection = {
               ] },
             { slug: "close-up-1990", title: "Close-Up", year: 1990, label: "Iranian Meta-Realism", line: "pretending as truth",
               reading: [
-                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "A Close-Up Look at Close-Up, UW Cinematheque", url: "https://cinema.wisc.edu/2014/07/16/close-look-close/" },
                 { label: "Prison and Escape, Criterion", url: "https://www.criterion.com/current/posts/1492-close-up-prison-and-escape" }
               ] },
             { slug: "sonatine-1993", title: "Sonatine", year: 1993, label: "Japanese Crime", line: "beach episode for killers" },
             { slug: "burnt-by-the-sun-1994", title: "Burnt by the Sun", year: 1994, label: "Russian Historical Drama", line: "terror comes home" },
             { slug: "chungking-express-1994", title: "Chungking Express", year: 1994, label: "Hong Kong New Wave", line: "urban yearning hours",
               reading: [
-                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "How Its Music Comments on the Handover, Cinema Escapist", url: "https://www.cinemaescapist.com/2018/02/music-chungking-express-hong-kong-handover/" },
                 { label: "Electric Youth, Criterion", url: "https://www.criterion.com/current/posts/766-chungking-express-electric-youth" },
                 { label: "A Cantopop Dream Girl’s First Film Reverie, Criterion", url: "https://www.criterion.com/current/posts/6640-a-cantopop-dream-girl-s-first-film-reverie" }
               ] },
             { slug: "amores-perros-2000", title: "Amores Perros", year: 2000, label: "Mexican", line: "pulp fiction but bleeding",
               reading: [
-                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "Violent excess and vague liberalism, WSWS", url: "https://www.wsws.org/en/articles/2001/07/amor-j11.html" },
                 { label: "The Dogs That Heralded the Millennium, Criterion", url: "https://www.criterion.com/current/posts/7226-amores-perros-the-dogs-that-heralded-the-millennium" },
                 { label: "Iñárritu on his note cards, Criterion", url: "https://www.criterion.com/current/posts/7598-making-a-scene-reflections-on-my-note-card-method" }
               ] },
             { slug: "yi-yi-2000", title: "Yi Yi", year: 2000, label: "Taiwanese Modernism", line: "LIFE",
               reading: [
-                { placeholder: "find more / write more" },   // yours to fill: a reading or a line of your own
+                { label: "Yi Yi, or Y2K, Little White Lies", url: "https://lwlies.com/articles/yi-yi-edward-yang-millennium/" },
                 { label: "Time and Space, Criterion", url: "https://www.criterion.com/current/posts/429-yi-yi-time-and-space" },
                 { label: "Yi Yi Around the World, Criterion", url: "https://www.criterion.com/current/posts/7405-yi-yi-around-the-world" }
               ] },
