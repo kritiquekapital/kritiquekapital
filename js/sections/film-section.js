@@ -605,7 +605,7 @@ export const filmSection = {
               movement: "ukrainian chaos",
               clip: {
                 src: `${UKRAINE_BASE}/clips/ukranian-chaos.mp4`,
-                poster: `${UKRAINE_DECK}/shadows-chaos.jpg`,
+                frame: 9,
                 alt: "Clip from Shadows of Forgotten Ancestors: the camera races through the snowy village",
                 caption: "the snowy village"
               },
@@ -634,7 +634,7 @@ export const filmSection = {
               movement: "formal tradition",
               clip: {
                 src: `${UKRAINE_BASE}/clips/ukranian-wedding.mp4`,
-                poster: `${UKRAINE_BASE}/stills/ukrainian-wedding.jpg`,
+                frame: 6,
                 alt: "Clip from Shadows of Forgotten Ancestors: the wedding ceremony",
                 caption: "the wedding ceremony"
               },
@@ -742,7 +742,7 @@ export const filmSection = {
               movement: "winter on fire",
               clip: {
                 src: `${UKRAINE_BASE}/clips/ukraines-revolution.mp4`,
-                poster: `${UKRAINE_DECK}/winter-on-fire.jpg`,
+                frame: 22,
                 alt: "Clip from Winter on Fire: Ukraine’s Fight for Freedom, fighting in the streets",
                 caption: "winter on fire: ukraine’s fight for freedom"
               },

@@ -44,10 +44,9 @@ function renderFigure(piece, poster, cycle = false) {
     return `
       <figure class="reel-figure">
         <div class="reel-still reel-clip">
-          <video class="reel-clip-video" controls playsinline preload="${piece.clip.poster ? "none" : "metadata"}"
-            ${piece.clip.poster ? `poster="${escapeHTML(piece.clip.poster)}"` : ""}
+          <video class="reel-clip-video" controls playsinline preload="none" data-reel-clip="${Number(piece.clip.frame ?? 0.1)}"
             aria-label="${escapeHTML(piece.clip.alt ?? `clip from ${piece.title}`)}">
-            <source src="${escapeHTML(piece.clip.poster ? piece.clip.src : `${piece.clip.src}#t=0.1`)}" type="video/mp4">
+            <source src="${escapeHTML(`${piece.clip.src}#t=${Number(piece.clip.frame ?? 0.1)}`)}" type="video/mp4">
           </video>
         </div>
         ${piece.clip.caption ? `<figcaption class="reel-clip-caption">${escapeHTML(piece.clip.caption)}</figcaption>` : ""}
@@ -127,6 +126,24 @@ function stepCycle(cycle, to) {
     if (i === next) img.removeAttribute("aria-hidden"); else img.setAttribute("aria-hidden", "true");
   });
   cycle.querySelectorAll(".reel-cycle-dot").forEach((d, i) => d.classList.toggle("is-on", i === next));
+}
+
+function startFromTop(event) {
+  const video = event.target;
+  if (!(video instanceof HTMLVideoElement) || !video.dataset.reelClip || video.readyState < 1) return;
+  const frame = Number(video.dataset.reelClip);
+  delete video.dataset.reelClip;
+  if (Math.abs(video.currentTime - frame) < 0.6) video.currentTime = 0;
+}
+
+function loadNearbyClips() {
+  document.querySelectorAll('.film-reel video[data-reel-clip][preload="none"]').forEach(video => {
+    if (!video.offsetParent) return;
+    const r = video.getBoundingClientRect();
+    if (r.bottom < -innerHeight || r.top > innerHeight * 2) return;
+    video.preload = "metadata";
+    video.load();
+  });
 }
 
 function startCycles() {
@@ -515,6 +532,9 @@ export function initFilmReels() {
   if (bound || typeof document === "undefined") return;
   bound = true;
   startCycles();
+  setInterval(() => { if (!document.hidden) loadNearbyClips(); }, 400);
+  document.addEventListener("play", startFromTop, true);
+  document.addEventListener("playing", startFromTop, true);
 
   // another section can send you to a film: dispatch "film:goto" with
   // { group, piece } for a full write-up or { group, card: slug } for a small card

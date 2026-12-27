@@ -21,7 +21,7 @@ export const hairpinCircus = {
         movement: "a taster",
         clip: {
           src: `${HAIRPIN_BASE}/clips/hairpin-prix.mp4`,
-          poster: `${HAIRPIN_BASE}/posters/hairpin-poster-1.jpg`,
+          frame: 3,
           alt: "The opening race of Hairpin Circus, two race cars, engines roaring"
         },
         thesis: "An overlooked showcase of how sound and engineering can tell a story.",
@@ -62,11 +62,12 @@ export const hairpinCircus = {
         movement: "camera strapped to a car",
         clip: {
           src: `${HAIRPIN_BASE}/clips/drive.mp4`,
+          frame: 9,
           alt: "Clip from Hairpin Circus: a group of cars speeding down the road at night, filmed from a camera strapped to a car"
         },
         body: [
           { text: [
-            "A 30 second clip of a group of cars speeding down the road. The camera is strapped to a car, very shaky, very cool."
+            "A clip of a group of cars speeding down the road. The camera is strapped to a car, very shaky, very cool."
           ] }
         ]
       },
@@ -104,7 +105,7 @@ export const hairpinCircus = {
         movement: "the scene",
         clip: {
           src: `${HAIRPIN_BASE}/clips/cracked.mp4`,
-          poster: `${HAIRPIN_DECK}/break-01.jpg`,
+          frame: 3,
           alt: "Clip from Hairpin Circus: Shimao learns his student died in a crash the night before"
         },
         still: shot("break-01", "A coworker: Remember I taught pro baseball player Sawatari? He crashed his car last night."),
@@ -130,7 +131,7 @@ export const hairpinCircus = {
         movement: "the closing sequence",
         clip: {
           src: `${HAIRPIN_BASE}/clips/ending.mp4`,
-          poster: `${HAIRPIN_DECK}/closing-01.jpg`,
+          frame: 6,
           alt: "Clip from Hairpin Circus: the ending, the yellow Toyota 2000GT and the white car racing in the snow"
         },
         still: shot("closing-01", "The yellow Toyota 2000GT sliding across snow"),
