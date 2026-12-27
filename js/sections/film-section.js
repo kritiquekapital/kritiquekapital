@@ -490,7 +490,13 @@ export const filmSection = {
               year: 2008,
               movement: "Italian Neorealism",
               line: "italians with guns",
-              still: { src: `${WC}/gomorrah.jpg`, alt: "Two young men talk in a neon-lit arcade in Gomorrah" },
+              still: { src: `${STILLS}/gomorrah-beach.jpg`, alt: "Two young men in their underwear fire rifles on a beach in Gomorrah" },
+              more: [
+                { src: `${STILLS}/gomorrah-blue.jpg`, alt: "A man in blue light aims a pistol in Gomorrah" },
+                { src: `${STILLS}/gomorrah-factory.jpg`, alt: "Workers sew bright green fabric at long tables in Gomorrah" },
+                { src: `${STILLS}/gomorrah-gas-station.jpg`, alt: "An abandoned gas station under a cloudy sky in Gomorrah" },
+                { src: `${STILLS}/gomorrah-smoking.jpg`, alt: "A man with a mustache smokes, a younger man out of focus behind him, in Gomorrah" }
+              ],
               thesis: "Fictionalized but based on real struggles of real people.",
               reading: [
                 { label: "Roberto Saviano, Gomorrah", url: "https://us.macmillan.com/books/9781250145031/gomorrah" }
