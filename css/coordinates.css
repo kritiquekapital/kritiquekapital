@@ -417,10 +417,8 @@
 /* in builder mode the copy links say what they'll do */
 .is-building-route .kk-copy-link { color: rgba(var(--accent-rgb), 0.9); }
 
-/* trails: a tick per piece on the wheel's outer edge, lit once opened, and a
-   faint line joining the lit ones in the order they were visited
+/* trails: a tick per piece on the wheel's outer edge, lit once opened
    (js/trails.js; kept only in the visitor's browser) */
-.trail-layer,
 .trail-ticks {
   pointer-events: none;
 }
@@ -449,19 +447,6 @@
 .radial:not(.is-active) .slice-group.is-peek .trail-tick.is-lit {
   stroke: rgb(var(--accent-rgb));
   stroke-width: 0.5;
-}
-
-.trail-line {
-  fill: none;
-  stroke: rgba(var(--accent-rgb), 0.15);
-  stroke-width: 0.18;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  transition: stroke 0.3s ease;
-}
-
-.radial:not(.is-active):hover .trail-line {
-  stroke: rgba(var(--accent-rgb), 0.3);
 }
 
 /* "clear trail", shown once there's a trail. On desktop it sits just above the

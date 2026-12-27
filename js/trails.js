@@ -1,7 +1,6 @@
 // ── Trails: where a visitor has been ────────────────────────────────────────
 // Each piece has a small tick on the wheel's outer edge, in its section's
-// slice. Once a visitor opens a piece, its tick lights up in the season color,
-// and a faint line joins the lit ticks in the order they were visited.
+// slice. Once a visitor opens a piece, its tick lights up in the season color.
 //
 // The trail is kept in the visitor's own browser (localStorage, like the
 // season choice), and "clear trail" by the season dots wipes it. Each trail
@@ -161,22 +160,14 @@ function clear() {
 // ── drawing on the wheel ────────────────────────────────────────────────────
 
 const svg = document.querySelector(".radial-svg");
-const layer = svg ? document.createElementNS(SVG, "g") : null;
-const marks = new Map();   // coord -> { tick, x, y }
-let line = null;
+const marks = new Map();   // coord -> its tick
 let clearButton = null;
 let tools = null;
 
 const sliceOf = section => document.querySelector(`.slice-group[data-section="${section}"]`);
 
 function build() {
-  if (!svg || !layer) return;
-  layer.setAttribute("class", "trail-layer");
-  layer.setAttribute("aria-hidden", "true");
-
-  line = document.createElementNS(SVG, "polyline");
-  line.setAttribute("class", "trail-line");
-  layer.append(line);
+  if (!svg) return;
 
   // Each slice spreads its ticks evenly across its whole arc: n pieces get n
   // equal steps, with half a step at each end. Add or remove a piece in the
@@ -200,11 +191,9 @@ function build() {
       tick.setAttribute("x2", (50 + 48.3 * cos).toFixed(3));
       tick.setAttribute("y2", (50 + 48.3 * sin).toFixed(3));
       group.append(tick);
-      marks.set(coord, { tick, x: 50 + 45.6 * cos, y: 50 + 45.6 * sin });
+      marks.set(coord, tick);
     });
   });
-
-  svg.append(layer);
 
   tools = document.createElement("div");
   tools.className = "trail-tools";
@@ -224,9 +213,7 @@ function build() {
 }
 
 function draw() {
-  marks.forEach(({ tick }, coord) => tick.classList.toggle("is-lit", trail.includes(coord)));
-  const points = trail.map(coord => marks.get(coord)).filter(Boolean);
-  line?.setAttribute("points", points.length > 1 ? points.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ") : "");
+  marks.forEach((tick, coord) => tick.classList.toggle("is-lit", trail.includes(coord)));
   if (tools) tools.hidden = trail.length === 0;
   // anything else that shows the trail (the phone home page) redraws from this
   document.dispatchEvent(new CustomEvent("kk:trail", { detail: { trail: trail.slice(), last } }));
