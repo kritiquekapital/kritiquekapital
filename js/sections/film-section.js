@@ -99,7 +99,10 @@ export const filmSection = {
                 { label: "Eisenstein, Film Form", url: "https://archive.org/details/filmformessaysin00eise" }
               ] },
             { slug: "bed-and-sofa-1927", title: "Bed and Sofa", year: 1927, label: "LGTQommunist+" },
-            { slug: "berlin-symphony-of-a-great-city-1927", title: "Berlin: Symphony of a Great City", year: 1927, label: "German City Symphony", line: "the city wakes up" },
+            { slug: "berlin-symphony-of-a-great-city-1927", title: "Berlin: Symphony of a Great City", year: 1927, label: "German City Symphony", line: "the city wakes up",
+              reading: [
+                { label: "Anton Kaes, Leaving Home: Film, Migration, and the Urban Experience, New German Critique", url: "https://psi416.cankaya.edu.tr/uploads/files/Kaes%2C%20Leaving%20Home--Film%2C%20Migration%20and%20the%20Urban%20Experience.pdf" }
+              ] },
             { slug: "the-passion-of-joan-of-arc-1928", piece: "joan-of-arc" },
             { slug: "man-with-a-movie-camera-1929", piece: "man-with-a-movie-camera" },
             { slug: "melody-of-the-world-1929", title: "Melody of the World", year: 1929, label: "German City Symphony", line: "it’s loud",
@@ -126,14 +129,21 @@ export const filmSection = {
                 { label: "Julia Levin on the Thaw, Senses of Cinema", url: "https://www.sensesofcinema.com/2017/soviet-cinema/ballad-of-a-soldier/" },
                 { label: "Ballad of a Soldier, Criterion", url: "https://www.criterion.com/current/posts/201-ballad-of-a-soldier" }
               ] },
-            { slug: "breathless-1960", title: "Breathless", year: 1960, label: "French New Wave", line: "hot, dumb, and me" },
+            { slug: "breathless-1960", title: "Breathless", year: 1960, label: "French New Wave", line: "hot, dumb, and me",
+              reading: [
+                { label: "Jonathan Rosenbaum, Breathless as Film Criticism", url: "https://jonathanrosenbaum.net/2024/09/breathless-as-film-criticism/" }
+              ] },
             { slug: "the-turning-wind-1962", title: "The Turning Wind", year: 1962, label: "Brazilian Cinema Novo", line: "labor by the sea",
               reading: [
                 { label: "Glauber Rocha, The Aesthetics of Hunger", url: "https://internationaleonline.org/site/assets/files/73931/glauber-hunger.pdf" }
               ] },
-            { slug: "8-half-1963", title: "8½", year: 1963, label: "Italian Metafilm", line: "one big crash out" },
+            { slug: "8-half-1963", title: "8½", year: 1963, label: "Italian Metafilm", line: "one big crash out",
+              reading: [
+                { label: "Wheeler Winston Dixon, “A Fantastic, Enchanted Ballet”: Federico Fellini’s 8½, Senses of Cinema", url: "https://www.sensesofcinema.com/2017/cteq/8-%C2%BD-federico-fellini/" }
+              ] },
             { slug: "i-am-cuba-1964", title: "I Am Cuba", year: 1964, label: "Soviet-Cuban Neorealism", line: "the og pulp fiction",
               reading: [
+                { label: "George E. Turner, The Astonishing Images of I Am Cuba, American Cinematographer", url: "https://theasc.com/articles/flashback-soy-cuba" },
                 { label: "Blake Scott, I Am Cuba, for Sale, Not Even Past", url: "https://notevenpast.org/i-am-cuba-sale/" },
                 { label: "The Siberian Mammoth, a documentary on the making of it, Criterion Channel", url: "https://www.criterionchannel.com/i-am-cuba/videos/the-siberian-mammoth" },
                 { label: "Fidel Castro, History Will Absolve Me", url: "https://www.marxists.org/history/cuba/archive/castro/1953/10/16.htm" },
@@ -170,6 +180,7 @@ export const filmSection = {
             { slug: "hairpin-circus-1972", title: "Hairpin Circus", year: 1972, label: "Japanese New Wave", line: "car sex", see: { group: "hairpin-circus", piece: "hairpin-film" } },
             { slug: "touki-bouki-1973", title: "Touki Bouki", year: 1973, label: "Senegalese Modernism", line: "escape fantasy",
               reading: [
+                { label: "N. Frank Ukadike, A Conversation with Djibril Diop Mambéty, Transition", url: "https://www.newsreel.org/articles/mambety.htm" },
                 { label: "Postcolonial Re-imaginings, PopMatters", url: "https://www.popmatters.com/djibril-diop-mambty-touki-boukihayden-church-2648621797.html" },
                 { label: "Word, Sound, and Power, Criterion", url: "https://www.criterion.com/current/posts/7309-touki-bouki-word-sound-and-power" },
                 { label: "Mambéty and Modernity, Criterion", url: "https://www.criterion.com/current/posts/2988-touki-bouki-mambety-and-modernity" }
@@ -185,7 +196,10 @@ export const filmSection = {
                 { label: "The Backstory, Senses of Cinema", url: "https://www.sensesofcinema.com/2022/forms-that-think-jean-luc-godard/ici-et-ailleurs-the-backstory/" },
                 { label: "Revolution and Cinema, Senses of Cinema", url: "https://www.sensesofcinema.com/2025/enduring-frames-cinema-solidarity-palestinian-resistance/the-impossible-temporality-of-revolution-and-cinema-in-jean-luc-godard-and-anne-marie-mievilles-ici-et-ailleurs-here-and-elsewhere-1976/" }
               ] },
-            { slug: "moscow-does-not-believe-in-tears-1980", title: "Moscow Does Not Believe in Tears", year: 1980, label: "Soviet-Russian", line: "romcom with history" },
+            { slug: "moscow-does-not-believe-in-tears-1980", title: "Moscow Does Not Believe in Tears", year: 1980, label: "Soviet-Russian", line: "romcom with history",
+              reading: [
+                { label: "James von Geldern, Moscow Doesn’t Believe in Tears, Seventeen Moments in Soviet History", url: "https://soviethistory.msu.edu/1980/moscow-doesnt-believe-in-tears/" }
+              ] },
             { slug: "sans-soleil-1983", title: "Sans Soleil", year: 1983, label: "Essay Film", line: "memory remix",
               reading: [
                 { label: "Chris Marker, the full narration", url: "https://www.markertext.com/sans_soleil.htm" }
@@ -197,13 +211,21 @@ export const filmSection = {
               ] },
             { slug: "close-up-1990", title: "Close-Up", year: 1990, label: "Iranian Meta-Realism", line: "pretending as truth",
               reading: [
+                { label: "Hassan Farazmand, Bogus Makhmalbaf Arrested, Sorush", url: "https://sabzian.be/text/bogus-makhmalbaf-arrested" },
                 { label: "A Close-Up Look at Close-Up, UW Cinematheque", url: "https://cinema.wisc.edu/2014/07/16/close-look-close/" },
                 { label: "Prison and Escape, Criterion", url: "https://www.criterion.com/current/posts/1492-close-up-prison-and-escape" }
               ] },
-            { slug: "sonatine-1993", title: "Sonatine", year: 1993, label: "Japanese Crime", line: "beach episode for killers" },
-            { slug: "burnt-by-the-sun-1994", title: "Burnt by the Sun", year: 1994, label: "Russian Historical Drama", line: "terror comes home" },
+            { slug: "sonatine-1993", title: "Sonatine", year: 1993, label: "Japanese Crime", line: "beach episode for killers",
+              reading: [
+                { label: "Kalling Heck, A Day at Kitano’s Beach: Sonatine Makes a Fresh Start, Senses of Cinema", url: "https://www.sensesofcinema.com/2019/feature-articles/a-day-at-kitanos-beach-sonatine-makes-a-fresh-start/" }
+              ] },
+            { slug: "burnt-by-the-sun-1994", title: "Burnt by the Sun", year: 1994, label: "Russian Historical Drama", line: "terror comes home",
+              reading: [
+                { label: "Andrea Grunert, Burnt by the Sun: From Screen to Stage, Jump Cut", url: "https://www.ejumpcut.org/archive/jc52.2010/GrunertBurntBySun/text.html" }
+              ] },
             { slug: "chungking-express-1994", title: "Chungking Express", year: 1994, label: "Hong Kong New Wave", line: "urban yearning hours",
               reading: [
+                { label: "Eriko Ong and David Christopher, Hong Kong in Transition, Jump Cut", url: "https://ejumpcut.org/currentissue/Ong-Christopher/index.html" },
                 { label: "How Its Music Comments on the Handover, Cinema Escapist", url: "https://www.cinemaescapist.com/2018/02/music-chungking-express-hong-kong-handover/" },
                 { label: "Electric Youth, Criterion", url: "https://www.criterion.com/current/posts/766-chungking-express-electric-youth" },
                 { label: "A Cantopop Dream Girl’s First Film Reverie, Criterion", url: "https://www.criterion.com/current/posts/6640-a-cantopop-dream-girl-s-first-film-reverie" }
@@ -216,6 +238,7 @@ export const filmSection = {
               ] },
             { slug: "yi-yi-2000", title: "Yi Yi", year: 2000, label: "Taiwanese Modernism", line: "LIFE",
               reading: [
+                { label: "Leo Chanjen Chen, The Frustrated Architect: The Cinema of Edward Yang, New Left Review", url: "https://newleftreview.org/issues/ii11/articles/leo-chanjen-chen-the-frustrated-architect-the-cinema-of-edward-yang" },
                 { label: "Yi Yi, or Y2K, Little White Lies", url: "https://lwlies.com/articles/yi-yi-edward-yang-millennium/" },
                 { label: "Time and Space, Criterion", url: "https://www.criterion.com/current/posts/429-yi-yi-time-and-space" },
                 { label: "Yi Yi Around the World, Criterion", url: "https://www.criterion.com/current/posts/7405-yi-yi-around-the-world" }
@@ -242,11 +265,23 @@ export const filmSection = {
               reading: [
                 { label: "Marc Levinson, The Box", url: "https://press.princeton.edu/books/paperback/9780691170817/the-box" }
               ] },
-            { slug: "a-separation-2011", title: "A Separation", year: 2011, label: "Iranian Moral Drama", line: "everyone’s right, everyone’s fucked" },
-            { slug: "leviathan-2014", title: "Leviathan", year: 2014, label: "Russian Crime-Drama", line: "state vs. man" },
-            { slug: "the-wailing-2016", title: "The Wailing", year: 2016, label: "Korean Horror", line: "you ain’t ready" },
+            { slug: "a-separation-2011", title: "A Separation", year: 2011, label: "Iranian Moral Drama", line: "everyone’s right, everyone’s fucked",
+              reading: [
+                { label: "Michael Sicinski, A Separation, Cinema Scope", url: "https://cinema-scope.com/currency/currency-a-separation-asghar-farhadi-iran/" }
+              ] },
+            { slug: "leviathan-2014", title: "Leviathan", year: 2014, label: "Russian Crime-Drama", line: "state vs. man",
+              reading: [
+                { label: "Sean Griffin, The Dark Double: Russian Orthodoxy in Andrei Zviagintsev’s Leviathan, Slavic Review", url: "https://www.cambridge.org/core/product/A095AE0897DEB1F8B43BBC7262F6D6F1/core-reader" }
+              ] },
+            { slug: "the-wailing-2016", title: "The Wailing", year: 2016, label: "Korean Horror", line: "you ain’t ready",
+              reading: [
+                { label: "Pierce Conran, Interview with Na Hong-jin, ScreenAnarchy", url: "https://screenanarchy.com/2016/06/interview-the-wailings-na-hong-jin-questions-for-a-mastermind-of-evil.html" }
+              ] },
             { slug: "state-funeral-2019", title: "State Funeral", year: 2019, label: "Death of Stalin", line: "funeralcore", see: { group: "ukraine", piece: "war-trauma-satire" } },
-            { slug: "israelism-2023", title: "Israelism", year: 2023, label: "American-Israeli", line: "unlearning zionism" },
+            { slug: "israelism-2023", title: "Israelism", year: 2023, label: "American-Israeli", line: "unlearning zionism",
+              reading: [
+                { label: "Ryan Grim, The Jewish Community Rupture Over Israel–Palestine, The Intercept", url: "https://theintercept.com/2024/01/19/deconstructed-israelism-jewish-documentary-film/" }
+              ] },
             { slug: "no-other-land-2024", title: "No Other Land", year: 2024, label: "Palestinian-Israeli", line: "🇵🇸",
               reading: [
                 { label: "Interview with Adra and Abraham, Documentary", url: "https://documentary.org/node/40577" },
