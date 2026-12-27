@@ -6,6 +6,7 @@ import { hairpinCircus } from "../data/hairpin-circus.js";
 
 const THREE_NATIONS_BASE = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/three-nations";
 const WC = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/world-cinema";
+const STILLS = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/stills";
 const UKRAINE_BASE = "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/film/ukraine";
 // the stills from my Ukraine deck, one folder (small copies under thumbs/film/ukraine/deck/)
 const UKRAINE_DECK = `${UKRAINE_BASE}/deck`;
@@ -262,7 +263,8 @@ export const filmSection = {
               year: 1920,
               movement: "German Expressionism",
               line: "painted psychosis",
-              still: { src: `${WC}/caligari.jpg`, alt: "Jane peers toward Dr. Caligari at his tent in The Cabinet of Dr. Caligari" },
+              still: { src: `${STILLS}/dr-caligari-2.jpg`, alt: "Jane peers toward Dr. Caligari at his tent in The Cabinet of Dr. Caligari" },
+              more: [{ src: `${STILLS}/dr-caligari-1.jpg`, alt: "Jane shakes hands with a man in a cape under a crooked street lamp in The Cabinet of Dr. Caligari" }],
               thesis: "All elements combine to create a feeling of unease, uncertainty, and madness.",
               reading: [
                 { label: "Siegfried Kracauer, From Caligari to Hitler", url: "https://press.princeton.edu/isbn/9780691191348" },
@@ -284,8 +286,8 @@ export const filmSection = {
               year: 1928,
               movement: "French Avant-Garde",
               line: "suffering, sanctified",
-              still: { src: `${WC}/joan-of-arc.jpg`, alt: "Joan's head is shaved in a close-up from The Passion of Joan of Arc" },
-              more: [{ src: `${WC}/joan-of-arc-cross.jpg`, alt: "A skull and a cross on a bare mound of dirt in The Passion of Joan of Arc" }],
+              still: { src: `${STILLS}/jean-shave.png`, alt: "Joan's head is shaved in a close-up from The Passion of Joan of Arc" },
+              more: [{ src: `${STILLS}/jean-priest.jpg`, alt: "Joan looks up as a priest leans over her in The Passion of Joan of Arc" }],
               thesis: "You are presented with many different faces of anger and disgust throughout the film but you are only presented with one face of despair; Joan’s.",
               reading: [
                 { label: "Paul Schrader, Transcendental Style in Film", url: "https://www.ucpress.edu/books/transcendental-style-in-film/paper" }
@@ -313,7 +315,7 @@ export const filmSection = {
               year: 1929,
               movement: "Soviet City Symphony",
               line: "kino-eye moment",
-              still: { src: `${WC}/man-with-a-movie-camera.jpg`, alt: "A movie camera on its tripod stands on its own beside a wall in Man with a Movie Camera" },
+              still: { src: `${STILLS}/movie-camera.jpg`, alt: "A movie camera on its tripod stands on its own beside a wall in Man with a Movie Camera" },
               thesis: "The true main character is faceless or better put, the faces of millions.",
               reading: [
                 { label: "Dziga Vertov, Kinoks: A Revolution", url: "https://publish.iupress.indiana.edu/read/film-makers-on-film-making/section/c57519e7-43ba-4c87-bb49-ccb3c3caa7a3" },
@@ -419,7 +421,7 @@ export const filmSection = {
               year: 1953,
               movement: "Japanese Neorealism",
               line: "your parents will die",
-              still: { src: `${WC}/tokyo-story.jpg`, alt: "The family kneels in a row at the funeral in Tokyo Story, Noriko set apart in front" },
+              still: { src: `${STILLS}/tokyo-story-room.jpg`, alt: "An empty room with a low table, cups and a teapot in Tokyo Story" },
               thesis: "The very passage of time throughout the film, life and these pillow shots are the story.",
               reading: [
                 { label: "Paul Schrader, Transcendental Style in Film", url: "https://www.ucpress.edu/books/transcendental-style-in-film/paper" }
@@ -602,7 +604,7 @@ export const filmSection = {
               year: 1965,
               movement: "ukrainian chaos",
               clip: {
-                src: `${UKRAINE_BASE}/clips/ukrainian-chaos.mp4`,
+                src: `${UKRAINE_BASE}/clips/ukranian-chaos.mp4`,
                 poster: `${UKRAINE_DECK}/shadows-chaos.jpg`,
                 alt: "Clip from Shadows of Forgotten Ancestors: the camera races through the snowy village",
                 caption: "the snowy village"

@@ -32,7 +32,7 @@ function metaLine(piece) {
 function renderFigure(piece, poster, cycle = false) {
   const shots = piece.still ? [piece.still, ...(piece.more ?? [])] : [];
 
-  if (cycle && shots.length > 1) {
+  if (cycle && shots.length > 1 && !piece.clip) {
     return `
       <figure class="reel-figure">
         <div class="reel-still">${renderCycle(shots, piece.title)}</div>
@@ -44,13 +44,14 @@ function renderFigure(piece, poster, cycle = false) {
     return `
       <figure class="reel-figure">
         <div class="reel-still reel-clip">
-          <video class="reel-clip-video" controls playsinline preload="none"
+          <video class="reel-clip-video" controls playsinline preload="${piece.clip.poster ? "none" : "metadata"}"
             ${piece.clip.poster ? `poster="${escapeHTML(piece.clip.poster)}"` : ""}
             aria-label="${escapeHTML(piece.clip.alt ?? `clip from ${piece.title}`)}">
-            <source src="${escapeHTML(piece.clip.src)}" type="video/mp4">
+            <source src="${escapeHTML(piece.clip.poster ? piece.clip.src : `${piece.clip.src}#t=0.1`)}" type="video/mp4">
           </video>
         </div>
         ${piece.clip.caption ? `<figcaption class="reel-clip-caption">${escapeHTML(piece.clip.caption)}</figcaption>` : ""}
+        ${shots.length ? `<div class="reel-still">${renderCycle(shots, piece.title)}</div>` : ""}
       </figure>`;
   }
 
