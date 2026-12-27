@@ -281,14 +281,41 @@ function renderRelated(piece) {
     </div>`;
 }
 
+// scroll to a film and stay with it: pictures above it load on the way and push
+// it down, so aim again until it holds, unless the reader takes over
+function landOn(scroller, target, gap) {
+  scroller._reelLand?.();
+  const aim = behavior => {
+    const top = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - gap();
+    const end = Math.min(Math.max(0, top), scroller.scrollHeight - scroller.clientHeight);
+    if (behavior === "smooth" || Math.abs(end - scroller.scrollTop) > 2) scroller.scrollTo({ top: end, behavior });
+  };
+  const events = ["wheel", "touchmove", "keydown", "pointerdown"];
+  let last = -1;
+  const timer = setInterval(() => {
+    if (!target.isConnected || !target.offsetParent) { stop(); return; }
+    if (scroller.scrollTop === last) aim("auto");
+    last = scroller.scrollTop;
+  }, 150);
+  const giveUp = setTimeout(() => stop(), 6000);
+  function stop() {
+    clearInterval(timer);
+    clearTimeout(giveUp);
+    events.forEach(type => document.removeEventListener(type, stop, true));
+    scroller._reelLand = null;
+  }
+  events.forEach(type => document.addEventListener(type, stop, { capture: true, passive: true }));
+  scroller._reelLand = stop;
+  aim("smooth");
+}
+
 // a small card in a list: scroll to it and light it up for a moment
 function jumpToCard(reel, slug) {
   const scroller = reel.querySelector(".reel-scroll");
   const group = reel.querySelector("[data-reel-group]:not([hidden])");
   const card = group?.querySelector(`[data-reel-card="${CSS.escape(slug)}"]`);
   if (!scroller || !card) return;
-  const top = card.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
-  scroller.scrollTo({ top: Math.max(0, top - scroller.clientHeight / 3), behavior: "smooth" });
+  landOn(scroller, card, () => scroller.clientHeight / 3);
   card.classList.remove("is-found");
   void card.offsetWidth;
   card.classList.add("is-found");
@@ -490,7 +517,7 @@ function showGroup(reel, id) {
     row.scrollTo({ left: Math.max(0, row.scrollLeft + (c.left - r.left) - (r.width - c.width) / 2), behavior: "smooth" });
   }
   const scroller = reel.querySelector(".reel-scroll");
-  if (scroller) scroller.scrollTop = 0;
+  if (scroller) { scroller._reelLand?.(); scroller.scrollTop = 0; }
   updateCurrent(reel);
 }
 
@@ -499,8 +526,7 @@ function jumpTo(reel, pieceId) {
   const group = reel.querySelector("[data-reel-group]:not([hidden])");
   const piece = group?.querySelector(`[data-reel-piece="${CSS.escape(pieceId)}"]`);
   if (!scroller || !piece) return;
-  const top = piece.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
-  scroller.scrollTo({ top: Math.max(0, top - 8), behavior: "smooth" });
+  landOn(scroller, piece, () => 8);
 }
 
 // The year line follows along as you scroll
