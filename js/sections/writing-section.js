@@ -11,6 +11,7 @@ const imdaCapstone = {
   dek: "Local Food. Local Help. Local Impact.",
   links: [
     { label: "project site", url: "https://sites.google.com/northshore.edu/non-profit-project/home" },
+    { label: "brochure", url: "https://online.fliphtml5.com/ideoCam/NINBrochure/" },
     { label: "gantt chart", url: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/gantt-tasks.png" },
     { label: "slides", url: "https://docs.google.com/presentation/d/e/2PACX-1vTy_z4Kj8KrgTiU7m6rU1l5YCMgFlcQtSlHCJS_U1uWDLM34hYiUXFFTobyetQ-2fMqwi-jAiMD9351/pub" },
   ],
@@ -19,7 +20,7 @@ const imdaCapstone = {
   subject: "A rebrand and outreach campaign for Neighbors In Need, a mobile food market serving Greater Lawrence",
   year: "2026",
   tags: ["design", "nonprofit", "branding", "web design", "project management", "gantt"],
-  note: "The year-long group capstone for Integrated Media Design, with Adriana, Colin, and Terrence: research, branding, a style guide, prototypes, and a production schedule.",
+  note: "The year-long group capstone for Integrated Media Design, with Adriana, Colin, and Terrence: research, branding, a style guide, prototypes, and a production schedule. Colin produced the PSA; he and I storyboarded it.",
   slides: [
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-01.png", alt: "Title – Neighbors In Need, Serving Greater Lawrence" },
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-02.png", alt: "Organization Mission & Vision" },
@@ -39,10 +40,13 @@ const imdaCapstone = {
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-16.png", alt: "How Will We Measure Success" },
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-18.png", alt: "Design Concepts" },
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-19.png", alt: "Brochure Design – concept sketches" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-journals/nin-brochure-outside.jpg", alt: "Finished brochure – outside" },
+    { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-journals/nin-brochure-inside.jpg", alt: "Finished brochure – inside" },
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-20.png", alt: "Web Design – concept sketches" },
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-21.png", alt: "App Design – concept sketches" },
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-22.png", alt: "Social Media Design – concept sketches" },
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-23.png", alt: "PSA – storyboard sketches" },
+    { type: "video", videoId: "jliFRnllzNw", alt: "Finished PSA – Neighbors in Need" },
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-24.png", alt: "Team Members & Roles" },
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-25.png", alt: "Production Schedule & Task Timeline" },
     { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/gantt-overview.png", alt: "Production Schedule at a Glance – six deliverables, Feb to May" },
@@ -1258,7 +1262,7 @@ export const writingSection = {
               subject: "Neutral design, nonprofit branding, and print in a digital-first world",
               year: "2026",
               tags: ["design", "visual culture", "nonprofit", "branding", "print", "sergei parajanov"],
-              note: "Journals 3 to 5 from Integrated Media Design, spring 2026, tightened for the site. The pictures come from the course's group capstone, next tab over.",
+              note: "Journals 3 to 5 from Integrated Media Design, spring 2026, tightened for the site. The pictures come from the course's group capstone, Neighbors In Need.",
               groups: [
                 {
                   label: "",
@@ -1281,7 +1285,7 @@ export const writingSection = {
                       id: "imda-journal-nonprofit-design",
                       era: "journal 4",
                       title: "Where Is This Going?",
-                      figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-journals/donate-page-prototype.png", alt: "Donate page prototype with preset amounts and a one-time or monthly toggle", caption: "The donate page from our Neighbors In Need redesign", after: 2 },
+                      figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/slide-31.png", alt: "Donate page prototype with preset amounts and a one-time or monthly toggle", caption: "The donate page from our Neighbors In Need redesign", after: 2 },
                       body: [
                         `With a product, design entices – if the thing works well enough, people might tolerate mediocre branding or even a flawed user experience. With a nonprofit, the “product” is trust. The design has to assure people that their time, money, or pledges of support will be handled responsibly. The margin for error is minuscule.`,
                         `Coca-Cola can shift its tone for every demographic, season, or cultural moment while still selling the same product. A nonprofit cannot afford that kind of elasticity. It may adjust its language for donors, volunteers, or policymakers, but it cannot change what it stands for depending on the audience. All brands must maintain cohesiveness – the nonprofit must maintain moral coherence above all.`,
@@ -1292,11 +1296,11 @@ export const writingSection = {
                       id: "imda-journal-print-media",
                       era: "journal 5",
                       title: "A Bank You Can’t Walk Into",
-                      figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-journals/print-flyer-qr.png", alt: "Neighbors In Need flyer with volunteer and donate links and a QR code", caption: "A print piece from our Neighbors In Need redesign, with the QR code doing the bridging", after: 2 },
+                      figure: { src: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-journals/nin-brochure-outside.jpg", alt: "Outside of the Neighbors In Need brochure, with the mission, contact details and a QR code", caption: "The brochure from our Neighbors In Need redesign, with the QR code doing the bridging", after: 2, flipbook: "https://online.fliphtml5.com/ideoCam/NINBrochure/", flipbookTitle: "Neighbors In Need brochure" },
                       body: [
                         `“Hey, we’re a bank you can’t walk into. Let us hold your money!” It’s a precarious selling point, and it’s the one fintech apps such as Acorns and Robinhood have to make. So if you ever sign up for one of their cards, they’ll send you a small box that is an unboxing experience on its own. Acorns even sends you a metal card; it’s weighty; it feels like value. A company that lives on your phone still needed something you could hold.`,
                         `Print was supposed to be over by now. When digital mail started rolling off of the proverbial printing press, many proclaimed the end of the physical age. But every medium adapts. Film crossed over into television, then into anyone’s hands on YouTube or Twitch. Print got the QR code – instant access and constant revision, everything that was impossible for hard print, without giving up the thing in your hand.`,
-                        `Nonprofits have been doing this for ages. A call to action that will affect someone a state, or even a nation away, is a large task in a world where many don’t even know their neighbor’s name. A postcard or a flyer is literally close to home. When you can feel the message, touch the message, talk about the message outside of the digital bubbles we all happen into – it hits in such a way that you believe it.`,
+                        `Nonprofits have been doing this for ages. A call to action that will affect someone a state, or even a nation away, is a large task in a world where many don’t even know their neighbor’s name. A postcard or a brochure is literally close to home. When you can feel the message, touch the message, talk about the message outside of the digital bubbles we all happen into – it hits in such a way that you believe it.`,
                         `Digital efforts spread like wildfire but can go out like a candle. Print is the anchor – something real, that lasts longer than your next swipe up.`
                       ]
                     }
