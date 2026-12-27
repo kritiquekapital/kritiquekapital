@@ -199,10 +199,7 @@ function renderTakeWork(work = {}) {
   `;
 }
 
-const FOLDOUT_ORDER = [["front", 2], ["back", 0], ["back", 1], ["back", 2], ["front", 0], ["front", 1]];
-
 function renderFoldout(figure, caption) {
-  const sides = { front: figure, back: figure.back };
   return `
     <figure class="take-figure take-foldout" data-foldout>
       <button class="foldout-card" type="button" data-foldout-zoom aria-label="see the brochure full screen">
@@ -211,16 +208,9 @@ function renderFoldout(figure, caption) {
           <img class="foldout-back" src="${escapeHTML(figure.back.src)}" alt="${escapeHTML(figure.back.alt ?? "")}" loading="lazy" decoding="async">
         </span>
       </button>
-      <div class="foldout-strip" tabindex="0" role="group" aria-label="the brochure, panel by panel" hidden>
-        ${FOLDOUT_ORDER.map(([side, column], i) => `
-          <div class="foldout-panel" role="img" aria-label="panel ${i + 1} of ${FOLDOUT_ORDER.length}">
-            <img src="${escapeHTML(sides[side].src)}" alt="" loading="lazy" decoding="async" style="--column:${column}">
-          </div>`).join("")}
-      </div>
       ${caption ? `<figcaption class="take-figure-caption">${caption}</figcaption>` : ""}
       <div class="foldout-buttons">
         <button class="writing-pres-link foldout-turn" type="button" data-foldout-turn>turn it over</button>
-        <button class="writing-pres-link foldout-read" type="button" data-foldout-read aria-expanded="false">read it panel by panel</button>
       </div>
     </figure>
   `;
@@ -354,26 +344,12 @@ function bindTakes(scope = document) {
   card.querySelectorAll("[data-foldout]").forEach(figure => {
     const take = figure.closest(".take")?.id ?? "";
     const turn = figure.querySelector("[data-foldout-turn]");
-    const read = figure.querySelector("[data-foldout-read]");
     const zoom = figure.querySelector("[data-foldout-zoom]");
-    const strip = figure.querySelector(".foldout-strip");
 
     turn.addEventListener("click", () => {
       const turned = figure.classList.toggle("is-turned");
       turn.textContent = turned ? "turn it back" : "turn it over";
       if (turned) track("writing_take_flipbook", { take, view: "turn" });
-    });
-
-    read.addEventListener("click", () => {
-      const open = strip.hidden;
-      strip.hidden = !open;
-      zoom.hidden = open;
-      read.textContent = open ? "back to the whole thing" : "read it panel by panel";
-      read.setAttribute("aria-expanded", String(open));
-      if (open) {
-        strip.scrollLeft = 0;
-        track("writing_take_flipbook", { take, view: "panels" });
-      }
     });
 
     zoom.addEventListener("click", async () => {
@@ -692,7 +668,9 @@ function renderPresentationLinks(links) {
   if (!list.length) return "";
   return `
     <div class="writing-pres-links">
-      ${list.map(l => `<a class="writing-pres-link" href="${escapeHTML(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(l.label)} ↗</a>`).join("")}
+      ${list.map(l => l.url.startsWith("#")
+        ? `<a class="writing-pres-link" href="${escapeHTML(l.url)}">${escapeHTML(l.label)}</a>`
+        : `<a class="writing-pres-link" href="${escapeHTML(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(l.label)} ↗</a>`).join("")}
     </div>
   `;
 }
@@ -1715,13 +1693,31 @@ const attachTabListeners = () => {
         }
         const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
         const scroller = stageShell.querySelector(".writing-body-scroll");
-        if (scroller && scroller.scrollHeight > scroller.clientHeight + 4 && getComputedStyle(scroller).overflowY !== "visible") {
-          const pin = scroller.querySelector(".takes-pin")?.offsetHeight ?? 0;
-          const top = scroller.scrollTop + target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - pin - 12;
-          scroller.scrollTo({ top, behavior: smooth });
-        } else {
-          target.scrollIntoView({ block: "start", behavior: smooth });
-        }
+        const inside = scroller && scroller.scrollHeight > scroller.clientHeight + 4 && getComputedStyle(scroller).overflowY !== "visible";
+        const land = behavior => {
+          if (inside) {
+            const pin = scroller.querySelector(".takes-pin")?.offsetHeight ?? 0;
+            const top = scroller.scrollTop + target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - pin - 12;
+            scroller.scrollTo({ top, behavior });
+          } else {
+            target.scrollIntoView({ block: "start", behavior });
+          }
+        };
+        land(smooth);
+
+        // pictures above it that load late push it down: settle again, unless
+        // the reader has already moved on
+        let settled = false;
+        const settle = () => { settled = true; };
+        ["wheel", "touchmove", "keydown", "pointerdown"].forEach(type =>
+          stageShell.addEventListener(type, settle, { once: true, passive: true }));
+        setTimeout(settle, 5000);
+        stageShell.querySelectorAll(".writing-body-scroll img").forEach(img => {
+          if (img.complete || !(img.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+          img.loading = "eager";
+          img.addEventListener("load", () => { if (!settled && target.isConnected) land("auto"); }, { once: true });
+        });
+
         target.classList.remove("is-found");
         void target.offsetWidth;
         target.classList.add("is-found");

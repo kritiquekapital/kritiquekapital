@@ -56,5 +56,6 @@ export const filmInfo = {
   "sans-soleil-1983": { tmdb: 1563, director: ["Chris Marker"], country: ["France"] },
   "a-separation-2011": { tmdb: 60243, director: ["Asghar Farhadi"], country: ["Iran", "France"] },
   "louis-theroux-the-settlers-2025": { tmdb: 1466013, director: ["Josh Baker"], country: ["United Kingdom"] },
+  "favela-government-2025": { tmdb: 1317816, director: ["Jake Hanrahan"], country: ["Brazil"] },
   "you-can-see-everything-2026": { tmdb: 1765072, director: ["Nathan Fielder", "Lance Oppenheim"], country: ["United States"] }
 };

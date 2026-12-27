@@ -11,7 +11,7 @@ const imdaCapstone = {
   dek: "Local Food. Local Help. Local Impact.",
   links: [
     { label: "project site", url: "https://sites.google.com/northshore.edu/non-profit-project/home" },
-    { label: "brochure", url: "https://online.fliphtml5.com/ideoCam/NINBrochure/" },
+    { label: "brochure", url: "#writing/imda-journal-print-media" },
     { label: "gantt chart", url: "https://pub-4df4e35c254c4f02b20a98409b10c2df.r2.dev/writing/imda-capstone/gantt-tasks.png" },
     { label: "slides", url: "https://docs.google.com/presentation/d/e/2PACX-1vTy_z4Kj8KrgTiU7m6rU1l5YCMgFlcQtSlHCJS_U1uWDLM34hYiUXFFTobyetQ-2fMqwi-jAiMD9351/pub" },
   ],
