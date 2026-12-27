@@ -232,7 +232,7 @@ function winter(S, P, con, touch, opts) {
   const out = [];
   if (opts.ring !== false) {
     const used = new Set(P.map(p => p.coord));
-    RING.forEach((coord, k) => { if (!used.has(coord)) out.push(dot(S.pt(opts.angleOf(coord), 246), 1.4 * S.u, "#6d7f90", false)); });
+    opts.order.forEach((coord, k) => { if (!used.has(coord)) out.push(dot(S.pt(opts.angleOf(coord), 246), 1.4 * S.u, "#6d7f90", false)); });
   }
   for (let i = 1; i < P.length; i++) {
     const hit = con.has(i);
@@ -272,7 +272,7 @@ function autumn(S, P, con, touch, opts, rand) {
   const n = P.length;
   const R = i => 44 + 210 * when(i, n);
   const used = new Set(P.map(p => p.a));
-  const spokes = [...new Set([...used, ...RING.filter((_, k) => k % 4 === 0).map(opts.angleOf)])].sort((a, b) => a - b);
+  const spokes = [...new Set([...used, ...opts.order.filter((_, k) => k % 4 === 0).map(opts.angleOf)])].sort((a, b) => a - b);
   const out = [];
   spokes.forEach(a => out.push(line([S.pt(a, 0), S.pt(a, 274)], c, used.has(a) ? 0.4 : 0.13, S.u)));
   for (let i = 1; i < n; i++) {
@@ -322,7 +322,7 @@ function spring(S, P, con, touch, opts, rand) {
   const flip = rand() < 0.5 ? 1 : -1;   // which way the first stem leans
   P.forEach((p, i) => {
     const R = 120 + 115 * when(i, n);
-    const k = ringIndex.get(p.coord) ?? 0;
+    const k = opts.index.get(p.coord) ?? 0;
     const sway = flip * (i % 2 ? -1 : 1) * (5 + (k * 7) % 6);
     const s = [];
     for (let j = 0; j <= 24; j++) s.push(S.pt(p.a + sway * Math.sin(Math.PI * 1.5 * j / 24) * (j / 24), 6 + R * j / 24));
@@ -435,13 +435,16 @@ export function trailSVG(path, options = {}) {
   const fold = !options.fan ? a => a
     : options.sideways ? a => (fanned((a + 270) % 360, options.fan) + 90) % 360
     : a => fanned(a, options.fan);
-  const angleOf = coord => fold(spreadAngleOf(coord));
-  const P = (path ?? []).filter(c => ringIndex.has(c)).map(coord => ({ coord, a: angleOf(coord), a0: spreadAngleOf(coord) }));
+  const order = options.order ?? RING;
+  const index = options.order ? new Map(order.map((coord, i) => [coord, i])) : ringIndex;
+  const spread = coord => index.has(coord) ? 360 * (index.get(coord) + 0.5) / order.length : null;
+  const angleOf = coord => fold(spread(coord));
+  const P = (path ?? []).filter(c => index.has(c)).map(coord => ({ coord, a: angleOf(coord), a0: spread(coord) }));
   const list = P.map(p => p.coord);
-  const con = new Set(connectionsIn(list));
+  const con = new Set(options.joins ?? connectionsIn(list));
   const touch = i => con.has(i) || con.has(i + 1);
   const rand = seeded(`${options.seed ?? list.map(codeOf).join(".")}|${season}`);
-  const body = DRAW[season](stage(options), P, con, touch, { ...options, angleOf, fold }, rand);
+  const body = DRAW[season](stage(options), P, con, touch, { ...options, angleOf, fold, order, index }, rand);
   return `<g class="kk-trail kk-trail-${season}" data-season="${season}">${options.motion ? MOTION_STYLE : ""}${body}</g>`;
 }
 
@@ -455,10 +458,10 @@ export function trailSVG(path, options = {}) {
 //            the screen behind the viewer's own buttons; field stars twinkle)
 //   date     the caption's date (defaults to today)
 //   seed, flare, double: passed on to trailSVG
-export function skySVG(path, { season, accent = "143, 214, 255", mode = "picture", date = new Date(), seed, flare, double } = {}) {
+export function skySVG(path, { season, accent = "143, 214, 255", mode = "picture", date = new Date(), seed, flare, double, order, joins } = {}) {
   const page = mode === "page";
   const which = seasonFrom(season ?? accent);
-  const list = (path ?? []).filter(c => known.has(c));
+  const list = (path ?? []).filter(c => order ? order.includes(c) : known.has(c));
   const rand = seeded(String(seed ?? (list.map(codeOf).join(".") || "kk")));
 
   // the page's sky reaches well past the ring, so it fills a wide or tall screen
@@ -478,7 +481,7 @@ export function skySVG(path, { season, accent = "143, 214, 255", mode = "picture
       : ""}/>`);
   }
 
-  parts.push(trailSVG(list, { season: which, cx: 50, cy: 50, inner: 0, outer: 46, seed, flare, double, motion: page }));
+  parts.push(trailSVG(list, { season: which, cx: 50, cy: 50, inner: 0, outer: 46, seed, flare, double, order, joins, motion: page }));
 
   let caption = "";
   if (!page) {

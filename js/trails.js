@@ -107,6 +107,7 @@ function seasonNow(d = new Date()) {
 
 const visit = Math.random().toString(36).slice(2, 10);   // groups one visit's updates
 let reportTimer = 0;
+let added = [];
 
 function report() {
   clearTimeout(reportTimer);
@@ -116,7 +117,8 @@ function report() {
     const path = trail.map(codeOf).filter(Boolean).join(".");
     if (!path) return;
     const id = idOf(), season = seasonNow();
-    track("constellation", { id, visit, stops: trail.length, path, season, v: VERSION });
+    track("constellation", { id, visit, stops: trail.length, path, season, v: VERSION, added: added.join(" ").slice(0, 450) });
+    added = [];
     // same rules as the analytics (kritiquekapital.com only, Cam's quiet
     // switch), and nothing at all for visitors with Do Not Track on
     const dnt = navigator.doNotTrack === "1" || window.doNotTrack === "1";
@@ -140,6 +142,7 @@ function record(coord) {
   }
   if (trail.includes(coord)) { draw(); return; }
   trail.push(coord);
+  added.push(coord);
   save();
   draw();
   report();
@@ -148,6 +151,7 @@ function record(coord) {
 function clear() {
   clearTimeout(reportTimer);
   trail = [];
+  added = [];
   last = null;
   trailId = null;   // the next walk gets a new id
   try { localStorage.removeItem(KEY); localStorage.removeItem(ID_KEY); localStorage.removeItem(LAST_KEY); } catch { /* nothing to remove */ }

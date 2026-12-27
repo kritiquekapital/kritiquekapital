@@ -13,6 +13,7 @@ if (typeof window !== "undefined") {
     if (_seqBuf.length > _seqTarget.length) _seqBuf.shift();
     if (_seqBuf.join("") === _seqTarget.join("")) {
       localStorage.setItem("camPref", "quiet");
+      localStorage.setItem("umami.disabled", "1");
     }
   });
 }

@@ -1482,7 +1482,8 @@ const renderEntry = (index, subIndex = 0) => {
 
   const scrollEl = stageShell.querySelector(".writing-body-scroll");
   if (scrollEl) bindScrollDepth(scrollEl, "writing_scroll_depth", {
-    entry: activeEntry.title ?? parentEntry.title ?? index
+    entry: activeEntry.title ?? parentEntry.title ?? index,
+    piece: activeEntry.id ? `writing/${activeEntry.id}` : ""
   });
 };
     
@@ -1550,7 +1551,12 @@ const attachTabListeners = () => {
       event.preventDefault();
       const idx = Number(tab.dataset.writingIndex);
       renderEntry(idx, 0);
-      track("writing_tab_switch", { index: idx, tab: entries[idx]?.label ?? entries[idx]?.title ?? "" });
+      const opened = entries[idx]?.entries?.[0] ?? entries[idx];
+      track("writing_tab_switch", {
+        index: idx,
+        tab: entries[idx]?.label ?? entries[idx]?.title ?? "",
+        piece: opened?.id ? `writing/${opened.id}` : ""
+      });
     });
   });
 
@@ -1572,7 +1578,8 @@ const attachTabListeners = () => {
       track("writing_part_switch", {
         series: series?.label ?? series?.title ?? parentIndex,
         part: partIndex + 1,
-        entry: part?.title ?? part?.id ?? ""
+        entry: part?.title ?? part?.id ?? "",
+        piece: part?.id ? `writing/${part.id}` : ""
       });
     });
   });
