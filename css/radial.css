@@ -485,6 +485,21 @@ svg g:focus-visible {
     visibility 0s linear 0s;
 }
 
+/* a closed section rests: nothing in it moves, loads or gets laid out */
+.section-panel > .panel-content {
+  transition: content-visibility 420ms allow-discrete;
+}
+
+.section-panel:not(.is-active) > .panel-content {
+  content-visibility: hidden;
+}
+
+.section-panel:not(.is-active) *,
+.section-panel:not(.is-active) *::before,
+.section-panel:not(.is-active) *::after {
+  animation-play-state: paused !important;
+}
+
 .section-panel[data-slot="1"] {
   left: 50%;
   top: 50%;
