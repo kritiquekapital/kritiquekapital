@@ -1,22 +1,4 @@
 // ── Home trail: the walk drawn around the wheel ─────────────────────────────
-// The wheel leaves empty space around it. Here the visitor's own trail fills it, drawn in
-// the season the site is showing (js/sky.js trailSVG: winter sky, autumn
-// leaves, spring grow, summer fireflies).
-// Tapping the photo changes the season (js/radial.js, js/season.js), and the
-// drawing changes with it.
-//
-// It is the same walk the sky page and sky.kk draw. On a phone it runs past
-// the screen's sides, and a drag shows more; on a computer it folds into the
-// space left and right of the wheel (see draw() below).
-//
-// On phones, one line sits under the wheel, "hold to drift", until the
-// visitor has opened something. Then "back to <the last piece>" takes over,
-// down in the bottom left under "clear trail" (js/trails.js), and travels
-// there the same way a link does (the camera moves; it counts as a pick on
-// the trail).
-// Before anything is on the trail (a first visit, or after "clear trail")
-// nothing is drawn: the trail only comes in once a piece is logged.
-// The line is phones only (css/coordinates.css).
 
 import { trailSVG, seasonFrom } from "./sky.js";
 import { travelTo, nameOf }     from "./coordinates.js";
