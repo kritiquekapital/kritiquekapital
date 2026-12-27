@@ -466,7 +466,13 @@ export const filmSection = {
               year: 1967,
               movement: "French New Wave",
               line: "dead is life",
-              still: { src: `${WC}/weekend.jpg`, alt: "An elderly couple plays chess in the road beside stalled cars in Godard's Weekend" },
+              still: { src: `${STILLS}/weekend-chess.jpg`, alt: "An elderly couple plays chess in the road beside stalled cars and a flipped one in Godard's Weekend" },
+              more: [
+                { src: `${STILLS}/weekend-crash.jpg`, alt: "Overturned cars burn while a bloodied man crawls away in Weekend" },
+                { src: `${STILLS}/weekend-posters.jpg`, alt: "Three working men stare into the camera in front of a wall of advertisements in Weekend" },
+                { src: `${STILLS}/weekend-fire.jpg`, alt: "Roland sets fire to Emily Brontë's dress while Corinne holds her in Weekend" },
+                { src: `${STILLS}/weekend-woods.jpg`, alt: "Corinne and Roland look on right after the burning, his shirt stained with blood, in Weekend" }
+              ],
               thesis: "The entire sequence embodies the French New Wave’s anarchic and confrontational spirit while also burying it.",
               reading: [
                 { label: "Peter Wollen on Godard and counter cinema, BFI notes", url: "https://bfi-prog-notes.github.io/laura%20mulvey%3Cbr%3Ethinking%20through%20film/2025/11/24/vent-est" }
