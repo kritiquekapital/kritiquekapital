@@ -634,7 +634,7 @@ export const creativeSection = {
               medium: "digital mixed media collage",
               year: "2026",
               location: "USA",
-              fullDescription: "Placeholder extended work text for loose work 01."
+              fullDescription: "Every image in this collage is my own photograph, so nothing here is borrowed – only moved. Mary stands at the top of a cross with two stone children beside her, a boy reading and a girl with a basket. All three were made to hold one pose forever, and the weather has been getting to them anyway. Below them nothing stays put: leaves pile up around unplugged cables, an icicle hangs over a street in full autumn, a boat floats loose in the sunset. The cross holds it all together, laced shut like a repair, with a painted flower at its center where a body would be. Blue paper birds pass through, and one red one sits apart at the bottom. What’s frozen is the pose. The devotion is in stopping for all of it, and keeping it."
             }
           ]
         }
