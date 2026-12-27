@@ -199,16 +199,43 @@ function renderTakeWork(work = {}) {
   `;
 }
 
+const FOLDOUT_ORDER = [["front", 2], ["back", 0], ["back", 1], ["back", 2], ["front", 0], ["front", 1]];
+
+function renderFoldout(figure, caption) {
+  const sides = { front: figure, back: figure.back };
+  return `
+    <figure class="take-figure take-foldout" data-foldout>
+      <button class="foldout-card" type="button" data-foldout-zoom aria-label="see the brochure full screen">
+        <span class="foldout-faces">
+          <img class="foldout-front" src="${escapeHTML(figure.src)}" alt="${escapeHTML(figure.alt ?? "")}" loading="lazy" decoding="async">
+          <img class="foldout-back" src="${escapeHTML(figure.back.src)}" alt="${escapeHTML(figure.back.alt ?? "")}" loading="lazy" decoding="async">
+        </span>
+      </button>
+      <div class="foldout-strip" tabindex="0" role="group" aria-label="the brochure, panel by panel" hidden>
+        ${FOLDOUT_ORDER.map(([side, column], i) => `
+          <div class="foldout-panel" role="img" aria-label="panel ${i + 1} of ${FOLDOUT_ORDER.length}">
+            <img src="${escapeHTML(sides[side].src)}" alt="" loading="lazy" decoding="async" style="--column:${column}">
+          </div>`).join("")}
+      </div>
+      ${caption ? `<figcaption class="take-figure-caption">${caption}</figcaption>` : ""}
+      <div class="foldout-buttons">
+        <button class="writing-pres-link foldout-turn" type="button" data-foldout-turn>turn it over</button>
+        <button class="writing-pres-link foldout-read" type="button" data-foldout-read aria-expanded="false">read it panel by panel</button>
+      </div>
+    </figure>
+  `;
+}
+
 function renderTakeFigure(figure = {}, work = null) {
   if (!figure.src) return "";
   const caption = work
     ? `<span class="take-figure-title">${escapeHTML(work.work)}</span>${[work.by, work.form, work.year].filter(Boolean).map(escapeHTML).join(" · ")}`
     : figure.caption ? escapeHTML(figure.caption) : "";
+  if (figure.back?.src) return renderFoldout(figure, caption);
   return `
     <figure class="take-figure">
       <img src="${escapeHTML(figure.src)}" alt="${escapeHTML(figure.alt ?? "")}" loading="lazy" decoding="async">
       ${caption ? `<figcaption class="take-figure-caption${work ? " is-work" : ""}">${caption}</figcaption>` : ""}
-      ${figure.flipbook ? `<button class="writing-pres-link take-flip" type="button" data-take-flip="${escapeHTML(figure.flipbook)}" data-take-flip-title="${escapeHTML(figure.flipbookTitle ?? "Flipbook")}">flip through it</button>` : ""}
     </figure>
   `;
 }
@@ -324,31 +351,41 @@ function bindTakes(scope = document) {
     track("writing_takes_pin_open");
   });
 
-  card.querySelectorAll("[data-take-flip]").forEach(button => {
-    button.addEventListener("click", () => {
-      const figure = button.closest(".take-figure");
-      const picture = figure?.querySelector("img");
-      if (!picture) return;
+  card.querySelectorAll("[data-foldout]").forEach(figure => {
+    const take = figure.closest(".take")?.id ?? "";
+    const turn = figure.querySelector("[data-foldout-turn]");
+    const read = figure.querySelector("[data-foldout-read]");
+    const zoom = figure.querySelector("[data-foldout-zoom]");
+    const strip = figure.querySelector(".foldout-strip");
 
-      const open = figure.querySelector(".take-flip-frame");
+    turn.addEventListener("click", () => {
+      const turned = figure.classList.toggle("is-turned");
+      turn.textContent = turned ? "turn it back" : "turn it over";
+      if (turned) track("writing_take_flipbook", { take, view: "turn" });
+    });
+
+    read.addEventListener("click", () => {
+      const open = strip.hidden;
+      strip.hidden = !open;
+      zoom.hidden = open;
+      read.textContent = open ? "back to the whole thing" : "read it panel by panel";
+      read.setAttribute("aria-expanded", String(open));
       if (open) {
-        open.remove();
-        picture.hidden = false;
-        button.textContent = "flip through it";
-        return;
+        strip.scrollLeft = 0;
+        track("writing_take_flipbook", { take, view: "panels" });
       }
+    });
 
-      const box = document.createElement("div");
-      box.className = "take-flip-frame";
-      const frame = document.createElement("iframe");
-      frame.src = button.dataset.takeFlip;
-      frame.title = button.dataset.takeFlipTitle;
-      frame.allowFullscreen = true;
-      box.append(frame);
-      picture.before(box);
-      picture.hidden = true;
-      button.textContent = "back to the picture";
-      track("writing_take_flipbook", { take: button.closest(".take")?.id ?? "" });
+    zoom.addEventListener("click", async () => {
+      const sides = [...figure.querySelectorAll(".foldout-faces img")];
+      let viewer;
+      try { viewer = await import("../viewer.js"); } catch { return; }
+      viewer.openGallery(
+        sides.map(img => ({ src: img.getAttribute("src"), alt: img.alt, caption: escapeHTML(img.alt) })),
+        figure.classList.contains("is-turned") ? 1 : 0,
+        { label: "brochure viewer", ratio: 4 / 3, stackInfo: false }
+      );
+      track("writing_take_flipbook", { take, view: "fullscreen" });
     });
   });
 

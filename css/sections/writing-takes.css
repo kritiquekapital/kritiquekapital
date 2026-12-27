@@ -214,28 +214,100 @@
 
 .take-figure img[hidden] { display: none; }
 
-.take-flip {
-  margin-top: 0.7rem;
+/* ── A folded brochure: turn it over, or read it panel by panel ─────────── */
+.foldout-card {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 2200px;
+  cursor: zoom-in;
+}
+
+.foldout-card[hidden],
+.foldout-strip[hidden] { display: none; }
+
+.foldout-card:focus-visible,
+.foldout-strip:focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb), 0.7);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.foldout-faces {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+
+.take-foldout.is-turned .foldout-faces { transform: rotateY(180deg); }
+
+.take-foldout .foldout-faces img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.take-foldout .foldout-back { transform: rotateY(180deg); }
+
+.foldout-strip {
+  display: flex;
+  gap: 0.7rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.foldout-strip::-webkit-scrollbar { display: none; }
+
+.foldout-panel {
+  flex: 0 0 90%;
+  aspect-ratio: 4 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  scroll-snap-align: center;
+}
+
+.take-foldout .foldout-panel img {
+  width: 300%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  object-fit: fill;
+  transform: translateX(calc(var(--column) * -100% / 3));
+}
+
+.foldout-buttons { margin-top: 0.7rem; }
+
+.foldout-buttons .writing-pres-link {
   background: none;
   font-family: inherit;
   cursor: pointer;
 }
 
-.take-flip-frame {
-  position: relative;
-  width: 100%;
-  padding-top: max(60%, 324px);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+.foldout-buttons .foldout-read { display: none; }
+
+.foldout-strip:not([hidden]) ~ .foldout-buttons .foldout-turn { display: none; }
+
+@media (max-width: 760px) {
+  .foldout-buttons .foldout-read { display: inline-flex; }
 }
 
-.take-flip-frame iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
+@media (prefers-reduced-motion: reduce) {
+  .foldout-faces { transition: none; }
 }
 
 /* ── A picture that stays put while its takes scroll under it ───────────── */
