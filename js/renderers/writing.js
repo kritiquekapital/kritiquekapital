@@ -235,6 +235,19 @@ function renderTake(take = {}) {
   `;
 }
 
+function renderPinnedPicture(pinned) {
+  if (!pinned?.src) return "";
+  const meta = [pinned.by, pinned.form, pinned.year].filter(Boolean).map(escapeHTML).join(" · ");
+  return `
+    <figure class="takes-pin">
+      <button class="takes-pin-open" type="button" data-takes-pin aria-label="see ${escapeHTML(pinned.work ?? "the picture")} full screen">
+        <img src="${escapeHTML(pinned.src)}" alt="${escapeHTML(pinned.alt ?? "")}" decoding="async">
+      </button>
+      <figcaption class="takes-pin-caption"><em>${escapeHTML(pinned.work ?? "")}</em>${meta ? `<span>${meta}</span>` : ""}</figcaption>
+    </figure>
+  `;
+}
+
 function renderTakesBody(entry = {}) {
   const groups = Array.isArray(entry.groups) ? entry.groups : [];
 
@@ -258,6 +271,7 @@ function renderTakesBody(entry = {}) {
                  .join("")}
              </nav>`
           : ""}
+        ${renderPinnedPicture(entry.pinned)}
         <div class="writing-body-rule"></div>
         <div class="writing-body-text takes-groups">
           ${groups
@@ -295,6 +309,19 @@ function bindTakes(scope = document) {
       }
       track("writing_takes_jump", { group: Number(chip.dataset.takesJump) });
     });
+  });
+
+  card.querySelector("[data-takes-pin]")?.addEventListener("click", async event => {
+    const picture = event.currentTarget.querySelector("img");
+    if (!picture?.naturalWidth) return;
+    let viewer;
+    try { viewer = await import("../viewer.js"); } catch { return; }
+    viewer.openGallery(
+      [{ src: picture.getAttribute("src"), alt: picture.alt, caption: escapeHTML(picture.alt) }],
+      0,
+      { label: `${picture.alt} viewer`, ratio: picture.naturalWidth / picture.naturalHeight, stackInfo: false }
+    );
+    track("writing_takes_pin_open");
   });
 
   card.querySelectorAll("[data-take-flip]").forEach(button => {
@@ -1639,7 +1666,7 @@ const attachTabListeners = () => {
       renderEntry(...found); // also brings the opened tab into view
 
       // one take (a marginalia take, a journal) or a book: scroll to it and light it up
-      if (take) requestAnimationFrame(() => {
+      if (take) setTimeout(() => {
         const target = stageShell.querySelector(`.take[id="${CSS.escape(take)}"], .shelf-book[id="${CSS.escape(take)}"]`);
         if (!target) return;
         // a shelf item hidden by a filter: show everything again first
@@ -1652,7 +1679,8 @@ const attachTabListeners = () => {
         const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
         const scroller = stageShell.querySelector(".writing-body-scroll");
         if (scroller && scroller.scrollHeight > scroller.clientHeight + 4 && getComputedStyle(scroller).overflowY !== "visible") {
-          const top = scroller.scrollTop + target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 12;
+          const pin = scroller.querySelector(".takes-pin")?.offsetHeight ?? 0;
+          const top = scroller.scrollTop + target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - pin - 12;
           scroller.scrollTo({ top, behavior: smooth });
         } else {
           target.scrollIntoView({ block: "start", behavior: smooth });
@@ -1660,7 +1688,7 @@ const attachTabListeners = () => {
         target.classList.remove("is-found");
         void target.offsetWidth;
         target.classList.add("is-found");
-      });
+      }, 120);
     });
 
     moduleEl.dataset.writingTabsBound = "true";
