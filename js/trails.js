@@ -210,7 +210,10 @@ function build() {
   clearButton.className = "trail-clear";
   clearButton.textContent = "clear trail";
   clearButton.setAttribute("aria-label", "clear the pieces you've opened from the wheel");
-  clearButton.addEventListener("click", clear);
+  clearButton.addEventListener("click", () => {
+    track("trail_clear", { stops: trail.length });
+    clear();
+  });
 
   tools.append(clearButton);
   document.body.append(tools);

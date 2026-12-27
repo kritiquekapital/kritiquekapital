@@ -558,7 +558,7 @@ export function initFilmReels() {
       const section = essay.dataset.reelEssaySection;
       document.querySelector(`.panel-${section} .writing-feature-module`)
         ?.dispatchEvent(new CustomEvent("writing:open", { detail: { id: essay.dataset.reelEssay } }));
-      document.dispatchEvent(new CustomEvent("kk:open-section", { detail: { section } }));
+      document.dispatchEvent(new CustomEvent("kk:open-section", { detail: { section, via: "film-essay" } }));
       track("film_essay_open", { essay: essay.dataset.reelEssay });
       return;
     }

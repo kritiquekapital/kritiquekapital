@@ -806,8 +806,16 @@ async function openSlideshowTheatre(moduleEl) {
       label: `${series.label ?? "works"} viewer`,
       ratio,
       onChange: at => {
+        const flipped = state.activeSlideIndex !== pics[at].index;
         state.activeSlideIndex = pics[at].index;
         updateSlideshowUI(moduleEl);
+        if (flipped) track("slideshow_slide_change", {
+          section:    activeSection ?? "unknown",
+          slideshow:  moduleEl.dataset.slideshowKey,
+          series:     series.id ?? state.activeSeriesIndex,
+          slideIndex: state.activeSlideIndex,
+          view:       "fullscreen"
+        });
       }
     }
   );

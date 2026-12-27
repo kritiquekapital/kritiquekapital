@@ -19,6 +19,7 @@
 // Music sits behind construction tape, so drift skips it for now.
 
 import { travelTo, nameOf, samePlace, creativePieces } from "./coordinates.js";
+import { track }             from "./analytics.js";
 import { threads }           from "./data/threads.js";
 import { writingSection }    from "./sections/writing-section.js";
 import { filmSection }       from "./sections/film-section.js";
@@ -143,10 +144,11 @@ let bar = null;
 
 function closeBar() { bar?.remove(); bar = null; }
 
-function land(coord) {
+function land(coord, how = "hold") {
   if (!coord) return;
   here = coord;
-  travelTo(coord);
+  track("drift_land", { to: coord, how });
+  travelTo(coord, "drift");
 
   closeBar();
   bar = document.createElement("aside");
@@ -171,7 +173,7 @@ function land(coord) {
   again.className = "kk-route-next";
   again.textContent = "drift again";
   stay.addEventListener("click", closeBar);
-  again.addEventListener("click", () => land(threadFrom(here) ?? pick(tierOf(here))));
+  again.addEventListener("click", () => land(threadFrom(here) ?? pick(tierOf(here)), "again"));
   foot.append(spacer, stay, again);
   bar.append(title, note, foot);
   document.body.append(bar);
@@ -223,7 +225,7 @@ if (hub) {
     if (held < ARM_MS) return;   // a tap: leave it to the usual click
     swallowClick = true;
     setTimeout(() => { swallowClick = false; }, 500);
-    land(pick(held >= DEEP_MS ? "deep" : "main") ?? pick("main"));
+    land(pick(held >= DEEP_MS ? "deep" : "main") ?? pick("main"), held >= DEEP_MS ? "deep" : "hold");
   });
 
   ["pointercancel", "pointerleave"].forEach(type => hub.addEventListener(type, event => {

@@ -51,7 +51,7 @@ function startRoute(route, name = "") {
     note.textContent = stop.note ?? nameOf(stop.go);
     count.textContent = `${at + 1} of ${stops.length}`;
     next.textContent = at < stops.length - 1 ? "next →" : "done";
-    travelTo(stop.go);
+    travelTo(stop.go, "route");
   };
 
   next.addEventListener("click", () => {

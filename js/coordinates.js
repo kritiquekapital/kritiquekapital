@@ -17,6 +17,7 @@
 // Ids are the ones already in js/sections/*.js. Keep them stable once a link
 // has been shared, or the link will only reach the section.
 
+import { track }          from "./analytics.js";
 import { threads }        from "./data/threads.js";
 import { writingSection } from "./sections/writing-section.js";
 import { filmSection }    from "./sections/film-section.js";
@@ -179,7 +180,7 @@ function showCreativePiece(moduleEl, state, index) {
   }, 220);
 }
 
-export function travelTo(coord) {
+export function travelTo(coord, via = "link") {
   // a guided route (#route/<name>), the hidden route builder (#route-builder)
   // or the hidden constellation viewer (#constellation)
   const raw = String(coord ?? "").replace(/^#?\/?/, "");
@@ -200,7 +201,7 @@ export function travelTo(coord) {
 
   const place = parse(coord);
   if (!place) return false;   // not a place on the map: stay on the wheel
-  document.dispatchEvent(new CustomEvent("kk:open-section", { detail: { section: place.section } }));
+  document.dispatchEvent(new CustomEvent("kk:open-section", { detail: { section: place.section, via } }));
   const open = openPiece[place.section];
   if (open && place.rest.length) setTimeout(() => open(place.rest), WAIT_FOR_PANEL);
   return true;
@@ -531,6 +532,23 @@ function creativeThreads(set, index) {
   return block;
 }
 
+function pieceAround(node) {
+  const panel = node.closest(".section-panel");
+  for (let at = node.parentElement; at && at !== panel; at = at.parentElement) {
+    const coord = at.querySelector("[data-kk-copy]")?.dataset.kkCopy;
+    if (coord) return coord;
+  }
+  return panel?.dataset.section ?? "";
+}
+
+function trackArrival(raw) {
+  let to = String(raw ?? "").replace(/^\/?/, "");
+  try { to = decodeURIComponent(to); } catch {}
+  if (/^(constellation|route-builder)(\/|$)/i.test(to)) return;
+  const route = /^route\//i.test(to);
+  track("link_arrival", { to: to.slice(0, 200), known: route || placeExists(to) });
+}
+
 function bindCopy() {
   document.addEventListener("click", event => {
     const thread = event.target instanceof Element ? event.target.closest("[data-kk-travel]") : null;
@@ -542,7 +560,14 @@ function bindCopy() {
       const here = thread.closest(".section-panel")?.dataset.section;
       const there = parse(thread.dataset.kkTravel)?.section;
       if (here && there && here !== there) history.pushState({ section: here }, "");
-      travelTo(thread.dataset.kkTravel);
+      const to = thread.dataset.kkTravel;
+      if (here === "resume") {
+        track("resume_work_open", { to, label: thread.textContent.trim() });
+        travelTo(to, "resume");
+      } else {
+        track("thread_follow", { from: pieceAround(thread), to });
+        travelTo(to, "thread");
+      }
       return;
     }
     const button = event.target instanceof Element ? event.target.closest("[data-kk-copy]") : null;
@@ -550,7 +575,11 @@ function bindCopy() {
     event.preventDefault();
     event.stopPropagation();
     copyText(linkFor(button.dataset.kkCopy))
-      .then(() => { button.textContent = "copied"; button.classList.add("is-copied"); })
+      .then(() => {
+        button.textContent = "copied";
+        button.classList.add("is-copied");
+        track("copy_link", { piece: button.dataset.kkCopy });
+      })
       .catch(() => { button.textContent = "couldn't copy"; })
       .finally(() => setTimeout(() => { button.textContent = "copy link"; button.classList.remove("is-copied"); }, 1600));
   });
@@ -575,14 +604,19 @@ function init() {
   });
   decorate();
 
-  document.addEventListener("kk:travel", event => travelTo(event.detail?.to));
+  document.addEventListener("kk:travel", event => travelTo(event.detail?.to, event.detail?.via));
 
   const first = takeFromAddress();
-  if (first) setTimeout(() => travelTo(first), WAIT_FOR_WHEEL);
+  if (first) {
+    trackArrival(first);
+    setTimeout(() => travelTo(first, "shared-link"), WAIT_FOR_WHEEL);
+  }
 
   window.addEventListener("hashchange", () => {
     const coord = takeFromAddress();
-    if (coord) travelTo(coord);
+    if (!coord) return;
+    trackArrival(coord);
+    travelTo(coord, "shared-link");
   });
 }
 

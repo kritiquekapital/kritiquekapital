@@ -3,6 +3,7 @@
 // Hover (or tap) a dot for its details. Zoom with the + / − buttons under the slide, a
 // pinch, a double-click, or Ctrl/⌘ + scroll (plain scroll in theatre mode); drag to move.
 // Zooming redraws the chart, so dots stay the same size and crowded spots spread out.
+import { track } from "../analytics.js";
 import { parlayData } from "../data/simpson-parlay.js";
 import { bindZoomGestures, wasDrag } from "../viewer.js";
 
@@ -88,6 +89,10 @@ function bindHover({ wrap, svg, tip }, points, render, onPick = () => {}) {
     const p = nearest(v.x, v.y, e.pointerType === "mouse" ? 18 : 34);
     pinned = p && p !== pinned ? p : null;
     show(pinned);
+    if (pinned) track("systems_chart_dot", {
+      chart: wrap.closest("[data-chart]")?.dataset.chart ?? "",
+      dot: pinned.name ?? `${pinned.date} ${pinned.result}`
+    });
   });
   return {
     show: p => { pinned = p; show(p); },
@@ -376,6 +381,12 @@ function mountSpray(host) {
       btn.classList.toggle("is-on", on); btn.setAttribute("aria-pressed", String(on));
     }
     counts(); render(); hover.refresh();
+    track("systems_chart_filter", {
+      chart: "parlay-spray",
+      filter: btn.dataset.season ? "season" : "grounders",
+      value: btn.dataset.season ?? btn.dataset.text,
+      on: btn.classList.contains("is-on")
+    });
   });
   controls.addEventListener("pointerdown", e => e.stopPropagation());
   counts();

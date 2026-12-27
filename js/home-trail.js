@@ -9,17 +9,16 @@
 // It is the same walk the sky page and sky.kk draw around the full circle,
 // folded into the free space (see draw() below), so nothing is squeezed.
 //
-// On phones, one line sits under the wheel, "hold to drift", until the
-// visitor has opened something. Then "back to <the last piece>" takes over,
-// down in the bottom left under "clear trail" (js/trails.js), and travels
-// there the same way a link does (the camera moves; it counts as a pick on
-// the trail).
+// On phones, one line sits under the wheel: "hold to drift" until the
+// visitor has opened something, then "back to <the last piece>", which travels there the same way
+// a link does (the camera moves; it counts as a pick on the trail).
 // Before anything is on the trail (a first visit, or after "clear trail")
 // nothing is drawn: the trail only comes in once a piece is logged.
 // The line is phones only (css/coordinates.css).
 
 import { trailSVG, seasonFrom } from "./sky.js";
 import { travelTo, nameOf }     from "./coordinates.js";
+import { track }                from "./analytics.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -127,15 +126,12 @@ function draw() {
 // ── the line under the wheel ────────────────────────────────────────────────
 
 const under = radial ? document.createElement("div") : null;
-let back = null;   // the "back to" button, wherever it sits
 
 function writeLine() {
   if (!under) return;
   const last = walk.last ?? walk.trail[walk.trail.length - 1] ?? null;
   const name = last ? nameOf(last) : "";
   if (!last || !name) {
-    back?.remove();
-    back = null;
     if (under.dataset.state === "drift") return;
     under.dataset.state = "drift";
     under.replaceChildren(Object.assign(document.createElement("span"), {
@@ -144,24 +140,18 @@ function writeLine() {
     }));
     return;
   }
-  if (under.dataset.state === last && back?.isConnected) return;
+  if (under.dataset.state === last) return;
   under.dataset.state = last;
-  back?.remove();
-  back = document.createElement("button");
+  const back = document.createElement("button");
   back.type = "button";
   back.className = "home-trail-back";
-  back.append(Object.assign(document.createElement("span"), { textContent: `back to ${name}` }));
+  back.textContent = `back to ${name}`;
   back.setAttribute("aria-label", `back to ${name}`);
-  const to = last;
-  back.addEventListener("click", () => travelTo(to));
-  // with "clear trail", bottom left; under the wheel only if that isn't there
-  const tools = document.querySelector(".trail-tools");
-  if (tools) {
-    under.replaceChildren();
-    tools.append(back);
-  } else {
-    under.replaceChildren(back);
-  }
+  back.addEventListener("click", () => {
+    track("back_to_click", { to: last });
+    travelTo(last, "back-to");
+  });
+  under.replaceChildren(back);
 }
 
 // ── setting up ──────────────────────────────────────────────────────────────

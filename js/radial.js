@@ -1,4 +1,4 @@
-import { track, identifySession, bindScrollDepth, trackPageLoad } from "./analytics.js";
+import { track, identifySession, bindScrollDepth, trackPageLoad, bindPageTracking } from "./analytics.js";
 import { setActiveSection, activeSection as getActive } from "./state.js";
 import { escapeHTML }                    from "./utils.js";
 import { renderModule }                  from "./renderers/module.js";
@@ -391,15 +391,17 @@ function bindHistory() {
 
     const section = event.state?.section;
     const slice   = section ? getSlice(section) : null;
-    if (slice) openSection(section, slice, false);
+    if (slice) openSection(section, slice, false, "back-button");
     else if (getActive) resetView(false);
   });
 }
 
-function openSection(section, clickedSlice, remember = true) {
+function openSection(section, clickedSlice, remember = true, via = "wheel") {
   if (!section || !clickedSlice) return;
   const slot = clickedSlice.dataset.slot;
   if (!slot) return;
+
+  if (getActive && getActive !== section) trackClose(getActive, section);
 
   setActiveSection(section);
   updateCenterLabel();
@@ -412,20 +414,42 @@ function openSection(section, clickedSlice, remember = true) {
   radial.classList.add("is-active");
   setBaseCamera(slot);
 
-  track("slice_click",   { section });
-  track("section_open",  { section });
+  if (via === "wheel") track("slice_click", { section });
+  track("section_open",  { section, via });
   sectionOpenTime = Date.now();
   if (remember) rememberOpen(section);
 }
 
+function trackClose(section, to = "wheel") {
+  const seconds = sectionOpenTime ? Math.round((Date.now() - sectionOpenTime) / 1000) : null;
+  track("section_close", { section, to });
+  if (seconds !== null) track("section_dwell", { section, seconds });
+  sectionOpenTime = null;
+}
+
+function pauseDwell() {
+  if (!getActive || !sectionOpenTime) return;
+  const seconds = Math.round((Date.now() - sectionOpenTime) / 1000);
+  sectionOpenTime = null;
+  if (seconds > 0) track("section_dwell", { section: getActive, seconds, left: "page" });
+}
+
+function resumeDwell() {
+  if (getActive && !sectionOpenTime) sectionOpenTime = Date.now();
+}
+
+function bindPageLeave() {
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") pauseDwell();
+    else resumeDwell();
+  });
+  window.addEventListener("pagehide", pauseDwell);
+  window.addEventListener("pageshow", resumeDwell);
+}
+
 function resetView(forget = true) {
   const current = getActive;
-  if (current) {
-    const seconds = sectionOpenTime ? Math.round((Date.now() - sectionOpenTime) / 1000) : null;
-    track("section_close", { section: current });
-    if (seconds !== null) track("section_dwell", { section: current, seconds });
-    sectionOpenTime = null;
-  }
+  if (current) trackClose(current);
 
   setActiveSection(null);
   updateCenterLabel();
@@ -664,6 +688,8 @@ function updateCenterLabel() {
 
 identifySession();
 trackPageLoad();
+bindPageTracking();
+bindPageLeave();
 buildAllPanels();
 initFilmCollectionBrowsers();
 
@@ -671,7 +697,7 @@ initFilmCollectionBrowsers();
 document.addEventListener("kk:open-section", event => {
   const section = event.detail?.section;
   const slice   = section ? getSlice(section) : null;
-  if (slice && getActive !== section) openSection(section, slice);
+  if (slice && getActive !== section) openSection(section, slice, true, event.detail?.via ?? "link");
 });
 initPosterStudies();
 initSlideshows();

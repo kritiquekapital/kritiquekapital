@@ -143,7 +143,7 @@ if (typeof document !== "undefined") {
     const card = event.target instanceof Element ? event.target.closest("[data-writing-film]") : null;
     if (!card) return;
     const detail = { group: card.dataset.filmGroup, piece: card.dataset.filmPiece, card: card.dataset.writingFilm };
-    document.dispatchEvent(new CustomEvent("kk:open-section", { detail: { section: "film" } }));
+    document.dispatchEvent(new CustomEvent("kk:open-section", { detail: { section: "film", via: "film-card" } }));
     setTimeout(() => document.dispatchEvent(new CustomEvent("film:goto", { detail })), 450);
     track("writing_film_open", { film: detail.card });
   });
@@ -990,6 +990,7 @@ function bindPresentationArrows(scope = document) {
       let start = pics.findIndex(({ index }) => index >= fromIndex);
       if (start < 0) start = pics.length - 1;
       const title = stageEl.querySelector(".writing-meta-title")?.textContent?.trim() ?? "";
+      let shownIndex = pics[start].index;
       viewer.openGallery(
         pics.map(({ el }) => ({ src: el.getAttribute("src"), alt: el.alt ?? "", caption: escapeHTML(el.alt ?? "") })),
         start,
@@ -998,7 +999,11 @@ function bindPresentationArrows(scope = document) {
           ratio,
           stackInfo: false,
           onChange: at => {
-            if (phone.matches) pics[at].el.scrollIntoView({ block: "nearest" });
+            if (phone.matches) {
+              pics[at].el.scrollIntoView({ block: "nearest" });
+              if (pics[at].index !== shownIndex) track("writing_pres_slide_change", { slideIndex: pics[at].index, view: "fullscreen" });
+              shownIndex = pics[at].index;
+            }
             else if (pics[at].index !== current) go(pics[at].index);
           }
         }
@@ -1545,7 +1550,7 @@ const attachTabListeners = () => {
       event.preventDefault();
       const idx = Number(tab.dataset.writingIndex);
       renderEntry(idx, 0);
-      track("writing_tab_switch", { index: idx });
+      track("writing_tab_switch", { index: idx, tab: entries[idx]?.label ?? entries[idx]?.title ?? "" });
     });
   });
 
@@ -1559,10 +1564,16 @@ const attachTabListeners = () => {
             ?.dataset.writingIndex ?? 0
         );
 
-      renderEntry(
-        parentIndex,
-        Number(tab.dataset.writingSubindex)
-      );
+      const partIndex = Number(tab.dataset.writingSubindex);
+      renderEntry(parentIndex, partIndex);
+
+      const series = entries[parentIndex];
+      const part = series?.entries?.[partIndex];
+      track("writing_part_switch", {
+        series: series?.label ?? series?.title ?? parentIndex,
+        part: partIndex + 1,
+        entry: part?.title ?? part?.id ?? ""
+      });
     });
   });
 };

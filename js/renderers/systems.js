@@ -613,7 +613,10 @@ function bindSystemsGrid(scope = document) {
       detailShell.scrollTop = 0; // keeps the top visible regardless of prior grid scroll
 
       detailShell.querySelector(".systems-detail-back")
-        ?.addEventListener("click", showGrid);
+        ?.addEventListener("click", () => {
+          track("systems_back", { project: entry.id ?? index });
+          showGrid();
+        });
 
       bindViews(detailShell, entry);
 

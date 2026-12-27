@@ -98,6 +98,39 @@ export function bindScrollDepth(el, eventName, data = {}) {
   }, { passive: true });
 }
 
+export function bindPageTracking() {
+  const onLink = event => {
+    if (event.type === "auxclick" && event.button !== 1) return;
+    const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (!link || link.matches(".panel-action-link, [data-take-link]")) return;
+    let url;
+    try { url = new URL(link.href, window.location.href); } catch { return; }
+    if (!/^(https?|mailto):$/.test(url.protocol) || url.origin === window.location.origin) return;
+
+    const section = link.closest(".section-panel")?.dataset.section ?? "home";
+    const film = link.closest("[data-reel-piece], [data-reel-card]")?.dataset;
+    const piece =
+      link.closest(".shelf-book[id], .take[id]")?.id ||
+      film?.reelPiece || film?.reelCard ||
+      link.closest(".writing-stage-shell")?.dataset.writingOpen ||
+      link.closest(".systems-detail-shell")?.dataset.systemsOpen || "";
+    track("outbound_click", {
+      section,
+      piece,
+      label: link.textContent.replace("↗", "").replace(/\s+/g, " ").trim().slice(0, 100),
+      host: url.host,
+      url: url.href.slice(0, 400)
+    });
+  };
+  document.addEventListener("click", onLink, true);
+  document.addEventListener("auxclick", onLink, true);
+
+  document.getElementById("seasonPicker")?.addEventListener("click", event => {
+    const dot = event.target instanceof Element ? event.target.closest("button[data-season]") : null;
+    if (dot) track("season_dot", { season: dot.dataset.season });
+  });
+}
+
 export function trackPageLoad() {
   if (!analyticsAllowed()) return;
   try {
