@@ -434,10 +434,19 @@ export const filmSection = {
               year: 1953,
               movement: "Japanese Neorealism",
               line: "your parents will die",
-              still: { src: `${STILLS}/tokyo-story-room.jpg`, alt: "An empty room with a low table, cups and a teapot in Tokyo Story" },
+              still: { src: `${STILLS}/tokyo-funeral.jpg`, alt: "The family kneels in a row at the funeral, one woman set apart by a post, in Tokyo Story" },
+              more: [
+                { src: `${STILLS}/tokyo-harbor.jpg`, alt: "A ferry crosses the harbor beyond the tiled rooftops of Onomichi in Tokyo Story" },
+                { src: `${STILLS}/tokyo-window.jpg`, alt: "Clouds, sea and a dark cliff framed by the open paper screens of a window in Tokyo Story" },
+                { src: `${STILLS}/tokyo-inn.jpg`, alt: "The old couple seen from behind through a doorway at the inn, their slippers outside, in Tokyo Story" },
+                { src: `${STILLS}/tokyo-story-room.jpg`, alt: "An empty room with a low table, cups and a teapot in Tokyo Story" },
+                { src: `${STILLS}/tokyo-lanterns.jpg`, alt: "Stone lanterns under a pine branch with the hills behind in Tokyo Story" },
+                { src: `${STILLS}/tokyo-graves.jpg`, alt: "Rows of gravestones climbing a hill in Tokyo Story" }
+              ],
               thesis: "The very passage of time throughout the film, life and these pillow shots are the story.",
               reading: [
-                { label: "Paul Schrader, Transcendental Style in Film", url: "https://www.ucpress.edu/books/transcendental-style-in-film/paper" }
+                { label: "Paul Schrader, Transcendental Style in Film", url: "https://www.ucpress.edu/books/transcendental-style-in-film/paper" },
+                { label: "Cinematography of Tokyo Story, Zigxmar on YouTube", url: "https://www.youtube.com/watch?v=Kv-lO8aPOK8" }
               ],
               body: [
                 { label: "why the pillow shots", text: [
