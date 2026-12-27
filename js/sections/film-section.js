@@ -230,11 +230,11 @@ export const filmSection = {
                 { label: "Electric Youth, Criterion", url: "https://www.criterion.com/current/posts/766-chungking-express-electric-youth" },
                 { label: "A Cantopop Dream Girl’s First Film Reverie, Criterion", url: "https://www.criterion.com/current/posts/6640-a-cantopop-dream-girl-s-first-film-reverie" }
               ] },
-            { slug: "three-kings-1999", title: "Three Kings", year: 1999, label: "American Gulf War Satire",
+            { slug: "three-kings-1999", title: "Three Kings", year: 1999, label: "American Gulf War Satire", line: "heist movie grows a conscience",
               reading: [
                 { label: "John Carlos Rowe, Culture, US Imperialism, and Globalization, American Literary History", url: "https://muse.jhu.edu/article/173068/pdf" }
               ] },
-            { slug: "zapatista-1999", title: "Zapatista", year: 1999, label: "American Documentary",
+            { slug: "zapatista-1999", title: "Zapatista", year: 1999, label: "American Documentary", line: "all my homies hate nafta",
               reading: [
                 { label: "Subcomandante Marcos and the EZLN, Shadows of Tender Fury", url: "https://monthlyreview.org/books/pb9185" }
               ] },
