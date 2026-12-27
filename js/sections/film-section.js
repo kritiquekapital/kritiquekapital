@@ -445,7 +445,14 @@ export const filmSection = {
               year: 1966,
               movement: "Swedish Surrealism",
               line: "also me",
-              still: null,
+              still: { src: `${STILLS}/persona-face.jpg`, alt: "Two half faces, Alma's and Elisabet's, joined into one in Persona" },
+              more: [
+                { src: `${STILLS}/persona-table.jpg`, alt: "Elisabet and Alma across a table by a window over the sea in Persona" },
+                { src: `${STILLS}/persona-doorway.jpg`, alt: "Elisabet stands in the doorway at night while Alma lies in bed in Persona" },
+                { src: `${STILLS}/persona-two-faces.jpg`, alt: "Alma and Elisabet close together in the dark, facing us, in Persona" },
+                { src: `${STILLS}/persona-camera.jpg`, alt: "Elisabet points a camera straight at us on the rocky shore in Persona" },
+                { src: `${STILLS}/persona-profiles.jpg`, alt: "Two faces in silhouette, foreheads almost touching, in Persona" }
+              ],
               thesis: "When the film embraces its ambiguity it reaches near brilliance.",
               reading: [
                 { label: "Susan Sontag on Persona, Sight and Sound", url: "https://www.bfi.org.uk/sight-and-sound/features/original-triumphant-susan-sontag-persona" }
